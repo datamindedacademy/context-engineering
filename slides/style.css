@@ -1,0 +1,5 @@
+@import "floating-vue/dist/style.css";
+
+/* Deck-wide styles. The shared Dataminded theme in theme/ stays unchanged. */
+.slidev-layout.course-divider .section-index { margin: 0 0 22px; color: #c8beff; font-size: 22px; font-weight: 600; letter-spacing: .08em; }
+.slidev-layout.course-divider .dm-section-title { max-width: 860px; }
