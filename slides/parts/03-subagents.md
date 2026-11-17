@@ -31,6 +31,7 @@ Visual style: the Introduction's (styles/introduction.css, introduction/patterns
 layout: default
 title: Three failed pipelines fill the context
 label: 'Subagents'
+class: sm
 clicks: 5
 ---
 
@@ -45,11 +46,11 @@ clicks: 5
   <rect x="330" y="30" width="210" height="310" rx="12" class="dg-window"/>
   <g class="dg-slab"><rect x="342" y="306" width="186" height="26" rx="5"/><text x="435" y="324" text-anchor="middle">instructions</text><rect x="342" y="276" width="186" height="26" rx="5"/><text x="435" y="294" text-anchor="middle">tool list</text></g>
   <g class="dg-slab-s"><rect x="342" y="250" width="186" height="22" rx="5"/><text x="435" y="266" text-anchor="middle">question</text></g>
-  <g v-click="1"><g :class="$clicks === 1 ? 'dg-slab-v' : 'dg-slab-s'"><rect x="342" y="186" width="186" height="60" rx="5"/><text x="435" y="221" text-anchor="middle" style="font-family:ui-monospace,Menlo,monospace;font-size:14px">orders_daily.log</text></g></g>
-  <g v-click="2"><g :class="$clicks === 2 ? 'dg-slab-v' : 'dg-slab-s'"><rect x="342" y="122" width="186" height="60" rx="5"/><text x="435" y="157" text-anchor="middle" style="font-family:ui-monospace,Menlo,monospace;font-size:14px">customers.log</text></g></g>
-  <g v-click="3"><g :class="$clicks === 3 ? 'dg-slab-v' : 'dg-slab-s'"><rect x="342" y="58" width="186" height="60" rx="5"/><text x="435" y="93" text-anchor="middle" style="font-family:ui-monospace,Menlo,monospace;font-size:14px">inventory.log</text></g></g>
+  <g v-click="1"><g :class="$clicks === 1 ? 'dg-slab-v' : 'dg-slab-s'" :style="{ transform: $clicks >= 1 ? 'none' : 'translateY(-36px)', transition: 'transform 0.5s ease-out' }"><rect x="342" y="186" width="186" height="60" rx="5"/><text x="435" y="221" text-anchor="middle" style="font-family:ui-monospace,Menlo,monospace;font-size:14px">orders_daily.log</text></g></g>
+  <g v-click="2"><g :class="$clicks === 2 ? 'dg-slab-v' : 'dg-slab-s'" :style="{ transform: $clicks >= 2 ? 'none' : 'translateY(-36px)', transition: 'transform 0.5s ease-out' }"><rect x="342" y="122" width="186" height="60" rx="5"/><text x="435" y="157" text-anchor="middle" style="font-family:ui-monospace,Menlo,monospace;font-size:14px">customers.log</text></g></g>
+  <g v-click="3"><g :class="$clicks === 3 ? 'dg-slab-v' : 'dg-slab-s'" :style="{ transform: $clicks >= 3 ? 'none' : 'translateY(-36px)', transition: 'transform 0.5s ease-out' }"><rect x="342" y="58" width="186" height="60" rx="5"/><text x="435" y="93" text-anchor="middle" style="font-family:ui-monospace,Menlo,monospace;font-size:14px">inventory.log</text></g></g>
   <g v-click="4">
-    <g class="dg-slab-v"><rect x="342" y="40" width="186" height="14" rx="4"/></g>
+    <g class="dg-slab-v" :style="{ transform: $clicks >= 4 ? 'none' : 'translateY(-24px)', transition: 'transform 0.5s ease-out' }"><rect x="342" y="40" width="186" height="14" rx="4"/></g>
     <path d="M556 58 h8 V246 h-8" class="dg-line g"/>
     <text x="580" y="146" class="dg-b" style="font-size:17px">~14,000 lines</text>
     <text x="580" y="168" class="dg-note">of logs read</text>
@@ -58,7 +59,7 @@ clicks: 5
     <text x="580" y="66" class="dg-note">the summary needs</text>
   </g>
   <g v-click="5">
-    <path d="M342 30 H528" style="stroke:#fc6b51;stroke-width:4;stroke-linecap:round"/>
+    <path d="M342 30 H528" :style="{ stroke: '#fc6b51', strokeWidth: 4, strokeLinecap: 'round', strokeDasharray: 186, strokeDashoffset: $clicks >= 5 ? 0 : 186, transition: 'stroke-dashoffset 0.7s ease-out' }"/>
     <text x="312" y="44" text-anchor="end" class="dg-b" style="font-size:17px;fill:#c2412a">written at the end</text>
     <text x="312" y="66" text-anchor="end" class="dg-note">of a nearly full window</text>
   </g>
@@ -80,6 +81,7 @@ The answer needs ten lines; the context holds thousands. The problem is not that
 layout: default
 title: Isolate each log in its own context
 label: 'Subagents'
+class: sm
 clicks: 2
 ---
 
@@ -104,13 +106,13 @@ clicks: 2
     <g v-for="(log, i) in ['orders_daily', 'customers', 'inventory']" :key="log">
       <IxGlyph kind="agent" :x="477 + i * 150" :y="66" :s="1.1" />
       <rect :x="410 + i * 150" y="86" width="134" height="206" rx="10" class="dg-window"/>
-      <g :class="$clicks === 1 ? 'dg-slab-v' : 'dg-slab-s'"><rect :x="420 + i * 150" y="262" width="114" height="22" rx="5"/><text :x="477 + i * 150" y="277.5" text-anchor="middle" style="font-size:13px">brief</text></g>
+      <g :class="$clicks === 1 ? 'dg-slab-v' : 'dg-slab-s'" :style="{ transform: $clicks >= 1 ? 'none' : `translate(${-342 - i * 150}px, -46px)`, transition: `transform 0.8s ease-in-out ${0.15 * i}s` }"><rect :x="420 + i * 150" y="262" width="114" height="22" rx="5"/><text :x="477 + i * 150" y="277.5" text-anchor="middle" style="font-size:13px">brief</text></g>
       <g class="dg-slab-s"><rect :x="420 + i * 150" y="168" width="114" height="90" rx="5"/><text :x="477 + i * 150" y="210" text-anchor="middle" style="font-family:ui-monospace,Menlo,monospace;font-size:13px">{{ log }}</text><text :x="477 + i * 150" y="230" text-anchor="middle" style="font-size:13px">log</text></g>
     </g>
   </g>
   <g v-click="2">
     <g v-for="i in 3" :key="i" class="dg-slab-v"><rect :x="420 + (i - 1) * 150" y="146" width="114" height="18" rx="4"/><text :x="477 + (i - 1) * 150" y="159.5" text-anchor="middle" style="font-size:13px">verdict</text></g>
-    <g v-for="y in [194, 174, 154]" :key="y" class="dg-slab-v"><rect x="52" :y="y" width="166" height="18" rx="4"/><text x="135" :y="y + 13.5" text-anchor="middle" style="font-size:13px">verdict</text></g>
+    <g v-for="(y, i) in [194, 174, 154]" :key="y" class="dg-slab-v" :style="{ transform: $clicks >= 2 ? 'none' : `translate(${342 + i * 150}px, ${146 - y}px)`, transition: `transform 0.9s ease-in-out ${0.35 + 0.12 * i}s` }"><rect x="52" :y="y" width="166" height="18" rx="4"/><text x="135" :y="y + 13.5" text-anchor="middle" style="font-size:13px">verdict</text></g>
     <path d="M390 232 C 330 232, 300 184, 236 182" class="dg-line v" marker-end="url(#arrv-s02)"/>
     <text x="312" y="262" text-anchor="middle" class="dg-b dg-violet">only the verdicts</text>
   </g>
@@ -139,6 +141,7 @@ Bridge: that sounds free. It isn't.
 layout: default
 title: Isolation buys a clean context, and costs a handoff
 label: 'Subagents'
+class: sm
 clicks: 1
 ---
 
@@ -179,6 +182,7 @@ Bridge: so isolation is worth it for some pieces of work and not for others. Whi
 layout: default
 title: Delegate side tasks, keep the reasoning chain
 label: 'Subagents'
+class: sm
 clicks: 3
 ---
 
@@ -195,21 +199,21 @@ clicks: 3
   <path d="M46 70 H848" class="dg-line" style="stroke-width:3" marker-end="url(#arr-s04)"/>
   <g v-click="1"><g :class="{ 'ix-done': $clicks > 1 }">
     <path d="M140 84 V150" :class="$clicks === 1 ? 'dg-line v dash' : 'dg-line g dash'"/>
-    <circle cx="140" cy="118" r="11" :style="{ fill: $clicks === 1 ? '#543edc' : '#b4b2c6' }"/><path d="M135 118 l3.5 3.5 l6.5 -7" style="fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/>
+    <g :style="{ transform: $clicks >= 1 ? 'none' : 'translateY(34px)', transition: 'transform 0.6s ease-out 0.3s' }"><circle cx="140" cy="118" r="11" :style="{ fill: $clicks === 1 ? '#543edc' : '#b4b2c6' }"/><path d="M135 118 l3.5 3.5 l6.5 -7" style="fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/></g>
     <rect x="60" y="150" width="160" height="56" rx="6" class="ix-tag"/><rect x="60" y="150" width="4" height="56" class="ix-bar"/>
     <text x="142" y="175" text-anchor="middle" class="dg-b">diagnose the log</text>
     <text x="142" y="195" text-anchor="middle" class="dg-note">subagent</text>
   </g></g>
   <g v-click="2"><g :class="{ 'ix-done': $clicks > 2 }">
     <path d="M340 84 V150" :class="$clicks === 2 ? 'dg-line v dash' : 'dg-line g dash'"/>
-    <circle cx="340" cy="118" r="11" :style="{ fill: $clicks === 2 ? '#543edc' : '#b4b2c6' }"/><path d="M335 118 l3.5 3.5 l6.5 -7" style="fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/>
+    <g :style="{ transform: $clicks >= 2 ? 'none' : 'translateY(34px)', transition: 'transform 0.6s ease-out 0.3s' }"><circle cx="340" cy="118" r="11" :style="{ fill: $clicks === 2 ? '#543edc' : '#b4b2c6' }"/><path d="M335 118 l3.5 3.5 l6.5 -7" style="fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/></g>
     <rect x="240" y="150" width="200" height="56" rx="6" class="ix-tag"/><rect x="240" y="150" width="4" height="56" class="ix-bar"/>
     <text x="342" y="175" text-anchor="middle" class="dg-b">search upstream code</text>
     <text x="342" y="195" text-anchor="middle" class="dg-note">subagent</text>
   </g></g>
   <g v-click="3">
     <path d="M630 84 C 630 130, 520 120, 520 150 M630 84 V150 M630 84 C 630 130, 740 120, 740 150" class="dg-line v dash"/>
-    <circle cx="630" cy="110" r="11" style="fill:#543edc"/><path d="M625 110 l3.5 3.5 l6.5 -7" style="fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/>
+    <g :style="{ transform: $clicks >= 3 ? 'none' : 'translateY(40px)', transition: 'transform 0.6s ease-out 0.3s' }"><circle cx="630" cy="110" r="11" style="fill:#543edc"/><path d="M625 110 l3.5 3.5 l6.5 -7" style="fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/></g>
     <g v-for="(name, i) in ['models', 'dashboards', 'exports']" :key="name">
       <rect :x="470 + i * 110" y="150" width="100" height="56" rx="6" class="ix-tag"/><rect :x="470 + i * 110" y="150" width="4" height="56" class="ix-bar"/>
       <text :x="522 + i * 110" y="175" text-anchor="middle" class="dg-b">{{ name }}</text>
@@ -267,6 +271,7 @@ What to remember from this part: a subagent is a tool call that runs a second ag
 layout: default
 title: Under the hood, a subagent is a tool call
 label: 'How subagents work'
+class: sm
 ---
 
 # Under the hood, a subagent is a tool call
@@ -315,6 +320,7 @@ That is context isolation in eight lines. Claude Code, the Claude Agent SDK, Ope
 layout: default
 title: Define a reusable subagent once
 label: 'How subagents work'
+class: sm
 ---
 
 # Define a reusable subagent once
@@ -371,6 +377,7 @@ Docs: https://code.claude.com/docs/en/sub-agents
 layout: default
 title: Skill or subagent?
 label: 'How subagents work'
+class: sm
 ---
 
 # Skill or subagent?
@@ -430,6 +437,7 @@ What to remember from this part: the brief carries everything the subagent needs
 layout: default
 title: It knows only what you send it
 label: 'Designing a subagent'
+class: sm
 clicks: 4
 ---
 
@@ -483,6 +491,7 @@ Example adapted from the DEME workshop (Ege, Jan) and the Agent Skills workshop 
 layout: default
 title: Only the verdict comes back
 label: 'Designing a subagent'
+class: sm
 ---
 
 # Only the verdict comes back
@@ -538,6 +547,7 @@ When the findings are too long for a verdict, have the subagent write them to a 
 layout: default
 title: Keep heavy inputs out of the main context
 label: 'Designing a subagent'
+class: sm
 ---
 
 # Keep heavy inputs out of the main context
@@ -593,6 +603,7 @@ Bridge: the vision subagent runs on a different model than the main agent. Picki
 layout: default
 title: Fan out, then let the main agent connect the dots
 label: 'Designing a subagent'
+class: sm
 ---
 
 # Fan out, then let the main agent connect the dots
@@ -640,6 +651,7 @@ Bridge: we split per pipeline. Why that split, and not another?
 layout: default
 title: Split where each piece stands on its own
 label: 'Designing a subagent'
+class: sm
 clicks: 4
 ---
 
@@ -711,6 +723,7 @@ What to remember from this part: split independent parts, not a chain of depende
 layout: default
 title: Subagents are one kind of multi-agent system
 label: 'When to delegate'
+class: sm
 ---
 
 # Subagents are one kind of multi-agent system
@@ -761,6 +774,7 @@ Bridge: more agents means more model calls. What does that cost?
 layout: default
 title: A multi-agent run can cost 15× a chat
 label: 'When to delegate'
+class: sm
 ---
 
 # A multi-agent run can cost 15× a chat
@@ -790,6 +804,7 @@ So the main context gets smaller, but the total bill usually gets bigger. Delega
 layout: default
 title: Split independent parts, not a chain
 label: 'When to delegate'
+class: sm
 clicks: 2
 ---
 
@@ -857,6 +872,7 @@ Benchmark first shown in the DEME workshop (Ege, Jan).
 layout: default
 title: Workflow or agent?
 label: 'When to delegate'
+class: sm
 ---
 
 # Workflow or agent?
@@ -914,6 +930,7 @@ Bridge: one thing to take home.
 layout: default
 title: Delegate the work, keep the answer
 label: 'When to delegate'
+class: sm
 ---
 
 # Delegate the work, keep the answer

@@ -42,3 +42,10 @@
 .sm-raw { background: #f5f5f8; border: 1px solid #e4e3ec; border-radius: 8px; padding: 14px 18px; font-family: ui-monospace, Menlo, monospace; color: #8a88a3; }
 .sm-raw > p { font-size: 13px; line-height: 1.5; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sm-raw > b { display: block; margin-top: 10px; font-family: 'DM Sans', sans-serif; font-size: 17px; color: #080635; }
+
+/* Motion, as in the Introduction: on these chapters' slides (frontmatter `class: sm`) every colour change in a drawing fades,
+   and a click fades its element in over 0.4s instead of popping. Travel (something moving to where it goes) is set per slide
+   with an inline transform transition, only where the notes say something moves. */
+.slidev-layout.sm .dg :is(g, rect, circle, ellipse, path, text, tspan) { transition: fill 0.4s, stroke 0.4s, opacity 0.4s; }
+.slidev-layout.sm .slidev-vclick-target { transition: opacity 0.4s ease; }
+.slidev-layout.sm .sm-tag > span, .slidev-layout.sm .sm-kv > i, .slidev-layout.sm .ix-cap { transition: color 0.4s; }

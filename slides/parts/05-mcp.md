@@ -28,6 +28,7 @@ The idea under all four parts: every tool you connect costs context and trust.
 layout: default
 title: The answer needs systems the agent can't reach
 label: 'MCP'
+class: sm
 clicks: 2
 ---
 
@@ -79,6 +80,8 @@ Bridge: we could write a custom integration for each system. That is where the t
 layout: default
 title: Every agent needs glue code for every system
 label: 'MCP'
+class: sm
+clicks: 2
 ---
 
 # Every agent needs glue code for every system
@@ -100,21 +103,23 @@ label: 'MCP'
   <g v-click="1">
     <path d="M434 10 V300" class="dg-line g dash"/>
     <text x="474" y="22" class="dg-cap dg-violet">WITH MCP</text>
-    <g class="dg-line v">
-      <path v-for="a in [100, 160, 220]" :key="a" :d="`M606 ${a} H640`"/>
-      <path v-for="s in [70, 130, 190, 250]" :key="s" :d="`M684 ${s} H738`"/>
+    <g :style="{ opacity: $clicks >= 1 ? 1 : 0, transition: 'opacity 0.5s 0.7s' }">
+      <g class="dg-line v">
+        <path v-for="a in [100, 160, 220]" :key="a" :d="`M606 ${a} H640`"/>
+        <path v-for="s in [70, 130, 190, 250]" :key="s" :d="`M684 ${s} H738`"/>
+      </g>
+      <rect x="640" y="44" width="44" height="232" rx="10" style="fill:#543edc"/>
+      <text x="662" y="165" text-anchor="middle" transform="rotate(-90 662 160)" style="fill:#fff;font-weight:700;letter-spacing:3px">MCP</text>
     </g>
-    <rect x="640" y="44" width="44" height="232" rx="10" style="fill:#543edc"/>
-    <text x="662" y="165" text-anchor="middle" transform="rotate(-90 662 160)" style="fill:#fff;font-weight:700;letter-spacing:3px">MCP</text>
-    <g v-for="(n, i) in ['Claude Code', 'ChatGPT', 'your agent']" :key="n">
+    <g v-for="(n, i) in ['Claude Code', 'ChatGPT', 'your agent']" :key="n" :style="{ transform: $clicks >= 1 ? 'none' : 'translateX(-446px)', transition: 'transform 0.8s ease-in-out' }">
       <IxGlyph kind="agent" :x="480" :y="100 + i * 60" :s="1.2" />
       <text x="500" :y="105 + i * 60">{{ n }}</text>
     </g>
-    <g v-for="(n, i) in ['Airflow', 'GitHub', 'Jira', 'Slack']" :key="n" class="dg-slab">
+    <g v-for="(n, i) in ['Airflow', 'GitHub', 'Jira', 'Slack']" :key="n" class="dg-slab" :style="{ transform: $clicks >= 1 ? 'none' : 'translateX(-470px)', transition: 'transform 0.8s ease-in-out' }">
       <rect x="740" :y="52 + i * 60" width="120" height="36" rx="8"/>
       <text x="800" :y="75 + i * 60" text-anchor="middle">{{ n }}</text>
     </g>
-    <text x="662" y="302" text-anchor="middle" class="dg-b dg-violet">3 + 4 = 7 connections</text>
+    <text x="662" y="302" text-anchor="middle" class="dg-b dg-violet" :style="{ opacity: $clicks >= 1 ? 1 : 0, transition: 'opacity 0.5s 0.9s' }">3 + 4 = 7 connections</text>
   </g>
 </svg>
 <div v-click="2" style="margin-top: 0.6rem">
@@ -155,6 +160,7 @@ What to remember from this part: a server turns one system into a few tools, and
 layout: default
 title: Host, client, server
 label: 'How MCP works'
+class: sm
 ---
 
 # Host, client, server
@@ -207,6 +213,7 @@ Idea from the skills-and-MCP client workshop, "MCP architecture" (Ege, Jan).
 layout: default
 title: A server offers tools, resources and prompts
 label: 'How MCP works'
+class: sm
 clicks: 2
 ---
 
@@ -259,6 +266,7 @@ Spec: https://modelcontextprotocol.io/specification/latest
 layout: default
 title: A server is a few lines of Python
 label: 'How MCP works'
+class: sm
 ---
 
 # A server is a few lines of Python
@@ -329,6 +337,7 @@ What to remember from this part: load tool definitions only when needed, return 
 layout: default
 title: Every tool enters the context twice
 label: 'What tools cost'
+class: sm
 clicks: 2
 ---
 
@@ -349,15 +358,15 @@ clicks: 2
   <rect x="40" y="66" width="200" height="276" rx="12" class="dg-window"/>
   <g class="dg-slab"><rect x="52" y="300" width="176" height="30" rx="5"/><text x="140" y="320" text-anchor="middle">system prompt</text></g>
   <g v-click="1">
-    <g :class="$clicks === 1 ? 'dg-slab-v' : 'dg-slab'"><rect x="52" y="218" width="176" height="78" rx="5"/><text x="140" y="262" text-anchor="middle">tool definitions</text></g>
-    <g class="dg-slab-s"><rect x="52" y="188" width="176" height="26" rx="5"/><text x="140" y="206" text-anchor="middle">question</text></g>
+    <g :class="$clicks === 1 ? 'dg-slab-v' : 'dg-slab'" :style="{ transformBox: 'fill-box', transformOrigin: 'center', transform: $clicks >= 1 ? 'none' : 'translate(323px, -227px) scale(0.5)', transition: 'transform 0.8s ease-in-out' }"><rect x="52" y="218" width="176" height="78" rx="5"/><text x="140" y="262" text-anchor="middle">tool definitions</text></g>
+    <g class="dg-slab-s" :style="{ opacity: $clicks >= 1 ? 1 : 0, transform: $clicks >= 1 ? 'none' : 'translateY(-30px)', transition: 'transform 0.5s ease-out 0.8s, opacity 0.4s 0.8s' }"><rect x="52" y="188" width="176" height="26" rx="5"/><text x="140" y="206" text-anchor="middle">question</text></g>
     <path d="M254 218 h8 V296 h-8" class="dg-line" :class="$clicks === 1 ? 'v' : ''"/>
     <text x="280" y="246" class="dg-b" style="font-size:17px" :style="{ fill: $clicks === 1 ? '#543edc' : '#080635' }">Definitions</text>
     <text x="280" y="268" class="dg-note">name, description and input schema of every tool,</text>
     <text x="280" y="288" class="dg-note">in every model call</text>
   </g>
   <g v-click="2">
-    <g class="dg-slab-v"><rect x="52" y="160" width="176" height="24" rx="5"/><text x="140" y="177" text-anchor="middle">tool call</text><rect x="52" y="104" width="176" height="52" rx="5"/><text x="140" y="135" text-anchor="middle">result</text></g>
+    <g class="dg-slab-v" :style="{ transformBox: 'fill-box', transformOrigin: 'center', transform: $clicks >= 2 ? 'none' : 'translate(551px, -114px) scale(0.5)', transition: 'transform 0.8s ease-in-out' }"><rect x="52" y="160" width="176" height="24" rx="5"/><text x="140" y="177" text-anchor="middle">tool call</text><rect x="52" y="104" width="176" height="52" rx="5"/><text x="140" y="135" text-anchor="middle">result</text></g>
     <path d="M254 104 h8 V184 h-8" class="dg-line v"/>
     <text x="280" y="138" class="dg-b dg-violet" style="font-size:17px">Results</text>
     <text x="280" y="160" class="dg-note">whatever the tool returns, every time it runs</text>
@@ -383,6 +392,7 @@ Idea from the skills-and-MCP client workshop, "What happens in a tool call?" (Eg
 layout: default
 title: The context fills before the first question
 label: 'What tools cost'
+class: sm
 clicks: 5
 ---
 
@@ -395,13 +405,13 @@ clicks: 5
   <text x="110" y="329" text-anchor="end" class="dg-note">system prompt</text>
   <g v-for="(d, i) in [{ n: 'GitHub 26K', y: 281, h: 37 }, { n: 'Slack 21K', y: 249, h: 30 }, { n: 'Jira 17K', y: 223, h: 24 }]" :key="d.n">
     <g v-click="i + 1">
-      <g :class="$clicks === i + 1 || $clicks === 5 ? 'dg-slab-v' : 'dg-slab'"><rect x="132" :y="d.y" width="176" :height="d.h" rx="4"/><text x="220" :y="d.y + d.h / 2 + 5" text-anchor="middle">{{ d.n }}</text></g>
+      <g :class="$clicks === i + 1 || $clicks === 5 ? 'dg-slab-v' : 'dg-slab'" :style="{ transform: $clicks >= i + 1 ? 'none' : 'translateY(-60px)', transition: 'transform 0.55s ease-out' }"><rect x="132" :y="d.y" width="176" :height="d.h" rx="4"/><text x="220" :y="d.y + d.h / 2 + 5" text-anchor="middle">{{ d.n }}</text></g>
     </g>
   </g>
   <g v-click="4">
-    <g :class="$clicks === 4 ? 'dg-slab-v' : 'dg-slab-s'"><rect x="132" y="212" width="176" height="8" rx="3"/></g>
+    <g :class="$clicks === 4 ? 'dg-slab-v' : 'dg-slab-s'" :style="{ transform: $clicks >= 4 ? 'none' : 'translateY(-60px)', transition: 'transform 0.55s ease-out' }"><rect x="132" y="212" width="176" height="8" rx="3"/></g>
     <path d="M314 216 H336" class="dg-line" :class="$clicks === 4 ? 'v' : 'g'"/>
-    <text x="346" y="214" class="dg-b" :style="{ fontSize: '17px', fill: $clicks === 4 ? '#543edc' : '#080635' }">"What broke last night?"</text>
+    <text x="346" y="214" class="dg-b" :style="{ fontSize: '17px', fill: $clicks === 4 ? '#543edc' : '#080635' }">“What broke last night?”</text>
     <text x="346" y="236" class="dg-note">arrives after 64K tokens of tool definitions</text>
   </g>
   <g v-click="5">
@@ -433,6 +443,7 @@ Production note (Jesús): a knowledge agent we built for a client, serving thous
 layout: default
 title: Load tool definitions only when needed
 label: 'What tools cost'
+class: sm
 clicks: 3
 ---
 
@@ -448,14 +459,14 @@ clicks: 3
     <text x="470" y="22" text-anchor="middle" class="dg-cap dg-violet">TOOL SEARCH</text>
     <rect x="380" y="34" width="180" height="250" rx="12" class="dg-window"/>
     <g class="dg-slab"><rect x="392" y="266" width="156" height="8" rx="3"/></g>
-    <g :class="$clicks === 1 ? 'dg-slab-v' : 'dg-slab'"><rect x="392" y="256" width="156" height="8" rx="3"/></g>
+    <g :class="$clicks === 1 ? 'dg-slab-v' : 'dg-slab'" :style="{ transform: $clicks >= 1 ? 'none' : 'translateY(-60px)', transition: 'transform 0.55s ease-out 0.2s' }"><rect x="392" y="256" width="156" height="8" rx="3"/></g>
     <path d="M552 260 C 576 260, 572 196, 594 196" class="dg-line" :class="$clicks === 1 ? 'v' : 'g'"/>
     <text x="604" y="200" class="dg-b" :style="{ fontSize: '17px', fill: $clicks === 1 ? '#543edc' : '#080635' }">Tool search</text>
     <text x="604" y="222" class="dg-note">the model starts with a search tool,</text>
     <text x="604" y="242" class="dg-note">not the definitions</text>
   </g>
   <g v-click="2">
-    <g class="dg-slab-v"><rect x="392" y="246" width="156" height="8" rx="3"/></g>
+    <g class="dg-slab-v" :style="{ transform: $clicks >= 2 ? 'none' : 'translateY(-60px)', transition: 'transform 0.55s ease-out' }"><rect x="392" y="246" width="156" height="8" rx="3"/></g>
     <path d="M552 250 C 576 250, 572 280, 594 280" class="dg-line v"/>
     <text x="604" y="284" class="dg-b dg-violet" style="font-size:17px">It loads the definitions</text>
     <text x="604" y="306" class="dg-note">of the 3–5 tools it needs</text>
@@ -493,6 +504,7 @@ Docs: https://code.claude.com/docs/en/mcp
 layout: default
 title: Tool results cost context too
 label: 'What tools cost'
+class: sm
 ---
 
 # Tool results cost context too
@@ -550,6 +562,7 @@ Bridge: when one tool's result only feeds the next tool, there is a way to keep 
 layout: default
 title: Let the agent call tools from code
 label: 'What tools cost'
+class: sm
 ---
 
 # Let the agent call tools from code
@@ -606,6 +619,7 @@ Same pattern as the subagent yesterday: heavy work in a separate place, only the
 layout: default
 title: Write tools for the model
 label: 'What tools cost'
+class: sm
 ---
 
 # Write tools for the model
@@ -671,6 +685,7 @@ What to remember from this part: choose a server or a CLI per system, and keep t
 layout: default
 title: MCP server, CLI and skill do different jobs
 label: 'Server, CLI or skill'
+class: sm
 clicks: 3
 ---
 
@@ -726,6 +741,7 @@ Skill size (~100 tokens per skill for name and description): https://platform.cl
 layout: default
 title: One skill can drive a CLI and a server
 label: 'Server, CLI or skill'
+class: sm
 ---
 
 # One skill can drive a CLI and a server
@@ -792,6 +808,8 @@ What to remember from this part: no prompt stops an injection, so limit access. 
 layout: default
 title: The ticket can steer the agent
 label: 'Security'
+class: sm
+clicks: 2
 ---
 
 # The ticket can steer the agent
@@ -810,16 +828,14 @@ label: 'Security'
   </div>
   <div v-click="2">
     <svg class="dg" viewBox="0 0 420 300">
-      <g style="fill:#080635;fill-opacity:0.05;stroke:#080635;stroke-width:1.5">
-        <circle cx="150" cy="110" r="94"/><circle cx="270" cy="110" r="94"/><circle cx="210" cy="200" r="94"/>
+      <g v-for="c in [{ x: 150, y: 110, dx: -44, dy: -22, t: ['private', 'data'], tx: 108, ty: 78 }, { x: 270, y: 110, dx: 44, dy: -22, t: ['untrusted', 'content'], tx: 312, ty: 78 }, { x: 210, y: 200, dx: 0, dy: 44, t: ['a way out'], tx: 210, ty: 256 }]" :key="c.t[0]" :style="{ transform: $clicks >= 2 ? 'none' : `translate(${c.dx}px, ${c.dy}px)`, transition: 'transform 1s ease-in-out' }">
+        <circle :cx="c.x" :cy="c.y" r="94" style="fill:#080635;fill-opacity:0.05;stroke:#080635;stroke-width:1.5"/>
+        <text v-for="(w, j) in c.t" :key="w" :x="c.tx" :y="c.ty + j * 20" text-anchor="middle" class="dg-b" style="font-size:17px">{{ w }}</text>
       </g>
-      <text x="108" y="78" text-anchor="middle" class="dg-b" style="font-size:17px">private</text>
-      <text x="108" y="98" text-anchor="middle" class="dg-b" style="font-size:17px">data</text>
-      <text x="312" y="78" text-anchor="middle" class="dg-b" style="font-size:17px">untrusted</text>
-      <text x="312" y="98" text-anchor="middle" class="dg-b" style="font-size:17px">content</text>
-      <text x="210" y="256" text-anchor="middle" class="dg-b" style="font-size:17px">a way out</text>
-      <circle cx="210" cy="145" r="26" style="fill:#fff0ec;stroke:#fc6b51;stroke-width:2"/>
-      <text x="210" y="151" text-anchor="middle" class="dg-b" style="font-size:16px;fill:#c2412a">leak</text>
+      <g :style="{ opacity: $clicks >= 2 ? 1 : 0, transition: 'opacity 0.4s 1s' }">
+        <circle cx="210" cy="145" r="26" style="fill:#fff0ec;stroke:#fc6b51;stroke-width:2"/>
+        <text x="210" y="151" text-anchor="middle" class="dg-b" style="font-size:16px;fill:#c2412a">leak</text>
+      </g>
     </svg>
     <div style="margin-top: 0.4rem">
       <div class="ix-cap">LETHAL TRIFECTA</div>
@@ -853,6 +869,7 @@ No prompt reliably stops this. The fix is to break the triangle: remove one of t
 layout: default
 title: Installing a server is installing someone's code
 label: 'Security'
+class: sm
 ---
 
 # Installing a server is installing someone's code
@@ -899,6 +916,7 @@ Visuals in the spirit of the "tool supply chain" slide from the Agents in Produc
 layout: default
 title: Trust few servers, limit what each can do
 label: 'Security'
+class: sm
 clicks: 3
 ---
 
