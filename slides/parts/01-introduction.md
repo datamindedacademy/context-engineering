@@ -51,7 +51,45 @@ An analogy that helps some people: the model is the processor, the context windo
 
 Source: https://www.anthropic.com/engineering/building-effective-agents
 
-Bridge: "The model keeps no memory between two calls. So what does it get at each step?"
+Bridge: "The model keeps no memory between two calls. Everything it knows about the task is in its context window. What is in that window?"
+-->
+
+---
+layout: default
+class: ce
+label: "Intro · The window"
+clicks: 2
+---
+
+# The context window is a budget, with a fixed part and a growing part
+
+<div class="ce-visual">
+<CeContextWindow
+  preset="budget"
+  title="Context window"
+  :capacity-text="['the fixed part', 'the fixed part', 'the growing part'][$clicks]"
+  :clicks="$clicks"
+  :set="{ system: { at: 0 }, tools: { at: 0 }, instructions: { at: 1 }, skills: { at: 1 }, messages: { at: 2 }, results: { at: 2 }, free: { at: 2 } }"
+  :highlight="[['system', 'tools'], ['instructions', 'skills'], ['messages', 'results']][$clicks]"
+/>
+</div>
+
+<div class="ce-source"><cite>Source: Anthropic, <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a> (2025)</cite></div>
+
+<!--
+The anchor diagram of the course, built in three steps. Every later chapter reuses it.
+
+Start: the system prompt and the tool definitions. The harness builder writes them.
+Click 1: instruction files (CLAUDE.md) and skill descriptions. You write them. With the first two parts, this is the fixed part: it is in the window before you type anything.
+Click 2: the growing part: your messages, tool results and documents. Then the free space.
+
+Say the two names once: the fixed part is read at every step; the growing part fills with messages and tool results.
+
+Anthropic calls context "a finite resource with diminishing marginal returns" and speaks of an "attention budget": each token you add takes some attention from all the others. The fixed part must earn its place, because a line in it is read at every step of every task. The growing part is where long tasks fail, because every step adds messages and tool results to it.
+
+Source: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+
+Bridge: "The growing part fills at every step. How fast?"
 -->
 
 ---
@@ -131,45 +169,7 @@ So a larger window does not give better answers. It gives more room, and the sam
 
 Source: https://www.trychroma.com/research/context-rot
 
-Bridge: "So every token in the window costs some quality. That makes the window a budget."
--->
-
----
-layout: default
-class: ce
-label: "Intro · The evidence"
-clicks: 2
----
-
-# The context window is a budget, with a fixed part and a growing part
-
-<div class="ce-visual">
-<CeContextWindow
-  preset="budget"
-  title="Context window"
-  :capacity-text="['the fixed part', 'the fixed part', 'the growing part'][$clicks]"
-  :clicks="$clicks"
-  :set="{ system: { at: 0 }, tools: { at: 0 }, instructions: { at: 1 }, skills: { at: 1 }, messages: { at: 2 }, results: { at: 2 }, free: { at: 2 } }"
-  :highlight="[['system', 'tools'], ['instructions', 'skills'], ['messages', 'results']][$clicks]"
-/>
-</div>
-
-<div class="ce-source"><cite>Source: Anthropic, <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a> (2025)</cite></div>
-
-<!--
-The anchor diagram of the course, built in three steps. Every later chapter reuses it.
-
-Start: the system prompt and the tool definitions. The harness builder writes them.
-Click 1: instruction files (CLAUDE.md) and skill descriptions. You write them. With the first two parts, this is the fixed part: it is in the window before you type anything.
-Click 2: the growing part: your messages, tool results and documents. Then the free space.
-
-Say the two names once: the fixed part is read at every step; the growing part fills with messages and tool results.
-
-Anthropic calls context "a finite resource with diminishing marginal returns" and speaks of an "attention budget": each token you add takes some attention from all the others. The fixed part must earn its place, because a line in it is read at every step of every task. The growing part is where long tasks fail, because every step adds messages and tool results to it.
-
-Source: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
-
-Bridge: "Two parts of the fixed part are text that someone writes: the system prompt and the instruction file. Who writes each one, and what goes in it?"
+Bridge: "So every token in the window costs some quality, and the fixed part must earn its place. Two parts of it are text that someone writes: the system prompt and the instruction file. Who writes each one, and what goes in it?"
 -->
 
 ---
