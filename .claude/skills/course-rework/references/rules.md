@@ -4,11 +4,15 @@ Every agent in the course rework reads this. The repo's `outline.md` header adds
 
 ## Repo conventions
 
-- `outline.md` is the source of truth: a header (the story, section shape, voice, build rule, names, numbers, shared pieces), then one `## N. Working name` block per slide with Section, Title, Beat, Narrative, Visual, Linked content and TODO.
-- One page per slide: `pages/NN-slug.md` with `outline: N` in its frontmatter. `slides.md` lists the pages with `src:`.
-- A block's Narrative equals its page's speaker notes, with the `[click]` paragraphs joined by single spaces. Check with `python3 -I .claude/skills/academy-slides/scripts/check_sync.py .`.
-- `patterns.md` holds the house visual patterns and documents the shared components in `theme/components/`. Copy their markup; never copy a component's SVG into a page.
-- Render a range: `.claude/skills/academy-slides/scripts/render_pages.sh FIRST LAST OUTDIR` (outline numbers). Output `NNN-MM.png`: NNN is the slide's position in the render, MM the click state, `01` before any click. The script prints which page each NNN is.
+This repo's layout differs from what the briefs name. Where a brief says `outline.md`, `pages/`, `slides.md`, `patterns.md`, `theme/components/` or `.claude/skills/academy-slides/`, use the paths below. There is no academy-slides skill in this repo; `patterns.md` is the component tour and the outline header is the voice guide.
+
+- `slides/introduction/outline.md` is the source of truth: a header (the story, section shape, voice, build rule, names, shared pictures), then one `## N. Working name` block per slide with Section, Title, Beat, Narrative, Visual, Linked content and TODO.
+- One page per slide: `slides/introduction/pages/NN-slug.md` with `outline: N` in its frontmatter. `slides/introduction/slides.md` lists the pages with `src:`. Frontmatter as the examples in `patterns.md` show: `layout: default`, `outline: N`, `label:` set to the outline's Section (this theme reads `label`, not `tag`), `clicks: N`.
+- A block's Narrative equals its page's speaker notes, with the `[click]` paragraphs joined by single spaces. Check from the repo root with `python3 -I .claude/skills/course-rework/scripts/check_sync.py slides/introduction`. It also prints `In sync` for a page that has no notes yet, so check your own pages have them.
+- `slides/introduction/patterns.md` holds the house visual patterns and documents the shared components `slides/components/IxGlyph.vue` and `IxMap.vue` and the classes in `slides/styles/introduction.css`. Copy their markup; never copy a component's SVG into a page. Nobody owns these shared files, `slides/style.css`, `slides/theme/` or anything outside `slides/introduction/`: don't edit them, list what you need in your report. Don't use the `Ce*` components or the `ce` classes of the earlier deck.
+- Render a range: `.claude/skills/course-rework/scripts/render_pages.sh FIRST LAST OUTDIR` (outline numbers, OUTDIR absolute; it waits its turn when another agent is rendering, which can take minutes). Output `NNN-MM.png`: NNN is the slide's position in the render, MM the click state, `01` before any click. The script prints which page each NNN is; the log is at `OUTDIR.log`.
+- Images live under `slides/public/` and are referenced from the root: `/images/intro/loca-bench-fig1.png`.
+- No `<style>` blocks in a page and no blank lines inside inline SVG.
 - Markers: `[added]` (proposed, the user must accept), `[verify]` (not confirmed from a trusted source), `[speaker: …]` (a fact only the speaker knows, as a placeholder in the notes).
 
 ## The story

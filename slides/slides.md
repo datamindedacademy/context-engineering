@@ -18,7 +18,7 @@ class: "co-cover"
 <!--
 I-01 · Give an agent the right information, at the right time, in the right amount
 
-Introduce the two trainers. State the message once and move on. The last slide of the Introduction states it again, with a meaning attached.
+Introduce the two trainers. State the message once and move on.
 
 Bridge: "Here is how the two days are built."
 -->
@@ -59,7 +59,7 @@ Day 1 starts with the Introduction: what an agent sees, and why a full context w
 Day 2 starts with a recap of day 1. Then two more technologies: MCP and RAG.
 Each of the four technologies controls what enters the context window. The Introduction ends with a map that shows which part each one controls.
 
-Bridge: "We start with the Introduction: what an agent does at each step."
+Bridge: "We start with the Introduction: what an agent is, and what it sees."
 -->
 
 ---

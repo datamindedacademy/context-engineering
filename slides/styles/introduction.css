@@ -1,0 +1,49 @@
+/* Introduction: drawing style (.dg) and text helpers (.ix-). Patterns and usage: introduction/patterns.md; shared shapes: components/IxGlyph.vue, components/IxMap.vue.
+   Colour has one meaning: navy = the system, violet = look here now, grey = context or done, coral = danger only.
+   Light slabs with a 2px outline, not solid blocks; grey is a colour, not a fade. */
+.dg { width: 100%; height: auto; overflow: visible; font-family: 'DM Sans', Arial, sans-serif; }
+.dg text { font-size: 15px; fill: #080635; }
+.dg .dg-b { font-weight: 700; }
+/* captions are grey; add dg-violet only at the click where the caption is the thing to look at */
+.dg .dg-cap { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; fill: #8a88a3; }
+.dg .dg-note { font-size: 14px; fill: #8a88a3; }
+.dg .dg-serif { font-family: 'El Messiri', Georgia, serif; font-weight: 700; font-size: 24px; }
+.dg .dg-violet { fill: #543edc; }
+/* slabs: a group class styles its rects and texts. navy = the system, violet = new or look here, soft = context, coral = danger */
+.dg .dg-slab rect { fill: #e8e8f0; stroke: #080635; stroke-width: 1.5; }
+.dg .dg-slab-v rect { fill: #ece9fc; stroke: #543edc; stroke-width: 1.5; }
+.dg .dg-slab-v text { fill: #543edc; font-weight: 700; }
+.dg .dg-slab-s rect { fill: #efeef4; }
+.dg .dg-slab-s text { fill: #5f5b78; }
+.dg .dg-slab-c rect { fill: #fff0ec; stroke: #fc6b51; stroke-width: 2; }
+.dg .dg-slab-c text { fill: #c2412a; font-weight: 700; }
+/* the context window: a white frame that fills from the floor up */
+.dg .dg-window { fill: #fff; stroke: #080635; stroke-width: 2; }
+.dg .dg-frame { fill: none; stroke: #b4b2c6; stroke-width: 1.5; stroke-dasharray: 6 5; }
+/* lines: 2px, round; grey and dashed variants */
+.dg .dg-line { fill: none; stroke: #080635; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.dg .dg-line.v { stroke: #543edc; }
+.dg .dg-line.g { stroke: #b4b2c6; }
+.dg .dg-line.dash { stroke-dasharray: 7 5; stroke-linecap: butt; }
+.dg .dg-icon { fill: none; stroke: #543edc; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* a point already said: its text, bar and icon turn grey but stay readable */
+.dg .ix-done text { fill: #8a88a3; }
+.dg .ix-done .ix-bar { fill: #b4b2c6; }
+.dg .ix-done .dg-icon { stroke: #b4b2c6; }
+.dg .ix-tag { fill: #f3f3f7; }
+.dg .ix-bar { fill: #543edc; transition: fill 0.4s; }
+.dg .ix-done text, .dg .dg-icon { transition: fill 0.4s, stroke 0.4s; }
+.dg-dim { opacity: 0.4; transition: opacity 0.4s; }
+
+/* goal and remember slides */
+.ix-cap { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #543edc; }
+.ix-say { text-wrap: balance; font-family: 'El Messiri', Georgia, serif; font-weight: 700; font-size: 34px; line-height: 1.25; color: #080635; margin: 8px 0 0; }
+.ix-line { font-size: 21px; line-height: 1.4; color: #080635; margin: 6px 0 0; }
+.ix-corner { position: absolute; top: 7.2rem; right: 3.5rem; width: 30%; }
+.ix-rows > div { display: flex; align-items: baseline; gap: 18px; padding: 14px 0; border-bottom: 1px solid #e4e3ec; font-size: 24px; line-height: 1.3; color: #080635; }
+.ix-rows b { font-family: 'El Messiri', Georgia, serif; font-size: 26px; color: #543edc; min-width: 18px; }
+/* evidence: one real screenshot, a thin frame, a generic source label under it */
+.ix-ev { margin: 18px auto 0; width: 74%; }
+.ix-ev img, .ix-ev .ix-ev-img { display: block; width: 100%; border: 1px solid #e4e3ec; border-radius: 8px; box-shadow: 0 10px 30px -12px rgba(8, 6, 53, 0.25); }
+.ix-ev .ix-ev-img { height: 250px; background: #f5f5f8; display: flex; align-items: center; justify-content: center; color: #8a88a3; font-size: 15px; }
+.ix-ev figcaption { margin-top: 10px; font-size: 14px; color: #8a88a3; }
