@@ -1,0 +1,145 @@
+[
+  {
+    "file": "lewis-2020-rag-retriever-generator-cropped.svg",
+    "source_url": "https://arxiv.org/html/2005.11401v4/RAG-Architecture.svg",
+    "page_url": "https://arxiv.org/abs/2005.11401",
+    "author": "Lewis et al.",
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, figure 1",
+    "year": 2020,
+    "licence": "Not stated on the figure. See the licence on the arXiv abstract page.",
+    "changes": "cropped: viewBox set to 113 39 452 159 (retriever and generator only; the example inputs and outputs on both sides and the backprop arrow are cut)",
+    "used_on": "R-04"
+  },
+  {
+    "file": "anthropic-2024-contextual-preprocessing-cropped.png",
+    "source_url": "https://assets.claude.com/2496e7c6fedd7ffaa043895c23a4089638b0c21b.png",
+    "page_url": "https://www.anthropic.com/news/contextual-retrieval",
+    "author": "Anthropic",
+    "title": "Introducing Contextual Retrieval, figure: Contextual Retrieval Preprocessing",
+    "year": 2024,
+    "licence": "Not stated.",
+    "changes": "cropped: from the 1920 px version, x 455 to 1170, y 300 to 930 (chunks, the prompt that situates each chunk, context plus chunk, and the 50 to 100 tokens caption)",
+    "used_on": "R-24a"
+  },
+  {
+    "file": "anthropic-2024-reranking-runtime-cropped.png",
+    "source_url": "https://assets.claude.com/8f82c6175a64442ceff4334b54fac2ab3436a1d1.png",
+    "page_url": "https://www.anthropic.com/news/contextual-retrieval",
+    "author": "Anthropic",
+    "title": "Introducing Contextual Retrieval, figure: Combined (runtime with reranking)",
+    "year": 2024,
+    "licence": "Not stated.",
+    "changes": "cropped: from the 3840 px original, x 2540 to 3680, y 1320 to 1570 (rank fusion, top N chunks, reranker, top K chunks, generative model)",
+    "used_on": "R-25a"
+  },
+  {
+    "file": "vit-2021-patches-cropped.png",
+    "source_url": "https://arxiv.org/html/2010.11929v2/model_scheme.png",
+    "page_url": "https://arxiv.org/abs/2010.11929",
+    "author": "Dosovitskiy et al.",
+    "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale, figure 1",
+    "year": 2021,
+    "licence": "Not stated on the figure. See the licence on the arXiv abstract page.",
+    "changes": "cropped: x 15 to 890, y 230 to 645 (patches, linear projection, patch and position embeddings, transformer encoder; the classification head and the encoder detail on the right are cut)",
+    "used_on": "R-30"
+  },
+  {
+    "file": "colpali-2025-text-pipeline-cropped.png",
+    "source_url": "https://arxiv.org/html/2407.01449v6/images/final_architecture.png",
+    "page_url": "https://arxiv.org/abs/2407.01449",
+    "author": "Faysse et al.",
+    "title": "ColPali: Efficient Document Retrieval with Vision Language Models, figure 1 (standard retrieval, offline part)",
+    "year": 2025,
+    "licence": "Not stated on the figure. See the licence on the arXiv abstract page.",
+    "changes": "cropped: x 28 to 948, y 68 to 445 (offline part of the standard retrieval panel; the panel header with its score is cut)",
+    "used_on": "R-31"
+  },
+  {
+    "file": "colpali-2025-page-image-cropped.png",
+    "source_url": "https://arxiv.org/html/2407.01449v6/images/final_architecture.png",
+    "page_url": "https://arxiv.org/abs/2407.01449",
+    "author": "Faysse et al.",
+    "title": "ColPali: Efficient Document Retrieval with Vision Language Models, figure 1 (ColPali, offline part)",
+    "year": 2025,
+    "licence": "Not stated on the figure. See the licence on the arXiv abstract page.",
+    "changes": "cropped: x 12 to 862, y 470 to 885 (ColPali panel header and offline part; the online late-interaction part is cut)",
+    "used_on": "R-32a"
+  },
+  {
+    "file": "lewis-2020-rag-architecture.svg",
+    "source_url": "https://arxiv.org/html/2005.11401v4/RAG-Architecture.svg",
+    "page_url": "https://arxiv.org/abs/2005.11401",
+    "author": "Lewis et al.",
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, figure 1",
+    "year": 2020,
+    "licence": "Not stated on the figure. See the licence on the arXiv abstract page.",
+    "changes": "none",
+    "used_on": "Not on a slide. Uncropped source of lewis-2020-rag-retriever-generator-cropped.svg."
+  },
+  {
+    "file": "anthropic-2024-contextual-preprocessing.png",
+    "source_url": "https://assets.claude.com/2496e7c6fedd7ffaa043895c23a4089638b0c21b.png",
+    "page_url": "https://www.anthropic.com/news/contextual-retrieval",
+    "author": "Anthropic",
+    "title": "Introducing Contextual Retrieval, figure: Contextual Retrieval Preprocessing",
+    "year": 2024,
+    "licence": "Not stated.",
+    "changes": "resized from 3840 to 1920 px wide",
+    "used_on": "Not on a slide. Uncropped source of anthropic-2024-contextual-preprocessing-cropped.png."
+  },
+  {
+    "file": "anthropic-2024-failed-retrievals-reranking.png",
+    "source_url": "https://assets.claude.com/93a70cfbb7cca35bb8d86ea0a23bdeeb699e8e58.png",
+    "page_url": "https://www.anthropic.com/news/contextual-retrieval",
+    "author": "Anthropic",
+    "title": "Introducing Contextual Retrieval, chart: average % failed retrievals @20, with reranking",
+    "year": 2024,
+    "licence": "Not stated.",
+    "changes": "resized from 3840 to 1920 px wide",
+    "used_on": "Not on a slide: its bar labels are about 7 to 10 px at slide size, even cropped. R-24b and R-25b redraw it as house bar charts with the printed values 5.7, 3.7, 2.9 and 1.9."
+  },
+  {
+    "file": "clip-2021-overview.png",
+    "source_url": "https://arxiv.org/html/2103.00020v1/main-diagrams.png",
+    "page_url": "https://arxiv.org/abs/2103.00020",
+    "author": "Radford et al.",
+    "title": "Learning Transferable Visual Models From Natural Language Supervision, figure 1",
+    "year": 2021,
+    "licence": "Not stated on the figure. See the licence on the arXiv abstract page.",
+    "changes": "none",
+    "used_on": "Not on a slide: cropped to part 1 and shown at full height, the encoder labels are about 12 px. R-29 is redrawn after it."
+  },
+  {
+    "file": "colpali-2025-architecture.png",
+    "source_url": "https://arxiv.org/html/2407.01449v6/images/final_architecture.png",
+    "page_url": "https://arxiv.org/abs/2407.01449",
+    "author": "Faysse et al.",
+    "title": "ColPali: Efficient Document Retrieval with Vision Language Models, figure 1",
+    "year": 2025,
+    "licence": "Not stated on the figure. See the licence on the arXiv abstract page.",
+    "changes": "none",
+    "used_on": "Not on a slide. Uncropped source of the two colpali-2025-*-cropped.png files."
+  },
+  {
+    "file": "promptfoo-2024-attack-anatomy.svg",
+    "source_url": "https://www.promptfoo.dev/blog/rag-poisoning/ (inline SVG, alt text 'Data Poisoning')",
+    "page_url": "https://www.promptfoo.dev/blog/rag-poisoning/",
+    "author": "Ian Webster, Promptfoo",
+    "title": "RAG Data Poisoning: Key Concepts Explained, figure: Anatomy of a RAG Poisoning Attack",
+    "year": 2024,
+    "licence": "Not stated.",
+    "changes": "none (decoded from the data URI in the page)",
+    "used_on": "Not on a slide: its key labels ('Poisoned Doc', the retrieved content) are 10 to 12 px at slide size, even cropped. R-34 redraws the attack on the pipeline diagram."
+  },
+  {
+    "file": "vit-2021-model-overview.png",
+    "source_url": "https://arxiv.org/html/2010.11929v2/model_scheme.png",
+    "page_url": "https://arxiv.org/abs/2010.11929",
+    "author": "Dosovitskiy et al.",
+    "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale, figure 1",
+    "year": 2021,
+    "licence": "Not stated on the figure. See the licence on the arXiv abstract page.",
+    "changes": "none",
+    "used_on": "Not on a slide. Uncropped source of vit-2021-patches-cropped.png."
+  }
+]

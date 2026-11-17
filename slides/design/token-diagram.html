@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token diagram options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #080635; --muted: #5f5b78; --rule: #dcdae6;
+  --ground: oklch(0.992 0.003 280);
+  --track: oklch(0.972 0.005 280);
+  --page: oklch(0.955 0.008 275);
+  /* tonal kind palette: same hues as the brand secondaries, matched lightness so no kind shouts */
+  --t-instructions: #080635;
+  --t-tools: oklch(0.86 0.065 282);
+  --t-skills: oklch(0.80 0.11 318);
+  --t-user: oklch(0.80 0.11 32);
+  --t-results: oklch(0.90 0.11 92);
+  --t-chunks: oklch(0.87 0.13 135);
+  --t-history: oklch(0.87 0.02 280);
+  /* focus: the full brand colour of the kind */
+  --f-tools: #cacdf9; --f-skills: #ba3ddb; --f-user: #fc6b51; --f-results: #ffd55b; --f-chunks: #8fdb3d; --f-history: #b9b5cc; --f-instructions: #080635;
+  --faded: oklch(0.905 0.012 280);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--navy); font: 400 16px/1.5 'DM Sans', sans-serif; }
+.wrap { max-width: 1600px; margin: 0 auto; padding: 44px 50px 64px; }
+h1.page { font: 700 42px/1.1 'El Messiri', serif; margin: 0 0 8px; }
+.lede { margin: 0; max-width: 1150px; color: var(--muted); font-size: 17px; }
+.row { margin-top: 44px; padding-top: 22px; border-top: 2px solid var(--navy); }
+.row h2 { font: 700 32px/1.1 'El Messiri', serif; margin: 0 0 6px; }
+.row p { margin: 0; max-width: 1200px; font-size: 16px; }
+.row .why { color: var(--muted); font-size: 15px; margin-top: 4px; }
+.pair { margin-top: 16px; display: grid; grid-template-columns: repeat(2, 735px); gap: 30px; }
+.frame { width: 735px; height: 414px; overflow: hidden; border-radius: 4px; box-shadow: 0 0 0 1px rgba(8,6,53,.15); }
+.frame > .slide { transform: scale(.75); transform-origin: 0 0; }
+.cap { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.palette { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+.palette div { font: 500 12px 'JetBrains Mono', monospace; display: flex; align-items: center; gap: 6px; }
+.palette i { width: 34px; height: 18px; border-radius: 4px; display: inline-block; }
+
+/* slide frame, 980 x 552 */
+.slide { width: 980px; height: 552px; position: relative; overflow: hidden; background: var(--ground); color: var(--navy); font-family: 'DM Sans', sans-serif; }
+.kicker { position: absolute; right: 56px; top: 44px; font-size: 18.4px; color: var(--muted); }
+.head { position: absolute; left: 56px; right: 56px; top: 40px; }
+.head h1 { margin: 0; font: 700 34px/1.16 'El Messiri', serif; padding-right: 210px; padding-bottom: 14px; border-bottom: 1.5px solid var(--navy); }
+.foot { position: absolute; left: 56px; bottom: 22px; font-size: 16px; color: var(--muted); }
+.foot b { color: var(--navy); }
+.zone { position: absolute; left: 56px; width: 868px; top: 150px; height: 340px; }
+.dhead { display: flex; justify-content: space-between; align-items: baseline; }
+.dtitle { font-size: 20px; font-weight: 600; }
+.dcount { font: 500 18.4px 'JetBrains Mono', monospace; color: var(--muted); }
+.dcount b { color: var(--navy); font-weight: 700; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 class="page">Three ways to draw the context window</h1>
+  <p class="lede">Same data as the deck. Left: the build from "Each step of the loop adds tokens". Right: the hard case from slide 4, where the 1.5k CLAUDE.md segment is the point. All three use a tonal version of the kind colours (same hues, matched lightness), and a highlight brings one kind to full strength while the rest fade, so the diagram does not need the accent colour.</p>
+  <div class="palette" id="pal"></div>
+
+  <section class="row">
+    <h2>1 · Refined bar</h2>
+    <p>The current idea, cleaned: no outer border, no stripes, soft rounded segments with small gaps, empty capacity as a quiet track. Labels sit inside a segment when they fit; the rest sit in one row under the bar, each with a small swatch of its segment colour. No leader lines.</p>
+    <p class="why">Closest to today; the eye still reads "a bar that fills". Small segments stay thin slivers; their names move to the swatch row.</p>
+    <div class="pair"><div><div class="frame"><div class="slide" id="v1a"></div></div><div class="cap">Build, no highlight</div></div><div><div class="frame"><div class="slide" id="v1b"></div></div><div class="cap">CLAUDE.md highlighted</div></div></div>
+  </section>
+
+  <section class="row">
+    <h2>2 · Token field</h2>
+    <p>The window as 200 brand pills, one per 1k tokens, in rows of 20k: the same dash pattern as the Dataminded stream backgrounds. Kinds fill the field in order; empty pills are outlines. A key on the right names each kind with its count.</p>
+    <p class="why">Most distinctive and most on-brand. Counting is easy ("seven rows used"). Tiny items like 1.5k are still visible as two pills.</p>
+    <div class="pair"><div><div class="frame"><div class="slide" id="v2a"></div></div><div class="cap">Build, no highlight</div></div><div><div class="frame"><div class="slide" id="v2b"></div></div><div class="cap">CLAUDE.md highlighted</div></div></div>
+  </section>
+
+  <section class="row">
+    <h2>3 · Filling column</h2>
+    <p>The window as a tall glass that fills from the bottom, with a capacity scale on its left and one label per layer on the right, aligned to the layer. Free space stays at the top, so "the window fills up" is literal.</p>
+    <p class="why">Labels get a full readable column, no collisions. Uses less width, so a lead or a second column fits beside it. Two sessions compare as two glasses.</p>
+    <div class="pair"><div><div class="frame"><div class="slide" id="v3a"></div></div><div class="cap">Build, no highlight</div></div><div><div class="frame"><div class="slide" id="v3b"></div></div><div class="cap">CLAUDE.md highlighted</div></div></div>
+  </section>
+</div>
+
+<script>
+const CAP = 200000;
+const A = { title: 'Context window', heading: 'Each step of the loop adds tokens, and most of them come from tools', kicker: 'Part 1 of 2 · The window', note: 'Illustrative:', noteRest: ' token counts are examples.',
+  segs: [
+    { label: 'System prompt + CLAUDE.md', short: 'System + CLAUDE.md', t: 5000, k: 'instructions' },
+    { label: 'Tool definitions', short: 'Tool definitions', t: 14000, k: 'tools' },
+    { label: 'Your request', short: 'Your request', t: 300, k: 'user' },
+    { label: 'Tool results', short: 'Tool results', t: 58000, k: 'results' },
+    { label: 'Conversation', short: 'Conversation', t: 45000, k: 'history' },
+    { label: 'Retrieved chunks', short: 'Retrieved chunks', t: 18000, k: 'chunks' },
+  ] };
+const B = { title: 'Two hours into a session', heading: 'After two hours of work, CLAUDE.md is about 1% of the context window', kicker: 'Introduction', note: 'Illustrative:', noteRest: ' token counts are examples.', hl: 'CLAUDE.md',
+  segs: [
+    { label: 'System prompt', short: 'System prompt', t: 3000, k: 'instructions' },
+    { label: 'CLAUDE.md', short: 'CLAUDE.md', t: 1500, k: 'instructions' },
+    { label: 'Tool definitions', short: 'Tool definitions', t: 14000, k: 'tools' },
+    { label: 'Conversation', short: 'Conversation', t: 52000, k: 'history' },
+    { label: 'Tool results', short: 'Tool results', t: 70000, k: 'results' },
+  ] };
+const kfmt = n => n >= 1000 ? (Math.round(n / 100) / 10) + 'k' : String(n);
+const used = d => d.segs.reduce((s, x) => s + x.t, 0);
+const isDark = k => k === 'instructions';
+function fill(s, d) {
+  if (!d.hl) return `var(--t-${s.k})`;
+  return s.label === d.hl ? `var(--f-${s.k})` : 'var(--faded)';
+}
+function ink(s, d) {
+  if (d.hl && s.label !== d.hl) return 'var(--muted)';
+  return (isDark(s.k) && (!d.hl || s.label === d.hl)) ? '#fff' : 'var(--navy)';
+}
+function frame(el, d, body) {
+  const u = used(d);
+  el.innerHTML = `<div class="kicker">${d.kicker}</div><div class="head"><h1>${d.heading}</h1></div>
+    <div class="zone"><div class="dhead"><span class="dtitle">${d.title}</span><span class="dcount"><b>${kfmt(u)}</b> of 200k tokens · ${Math.round(u / CAP * 100)}% full</span></div>${body}</div>
+    <div class="foot"><b>${d.note}</b>${d.noteRest}</div>`;
+}
+
+/* ---------- 1 · refined bar ---------- */
+function v1(el, d) {
+  const W = 868, GAP = 3, H = 44;
+  let x = 0, segsHtml = '', labels = [];
+  d.segs.forEach(s => {
+    const w = Math.max(4, s.t / CAP * W);
+    const on = d.hl === s.label;
+    segsHtml += `<div style="position:absolute;left:${x}px;width:${Math.max(2, w - GAP)}px;top:0;height:${H}px;border-radius:5px;background:${fill(s, d)};${on ? 'box-shadow:0 0 0 2.5px var(--navy);' : ''}display:flex;align-items:center;overflow:hidden"></div>`;
+    labels.push({ s, x, w, on });
+    x += w;
+  });
+  // labels: inside the segment when they fit; otherwise in one row under the bar,
+  // each with a small swatch in the segment colour, placed at the segment start or after the previous label
+  const fits = l => l.w > (l.s.short.length * 10 + 70);
+  let lab = '', prevEnd = -Infinity, row = 0;
+  labels.forEach(l => {
+    const muted = d.hl && !l.on;
+    const color = muted ? 'var(--muted)' : 'var(--navy)';
+    if (fits(l)) {
+      lab += `<div style="position:absolute;left:${l.x + 12}px;top:0;height:${H}px;display:flex;align-items:center;gap:8px;font-size:18.4px;color:${ink(l.s, d)};white-space:nowrap"><span style="font-weight:600">${l.s.short}</span><span class="mono" style="font-weight:700">${kfmt(l.s.t)}</span></div>`;
+      return;
+    }
+    const wLab = l.s.short.length * 10.2 + 78;
+    let lx = Math.max(l.x, prevEnd + 22);
+    if (lx + wLab > 868) { row += 1; lx = l.x; prevEnd = -Infinity; }
+    prevEnd = lx + wLab;
+    const top = H + 14 + row * 34;
+    lab += `<div style="position:absolute;left:${lx}px;top:${top}px;display:flex;align-items:center;gap:8px;white-space:nowrap;color:${color}">
+        <i style="width:14px;height:14px;border-radius:4px;background:${fill(l.s, d)};${l.on ? 'box-shadow:0 0 0 2px var(--navy);' : ''}"></i>
+        <span style="font-size:18.4px;font-weight:${l.on ? 700 : 500}">${l.s.short}</span><span class="mono" style="font-size:17px;font-weight:700">${kfmt(l.s.t)}</span></div>`;
+  });
+  const freeX = x;
+  const free = `<div style="position:absolute;left:${freeX}px;right:0;top:0;height:${H}px;display:flex;align-items:center;justify-content:flex-end;padding-right:14px;font:500 17px 'JetBrains Mono',monospace;color:var(--muted)">${kfmt(CAP - used(d))} free</div>`;
+  frame(el, d, `<div style="position:relative;margin-top:14px;height:${H}px;border-radius:8px;background:var(--track)">${segsHtml}${free}${lab}</div>`);
+}
+
+/* ---------- 2 · token field ---------- */
+function v2(el, d) {
+  const COLS = 20, ROWS = 10, PW = 20, PH = 11, GX = 4, GY = 10;
+  const cells = [];
+  d.segs.forEach(s => { const n = Math.max(1, Math.round(s.t / 1000)); for (let i = 0; i < n; i++) cells.push(s); });
+  let pills = '';
+  for (let i = 0; i < COLS * ROWS; i++) {
+    const r = Math.floor(i / COLS), c = i % COLS, s = cells[i];
+    const x = c * (PW + GX), y = r * (PH + GY);
+    if (s) {
+      const on = d.hl === s.label;
+      pills += `<i style="position:absolute;left:${x}px;top:${y}px;width:${PW}px;height:${PH}px;border-radius:6px;background:${fill(s, d)};${on ? 'box-shadow:0 0 0 2.5px var(--navy);' : ''}"></i>`;
+    } else {
+      pills += `<i style="position:absolute;left:${x}px;top:${y}px;width:${PW}px;height:${PH}px;border-radius:6px;box-shadow:inset 0 0 0 1.5px var(--rule)"></i>`;
+    }
+  }
+  const gw = COLS * (PW + GX) - GX, gh = ROWS * (PH + GY) - GY;
+  let rowsLab = '';
+  for (let r = 0; r < ROWS; r += 1) if (r % 2 === 1) rowsLab += `<div class="mono" style="position:absolute;left:-46px;top:${r * (PH + GY) - 4}px;font-size:14px;color:var(--muted);width:40px;text-align:right">${(r + 1) * 20}k</div>`;
+  let key = '';
+  d.segs.forEach(s => {
+    const on = d.hl === s.label, muted = d.hl && !on;
+    key += `<div style="display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:10px;height:34px;white-space:nowrap;color:${muted ? 'var(--muted)' : 'var(--navy)'}">
+      <i style="width:20px;height:11px;border-radius:6px;background:${fill(s, d)};${on ? 'box-shadow:0 0 0 2.5px var(--navy);' : ''}"></i>
+      <span style="font-size:18.4px;font-weight:${on ? 700 : 500}">${s.short}</span><span class="mono" style="font-size:17px;font-weight:700">${kfmt(s.t)}</span></div>`;
+  });
+  key += `<div style="display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:10px;height:34px;color:var(--muted)"><i style="width:20px;height:11px;border-radius:6px;box-shadow:inset 0 0 0 1.5px var(--rule)"></i><span style="font-size:18.4px">Free</span><span class="mono" style="font-size:17px;font-weight:700">${kfmt(CAP - used(d))}</span></div>`;
+  frame(el, d, `<div style="position:relative;margin-top:20px;height:${gh}px">
+      <div style="position:absolute;left:46px;top:0;width:${gw}px;height:${gh}px">${pills}${rowsLab}</div>
+      <div style="position:absolute;left:${46 + gw + 44}px;right:0;top:-6px">${key}</div></div>
+      <div class="mono" style="margin-top:12px;margin-left:46px;font-size:14px;color:var(--muted)">1 pill = 1k tokens · 1 row = 20k</div>`);
+}
+
+/* ---------- 3 · filling column ---------- */
+function v3(el, d) {
+  const H = 290, W = 150, X = 70;
+  let y = H, layers = '', marks = [];
+  d.segs.forEach(s => {
+    const h = Math.max(3, s.t / CAP * H);
+    y -= h;
+    const on = d.hl === s.label;
+    layers += `<div style="position:absolute;left:0;width:${W}px;top:${y}px;height:${Math.max(1.5, h - 2)}px;background:${fill(s, d)};border-radius:3px;${on ? 'box-shadow:0 0 0 2.5px var(--navy);z-index:1;' : ''}"></div>`;
+    marks.push({ s, mid: y + h / 2, on });
+  });
+  const topUsed = y;
+  // spread labels so they keep 34 px apart, bottom-up
+  const LH = 34; let last = H + LH;
+  [...marks].forEach(m => { m.ly = Math.min(m.mid, last - LH); last = m.ly; });
+  let labs = '';
+  marks.forEach(m => {
+    const muted = d.hl && !m.on;
+    const c = muted ? 'var(--muted)' : 'var(--navy)';
+    labs += `<svg style="position:absolute;left:${W + 6}px;top:0;overflow:visible" width="60" height="${H}"><path d="M0 ${m.mid} L24 ${m.mid} L44 ${m.ly} L56 ${m.ly}" fill="none" stroke="${m.on ? 'var(--navy)' : 'var(--rule)'}" stroke-width="${m.on ? 2 : 1.5}"/></svg>
+      <div style="position:absolute;left:${W + 70}px;top:${m.ly - 13}px;width:360px;display:flex;justify-content:space-between;align-items:baseline;color:${c};white-space:nowrap">
+      <span style="font-size:18.4px;font-weight:${m.on ? 700 : 500}">${m.s.short}</span><span class="mono" style="font-size:17px;font-weight:700">${kfmt(m.s.t)}</span></div>`;
+  });
+  const scale = [0, 100, 200].map(v => `<div class="mono" style="position:absolute;left:-58px;width:46px;text-align:right;top:${H - v / 200 * H - 9}px;font-size:14px;color:var(--muted)">${v}k</div><div style="position:absolute;left:-8px;width:6px;height:1.5px;top:${H - v / 200 * H}px;background:var(--rule)"></div>`).join('');
+  const free = `<div style="position:absolute;left:0;top:0;width:${W}px;height:${topUsed - 2}px;display:flex;align-items:center;justify-content:center;font:500 16px 'JetBrains Mono',monospace;color:var(--muted)">${kfmt(CAP - used(d))} free</div>`;
+  frame(el, d, `<div style="position:relative;margin-top:16px;margin-left:${X}px;height:${H}px">
+    <div style="position:absolute;left:0;top:0;width:${W}px;height:${H}px;border-radius:8px;background:var(--track)"></div>
+    ${free}${layers}${scale}${labs}</div>`);
+}
+
+v1(document.getElementById('v1a'), A); v1(document.getElementById('v1b'), B);
+v2(document.getElementById('v2a'), A); v2(document.getElementById('v2b'), B);
+v3(document.getElementById('v3a'), A); v3(document.getElementById('v3b'), B);
+
+document.getElementById('pal').innerHTML = ['instructions','tools','skills','user','results','chunks','history'].map(k =>
+  `<div><i style="background:var(--t-${k})"></i>${k}</div>`).join('') + '<div style="margin-left:14px;color:var(--muted)">tonal kind palette · highlight = full brand colour + navy ring</div>';
+</script>
+</body>
+</html>

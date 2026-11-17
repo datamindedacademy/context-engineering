@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digestible bar slides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #080635; --muted: #5f5b78; --surface: #f2f2f4;
+  --ground: oklch(0.992 0.003 280); --track: oklch(0.965 0.006 280); --page: oklch(0.955 0.008 275);
+  --tools: #cacdf9; --results: #ffd55b; --faded: oklch(0.905 0.012 280);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--navy); font: 400 16px/1.5 'DM Sans', sans-serif; }
+.wrap { max-width: 1600px; margin: 0 auto; padding: 44px 50px 64px; }
+h1.page { font: 700 42px/1.1 'El Messiri', serif; margin: 0 0 8px; }
+.lede { margin: 0; max-width: 1150px; color: var(--muted); font-size: 17px; }
+.rules { margin: 14px 0 0; padding-left: 20px; max-width: 1200px; font-size: 16px; }
+.rules li { margin-bottom: 4px; }
+.row { margin-top: 40px; padding-top: 20px; border-top: 2px solid var(--navy); }
+.row h2 { font: 700 30px/1.1 'El Messiri', serif; margin: 0 0 6px; }
+.pair { margin-top: 14px; display: grid; grid-template-columns: repeat(2, 735px); gap: 30px; }
+.frame { width: 735px; height: 414px; overflow: hidden; border-radius: 4px; box-shadow: 0 0 0 1px rgba(8,6,53,.15); background: #fff; }
+.frame > .slide { transform: scale(.75); transform-origin: 0 0; }
+.frame > img { width: 735px; height: 414px; display: block; }
+.cap { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.cap b { color: var(--navy); }
+
+/* slide 980 x 552 */
+.slide { width: 980px; height: 552px; position: relative; overflow: hidden; background: var(--ground); }
+.kicker { position: absolute; right: 56px; top: 44px; font-size: 18.4px; color: var(--muted); }
+.head { position: absolute; left: 56px; right: 56px; top: 40px; }
+.head h1 { margin: 0; font: 700 34px/1.16 'El Messiri', serif; padding-right: 210px; padding-bottom: 14px; border-bottom: 1.5px solid var(--navy); }
+.foot { position: absolute; left: 56px; bottom: 20px; font-size: 16px; color: var(--muted); }
+.foot b { color: var(--navy); }
+.label { position: absolute; left: 56px; font-size: 20px; color: var(--muted); }
+.label b { color: var(--navy); font-weight: 600; }
+.bar { position: absolute; left: 56px; width: 868px; height: 150px; border-radius: 14px; background: var(--track); }
+.seg { position: absolute; top: 0; bottom: 0; border-radius: 10px; }
+.in { position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; padding-left: 20px; white-space: nowrap; }
+.in .n { font-size: 24px; font-weight: 600; line-height: 1.2; }
+.in .t { font: 700 30px/1.15 'JetBrains Mono', monospace; }
+.free { position: absolute; top: 0; bottom: 0; right: 0; display: flex; align-items: center; justify-content: center; font: 500 20px 'JetBrains Mono', monospace; color: var(--muted); }
+.lead { position: absolute; left: 56px; top: 440px; font-size: 26px; font-weight: 500; }
+.ask { position: absolute; left: 56px; right: 56px; top: 430px; display: flex; align-items: center; gap: 14px; background: var(--surface); border-left: 4px solid var(--navy); padding: 14px 18px; font-size: 24.5px; }
+.ask::before { content: "?"; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: #fff; font: 700 18px/28px 'DM Sans'; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 class="page">One message per slide</h1>
+  <p class="lede">The current slides show every segment, every label and every count at once. These versions keep only what proves the title. The slide feels full because the one object is big, not because there are many objects.</p>
+  <ul class="rules">
+    <li><b>Three parts at most</b> in a bar, plus free space. Merge the rest into "Other" or "Rest of the session". The full breakdown belongs on its own slide or in the speaker notes.</li>
+    <li><b>Labels inside the parts</b>, large. At most one label outside, for a part too thin to hold one.</li>
+    <li><b>No legend, no scale, no token header</b> unless that number is the point of the slide.</li>
+    <li><b>The bar is big</b>: full width, 150 px tall, centred between title and takeaway. One sentence or one question below it, nothing else.</li>
+  </ul>
+
+  <section class="row">
+    <h2>"Each step of the loop adds tokens, and most of them come from tools"</h2>
+    <div class="pair">
+      <div><div class="frame"><img src="before-slide9.png" alt="Current slide 9"></div><div class="cap"><b>Now:</b> 6 segments, 6 labels with leaders, a header count, a lead</div></div>
+      <div><div class="frame"><div class="slide">
+        <div class="kicker">Part 1 of 2 · The window</div>
+        <div class="head"><h1>Each step of the loop adds tokens, and most of them come from tools</h1></div>
+        <div class="label" style="top:186px"><b>Context window</b> · 70% full</div>
+        <div class="bar" style="top:222px">
+          <!-- tools 72k = 312 px: tool definitions + tool results as one part -->
+          <div class="seg" style="left:0;width:312px;background:var(--results)"></div>
+          <div class="in" style="left:0;width:312px"><span class="n">From tools</span><span class="t">72k</span></div>
+          <div class="seg" style="left:315px;width:193px;background:var(--faded)"></div>
+          <div class="in" style="left:315px"><span class="n">Conversation</span><span class="t">45k</span></div>
+          <div class="seg" style="left:511px;width:96px;background:var(--faded)"></div>
+          <div class="in" style="left:511px"><span class="n">Other</span><span class="t">23k</span></div>
+          <div class="free" style="width:258px">60k free</div>
+        </div>
+        <div class="lead">Your request is 300 of about 140k tokens.</div>
+        <div class="foot"><b>Illustrative:</b> token counts are examples.</div>
+      </div></div><div class="cap"><b>Digestible:</b> 3 parts, labels inside, one sentence. Tool definitions and tool results merge into one part.</div></div>
+    </div>
+  </section>
+
+  <section class="row">
+    <h2>"After two hours of work, CLAUDE.md is about 1% of the context window"</h2>
+    <div class="pair">
+      <div><div class="frame"><img src="before-slide4.png" alt="Current slide 4"></div><div class="cap"><b>Now:</b> 5 segments, 3 leader labels under a 2 px sliver, a header count, the question</div></div>
+      <div><div class="frame"><div class="slide">
+        <div class="kicker">Introduction</div>
+        <div class="head"><h1>After two hours of work, CLAUDE.md is about 1% of the context window</h1></div>
+        <!-- one label outside, pointing at the thin part -->
+        <div style="position:absolute;left:56px;top:178px;display:flex;align-items:baseline;gap:12px;white-space:nowrap">
+          <span style="font:700 44px/1 'El Messiri',serif">1%</span><span style="font-size:22px;font-weight:600">CLAUDE.md</span><span style="font:700 20px 'JetBrains Mono',monospace;color:var(--muted)">1.5k</span>
+        </div>
+        <div style="position:absolute;left:62px;top:228px;width:2px;height:12px;background:var(--navy)"></div>
+        <div class="bar" style="top:244px">
+          <div class="seg" style="left:0;width:8px;background:var(--navy);border-radius:10px 3px 3px 10px"></div>
+          <div class="seg" style="left:11px;width:596px;background:var(--faded)"></div>
+          <div class="in" style="left:11px"><span class="n" style="color:var(--muted)">Rest of the session</span><span class="t" style="color:var(--muted)">139k</span></div>
+          <div class="free" style="width:258px">60k free</div>
+        </div>
+        <div class="ask" style="top:430px">Which part of this context window would you cut first?</div>
+        <div class="foot"><b>Illustrative:</b> token counts are examples.</div>
+      </div></div><div class="cap"><b>Digestible:</b> 2 parts, one label outside for the thin part, the question</div></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

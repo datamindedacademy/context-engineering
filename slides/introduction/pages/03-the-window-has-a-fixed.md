@@ -1,0 +1,63 @@
+---
+layout: default
+outline: 3
+label: 'What the agent sees'
+clicks: 4
+---
+
+# The window has a fixed size
+
+<svg class="dg" viewBox="0 0 868 380">
+  <path d="M46 340 H240" class="dg-line g"/>
+  <g class="dg-slab">
+    <rect x="60" y="310" width="166" height="24" rx="5"/><text x="143" y="327" text-anchor="middle">instructions</text>
+    <rect x="60" y="282" width="166" height="24" rx="5"/><text x="143" y="299" text-anchor="middle">tool list</text>
+  </g>
+  <g class="dg-slab-s">
+    <rect x="60" y="256" width="166" height="22" rx="5"/><text x="143" y="272" text-anchor="middle">question</text>
+    <rect x="60" y="234" width="166" height="18" rx="5"/><text x="143" y="248" text-anchor="middle">tool call</text>
+    <rect x="60" y="194" width="166" height="36" rx="5"/><text x="143" y="217" text-anchor="middle">result</text>
+    <rect x="60" y="172" width="166" height="18" rx="5"/><text x="143" y="186" text-anchor="middle">tool call</text>
+    <rect x="60" y="102" width="166" height="66" rx="5"/><text x="143" y="140" text-anchor="middle">result</text>
+  </g>
+  <g v-click="1">
+    <rect x="46" y="30" width="194" height="310" rx="12" style="fill:none;stroke:#080635;stroke-width:2"/>
+    <path v-if="$clicks === 1" d="M58 30 H228" style="stroke:#543edc;stroke-width:3;stroke-linecap:round"/>
+    <text x="143" y="20" text-anchor="middle" class="dg-cap" :class="{ 'dg-violet': $clicks === 1 }">CONTEXT WINDOW</text>
+    <path d="M240 30 H268" class="dg-line" :style="{ stroke: $clicks === 1 ? '#543edc' : '#080635' }"/>
+    <text x="276" y="35" class="dg-b" :class="{ 'dg-violet': $clicks === 1 }">the limit</text>
+  </g>
+  <g v-click="2">
+    <g :class="$clicks > 2 ? 'dg-slab-s' : 'dg-slab-v'">
+      <rect x="400" y="70" width="58" height="34" rx="5"/><text x="429" y="92" text-anchor="middle">read</text>
+      <rect x="464" y="70" width="52" height="34" rx="5"/><text x="490" y="92" text-anchor="middle">the</text>
+      <rect x="522" y="70" width="62" height="34" rx="5"/><text x="553" y="92" text-anchor="middle">doc</text>
+      <rect x="588" y="70" width="72" height="34" rx="5"/><text x="624" y="92" text-anchor="middle">ument</text>
+      <rect x="664" y="70" width="68" height="34" rx="5"/><text x="698" y="92" text-anchor="middle">ation</text>
+    </g>
+    <text x="400" y="134" class="dg-b" style="font-size:17px" :style="{ fill: $clicks > 2 ? '#8a88a3' : '#080635' }">tokens: pieces of words</text>
+    <text x="400" y="156" class="dg-note">an illustration, not a real split</text>
+  </g>
+  <g v-click="3">
+    <text x="400" y="224" class="dg-b" style="font-size:17px" :style="{ fill: $clicks > 3 ? '#8a88a3' : '#080635' }">1 page ≈ 1,000 tokens</text>
+    <text x="400" y="262" :style="{ fill: $clicks > 3 ? '#8a88a3' : '#080635' }">200K tokens ≈ 200 pages</text>
+    <text x="400" y="288" :style="{ fill: $clicks > 3 ? '#8a88a3' : '#080635' }">1M tokens ≈ 1,000 pages</text>
+  </g>
+  <g v-click="4">
+    <path d="M256 102 h8 V334 h-8" class="dg-line v"/>
+    <text x="276" y="210" class="dg-b dg-violet" style="font-size:17px">everything</text>
+    <text x="276" y="232" class="dg-b dg-violet" style="font-size:17px">counts</text>
+  </g>
+</svg>
+
+<!--
+No.
+
+[click] There is a ceiling: the model can only read so much at once. That is the context window: everything the model reads at one turn has to fit in it. The desk from before has a fixed size. When the pile reaches the top, something has to give before the next turn. We'll come back to what.
+
+[click] Its size is counted in tokens. A token is a piece of a word: a short word is one token, a long word is a few. The split you see is only an illustration; each model cuts words its own way.
+
+[click] To get a feel for it: a page of text is very roughly a thousand tokens. So a window of two hundred thousand tokens is about two hundred pages on the desk, and a million tokens is about a thousand pages.
+
+[click] And everything counts against it: the instructions, the tool list, every call and every result. So how much does an agent actually read in one task?
+-->

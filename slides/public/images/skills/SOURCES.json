@@ -1,0 +1,112 @@
+[
+  {
+    "file": "skill-anatomy-frontmatter.jpg",
+    "source_url": "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills",
+    "image_url": "https://assets.claude.com/10eadeae20d054c871c511c1b8529ad6d04860da.jpg",
+    "author": "Anthropic",
+    "title": "Equipping agents for the real world with Agent Skills (figure: A simple SKILL.md file)",
+    "year": 2025,
+    "licence": "Not stated on the page",
+    "use": "Not used. The chapter shows the real pdf/SKILL.md frontmatter as code, because the figure shows an older description.",
+    "modified": "cropped from skill-anatomy.jpg (x 285-1365, y 160-528): file label, YAML frontmatter and the start of the Markdown body. Figure title and the code example below removed."
+  },
+  {
+    "file": "skill-bundle-links.jpg",
+    "source_url": "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills",
+    "image_url": "https://assets.claude.com/af7cdbe16981bba4bb0c3747df15ab1ccf0c4dab.jpg",
+    "author": "Anthropic",
+    "title": "Equipping agents for the real world with Agent Skills (figure: How to bundle additional content into a SKILL.md file)",
+    "year": 2025,
+    "licence": "Not stated on the page",
+    "use": "Not used. The progressive disclosure table (level 3: nothing until read) and the loading meter make the point.",
+    "modified": "cropped from skill-bundle.jpg (x 45-1605, y 165-671): SKILL.md with its two links, reference.md and the top of forms.md. Figure title and the lower half removed."
+  },
+  {
+    "file": "skill-context-window-reads.jpg",
+    "source_url": "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills",
+    "image_url": "https://assets.claude.com/828ab412ad0e017ea440071b8f2c9324765dcd9c.jpg",
+    "author": "Anthropic",
+    "title": "Equipping agents for the real world with Agent Skills (figure: Skills and the Context Window)",
+    "year": 2025,
+    "licence": "Not stated on the page",
+    "use": "Main slide 'Loading a skill is an ordinary file read' (after the loading meter).",
+    "modified": "cropped from skill-context-window.jpg (x 425-1224, y 395-862): the user message and the tool calls that read SKILL.md and forms.md. System prompt row, side callouts and figure title removed (too small at slide size)."
+  },
+  {
+    "file": "anthropics-skills-folder.png",
+    "source_url": "https://github.com/anthropics/skills/tree/main/skills",
+    "image_url": null,
+    "author": "Anthropic (GitHub repository page)",
+    "title": "anthropics/skills, skills folder",
+    "year": 2026,
+    "licence": "Screenshot of a public web page",
+    "use": "Not used. The folder slide shows the real folder as text.",
+    "modified": "Screenshot taken 17 November 2026 with Playwright Chromium, 1280 px viewport, device scale 2, light theme. Cropped to seven rows (docx to skill-creator) and the name and commit message columns."
+  },
+  {
+    "file": "agentskills-clients.png",
+    "source_url": "https://agentskills.io/clients",
+    "image_url": null,
+    "author": "Agent Skills (agentskills.io)",
+    "title": "Client Showcase",
+    "year": 2026,
+    "licence": "Screenshot of a public web page",
+    "use": "Not used. The client list is in the notes of the trust slide.",
+    "modified": "Screenshot taken 17 November 2026 with Playwright Chromium, 1280 px viewport, device scale 2. Cropped to the heading, the subtitle and the names of the first two cards. The page shuffles the card order on each visit."
+  },
+  {
+    "file": "skill-anatomy.jpg",
+    "source_url": "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills",
+    "image_url": "https://assets.claude.com/10eadeae20d054c871c511c1b8529ad6d04860da.jpg",
+    "author": "Anthropic",
+    "title": "Equipping agents for the real world with Agent Skills (figure: A simple SKILL.md file)",
+    "year": 2025,
+    "licence": "Not stated on the page",
+    "use": "Original download. Not on a slide; the slide uses the crop skill-anatomy-frontmatter.jpg.",
+    "modified": "none"
+  },
+  {
+    "file": "skill-bundle.jpg",
+    "source_url": "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills",
+    "image_url": "https://assets.claude.com/af7cdbe16981bba4bb0c3747df15ab1ccf0c4dab.jpg",
+    "author": "Anthropic",
+    "title": "Equipping agents for the real world with Agent Skills (figure: bundling additional content)",
+    "year": 2025,
+    "licence": "Not stated on the page",
+    "use": "Original download. Not on a slide; the slide uses the crop skill-bundle-links.jpg.",
+    "modified": "none"
+  },
+  {
+    "file": "skill-context-window.jpg",
+    "source_url": "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills",
+    "image_url": "https://assets.claude.com/828ab412ad0e017ea440071b8f2c9324765dcd9c.jpg",
+    "author": "Anthropic",
+    "title": "Equipping agents for the real world with Agent Skills (figure: Skills and the Context Window)",
+    "year": 2025,
+    "licence": "Not stated on the page",
+    "use": "Original download. Not on a slide; the slide uses the crop skill-context-window-reads.jpg.",
+    "modified": "none"
+  },
+  {
+    "file": "progressive-disclosure.jpg",
+    "source_url": "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills",
+    "image_url": "https://assets.claude.com/bfd8dd295b841601ea21a352b6e7218e232f341c.jpg",
+    "author": "Anthropic",
+    "title": "Equipping agents for the real world with Agent Skills (figure: progressive disclosure of context)",
+    "year": 2025,
+    "licence": "Not stated on the page",
+    "use": "Not used. At slide width its text is about 14 px; the progressive disclosure slide shows the same three levels as a house table.",
+    "modified": "none"
+  },
+  {
+    "file": "code-execution.jpg",
+    "source_url": "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills",
+    "image_url": "https://assets.claude.com/c1c869ca120319486777db6c42794243fc426c8f.jpg",
+    "author": "Anthropic",
+    "title": "Equipping agents for the real world with Agent Skills (figure: Bundling executable scripts)",
+    "year": 2025,
+    "licence": "Not stated on the page",
+    "use": "Not used. At slide width its text is about 10 px; a crop to one panel loses the link to the script. S-17 keeps the budget bar.",
+    "modified": "none"
+  }
+]

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bar slide composition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #080635; --muted: #5f5b78; --rule: #dcdae6; --surface: #f2f2f4;
+  --ground: oklch(0.992 0.003 280); --track: oklch(0.965 0.006 280); --page: oklch(0.955 0.008 275);
+  --t-instructions: #080635; --t-tools: oklch(0.86 0.065 282); --t-user: oklch(0.80 0.11 32);
+  --t-results: oklch(0.90 0.11 92); --t-chunks: oklch(0.87 0.13 135); --t-history: oklch(0.87 0.02 280);
+  --f-instructions: #080635; --f-tools: #cacdf9; --f-user: #fc6b51; --f-results: #ffd55b; --f-chunks: #8fdb3d; --f-history: #b9b5cc;
+  --faded: oklch(0.905 0.012 280);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--navy); font: 400 16px/1.5 'DM Sans', sans-serif; }
+.wrap { max-width: 1600px; margin: 0 auto; padding: 44px 50px 64px; }
+h1.page { font: 700 42px/1.1 'El Messiri', serif; margin: 0 0 8px; }
+.lede { margin: 0; max-width: 1150px; color: var(--muted); font-size: 17px; }
+.rules { margin: 14px 0 0; padding-left: 20px; max-width: 1200px; font-size: 16px; }
+.rules li { margin-bottom: 4px; }
+.row { margin-top: 40px; padding-top: 20px; border-top: 2px solid var(--navy); }
+.row h2 { font: 700 30px/1.1 'El Messiri', serif; margin: 0 0 6px; }
+.row p { margin: 0; max-width: 1200px; }
+.pair { margin-top: 16px; display: grid; grid-template-columns: repeat(2, 735px); gap: 30px; }
+.frame { width: 735px; height: 414px; overflow: hidden; border-radius: 4px; box-shadow: 0 0 0 1px rgba(8,6,53,.15); }
+.frame > .slide { transform: scale(.75); transform-origin: 0 0; }
+.cap { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.bands .slide::before { content: ""; position: absolute; left: 0; right: 0; top: 150px; height: 262px; background: rgba(84,62,220,.06); outline: 1px dashed rgba(84,62,220,.5); }
+.bands .slide::after { content: ""; position: absolute; left: 0; right: 0; top: 424px; height: 70px; background: rgba(252,107,81,.07); outline: 1px dashed rgba(252,107,81,.6); }
+
+/* slide 980 x 552 */
+.slide { width: 980px; height: 552px; position: relative; overflow: hidden; background: var(--ground); color: var(--navy); }
+.kicker { position: absolute; right: 56px; top: 44px; font-size: 18.4px; color: var(--muted); }
+.head { position: absolute; left: 56px; right: 56px; top: 40px; }
+.head h1 { margin: 0; font: 700 34px/1.16 'El Messiri', serif; padding-right: 210px; padding-bottom: 14px; border-bottom: 1.5px solid var(--navy); }
+.foot { position: absolute; left: 56px; bottom: 20px; font-size: 16px; color: var(--muted); }
+.foot b { color: var(--navy); }
+.mid { position: absolute; left: 56px; width: 868px; top: 150px; height: 262px; display: flex; flex-direction: column; justify-content: center; }
+.low { position: absolute; left: 56px; right: 56px; top: 424px; height: 70px; display: flex; align-items: center; }
+.lead { font-size: 26px; font-weight: 500; }
+.ask { width: 100%; display: flex; align-items: center; gap: 14px; background: var(--surface); border-left: 4px solid var(--navy); padding: 14px 18px; font-size: 24.5px; }
+.ask::before { content: "?"; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: #fff; font: 700 18px/28px 'DM Sans'; text-align: center; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+.dhead { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+.dtitle { font-size: 20px; font-weight: 600; }
+.dcount { font: 500 18.4px 'JetBrains Mono', monospace; color: var(--muted); }
+.dcount b { color: var(--navy); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 class="page">Making the bar slide feel full</h1>
+  <p class="lede">The bar looked added on top because it was small, top-aligned and followed by empty space. These three compositions use the same refined bar, and the same layout rules:</p>
+  <ul class="rules">
+    <li><b>Three bands.</b> Title band at the top, a visual band in the middle (150 to 412 px), a takeaway band at the bottom (424 to 494 px) for the lead or the question. The first row below shows the bands.</li>
+    <li><b>The visual fills its band.</b> The diagram group takes 75 to 100% of the middle band's height and is centred in it. No empty strip larger than about 60 px.</li>
+    <li><b>Fill with argument, not decoration.</b> Extra height goes to things that prove the title: a bigger bar with labels inside, a capacity scale, a bracket that sums the claim, a big number.</li>
+  </ul>
+
+  <section class="row">
+    <h2>A · Hero bar</h2>
+    <p>The bar becomes the slide: 120 px tall, labels inside at body size, a capacity scale under it, small segments named in the swatch row. Quietest option.</p>
+    <div class="pair bands"><div><div class="frame"><div class="slide" id="a1"></div></div><div class="cap">Slide 8 · bands shown: violet = visual band, coral = takeaway band</div></div><div><div class="frame"><div class="slide" id="a2"></div></div><div class="cap">Slide 4 · with the question to the room</div></div></div>
+  </section>
+
+  <section class="row">
+    <h2>B · Number + bar</h2>
+    <p>A big number states how full the window is, the takeaway sits next to it, and the bar runs full width below. Typographic weight fills the top of the band.</p>
+    <div class="pair"><div><div class="frame"><div class="slide" id="b1"></div></div><div class="cap">Slide 8</div></div><div><div class="frame"><div class="slide" id="b2"></div></div><div class="cap">Slide 4</div></div></div>
+  </section>
+
+  <section class="row">
+    <h2>C · Annotated bar</h2>
+    <p>A bracket above the bar carries the title's claim: it sums the tool tokens on slide 8 and points at the 1% on slide 4. The diagram argues, so the space is used by the point of the slide.</p>
+    <div class="pair"><div><div class="frame"><div class="slide" id="c1"></div></div><div class="cap">Slide 8</div></div><div><div class="frame"><div class="slide" id="c2"></div></div><div class="cap">Slide 4</div></div></div>
+  </section>
+</div>
+
+<script>
+const CAP = 200000, W = 868;
+const S8 = { heading: 'Each step of the loop adds tokens, and most of them come from tools', kicker: 'Part 1 of 2 · The window', title: 'Context window',
+  low: '<div class="lead">Your request is 300 of about 140k tokens.</div>', note: '<b>Illustrative:</b> token counts are examples.',
+  segs: [
+    { n: 'System + CLAUDE.md', t: 5000, k: 'instructions' }, { n: 'Tool definitions', t: 14000, k: 'tools' },
+    { n: 'Your request', t: 300, k: 'user' }, { n: 'Tool results', t: 58000, k: 'results' },
+    { n: 'Conversation', t: 45000, k: 'history' }, { n: 'Retrieved chunks', t: 18000, k: 'chunks' } ] };
+const S4 = { heading: 'After two hours of work, CLAUDE.md is about 1% of the context window', kicker: 'Introduction', title: 'Two hours into a session', hl: 'CLAUDE.md',
+  low: '<div class="ask">Which part of this context window would you cut first?</div>', note: '<b>Illustrative:</b> token counts are examples.',
+  segs: [
+    { n: 'System prompt', t: 3000, k: 'instructions' }, { n: 'CLAUDE.md', t: 1500, k: 'instructions' },
+    { n: 'Tool definitions', t: 14000, k: 'tools' }, { n: 'Conversation', t: 52000, k: 'history' }, { n: 'Tool results', t: 70000, k: 'results' } ] };
+const kf = n => n >= 1000 ? (Math.round(n / 100) / 10) + 'k' : String(n);
+const used = d => d.segs.reduce((a, s) => a + s.t, 0);
+const fill = (s, d) => !d.hl ? `var(--t-${s.k})` : s.n === d.hl ? `var(--f-${s.k})` : 'var(--faded)';
+const ink = (s, d) => (d.hl && s.n !== d.hl) ? 'var(--muted)' : (s.k === 'instructions' ? '#fff' : 'var(--navy)');
+
+function layout(d) { let x = 0; return d.segs.map((s, i) => { const w = Math.max(4, s.t / CAP * W); const o = { s, i, x, w }; x += w; return o; }); }
+
+/* the refined bar, parameterised */
+function bar(d, { H = 44, fs = 18.4, scale = false, swatchTop = 14 } = {}) {
+  const L = layout(d), u = used(d);
+  let segs = '', inside = '', below = [];
+  L.forEach(l => {
+    const on = d.hl === l.s.n;
+    segs += `<div style="position:absolute;left:${l.x}px;width:${Math.max(2, l.w - 3)}px;top:0;height:${H}px;border-radius:6px;background:${fill(l.s, d)};${on ? 'box-shadow:0 0 0 2.5px var(--navy);' : ''}"></div>`;
+    const need = l.s.n.length * fs * 0.56 + 60;
+    if (l.w > need) {
+      inside += `<div style="position:absolute;left:${l.x + 14}px;top:0;height:${H}px;display:flex;flex-direction:${H >= 90 ? 'column' : 'row'};justify-content:center;align-items:${H >= 90 ? 'flex-start' : 'center'};gap:${H >= 90 ? 2 : 8}px;color:${ink(l.s, d)};white-space:nowrap">
+        <span style="font-size:${fs}px;font-weight:600">${l.s.n}</span><span class="mono" style="font-size:${H >= 90 ? fs + 4 : fs}px;font-weight:700">${kf(l.s.t)}</span></div>`;
+    } else below.push(l);
+  });
+  const freeX = L[L.length - 1].x + L[L.length - 1].w;
+  const free = `<div style="position:absolute;left:${freeX}px;right:0;top:0;height:${H}px;display:flex;align-items:center;justify-content:center;font:500 17px 'JetBrains Mono',monospace;color:var(--muted)">${kf(CAP - u)} free</div>`;
+  let sc = '';
+  if (scale) {
+    for (let v = 0; v <= 200; v += 50) {
+      const x = v / 200 * W;
+      sc += `<div style="position:absolute;left:${x - (v === 200 ? 2 : 0)}px;top:${H + 6}px;width:2px;height:8px;background:var(--rule)"></div>
+             <div class="mono" style="position:absolute;left:${v === 0 ? x : v === 200 ? x - 50 : x - 24}px;width:50px;text-align:${v === 0 ? 'left' : v === 200 ? 'right' : 'center'};top:${H + 16}px;font-size:14px;color:var(--muted)">${v}k</div>`;
+    }
+  }
+  const scaleH = scale ? 38 : 0;
+  let prevEnd = -Infinity, sw = '', row = 0;
+  below.forEach(l => {
+    const on = d.hl === l.s.n, muted = d.hl && !on;
+    const wl = l.s.n.length * 10.2 + 78; let lx = Math.max(l.x, prevEnd + 24);
+    if (lx + wl > W) { row += 1; lx = Math.min(l.x, W - wl); }
+    prevEnd = lx + wl;
+    sw += `<div style="position:absolute;left:${lx}px;top:${H + scaleH + swatchTop + row * 32}px;display:flex;align-items:center;gap:8px;white-space:nowrap;color:${muted ? 'var(--muted)' : 'var(--navy)'}">
+      <i style="width:14px;height:14px;border-radius:4px;background:${fill(l.s, d)};${on ? 'box-shadow:0 0 0 2px var(--navy);' : ''}"></i>
+      <span style="font-size:18.4px;font-weight:${on ? 700 : 500}">${l.s.n}</span><span class="mono" style="font-size:17px;font-weight:700">${kf(l.s.t)}</span></div>`;
+  });
+  const total = H + scaleH + (below.length ? swatchTop + 26 + row * 32 : 0);
+  return { html: `<div style="position:relative;height:${total}px"><div style="position:absolute;left:0;right:0;top:0;height:${H}px;border-radius:9px;background:var(--track)"></div>${segs}${free}${inside}${sc}${sw}</div>`, L, H };
+}
+function head(d) { const u = used(d); return `<div class="dhead"><span class="dtitle">${d.title}</span><span class="dcount"><b>${kf(u)}</b> of 200k tokens · ${Math.round(u / CAP * 100)}% full</span></div>`; }
+function slide(el, d, mid, low = d.low) {
+  el.innerHTML = `<div class="kicker">${d.kicker}</div><div class="head"><h1>${d.heading}</h1></div><div class="mid">${mid}</div><div class="low">${low}</div><div class="foot">${d.note}</div>`;
+}
+
+/* A · hero bar */
+slide(document.getElementById('a1'), S8, head(S8) + bar(S8, { H: 120, fs: 20, scale: true }).html);
+slide(document.getElementById('a2'), S4, head(S4) + bar(S4, { H: 120, fs: 20, scale: true }).html);
+
+/* B · number + bar */
+function numberTop(d, pct, cap, side) {
+  return `<div style="display:flex;align-items:flex-end;gap:36px;margin-bottom:22px">
+    <div style="font:700 112px/0.85 'El Messiri',serif;letter-spacing:-0.03em">${pct}</div>
+    <div style="padding-bottom:6px;max-width:${side ? 300 : 420}px"><div class="mono" style="font-size:18.4px;color:var(--muted);white-space:nowrap">${cap}</div>${side ? `<div style="font-size:24.5px;font-weight:500;margin-top:6px;line-height:1.3">${side}</div>` : ''}</div></div>`;
+}
+slide(document.getElementById('b1'), S8, numberTop(S8, '70%', 'full · 140.3k of 200k tokens', 'Tools put 72k of it there.') + bar(S8, { H: 64 }).html,
+  '<div class="lead">Your request is 300 of about 140k tokens.</div>');
+slide(document.getElementById('b2'), S4, numberTop(S4, '1%', 'CLAUDE.md · 1.5k of 140.5k tokens', 'The rest is the session itself.') + bar(S4, { H: 64 }).html);
+
+/* C · annotated bar */
+function bracket(L, from, to, text, H0) {
+  const x1 = L[from].x, x2 = L[to].x + L[to].w - 3, cx = (x1 + x2) / 2;
+  return `<svg style="position:absolute;left:0;top:${H0 - 22}px;overflow:visible" width="${W}" height="22"><path d="M${x1} 20 V8 H${x2} V20 M${cx} 8 V0" fill="none" stroke="var(--navy)" stroke-width="2"/></svg>
+    <div style="position:absolute;left:${Math.max(0, cx - 220)}px;width:440px;text-align:center;top:${H0 - 64}px;font-size:22px;font-weight:600;white-space:nowrap">${text}</div>`;
+}
+function pointer(L, idx, text, H0) {
+  const x = L[idx].x + L[idx].w / 2;
+  return `<svg style="position:absolute;left:0;top:${H0 - 40}px;overflow:visible" width="${W}" height="40"><path d="M${x} 38 V6 H${x + 40}" fill="none" stroke="var(--navy)" stroke-width="2"/></svg>
+    <div style="position:absolute;left:${x + 50}px;top:${H0 - 52}px;white-space:nowrap;display:flex;align-items:baseline;gap:12px"><span style="font:700 40px/1 'El Messiri',serif">1%</span><span style="font-size:22px;font-weight:600">${text}</span></div>`;
+}
+function annotated(el, d, ann) {
+  const b = bar(d, { H: 64, fs: 20, scale: true });
+  const top = 66;
+  slide(el, d, head(d) + `<div style="position:relative;height:${top}px">${''}</div>` +
+    `<div style="position:relative;margin-top:-${top}px;padding-top:${top}px">${ann(b.L, top)}${b.html}</div>`);
+}
+// slide 8: tools = definitions (1) + results (3); the 300-token request sits between them, so two brackets join under one caption
+annotated(document.getElementById('c1'), S8, (L, top) => {
+  const a = L[1], r = L[3], cx = (a.x + r.x + r.w) / 2;
+  return `<svg style="position:absolute;left:0;top:${top - 24}px;overflow:visible" width="${W}" height="24">
+      <path d="M${a.x} 22 V10 H${a.x + a.w - 3} V22 M${r.x} 22 V10 H${r.x + r.w - 3} V22 M${a.x + (a.w - 3) / 2} 10 V2 H${r.x + (r.w - 3) / 2} V10 M${cx} 2 V-4" fill="none" stroke="var(--navy)" stroke-width="2"/></svg>
+    <div style="position:absolute;left:${cx - 230}px;width:460px;text-align:center;top:${top - 62}px;white-space:nowrap"><span style="font-size:22px;font-weight:600">From tools: </span><span class="mono" style="font-size:22px;font-weight:700">72k of 140k</span></div>`;
+});
+annotated(document.getElementById('c2'), S4, (L, top) => pointer(L, 1, 'CLAUDE.md, 1.5k tokens', top));
+</script>
+</body>
+</html>

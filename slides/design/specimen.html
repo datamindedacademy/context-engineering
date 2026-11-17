@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heads-up specimen</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: oklch(0.955 0.008 275); color: var(--fg); font: 400 16px/1.5 var(--font-text); }
+.wrap { max-width: 1600px; margin: 0 auto; padding: 0 50px 72px; }
+.hero { background: var(--stage); color: var(--on-stage); padding: 64px 50px 56px; }
+.hero .in { max-width: 1500px; margin: 0 auto; }
+.hero small { font: 500 15px var(--font-num); color: var(--on-stage-muted); }
+.hero h1 { font: 700 64px/1.05 var(--font-display); margin: 8px 0 14px; letter-spacing: -0.01em; }
+.hero p { font-size: 21px; max-width: 980px; margin: 0; color: var(--on-stage); }
+.hero .kw { margin-top: 18px; display: flex; gap: 28px; font-size: 16px; color: var(--on-stage-muted); }
+.hero .kw b { color: var(--on-stage); font-weight: 600; }
+section { margin-top: 52px; }
+h2 { font: 700 34px/1.1 var(--font-display); margin: 0 0 6px; }
+.sub { color: var(--fg-muted); margin: 0 0 18px; max-width: 1100px; font-size: 16.5px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, 735px); gap: 30px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 490px); gap: 15px; }
+.frame { overflow: hidden; border-radius: 4px; box-shadow: 0 0 0 1px rgba(8,6,53,.15); background: #fff; }
+.f75 { width: 735px; height: 414px; } .f75 > .slide { transform: scale(.75); transform-origin: 0 0; }
+.f50 { width: 490px; height: 276px; } .f50 > .slide { transform: scale(.5); transform-origin: 0 0; }
+.f75 > img { width: 735px; height: 414px; display: block; }
+.cap { font-size: 13.5px; color: var(--fg-muted); margin-top: 6px; }
+.cap b { color: var(--fg); }
+.sw { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; }
+.chip { border-radius: 6px; height: 96px; padding: 8px; display: flex; flex-direction: column; justify-content: flex-end; font: 500 11.5px/1.3 var(--font-num); box-shadow: inset 0 0 0 1px rgba(8,6,53,.1); }
+.chip b { font: 600 13px var(--font-text); }
+.kinds { display: grid; grid-template-columns: 160px repeat(7, 1fr); gap: 6px 8px; align-items: center; margin-top: 18px; }
+.kinds .h { font-size: 13px; color: var(--fg-muted); }
+.kinds .k { height: 40px; border-radius: 6px; display: flex; align-items: center; padding-left: 10px; font-size: 14px; font-weight: 600; }
+.types div { display: grid; grid-template-columns: 260px 1fr; align-items: baseline; border-top: 1px solid var(--rule); padding: 10px 0; }
+.types span { font: 500 13px var(--font-num); color: var(--fg-muted); }
+.principles { columns: 2; column-gap: 48px; max-width: 1400px; padding-left: 20px; margin: 0; font-size: 16px; }
+.principles li { break-inside: avoid; margin-bottom: 6px; }
+
+/* ---------- slide canvas ---------- */
+.slide { width: 980px; height: 552px; position: relative; overflow: hidden; background: var(--bg); color: var(--fg); font-family: var(--font-text); }
+.kicker { position: absolute; right: var(--x-margin); top: 44px; font-size: var(--fs-note); color: var(--fg-muted); }
+.head { position: absolute; left: var(--x-margin); right: var(--x-margin); top: 40px; }
+.head h1 { margin: 0; font: 700 var(--fs-title)/1.16 var(--font-display); padding-right: 210px; padding-bottom: 14px; border-bottom: 1.5px solid var(--fg); }
+.foot { position: absolute; left: var(--x-margin); bottom: 20px; font-size: var(--fs-source); color: var(--fg-muted); }
+.foot b { color: var(--fg); }
+.vband { position: absolute; left: var(--x-margin); width: var(--content-w); top: var(--band-visual-top); height: var(--band-visual-h); display: flex; flex-direction: column; justify-content: center; }
+.tband { position: absolute; left: var(--x-margin); right: var(--x-margin); top: var(--band-takeaway-top); height: var(--band-takeaway-h); display: flex; align-items: center; }
+.lead { font-size: var(--fs-lead); font-weight: 500; }
+.ask { width: 100%; display: flex; align-items: center; gap: 14px; background: var(--surface); border-left: 4px solid var(--fg); padding: 14px 18px; font-size: var(--fs-body); }
+.ask::before { content: "?"; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--fg); color: #fff; font: 700 18px/28px var(--font-text); text-align: center; }
+.mlabel { font-size: var(--fs-label); color: var(--fg-muted); margin-bottom: 10px; }
+.mlabel b { color: var(--fg); font-weight: 600; }
+.meter { position: relative; width: 100%; border-radius: var(--meter-radius); background: var(--track); }
+.part { position: absolute; top: 0; bottom: 0; border-radius: var(--part-radius); transition: background-color var(--dur-fade) var(--ease-out); }
+.part .t { position: absolute; left: 20px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; white-space: nowrap; }
+.part .n { font-size: var(--fs-part); font-weight: 600; line-height: 1.2; }
+.part .c { font: 700 var(--fs-part-num)/1.15 var(--font-num); }
+.part.focus { box-shadow: var(--focus-ring); }
+.part.faded { background: var(--faded) !important; color: var(--fg-muted); }
+.ghost { position: absolute; top: 0; bottom: 0; left: 0; border-radius: var(--part-radius); box-shadow: inset 0 0 0 2px var(--line-off); background: repeating-linear-gradient(90deg, transparent 0 100%); }
+.free { position: absolute; top: 0; bottom: 0; right: 0; display: flex; align-items: center; justify-content: center; font: 500 20px var(--font-num); color: var(--fg-muted); }
+.out { position: absolute; display: flex; align-items: baseline; gap: 12px; white-space: nowrap; }
+.big { font: 700 var(--fs-hero)/0.9 var(--font-display); color: var(--accent); letter-spacing: -0.035em; }
+.box { position: absolute; height: 64px; border: var(--stroke) solid var(--fg); border-radius: var(--radius-box); background: #fff; display: flex; align-items: center; justify-content: center; font-size: var(--fs-label); font-weight: 600; }
+.box.off { border-color: var(--line-off); color: var(--fg-muted); font-weight: 500; }
+.box.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
+.arrow { position: absolute; height: 2px; background: var(--fg); }
+.arrow::after { content: ""; position: absolute; right: -2px; top: -5px; border-left: 10px solid var(--fg); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.arrow.off { background: var(--line-off); } .arrow.off::after { border-left-color: var(--line-off); }
+.stage-slide { background: var(--field) url('../theme/assets/stream-violet.jpg') center/cover; color: var(--on-field); display: flex; align-items: center; justify-content: center; text-align: center; }
+.stage-slide h1 { font: 700 var(--fs-question)/1.18 var(--font-display); max-width: 760px; margin: 0; }
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <small>Context engineering · art direction</small>
+  <h1>Heads-up</h1>
+  <p>A heads-up display for ideas. The audience reads each diagram at a glance, the way a player reads a health bar mid-fight, while the speaker carries the detail.</p>
+  <div class="kw"><span><b>Keywords</b> clear · calm · glanceable</span><span><b>Not</b> dashboard · infographic · template</span><span><b>Signature</b> big, simple meters; one part in focus, the rest faded</span></div>
+</div></header>
+
+<div class="wrap">
+  <section>
+    <h2>Principles</h2>
+    <p class="sub">From game HUD design. They apply to every diagram in the deck, not to one component. Full text and checks in ART-DIRECTION.md §2.</p>
+    <ol class="principles">
+      <li><b>Glance first, read second.</b> The shape gives the message in one second; labels confirm it.</li>
+      <li><b>One message per view.</b> At most 3 parts at full strength; merge, fade or defer the rest.</li>
+      <li><b>Draw on the object.</b> Labels inside parts; one outside label at most; no legends.</li>
+      <li><b>Big and few.</b> The visual fills its band; size, not count, fills the slide.</li>
+      <li><b>Same place, same shape.</b> Builds and focus change state, never position.</li>
+      <li><b>Focus by fading.</b> The point at full colour with a ring; everything else faded.</li>
+      <li><b>Show capacity.</b> Track + fill + label for anything with a limit.</li>
+      <li><b>Show change as a ghost.</b> The old state stays visible as an outline.</li>
+      <li><b>Units only when counting is the point.</b> Otherwise a smooth fill.</li>
+      <li><b>Shape for proportion, one number for the exact value.</b> Only the number in the title or takeaway.</li>
+      <li><b>Test on the worst screen.</b> Projector and 245 px thumbnail.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Principles on real slides</h2>
+    <p class="sub">The same rules on three different diagram types: a meter, a ghost comparison and a box map.</p>
+    <div class="grid2">
+      <div><div class="frame f75"><div class="slide" id="s-meter"></div></div><div class="cap"><b>Meter, idle.</b> 3 parts with labels inside, capacity as a track, one sentence.</div></div>
+      <div><div class="frame f75"><div class="slide" id="s-focus"></div></div><div class="cap"><b>Meter, focus.</b> The point at full colour and ring, the rest merged and faded, one outside label.</div></div>
+      <div><div class="frame f75"><div class="slide" id="s-ghost"></div></div><div class="cap"><b>Change as a ghost.</b> Two meters on one scale; the old extent stays as an outline.</div></div>
+      <div><div class="frame f75"><div class="slide" id="s-map"></div></div><div class="cap"><b>Box map at a seam.</b> The step's boxes at full strength, the rest of the map faded.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Big number and question</h2>
+    <p class="sub">The two places with the most type: the hero number carries the accent; the prediction question sits on the brand field.</p>
+    <div class="grid2">
+      <div><div class="frame f75"><div class="slide" id="s-big"></div></div><div class="cap"><b>Big number.</b> 200 px in the accent, about 6 times the title.</div></div>
+      <div><div class="frame f75"><div class="slide stage-slide"><h1>Does a model answer as well with 113k tokens of context as with 300?</h1></div></div><div class="cap"><b>Prediction question.</b> The violet field, no accent.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Do and don't</h2>
+    <p class="sub">Left is the current slide; right applies the principles to the same content.</p>
+    <div class="grid2">
+      <div><div class="frame f75"><img src="before-slide9.png" alt="Current slide with six segments and leader labels"></div><div class="cap"><b>Don't:</b> 6 thin parts, 6 leader labels, a count header, stripes.</div></div>
+      <div><div class="frame f75"><div class="slide" id="s-do"></div></div><div class="cap"><b>Do:</b> 3 big parts, labels inside, a quiet track.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Colour</h2>
+    <p class="sub">Tinted neutrals, navy ink, one accent. Contrast measured against the ground unless noted.</p>
+    <div class="sw">
+      <div class="chip" style="background:var(--bg)"><b>bg</b>#fcfcfe</div>
+      <div class="chip" style="background:var(--fg);color:#fff"><b>fg</b>#080635 18.9</div>
+      <div class="chip" style="background:var(--fg-muted);color:#fff"><b>fg-muted</b>#5f5b78 6.3</div>
+      <div class="chip" style="background:var(--surface)"><b>surface</b>#f2f2f4</div>
+      <div class="chip" style="background:var(--track)"><b>track</b>#f2f3f7</div>
+      <div class="chip" style="background:var(--faded)"><b>faded</b>#dedfe8</div>
+      <div class="chip" style="background:var(--line-off);color:#fff"><b>line-off</b>#8a86a3 3.4</div>
+      <div class="chip" style="background:var(--stage);color:#fff"><b>stage</b>#080635</div>
+      <div class="chip" style="background:var(--field);color:#fff"><b>field</b>#543edc</div>
+      <div class="chip" style="background:var(--accent);color:#fff"><b>accent</b>#543edc 6.6 · open</div>
+    </div>
+    <div class="kinds" id="kinds"></div>
+  </section>
+
+  <section>
+    <h2>Type</h2>
+    <div class="types">
+      <div><span>Hero · El Messiri 700 · 200</span><span style="font:700 120px/1 var(--font-display);color:var(--accent);letter-spacing:-.03em">38%</span></div>
+      <div><span>Title · El Messiri 700 · 34</span><span style="font:700 34px/1.2 var(--font-display);color:var(--fg)">Each step of the loop adds tokens, and most of them come from tools</span></div>
+      <div><span>Part · DM Sans 600 · 24 / Mono 700 · 30</span><span style="color:var(--fg)"><span style="font:600 24px var(--font-text);color:var(--fg)">From tools</span>&nbsp;&nbsp;<span style="font:700 30px var(--font-num);color:var(--fg)">72k</span></span></div>
+      <div><span>Lead · DM Sans 500 · 26</span><span style="font:500 26px var(--font-text);color:var(--fg)">Your request is 300 of about 140k tokens.</span></div>
+      <div><span>Note · DM Sans 400 · 18.4 (floor)</span><span style="font:400 18.4px var(--font-text);color:var(--fg-muted)">Illustrative: token counts are examples.</span></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const W = 868, CAP = 200000;
+const kf = n => n >= 1000 ? (Math.round(n / 100) / 10) + 'k' : String(n);
+function frame(id, { kicker, title, visual, takeaway, foot }) {
+  document.getElementById(id).innerHTML = `<div class="kicker">${kicker}</div><div class="head"><h1>${title}</h1></div>
+    <div class="vband">${visual}</div><div class="tband">${takeaway}</div><div class="foot">${foot}</div>`;
+}
+// parts: [{n, t, kind, state: 'idle'|'focus'|'faded', label:false}]
+function meter(parts, { h = 'var(--meter-h)', label = '', ghost = 0 } = {}) {
+  let x = 0, html = '';
+  const total = parts.reduce((a, p) => a + p.t, 0);
+  if (ghost) html += `<div class="ghost" style="width:${ghost / CAP * W}px"></div>`;
+  parts.forEach(p => {
+    const w = Math.max(6, p.t / CAP * W);
+    // "other" is a merge of kinds, so it has no kind colour: always neutral
+    const bg = p.kind === 'other' ? 'var(--faded)' : `var(--kind-${p.kind})`;
+    const ink = p.kind === 'other' || p.state === 'faded' ? 'var(--fg-muted)' : `var(--on-kind-${p.kind})`;
+    // a label goes inside only if it fits; otherwise the slide gives the part its one outside label
+    const fits = w - 3 >= Math.max(p.n.length * 11, 50) + 34;
+    html += `<div class="part ${p.state || ''}" style="left:${x}px;width:${w - 3}px;background:${bg};color:${ink}">
+      ${p.label === false || !fits ? '' : `<div class="t"><span class="n">${p.n}</span><span class="c">${kf(p.t)}</span></div>`}</div>`;
+    x += w;
+  });
+  html += `<div class="free" style="width:${W - Math.max(x, ghost / CAP * W)}px">${W - Math.max(x, ghost / CAP * W) > 110 ? kf(CAP - total) + ' free' : ''}</div>`;
+  return `${label ? `<div class="mlabel">${label}</div>` : ''}<div class="meter" style="height:${h}">${html}</div>`;
+}
+
+frame('s-meter', { kicker: 'Part 1 of 2 · The window', title: 'Each step of the loop adds tokens, and most of them come from tools',
+  visual: meter([{ n: 'From tools', t: 72000, kind: 'results' }, { n: 'Conversation', t: 45000, kind: 'history' }, { n: 'Other', t: 23000, kind: 'other' }], { label: '<b>Context window</b> · 70% full' }),
+  takeaway: '<div class="lead">Your request is 300 of about 140k tokens.</div>', foot: '<b>Illustrative:</b> token counts are examples.' });
+
+frame('s-focus', { kicker: 'Introduction', title: 'After two hours of work, CLAUDE.md is about 1% of the context window',
+  visual: `<div style="position:relative;height:52px"><div class="out" style="left:0;top:0"><span style="font:700 44px/1 var(--font-display)">1%</span><span style="font-size:22px;font-weight:600">CLAUDE.md</span><span style="font:700 20px var(--font-num);color:var(--fg-muted)">1.5k</span></div>
+    <div style="position:absolute;left:4px;top:42px;width:2px;height:10px;background:var(--fg)"></div></div>` +
+    meter([{ n: 'CLAUDE.md', t: 1500, kind: 'instructions', state: 'focus', label: false }, { n: 'Rest of the session', t: 139000, kind: 'history', state: 'faded' }]),
+  takeaway: '<div class="ask">Which part of this context window would you cut first?</div>', foot: '<b>Illustrative:</b> token counts are examples.' });
+
+frame('s-ghost', { kicker: 'Part 2 of 2 · Choosing', title: 'Compaction keeps the plan and drops old tool results',
+  visual: meter([{ n: 'Session', t: 174000, kind: 'history' }], { h: 'var(--meter-h-pair)', label: '<b>Before compaction</b>' }) +
+    '<div style="height:22px"></div>' +
+    meter([{ n: 'Summary', t: 38000, kind: 'history', state: 'focus' }], { h: 'var(--meter-h-pair)', label: '<b>After compaction</b> · the outline is the old size', ghost: 174000 }),
+  takeaway: '<div class="lead">174k → 38k, and the plan is still in the window.</div>', foot: '<b>Illustrative:</b> token counts are examples.' });
+
+// box map: RAG query row at the "Retrieve" seam
+(function () {
+  const names = ['Question', 'Embed', 'Search', 'Rerank', 'Generate'];
+  const state = ['off', 'on-full', 'on', 'on-full', 'off'];
+  const bw = 150, gap = (W - 5 * bw) / 4;
+  let html = '<div style="position:relative;height:150px"><div style="position:absolute;left:0;top:0;font-size:var(--fs-note);font-weight:600;color:var(--fg-muted)">Query · on every question</div>';
+  names.forEach((n, i) => {
+    const x = i * (bw + gap), cls = state[i] === 'off' ? 'off' : state[i] === 'on' ? 'on' : '';
+    html += `<div class="box ${cls}" style="left:${x}px;top:52px;width:${bw}px">${n}</div>`;
+    if (i < 4) html += `<div class="arrow ${state[i] === 'off' || state[i + 1] === 'off' ? 'off' : ''}" style="left:${x + bw + 4}px;top:83px;width:${gap - 12}px"></div>`;
+  });
+  html += '</div>';
+  frame('s-map', { kicker: 'Part 2 of 3 · Retrieve', title: 'Search finds candidates, and rerank decides which ones the model reads',
+    visual: html, takeaway: '<div class="lead">Most misses happen here, not in the documents.</div>', foot: '' });
+})();
+
+frame('s-big', { kicker: 'Part 1 of 2 · The window', title: 'With 113k tokens of context, every tested model answered fewer questions correctly',
+  visual: `<div style="display:flex;align-items:center;gap:48px"><div class="big">38%</div><div style="font-size:var(--fs-body);line-height:1.35;max-width:330px">Claude Sonnet 4 answered 38% correctly with 113k tokens of context<div style="color:var(--fg-muted);font-size:var(--fs-label);margin-top:12px">89% with the same answer in 300 tokens</div></div></div>`,
+  takeaway: '', foot: 'Source: Chroma, "Context Rot" (2025), LongMemEval, 306 questions' });
+
+document.getElementById('s-do').innerHTML = document.getElementById('s-meter').innerHTML;
+
+const kinds = [['instructions', 'Instructions'], ['tools', 'Tools'], ['skills', 'Skills'], ['user', 'Your request'], ['results', 'Tool results'], ['chunks', 'Chunks'], ['history', 'Conversation']];
+document.getElementById('kinds').innerHTML = '<span class="h">Kind</span>' + kinds.map(k => `<span class="h">${k[1]}</span>`).join('') +
+  '<span class="h">Idle</span>' + kinds.map(k => `<div class="k" style="background:var(--kind-${k[0]});color:var(--on-kind-${k[0]})">Aa 24k</div>`).join('') +
+  '<span class="h">Focus</span>' + kinds.map(k => `<div class="k" style="background:var(--kind-${k[0]});color:var(--on-kind-${k[0]});box-shadow:var(--focus-ring)">Aa 24k</div>`).join('') +
+  '<span class="h">Faded</span>' + kinds.map(() => `<div class="k" style="background:var(--faded);color:var(--fg-muted)">Aa 24k</div>`).join('');
+</script>
+</body>
+</html>
