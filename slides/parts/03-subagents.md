@@ -9,13 +9,16 @@ title: "Subagents"
 # Subagents
 
 <!--
-Owner: Mario. Duration: 1h: 30 min theory and demo, 30 min exercise.
+Owner: Mario. Duration: 1h: 30 min theory, 30 min exercise.
 
-Story of this chapter, in four steps:
-1. Problem: side work fills the main context, and the answer gets written at the end of a full window.
-2. Context isolation as the fix. Mechanism: a subagent is a tool call that runs a second agent loop with an empty context. Demo, the definition file, skill vs subagent.
-3. Design: the brief, the return, fan-out with per-agent tools and models. Fan-out leads to naming multi-agent systems.
-4. Judgement: it costs tokens, and splitting a chain of dependent steps hurts. Delegate side tasks, keep the reasoning chain, and use a workflow when code can fix the steps.
+Intro (~4 min): side work fills the main context, and the answer gets written at the end of a full window. Context isolation is the fix.
+
+Then three parts, each with its own divider:
+1. How subagents work (~7 min): a subagent is a tool call that runs a second agent loop with an empty context. The definition file, skill vs subagent.
+2. Designing a subagent (~12 min): the brief, the return, heavy inputs, fan-out with per-agent tools and models. Fan-out leads to naming multi-agent systems.
+3. When to delegate (~9 min): it costs tokens, and splitting a chain of dependent steps hurts. Delegate side tasks, keep the reasoning chain, and use a workflow when code can fix the steps.
+
+The idea under all three parts: delegate the work, keep the answer.
 
 One running example threads through the whole chapter: an agent asked "what broke last night?" with three failed pipelines.
 -->
@@ -77,19 +80,8 @@ The user asks the agent "what broke last night?". Three pipelines failed. The ag
 [click] By the time the agent writes its summary, the window is almost full, and what the user needs is about ten lines: which pipeline, which task, why, how bad.
 
 [click] And look where that answer gets written: at the very end of a nearly full window. Link back to the introduction: quality drops as the context fills, so the most important output of the task is produced exactly where the model performs worst. Everything the agent does next (the fix, the follow-up question) also sits on top of those logs.
--->
 
----
-layout: statement
-title: The answer needs ten lines
----
-
-# The answer needs ten lines. The context holds **thousands**.
-
-<!--
-~30 sec. Pause on this. The problem is not that the agent can't read logs. The problem is where the reading happens: in the same window that has to produce the answer and carry the rest of the conversation.
-
-The question for the rest of the chapter: can we do the reading somewhere else and only keep the result?
+The answer needs ten lines; the context holds thousands. The problem is not that the agent can't read logs, it is where the reading happens. The question for the rest of the chapter: can we do the reading somewhere else and only keep the result?
 -->
 
 ---
@@ -152,6 +144,22 @@ Inspired by Anthropic's figure in "Using Claude Code: session management and 1M 
 -->
 
 ---
+layout: section
+class: course-divider
+title: "Subagents · How subagents work"
+---
+
+<p class="section-index">Subagents · Part 1 of 3</p>
+
+# How subagents work
+
+<!--
+Part 1 of 3, about 7 min: what a subagent is under the hood, how you define one, and how it differs from a skill.
+
+What to remember from this part: a subagent is a tool call that runs a second agent loop in an empty context, and only its final reply comes back.
+-->
+
+---
 layout: default
 title: Under the hood, a subagent is a tool call
 ---
@@ -206,25 +214,6 @@ That is context isolation in eight lines. Claude Code, the Claude Agent SDK, Ope
 -->
 
 ---
-layout: statement
-title: "Demo: the brief goes out, the report comes back"
----
-
-# Demo: the brief goes out, the **report** comes back
-
-<!--
-~5 min. Live demo in Claude Code. Use a bounded side task, for example: "Use a subagent to find every place where we read the orders table and report file and line."
-
-Show, in order:
-1. The Agent tool call in the transcript, and the prompt the main agent wrote: that is the brief from the previous slide.
-2. Ctrl+O to open the subagent's transcript: its own file reads and searches.
-3. The result that comes back: a short report.
-4. /context in the main session: the file reads are not there.
-
-Ask the room: what did the main agent decide to put in the brief, and what did it leave out?
--->
-
----
 layout: default
 title: A reusable subagent is a markdown file
 ---
@@ -267,7 +256,7 @@ before, both of which leave every test green.
 </style>
 
 <!--
-~2 min. In the demo the main agent wrote the brief on the fly. When you delegate the same kind of work again and again, you define the subagent once. In Claude Code it is a markdown file in .claude/agents/.
+~2 min. So far the main agent wrote the brief on the fly. When you delegate the same kind of work again and again, you define the subagent once. In Claude Code it is a markdown file in .claude/agents/.
 
 A different example on purpose: a code reviewer is the other classic subagent. It reads the diff in a fresh context, without the reasoning of the agent that wrote the change.
 
@@ -353,6 +342,22 @@ Rule of thumb: if the user needs to follow along and steer each step, use a skil
 -->
 
 ---
+layout: section
+class: course-divider
+title: "Subagents · Designing a subagent"
+---
+
+<p class="section-index">Subagents · Part 2 of 3</p>
+
+# Designing a subagent
+
+<!--
+Part 2 of 3, about 12 min: the boundary between main agent and subagent. What goes in, what comes back, and how to fan out.
+
+What to remember from this part: the brief carries everything the subagent needs, the return carries only what the main agent needs, and each subagent gets the tools and model its job requires.
+-->
+
+---
 layout: default
 title: It knows only what you send it
 ---
@@ -377,8 +382,6 @@ title: It knows only what you send it
     <div v-click="4"><b>Return</b><span>A JSON verdict</span></div>
   </section>
 </div>
-
-<p v-click="5" class="sa-tip">Send the path to the original. A summary can hide the cause.</p>
 
 <style>
 .sa-send { display: grid; grid-template-columns: 0.8fr 60px 1.25fr; align-items: center; margin-top: 6px; }
@@ -639,7 +642,7 @@ title: Subagents are one kind of multi-agent system
 <!--
 ~2 min. Step back and name what we built.
 
-A multi-agent system is any setup where several agents, each with its own context, work on one task. Google Research uses four shapes, and the same names come back in their benchmark two slides from now:
+A multi-agent system is any setup where several agents, each with its own context, work on one task. Google Research uses four shapes, and the same names come back in their benchmark in Part 3:
 
 - Independent: agents work in parallel without talking, and their outputs are merged at the end. Simple, but nobody checks anyone: in Google's study this shape amplified errors by 17x.
 - Centralized: one orchestrator delegates and combines. This is what subagents are, and what this chapter is about. The main agent is the orchestrator.
@@ -647,6 +650,22 @@ A multi-agent system is any setup where several agents, each with its own contex
 - Hybrid: an orchestrator, and the workers can also talk to each other, for example agent teams where a lead coordinates teammates that message each other.
 
 Why we focus on centralized: it is the easiest to reason about, debug and control, because every result passes through one place. Start there and move to the others only when you have a reason.
+-->
+
+---
+layout: section
+class: course-divider
+title: "Subagents · When to delegate"
+---
+
+<p class="section-index">Subagents · Part 3 of 3</p>
+
+# When to delegate
+
+<!--
+Part 3 of 3, about 9 min: what subagents cost, when they help and when they hurt.
+
+What to remember from this part: delegate self-contained side tasks, keep the chain of dependent steps in one agent, and use a workflow when code can fix the steps.
 -->
 
 ---
@@ -856,19 +875,8 @@ Workflow: if the steps are fixed, write them in code. A chain of calls for seque
 Agent: if the next step depends on what it finds, the model has to decide. That is where subagents come in: the agent keeps the chain and delegates the side tasks it discovers along the way. An open question like "what broke last night, and is it the same thing as last week?" needs that.
 
 Rule of thumb: start with the simplest shape that works. Add an agent where the model really has to decide, and subagents where the agent finds self-contained work.
--->
 
----
-layout: statement
-title: Delegate the work, keep the answer
----
-
-# Delegate the work. Keep the **answer**.
-
-<!--
-~1 min. The one thing to remember.
-
-Use a subagent when the main thread needs the result of a piece of work, not the work itself. Then design the boundary: a brief with everything it needs, a return with only what you need, the tools and model the job requires. And check that the task is parallel enough to be worth the extra tokens.
+Close the chapter with the one thing to remember: delegate the work, keep the answer. Use a subagent when the main thread needs the result of a piece of work, not the work itself. Then design the boundary: a brief with everything it needs, a return with only what you need, the tools and model the job requires. And check that the task is parallel enough to be worth the extra tokens.
 
 Bridge to the exercise: you will build exactly the triage from this chapter.
 -->

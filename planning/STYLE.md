@@ -26,12 +26,17 @@ Read those first. This file only covers what is specific to this course.
 - **No "map" slides that promise N points.** A slide listing four consequences sets up a contract the later slides keep unevenly. Introduce each point when you reach it.
 - **Don't let a slide claim more than its evidence.** When a study is shown, say in the notes what it measured and what it didn't. The Google study tested agents splitting a chain of dependent steps. It did not show that subagents are useless for sequential work.
 - **Keep independent questions apart.** A 2×2 that mixes two unrelated axes ("parallel or sequential" with "workflow or agent") confuses more than it helps. Give each question its own slide.
+- **Each chapter is self-contained.** Don't assume the learner took another Dataminded course (Agentic AI Foundations, Agents in Production) or will take one later. Teach the basics of the chapter's topic in the chapter, and cover its risks there too. You may borrow drawings, numbers and ideas from those decks with credit in the notes, but no slide may depend on having seen them. References to other chapters of *this* course are fine.
+- **Split long chapters into parts.** When a chapter has more than about 30 minutes of talking, split it into parts, one per learning goal. Give each part a `section` divider with `class: course-divider` and the index "<Chapter> · Part n of N". Each part ends on a concrete tip, not a slogan.
 - **Order slides by topic.** Keep examples next to the concept they illustrate. A general use case (heavy inputs) belongs with the general mechanism, not after the judgement section.
 
 ## Writing on slides
 
 - **No meta-commentary captions.** Lines like "A template, not a library" or "Illustrative proportions" explain the slide instead of adding to it. Cut them.
 - **A bottom line must be a concrete tip.** For example, "Send the path to the original. A summary can hide the cause." If it only restates the slide, cut it.
+- **Show the question the slide answers.** A caption like "Where the answers live" only works when the question is on the slide too. Start from the question, then show its parts.
+- **Arrows mean order.** Use arrows, or a left-to-right build, only for steps that happen in sequence. Parts of one answer or parallel options go in a table or a list.
+- **Every click moves the whole slide.** When clicks highlight code lines or diagram parts, any panel or caption that explains them reveals in step with the highlighted part.
 - **Short labels in diagrams and cards.** Card rows are one word (Task, Input, Limits, Return). Diagram boxes are two or three words ("diagnose the log").
 - **Titles fit on one line.** If a title wraps, shorten it rather than shrinking the font.
 - **Pseudo-code is plain-English, not a real language.**
@@ -90,6 +95,7 @@ The chapter-level greys and tints on top of the brand palette:
 | `#080635` | Main agent, system segment, dark nodes |
 | `#543edc` | Task segment, accents, highlighted option, connecting lines |
 | `#b3a7f2` | Results / verdicts, dashed zones |
+| `#cacdf9` | Instructions loaded into the context: SKILL.md, tool definitions |
 | `#d9d6e8` | Raw inputs (logs), neutral borders |
 | `#eeedf3` | Chips for content that is out of scope or left behind |
 | `#f5f3fc` | Highlight fill |
