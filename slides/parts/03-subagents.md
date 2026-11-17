@@ -23,56 +23,46 @@ Talking time is now ~38 min, over the 30 min budget: cuts still to decide (candi
 The idea under all three parts: delegate the work, keep the answer.
 
 One running example threads through the whole chapter: an agent asked "what broke last night?" with three failed pipelines.
+
+Visual style: the Introduction's (styles/introduction.css, introduction/patterns.md), with the HTML helpers in styles/subagents-mcp.css. The context window is the Introduction's vertical frame that fills from the floor up.
 -->
 
 ---
 layout: default
 title: Three failed pipelines fill the context
+label: 'Subagents'
+clicks: 5
 ---
 
-# Three failed pipelines <span class="dm-accent">fill</span> the context
+# Three failed pipelines fill the context
 
-<p class="sa-ask">"What broke last night?"</p>
-
-<div class="sa-window">
-  <div class="sa-seg sa-sys" style="flex: 7">system</div>
-  <div class="sa-seg sa-task" style="flex: 4">task</div>
-  <div v-click="1" class="sa-seg sa-log" style="flex: 27">orders_daily.log</div>
-  <div v-click="2" class="sa-seg sa-log" style="flex: 26">customers.log</div>
-  <div v-click="3" class="sa-seg sa-log" style="flex: 25">inventory.log</div>
-  <div v-click="4" class="sa-seg sa-answer" style="flex: 4"></div>
-  <div class="sa-seg sa-free" style="flex: 7"></div>
-</div>
-<div class="sa-scale"><span>0</span><span>context window</span><span>full</span></div>
-
-<div v-click="5" class="sa-pointer">
-  <div style="flex: 89"></div>
-  <div class="sa-pointer-mark" style="flex: 4">▲</div>
-  <div style="flex: 7"></div>
-</div>
-<p v-click="5" class="sa-pointer-label">The answer is written at the end of a nearly full window</p>
-
-<div v-click="4" class="sa-callouts">
-  <p><strong>~14,000 lines</strong> of logs read</p>
-  <p class="sa-violet"><strong>~10 lines</strong> the summary needs</p>
-</div>
-
-<style>
-.sa-ask { font-size: 24px; color: #080635; margin: 20px 0 44px; font-style: italic; }
-.sa-window { display: flex; height: 90px; border: 2px solid #080635; border-radius: 8px; overflow: hidden; }
-.sa-seg { display: flex; align-items: center; justify-content: center; font-size: 15px; white-space: nowrap; overflow: hidden; border-right: 1px solid #fff; }
-.sa-sys { background: #080635; color: #fff; }
-.sa-task { background: #543edc; color: #fff; }
-.sa-log { background: #d9d6e8; color: #4a4560; font-family: ui-monospace, Menlo, monospace; font-size: 14px; }
-.sa-answer { background: #543edc; }
-.sa-free { background: #fff; }
-.sa-scale { display: flex; justify-content: space-between; font-size: 13px; color: #686276; margin-top: 6px; }
-.sa-pointer { display: flex; margin-top: -6px; }
-.sa-pointer-mark { text-align: center; color: var(--dm-coral); font-size: 22px; line-height: 1; }
-.sa-pointer-label { text-align: right; color: var(--dm-coral); font-weight: 600; font-size: 19px; margin: 4px 0 0; }
-.sa-callouts { display: flex; justify-content: space-between; margin-top: 30px; font-size: 22px; color: #4a4560; }
-.sa-violet { color: #543edc; }
-</style>
+<svg class="dg" viewBox="0 0 868 380">
+  <text x="160" y="118" text-anchor="middle" class="dg-serif" style="font-size:24px">“What broke last night?”</text>
+  <IxGlyph kind="agent" :x="160" :y="200" :s="2.6" />
+  <text x="160" y="260" text-anchor="middle" class="dg-b">agent</text>
+  <path d="M200 200 H316" class="dg-line g dash"/>
+  <text x="435" y="20" text-anchor="middle" class="dg-cap">CONTEXT WINDOW</text>
+  <rect x="330" y="30" width="210" height="310" rx="12" class="dg-window"/>
+  <g class="dg-slab"><rect x="342" y="306" width="186" height="26" rx="5"/><text x="435" y="324" text-anchor="middle">instructions</text><rect x="342" y="276" width="186" height="26" rx="5"/><text x="435" y="294" text-anchor="middle">tool list</text></g>
+  <g class="dg-slab-s"><rect x="342" y="250" width="186" height="22" rx="5"/><text x="435" y="266" text-anchor="middle">question</text></g>
+  <g v-click="1"><g :class="$clicks === 1 ? 'dg-slab-v' : 'dg-slab-s'"><rect x="342" y="186" width="186" height="60" rx="5"/><text x="435" y="221" text-anchor="middle" style="font-family:ui-monospace,Menlo,monospace;font-size:14px">orders_daily.log</text></g></g>
+  <g v-click="2"><g :class="$clicks === 2 ? 'dg-slab-v' : 'dg-slab-s'"><rect x="342" y="122" width="186" height="60" rx="5"/><text x="435" y="157" text-anchor="middle" style="font-family:ui-monospace,Menlo,monospace;font-size:14px">customers.log</text></g></g>
+  <g v-click="3"><g :class="$clicks === 3 ? 'dg-slab-v' : 'dg-slab-s'"><rect x="342" y="58" width="186" height="60" rx="5"/><text x="435" y="93" text-anchor="middle" style="font-family:ui-monospace,Menlo,monospace;font-size:14px">inventory.log</text></g></g>
+  <g v-click="4">
+    <g class="dg-slab-v"><rect x="342" y="40" width="186" height="14" rx="4"/></g>
+    <path d="M556 58 h8 V246 h-8" class="dg-line g"/>
+    <text x="580" y="146" class="dg-b" style="font-size:17px">~14,000 lines</text>
+    <text x="580" y="168" class="dg-note">of logs read</text>
+    <path d="M534 47 H566" class="dg-line v"/>
+    <text x="580" y="44" class="dg-b dg-violet" style="font-size:17px">~10 lines</text>
+    <text x="580" y="66" class="dg-note">the summary needs</text>
+  </g>
+  <g v-click="5">
+    <path d="M342 30 H528" style="stroke:#fc6b51;stroke-width:4;stroke-linecap:round"/>
+    <text x="312" y="44" text-anchor="end" class="dg-b" style="font-size:17px;fill:#c2412a">written at the end</text>
+    <text x="312" y="66" text-anchor="end" class="dg-note">of a nearly full window</text>
+  </g>
+</svg>
 
 <!--
 ~2 min. This is the running example for the whole chapter.
@@ -89,49 +79,47 @@ The answer needs ten lines; the context holds thousands. The problem is not that
 ---
 layout: default
 title: Isolate each log in its own context
+label: 'Subagents'
+clicks: 2
 ---
 
-# Isolate each log in its own <span class="dm-accent">context</span>
+# Isolate each log in its own context
 
-<p class="sa-label">Main agent</p>
-<div class="sa-window">
-  <div class="sa-seg sa-sys" style="flex: 7">system</div>
-  <div class="sa-seg sa-task" style="flex: 4">task</div>
-  <div v-click="2" class="sa-seg sa-verdict" style="flex: 3">✓</div>
-  <div v-click="2" class="sa-seg sa-verdict" style="flex: 3">✓</div>
-  <div v-click="2" class="sa-seg sa-verdict" style="flex: 3">✓</div>
-  <div class="sa-seg sa-free" style="flex: 80">free</div>
+<svg class="dg" viewBox="0 0 868 330">
+  <defs>
+    <marker id="arr-s02" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#080635"/></marker>
+    <marker id="arrv-s02" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#543edc"/></marker>
+  </defs>
+  <IxGlyph kind="agent" :x="135" :y="22" :s="1.4" />
+  <rect x="40" y="44" width="190" height="262" rx="12" class="dg-window"/>
+  <g class="dg-slab"><rect x="52" y="272" width="166" height="26" rx="5"/><text x="135" y="290" text-anchor="middle">instructions</text><rect x="52" y="242" width="166" height="26" rx="5"/><text x="135" y="260" text-anchor="middle">tool list</text></g>
+  <g class="dg-slab-s"><rect x="52" y="216" width="166" height="22" rx="5"/><text x="135" y="232" text-anchor="middle">question</text></g>
+  <text x="135" y="326" text-anchor="middle" class="dg-cap">MAIN AGENT</text>
+  <g v-click="1">
+    <path d="M232 140 H380" class="dg-line" marker-end="url(#arr-s02)"/>
+    <text x="306" y="128" text-anchor="middle">a brief each</text>
+    <rect x="392" y="40" width="468" height="268" rx="16" class="dg-frame"/>
+    <text x="392" y="28" class="dg-cap">SUBAGENTS</text>
+    <text x="488" y="28" class="dg-note">one per log</text>
+    <g v-for="(log, i) in ['orders_daily', 'customers', 'inventory']" :key="log">
+      <IxGlyph kind="agent" :x="477 + i * 150" :y="66" :s="1.1" />
+      <rect :x="410 + i * 150" y="86" width="134" height="206" rx="10" class="dg-window"/>
+      <g :class="$clicks === 1 ? 'dg-slab-v' : 'dg-slab-s'"><rect :x="420 + i * 150" y="262" width="114" height="22" rx="5"/><text :x="477 + i * 150" y="277.5" text-anchor="middle" style="font-size:13px">brief</text></g>
+      <g class="dg-slab-s"><rect :x="420 + i * 150" y="168" width="114" height="90" rx="5"/><text :x="477 + i * 150" y="210" text-anchor="middle" style="font-family:ui-monospace,Menlo,monospace;font-size:13px">{{ log }}</text><text :x="477 + i * 150" y="230" text-anchor="middle" style="font-size:13px">log</text></g>
+    </g>
+  </g>
+  <g v-click="2">
+    <g v-for="i in 3" :key="i" class="dg-slab-v"><rect :x="420 + (i - 1) * 150" y="146" width="114" height="18" rx="4"/><text :x="477 + (i - 1) * 150" y="159.5" text-anchor="middle" style="font-size:13px">verdict</text></g>
+    <g v-for="y in [194, 174, 154]" :key="y" class="dg-slab-v"><rect x="52" :y="y" width="166" height="18" rx="4"/><text x="135" :y="y + 13.5" text-anchor="middle" style="font-size:13px">verdict</text></g>
+    <path d="M390 232 C 330 232, 300 184, 236 182" class="dg-line v" marker-end="url(#arrv-s02)"/>
+    <text x="312" y="262" text-anchor="middle" class="dg-b dg-violet">only the verdicts</text>
+  </g>
+</svg>
+
+<div v-click="2" style="display: flex; align-items: baseline; gap: 14px; margin-top: 6px">
+  <span class="ix-cap">CONTEXT ISOLATION</span>
+  <span class="ix-line" style="margin: 0; font-size: 19px">the logs stay with the subagents, only the verdicts travel back</span>
 </div>
-
-<div v-click="1" class="sa-workers">
-  <div v-for="log in ['orders_daily.log', 'customers.log', 'inventory.log']" :key="log">
-    <p class="sa-label">Subagent</p>
-    <div class="sa-window sa-small">
-      <div class="sa-seg sa-task" style="flex: 18">brief</div>
-      <div class="sa-seg sa-log" style="flex: 62">{{ log }}</div>
-      <div class="sa-seg sa-verdict" style="flex: 12">✓</div>
-      <div class="sa-seg sa-free" style="flex: 8"></div>
-    </div>
-  </div>
-</div>
-
-<p v-click="2" class="sa-legend"><span class="sa-dot"></span><span><strong>Context isolation</strong>: the logs stay with the subagents, only the verdicts travel back</span></p>
-
-<style>
-.sa-label { font-size: 15px; color: #686276; margin: 0 0 6px; }
-.sa-window { display: flex; height: 64px; border: 2px solid #080635; border-radius: 8px; overflow: hidden; }
-.sa-small { height: 46px; }
-.sa-seg { display: flex; align-items: center; justify-content: center; font-size: 15px; white-space: nowrap; overflow: hidden; border-right: 1px solid #fff; }
-.sa-sys { background: #080635; color: #fff; }
-.sa-task { background: #543edc; color: #fff; }
-.sa-log { background: #d9d6e8; color: #4a4560; font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
-.sa-verdict { background: #b3a7f2; color: #080635; font-weight: 700; }
-.sa-free { background: #fff; color: #9a95ab; }
-.sa-workers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 34px; }
-.sa-legend { margin-top: 26px; font-size: 18px; color: #4a4560; display: flex; align-items: center; gap: 10px; }
-.sa-dot { display: inline-block; flex: none; width: 18px; height: 18px; border-radius: 4px; background: #b3a7f2; }
-.sa-legend strong { color: #543edc; }
-</style>
 
 <!--
 ~2 min. Same task, different shape.
@@ -150,35 +138,30 @@ Bridge: that sounds free. It isn't.
 ---
 layout: default
 title: Isolation buys a clean context, and costs a handoff
+label: 'Subagents'
+clicks: 1
 ---
 
-# Isolation buys a clean context, and costs a <span class="dm-accent">handoff</span>
+# Isolation buys a clean context, and costs a handoff
 
-<div class="sa-trade">
-  <section class="sa-gain">
-    <h2>What you get</h2>
-    <div><b>A clean main context</b><span>Only the verdicts come back</span></div>
-    <div><b>Parallel work</b><span>Three logs read at the same time</span></div>
-    <div><b>A fresh look</b><span>No hunches carried over from the main agent</span></div>
-  </section>
-  <section v-click class="sa-pay">
-    <h2>What you pay</h2>
-    <div><b>More tokens</b><span>Each subagent reads its way in from zero</span></div>
-    <div><b>A lossy brief</b><span>It knows only what the brief says</span></div>
-    <div><b>A thin verdict</b><span>The main agent never sees the work</span></div>
-  </section>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 16px">
+  <div :class="{ 'ix-done': $clicks >= 1 }">
+    <div class="ix-cap" :style="{ color: $clicks >= 1 ? '#8a88a3' : '#543edc', transition: 'color 0.4s' }">WHAT YOU GET</div>
+    <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 12px">
+      <div class="sm-tag"><b>A clean main context</b><span>Only the verdicts come back</span></div>
+      <div class="sm-tag"><b>Parallel work</b><span>Three logs read at the same time</span></div>
+      <div class="sm-tag"><b>A fresh look</b><span>No hunches carried over from the main agent</span></div>
+    </div>
+  </div>
+  <div v-click="1">
+    <div class="ix-cap">WHAT YOU PAY</div>
+    <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 12px">
+      <div class="sm-tag"><b>More tokens</b><span>Each subagent reads its way in from zero</span></div>
+      <div class="sm-tag"><b>A lossy brief</b><span>It knows only what the brief says</span></div>
+      <div class="sm-tag"><b>A thin verdict</b><span>The main agent never sees the work</span></div>
+    </div>
+  </div>
 </div>
-
-<style>
-.sa-trade { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 22px; }
-.sa-trade section { border: 2px solid #d9d6e8; border-radius: 14px; padding: 22px 26px; }
-.sa-trade .sa-gain { border-color: #543edc; background: #f5f3fc; }
-.sa-trade h2 { font-size: 26px; color: #080635; margin: 0 0 8px; }
-.sa-gain h2 { color: #543edc; }
-.sa-trade section > div { display: flex; flex-direction: column; gap: 2px; padding: 13px 0; border-top: 1px solid #d9d6e8; }
-.sa-trade b { font-size: 21px; color: #080635; }
-.sa-trade span { font-size: 18px; color: #4a4560; }
-</style>
 
 <!--
 ~2 min. Before we look at how it works: isolation is a trade, and both sides follow from the picture we just saw.
@@ -195,76 +178,56 @@ Bridge: so isolation is worth it for some pieces of work and not for others. Whi
 ---
 layout: default
 title: Delegate side tasks, keep the reasoning chain
+label: 'Subagents'
+clicks: 3
 ---
 
-# Delegate side tasks, keep the reasoning <span class="dm-accent">chain</span>
+# Delegate side tasks, keep the reasoning chain
 
-<p class="sa-ask">"Fix <code>orders_daily</code>."</p>
+<p class="sm-ask">“Fix <span style="font-family: ui-monospace, Menlo, monospace; font-size: 20px">orders_daily</span>.”</p>
 
-<svg class="sa-chain" viewBox="0 0 868 250" role="img" aria-label="The main agent works through four dependent steps. At some steps, a self-contained side task branches off to a subagent; at one step, three branch off at once.">
+<svg class="dg" viewBox="0 0 868 316" style="margin-top: 4px">
   <defs>
-    <marker id="sa-chain-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#080635" /></marker>
+    <marker id="arr-s04" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#080635"/></marker>
   </defs>
-  <line x1="20" y1="70" x2="850" y2="70" stroke="#080635" stroke-width="3" marker-end="url(#sa-chain-arr)" />
-  <text x="52" y="100" class="sa-main-lbl">main agent</text>
-  <g v-click="1">
-    <line x1="110" y1="70" x2="110" y2="170" class="sa-branch" />
-    <circle cx="110" cy="122" r="12" class="sa-ok" /><text x="110" y="127" class="sa-ok-t">✓</text>
-    <rect x="30" y="170" width="160" height="58" rx="10" class="sa-sub" />
-    <text x="110" y="196" class="sa-sub-name">diagnose the log</text>
-    <text x="110" y="216" class="sa-sub-tag">subagent</text>
-  </g>
-  <g v-click="2">
-    <line x1="330" y1="70" x2="330" y2="170" class="sa-branch" />
-    <circle cx="330" cy="122" r="12" class="sa-ok" /><text x="330" y="127" class="sa-ok-t">✓</text>
-    <rect x="240" y="170" width="180" height="58" rx="10" class="sa-sub" />
-    <text x="330" y="196" class="sa-sub-name">search upstream code</text>
-    <text x="330" y="216" class="sa-sub-tag">subagent</text>
-  </g>
+  <IxGlyph kind="agent" :x="22" :y="70" :s="1.3" />
+  <text x="2" y="106" class="dg-note">main agent</text>
+  <path d="M46 70 H848" class="dg-line" style="stroke-width:3" marker-end="url(#arr-s04)"/>
+  <g v-click="1"><g :class="{ 'ix-done': $clicks > 1 }">
+    <path d="M140 84 V150" :class="$clicks === 1 ? 'dg-line v dash' : 'dg-line g dash'"/>
+    <circle cx="140" cy="118" r="11" :style="{ fill: $clicks === 1 ? '#543edc' : '#b4b2c6' }"/><path d="M135 118 l3.5 3.5 l6.5 -7" style="fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/>
+    <rect x="60" y="150" width="160" height="56" rx="6" class="ix-tag"/><rect x="60" y="150" width="4" height="56" class="ix-bar"/>
+    <text x="142" y="175" text-anchor="middle" class="dg-b">diagnose the log</text>
+    <text x="142" y="195" text-anchor="middle" class="dg-note">subagent</text>
+  </g></g>
+  <g v-click="2"><g :class="{ 'ix-done': $clicks > 2 }">
+    <path d="M340 84 V150" :class="$clicks === 2 ? 'dg-line v dash' : 'dg-line g dash'"/>
+    <circle cx="340" cy="118" r="11" :style="{ fill: $clicks === 2 ? '#543edc' : '#b4b2c6' }"/><path d="M335 118 l3.5 3.5 l6.5 -7" style="fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/>
+    <rect x="240" y="150" width="200" height="56" rx="6" class="ix-tag"/><rect x="240" y="150" width="4" height="56" class="ix-bar"/>
+    <text x="342" y="175" text-anchor="middle" class="dg-b">search upstream code</text>
+    <text x="342" y="195" text-anchor="middle" class="dg-note">subagent</text>
+  </g></g>
   <g v-click="3">
-    <path d="M600,70 C600,130 490,120 490,170" class="sa-branch" />
-    <line x1="600" y1="70" x2="600" y2="170" class="sa-branch" />
-    <circle cx="600" cy="122" r="12" class="sa-ok" /><text x="600" y="127" class="sa-ok-t">✓</text>
-    <path d="M600,70 C600,130 710,120 710,170" class="sa-branch" />
+    <path d="M630 84 C 630 130, 520 120, 520 150 M630 84 V150 M630 84 C 630 130, 740 120, 740 150" class="dg-line v dash"/>
+    <circle cx="630" cy="110" r="11" style="fill:#543edc"/><path d="M625 110 l3.5 3.5 l6.5 -7" style="fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/>
     <g v-for="(name, i) in ['models', 'dashboards', 'exports']" :key="name">
-      <rect :x="440 + i * 110" y="170" width="100" height="58" rx="10" class="sa-sub" />
-      <text :x="490 + i * 110" y="196" class="sa-sub-name">{{ name }}</text>
-      <text :x="490 + i * 110" y="216" class="sa-sub-tag">subagent</text>
+      <rect :x="470 + i * 110" y="150" width="100" height="56" rx="6" class="ix-tag"/><rect :x="470 + i * 110" y="150" width="4" height="56" class="ix-bar"/>
+      <text :x="522 + i * 110" y="175" text-anchor="middle" class="dg-b">{{ name }}</text>
+      <text :x="522 + i * 110" y="195" text-anchor="middle" class="dg-note">subagent</text>
     </g>
   </g>
   <g v-for="(step, i) in ['read the error', 'find the change', 'check the impact', 'write the fix']" :key="step">
-    <circle :cx="[110, 330, 600, 790][i]" cy="70" r="15" fill="#080635" />
-    <text :x="[110, 330, 600, 790][i]" y="76" class="sa-step-n">{{ i + 1 }}</text>
-    <text :x="[110, 330, 600, 790][i]" y="34" class="sa-step">{{ step }}</text>
+    <circle :cx="[140, 340, 630, 810][i]" cy="70" r="14" fill="#080635"/>
+    <text :x="[140, 340, 630, 810][i]" y="75" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:14px">{{ i + 1 }}</text>
+    <text :x="[140, 340, 630, 810][i]" y="38" text-anchor="middle" class="dg-b" style="font-size:16px">{{ step }}</text>
+  </g>
+  <path d="M20 258 H58" class="dg-line" style="stroke-width:3"/>
+  <text x="72" y="263" style="font-size:16px"><tspan class="dg-b">The chain</tspan><tspan dx="10" style="fill:#5f5b78">each step depends on the last: it stays with the main agent</tspan></text>
+  <g v-click="1">
+    <path d="M20 294 H58" class="dg-line v dash"/>
+    <text x="72" y="299" style="font-size:16px"><tspan class="dg-b">Side tasks</tspan><tspan dx="10" style="fill:#5f5b78">need only a brief and send back only a result (✓): they go to subagents</tspan></text>
   </g>
 </svg>
-
-<div class="sa-key">
-  <p><i class="sa-k-thread"></i><span><b>The chain</b> each step depends on the last: it stays with the main agent</span></p>
-  <p v-click="1"><i class="sa-k-branch"></i><span><b>Side tasks</b> need only a brief and send back only a result (✓): they go to subagents</span></p>
-</div>
-
-<style>
-.sa-ask { font-size: 22px; color: #080635; margin: 0 0 4px; font-style: italic; }
-.sa-ask code { font-style: normal; font-size: 19px; }
-.sa-chain { width: 100%; height: auto; margin-top: 4px; font-family: 'DM Sans', sans-serif; }
-.sa-chain text { text-anchor: middle; }
-.sa-step { font-size: 17px; fill: #080635; font-weight: 600; }
-.sa-step-n { font-size: 15px; fill: #fff; font-weight: 700; }
-.sa-branch { fill: none; stroke: #543edc; stroke-width: 2; stroke-dasharray: 5 4; }
-.sa-sub { fill: #fff; stroke: #543edc; stroke-width: 2; }
-.sa-sub-name { font-size: 15px; fill: #080635; }
-.sa-sub-tag { font-size: 12px; fill: #543edc; }
-.sa-main-lbl { font-size: 13px; fill: #686276; }
-.sa-ok { fill: #b3a7f2; }
-.sa-ok-t { font-size: 14px; fill: #080635; font-weight: 700; }
-.sa-key { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
-.sa-key p { display: flex; align-items: center; gap: 14px; margin: 0; font-size: 18px; color: #4a4560; }
-.sa-key b { color: #080635; margin-right: 8px; }
-.sa-key i { flex: none; display: inline-block; width: 34px; }
-.sa-k-thread { height: 3px; background: #080635; }
-.sa-k-branch { height: 0; border-top: 2px dashed #543edc; }
-</style>
 
 <!--
 ~3 min. The question to ask: which pieces of this task are worth a handoff?
@@ -303,18 +266,22 @@ What to remember from this part: a subagent is a tool call that runs a second ag
 ---
 layout: default
 title: Under the hood, a subagent is a tool call
+label: 'How subagents work'
 ---
 
-# Under the hood, a subagent is a <span class="dm-accent">tool call</span>
+# Under the hood, a subagent is a tool call
 
-<div class="sa-hood">
-  <section class="sa-tools">
-    <h3>Main agent's tools</h3>
-    <span>read(path)</span>
-    <span>search(query)</span>
-    <span class="sa-hl">subagent(brief)</span>
-  </section>
-  <div class="sa-arrow">→</div>
+<div style="display: grid; grid-template-columns: 230px 64px 1fr; align-items: center; margin-top: 30px">
+<svg class="dg" viewBox="0 0 230 214">
+  <text x="0" y="16" class="dg-cap">MAIN AGENT'S TOOLS</text>
+  <g class="dg-slab"><rect x="0" y="34" width="230" height="46" rx="8"/><text x="18" y="63" style="font-family:ui-monospace,Menlo,monospace;font-size:16px">read(path)</text><rect x="0" y="92" width="230" height="46" rx="8"/><text x="18" y="121" style="font-family:ui-monospace,Menlo,monospace;font-size:16px">search(query)</text></g>
+  <g class="dg-slab-v"><rect x="0" y="150" width="230" height="46" rx="8" style="stroke-width:2"/><text x="18" y="179" style="font-family:ui-monospace,Menlo,monospace;font-size:16px">subagent(brief)</text></g>
+</svg>
+<svg class="dg" viewBox="0 0 64 214">
+  <defs><marker id="arrv-s05" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#543edc"/></marker></defs>
+  <path d="M8 173 C 30 173, 30 107, 54 107" class="dg-line v" marker-end="url(#arrv-s05)"/>
+</svg>
+<div class="sm-code sm-lg">
 
 ```text {all|1-2|3-6|7-8}
 subagent(brief):
@@ -328,17 +295,7 @@ subagent(brief):
 ```
 
 </div>
-
-<style>
-.sa-hood { display: grid; grid-template-columns: 0.75fr 60px 1.6fr; align-items: center; margin-top: 30px; }
-.sa-hood > .slidev-code-wrapper { min-width: 0; }
-.sa-hood pre { font-size: 20px !important; line-height: 1.6 !important; padding: 22px 28px !important; }
-.sa-tools { border: 2px solid #d9d6e8; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
-.sa-tools h3 { font-size: 17px; font-weight: 600; color: #686276; margin: 0 0 4px; }
-.sa-tools span { font-family: ui-monospace, Menlo, monospace; font-size: 17px; background: #eeedf3; color: #4a4560; border-radius: 6px; padding: 8px 12px; }
-.sa-tools .sa-hl { background: #543edc; color: #fff; font-weight: 600; }
-.sa-arrow { font-size: 40px; color: #543edc; text-align: center; }
-</style>
+</div>
 
 <!--
 ~3 min. For everyone who will build their own agent: this is the whole mechanism, in pseudo-code.
@@ -357,13 +314,14 @@ That is context isolation in eight lines. Claude Code, the Claude Agent SDK, Ope
 ---
 layout: default
 title: Define a reusable subagent once
+label: 'How subagents work'
 ---
 
-# Define a reusable subagent <span class="dm-accent">once</span>
+# Define a reusable subagent once
 
-<div class="sa-def">
-<div class="sa-file">
-<p class="sa-path">In Claude Code: <code>.claude/agents/dbt-reviewer.md</code></p>
+<div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 36px; align-items: center">
+<div class="sm-code sm-sm">
+<p style="font-size: 15px; color: #8a88a3; margin: 0 0 8px">In Claude Code: <code>.claude/agents/dbt-reviewer.md</code></p>
 
 ```md
 ---
@@ -383,26 +341,16 @@ before, both of which leave every test green.
 ```
 
 </div>
-<div class="sa-map">
-  <h3>What every harness needs</h3>
-  <p><span>description</span> when the main agent delegates</p>
-  <p><span>tools</span> what it can do</p>
-  <p><span>model</span> what it runs on</p>
-  <p><span>body</span> its system prompt</p>
+<div>
+  <div class="ix-cap">WHAT EVERY HARNESS NEEDS</div>
+  <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 12px">
+    <div class="sm-tag sm-navy"><b style="font-family: ui-monospace, Menlo, monospace; font-size: 17px">description</b><span>when the main agent delegates</span></div>
+    <div class="sm-tag sm-navy"><b style="font-family: ui-monospace, Menlo, monospace; font-size: 17px">tools</b><span>what it can do</span></div>
+    <div class="sm-tag sm-navy"><b style="font-family: ui-monospace, Menlo, monospace; font-size: 17px">model</b><span>what it runs on</span></div>
+    <div class="sm-tag sm-navy"><b style="font-family: ui-monospace, Menlo, monospace; font-size: 17px">body</b><span>its system prompt</span></div>
+  </div>
 </div>
-
 </div>
-
-<style>
-.sa-def { display: grid; grid-template-columns: 1.35fr 1fr; gap: 36px; align-items: center; }
-.sa-def > div { min-width: 0; }
-.sa-def pre { font-size: 15px !important; line-height: 1.55 !important; }
-.sa-path { font-size: 15px; color: #686276; margin: 0 0 8px; }
-.sa-path code { font-size: 14px; }
-.sa-map h3 { font-size: 17px; font-weight: 600; color: #686276; margin: 0 0 18px; }
-.sa-map p { display: grid; grid-template-columns: 140px 1fr; align-items: baseline; font-size: 21px; color: #4a4560; margin: 0 0 22px; }
-.sa-map span { font-family: ui-monospace, Menlo, monospace; font-size: 17px; color: #543edc; font-weight: 600; }
-</style>
 
 <!--
 ~2 min. So far the main agent wrote the brief on the fly. When you delegate the same kind of work again and again, you define the subagent once.
@@ -422,67 +370,37 @@ Docs: https://code.claude.com/docs/en/sub-agents
 ---
 layout: default
 title: Skill or subagent?
+label: 'How subagents work'
 ---
 
-# Skill or <span class="dm-accent">subagent</span>?
+# Skill or subagent?
 
-<div class="sa-vs">
-  <section>
-    <h2>Skill</h2>
-    <div class="sa-window">
-      <div class="sa-seg sa-sys" style="flex: 14">system</div>
-      <div class="sa-seg sa-task" style="flex: 10">task</div>
-      <div class="sa-seg sa-skill" style="flex: 22">SKILL.md</div>
-      <div class="sa-seg sa-log" style="flex: 30">work</div>
-      <div class="sa-seg sa-free" style="flex: 24"></div>
-    </div>
-    <div class="sa-spacer"></div>
-    <p>Instructions load into <strong>this</strong> context</p>
-  </section>
-  <section>
-    <h2>Subagent</h2>
-    <div class="sa-window">
-      <div class="sa-seg sa-sys" style="flex: 14">system</div>
-      <div class="sa-seg sa-task" style="flex: 10">task</div>
-      <div class="sa-seg sa-verdict" style="flex: 8">✓</div>
-      <div class="sa-seg sa-free" style="flex: 68"></div>
-    </div>
-    <div class="sa-sub">
-      <span class="sa-up">↑</span>
-      <div class="sa-window sa-small">
-        <div class="sa-seg sa-task" style="flex: 18">brief</div>
-        <div class="sa-seg sa-log" style="flex: 62">work</div>
-        <div class="sa-seg sa-verdict" style="flex: 12">✓</div>
-        <div class="sa-seg sa-free" style="flex: 8"></div>
-      </div>
-    </div>
-    <p>Work runs in <strong>another</strong> context</p>
-  </section>
-</div>
+<svg class="dg" viewBox="0 0 868 336">
+  <defs><marker id="arrv-s07" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#543edc"/></marker></defs>
+  <text x="20" y="22" class="dg-cap dg-violet">SKILL</text>
+  <rect x="110" y="36" width="190" height="252" rx="12" class="dg-window"/>
+  <g class="dg-slab"><rect x="122" y="254" width="166" height="26" rx="5"/><text x="205" y="272" text-anchor="middle">instructions</text><rect x="122" y="224" width="166" height="26" rx="5"/><text x="205" y="242" text-anchor="middle">tool list</text></g>
+  <g class="dg-slab-s"><rect x="122" y="198" width="166" height="22" rx="5"/><text x="205" y="214" text-anchor="middle">task</text></g>
+  <g class="dg-slab-v"><rect x="122" y="158" width="166" height="36" rx="5"/><text x="205" y="181" text-anchor="middle" style="font-family:ui-monospace,Menlo,monospace;font-size:14px">SKILL.md</text></g>
+  <g class="dg-slab-s"><rect x="122" y="88" width="166" height="66" rx="5"/><text x="205" y="126" text-anchor="middle">work</text></g>
+  <text x="205" y="322" text-anchor="middle" style="font-size:19px">Instructions load into <tspan class="dg-b">this</tspan> context</text>
+  <path d="M434 16 V300" class="dg-line g dash"/>
+  <text x="468" y="22" class="dg-cap dg-violet">SUBAGENT</text>
+  <rect x="490" y="36" width="190" height="252" rx="12" class="dg-window"/>
+  <g class="dg-slab"><rect x="502" y="254" width="166" height="26" rx="5"/><text x="585" y="272" text-anchor="middle">instructions</text><rect x="502" y="224" width="166" height="26" rx="5"/><text x="585" y="242" text-anchor="middle">tool list</text></g>
+  <g class="dg-slab-s"><rect x="502" y="198" width="166" height="22" rx="5"/><text x="585" y="214" text-anchor="middle">task</text></g>
+  <g class="dg-slab-v"><rect x="502" y="176" width="166" height="18" rx="4"/><text x="585" y="189.5" text-anchor="middle" style="font-size:13px">verdict</text></g>
+  <rect x="722" y="120" width="140" height="168" rx="10" class="dg-window"/>
+  <g class="dg-slab-s"><rect x="732" y="258" width="120" height="22" rx="5"/><text x="792" y="274" text-anchor="middle">brief</text><rect x="732" y="170" width="120" height="84" rx="5"/><text x="792" y="217" text-anchor="middle">work</text></g>
+  <g class="dg-slab-v"><rect x="732" y="148" width="120" height="18" rx="4"/><text x="792" y="161.5" text-anchor="middle" style="font-size:13px">verdict</text></g>
+  <path d="M728 157 C 708 157, 704 185, 684 185" class="dg-line v" marker-end="url(#arrv-s07)"/>
+  <text x="676" y="322" text-anchor="middle" style="font-size:19px">Work runs in <tspan class="dg-b">another</tspan> context</text>
+</svg>
 
-<p v-click class="sa-bottom">A skill can dispatch subagents.</p>
-
-<style>
-.sa-vs { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 18px; }
-.sa-vs h2 { color: #543edc; font-size: 28px; margin: 0 0 18px; }
-.sa-vs p { font-size: 22px; margin: 22px 0 0; color: #080635; }
-.sa-window { display: flex; height: 56px; border: 2px solid #080635; border-radius: 8px; overflow: hidden; }
-.sa-small { height: 40px; flex: 1; }
-.sa-seg { display: flex; align-items: center; justify-content: center; font-size: 15px; white-space: nowrap; overflow: hidden; border-right: 1px solid #fff; }
-.sa-sys { background: #080635; color: #fff; }
-.sa-task { background: #543edc; color: #fff; }
-.sa-skill { background: #cacdf9; color: #080635; font-family: ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 700; }
-.sa-log { background: #d9d6e8; color: #4a4560; }
-.sa-verdict { background: #b3a7f2; color: #080635; font-weight: 700; }
-.sa-free { background: #fff; }
-.sa-spacer { height: 54px; }
-.sa-sub { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding-left: 60px; }
-.sa-up { font-size: 26px; color: #543edc; }
-.sa-bottom { margin-top: 44px; font-size: 24px; color: #543edc; text-align: center; }
-</style>
+<p v-click class="sm-say" style="text-align: center; margin-top: 6px">A skill can dispatch subagents.</p>
 
 <!--
-~2 min. Connect to the Skills chapter, using the same context bars as before.
+~2 min. Connect to the Skills chapter, using the same context windows as before.
 
 Left: a skill changes what the current agent knows. Its instructions load into this context, and all the work that follows happens there too, with the user in the loop.
 Right: a subagent changes where the work happens. The work runs in another context and only the result comes back.
@@ -511,46 +429,39 @@ What to remember from this part: the brief carries everything the subagent needs
 ---
 layout: default
 title: It knows only what you send it
+label: 'Designing a subagent'
+clicks: 4
 ---
 
-# It knows only what you <span class="dm-accent">send</span> it
+# It knows only what you send it
 
-<div class="sa-send">
-  <section class="sa-ctx">
-    <h3>Main agent's context</h3>
-    <span>the user's question</span>
-    <span>the conversation so far</span>
-    <span>the list of failed pipelines</span>
-    <span>its own hunches</span>
-    <p>stays behind</p>
-  </section>
-  <div class="sa-cross">→</div>
-  <section class="sa-card">
-    <h3>All the subagent knows</h3>
-    <p v-click="1" class="sa-group">Sent by the main agent, every call</p>
-    <div v-click="1"><b>Task</b><span>Find why <code>orders_daily</code> failed last night</span></div>
-    <div v-click="2"><b>Input</b><span><code>logs/orders_daily.log</code>, read it yourself</span></div>
-    <p v-click="3" class="sa-group">Set once, in the definition</p>
-    <div v-click="3"><b>Limits</b><span>Read only, change nothing</span></div>
-    <div v-click="4"><b>Return</b><span>A JSON verdict</span></div>
-  </section>
+<div style="display: grid; grid-template-columns: 260px 70px 1fr; align-items: center; margin-top: 4px">
+<svg class="dg" viewBox="0 0 260 340">
+  <IxGlyph kind="agent" tone="grey" :x="130" :y="18" :s="1.2" />
+  <rect x="20" y="40" width="220" height="256" rx="12" class="dg-window" style="stroke:#b4b2c6"/>
+  <text x="130" y="96" text-anchor="middle" class="dg-note">stays behind</text>
+  <g class="dg-slab-s" style="font-size:14px">
+    <rect x="32" y="248" width="196" height="38" rx="5"/><text x="130" y="272" text-anchor="middle" style="font-size:14px">the user's question</text>
+    <rect x="32" y="204" width="196" height="38" rx="5"/><text x="130" y="228" text-anchor="middle" style="font-size:14px">the conversation so far</text>
+    <rect x="32" y="160" width="196" height="38" rx="5"/><text x="130" y="184" text-anchor="middle" style="font-size:14px">the list of failed pipelines</text>
+    <rect x="32" y="116" width="196" height="38" rx="5"/><text x="130" y="140" text-anchor="middle" style="font-size:14px">its own hunches</text>
+  </g>
+  <text x="130" y="322" text-anchor="middle" class="dg-cap">MAIN AGENT'S CONTEXT</text>
+</svg>
+<svg class="dg" viewBox="0 0 70 340">
+  <defs><marker id="arrv-s08" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#543edc"/></marker></defs>
+  <path d="M10 170 H60" class="dg-line v" marker-end="url(#arrv-s08)"/>
+</svg>
+<div class="sm-tag" style="padding: 16px 22px">
+  <div class="ix-cap">ALL THE SUBAGENT KNOWS</div>
+  <div v-click="1" class="sm-cap" style="margin-top: 14px">Sent by the main agent, every call</div>
+  <div v-click="1"><div class="sm-kv"><i :style="{ color: $clicks === 1 ? '#543edc' : undefined }">Task</i><span>Find why <code>orders_daily</code> failed last night</span></div></div>
+  <div v-click="2"><div class="sm-kv"><i :style="{ color: $clicks === 2 ? '#543edc' : undefined }">Input</i><span><code>logs/orders_daily.log</code>, read it yourself</span></div></div>
+  <div v-click="3" class="sm-cap" style="margin-top: 16px">Set once, in the definition</div>
+  <div v-click="3"><div class="sm-kv"><i :style="{ color: $clicks === 3 ? '#543edc' : undefined }">Limits</i><span>Read only, change nothing</span></div></div>
+  <div v-click="4"><div class="sm-kv"><i :style="{ color: $clicks === 4 ? '#543edc' : undefined }">Return</i><span>A JSON verdict</span></div></div>
 </div>
-
-<style>
-.sa-send { display: grid; grid-template-columns: 0.8fr 60px 1.25fr; align-items: center; margin-top: 6px; }
-.sa-send h3 { font-size: 17px; font-weight: 600; margin: 0 0 14px; }
-.sa-ctx { border: 2px dashed #b9b5c9; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
-.sa-ctx h3 { color: #686276; }
-.sa-ctx span { background: #eeedf3; color: #8a85a0; border-radius: 6px; padding: 7px 12px; font-size: 16px; }
-.sa-ctx p { margin: 6px 0 0; font-size: 15px; color: #8a85a0; text-align: center; }
-.sa-cross { font-size: 40px; color: #543edc; text-align: center; }
-.sa-card { border: 2px solid #543edc; border-radius: 12px; padding: 18px 22px; background: #fff; box-shadow: 0 6px 18px rgba(84, 62, 220, .12); }
-.sa-card h3 { color: #543edc; }
-.sa-card > div { display: grid; grid-template-columns: 80px 1fr; align-items: baseline; padding: 11px 0; border-top: 1px solid #ece9f8; font-size: 19px; color: #080635; }
-.sa-card b { color: #543edc; font-size: 16px; text-transform: uppercase; letter-spacing: .04em; }
-.sa-card code { font-size: 16px; }
-.sa-card .sa-group { margin: 10px 0 0; padding: 6px 0 2px; font-size: 13px; font-weight: 600; color: #686276; text-transform: uppercase; letter-spacing: .05em; }
-</style>
+</div>
 
 <!--
 ~3 min. Back to the template: the subagent's context starts with only the brief and its own definition. The isolation that protects the main agent also means the subagent knows nothing about the conversation, so these carry everything it needs.
@@ -571,23 +482,32 @@ Example adapted from the DEME workshop (Ege, Jan) and the Agent Skills workshop 
 ---
 layout: default
 title: Only the verdict comes back
+label: 'Designing a subagent'
 ---
 
-# Only the <span class="dm-accent">verdict</span> comes back
+# Only the verdict comes back
 
-<div class="sa-return">
-  <div class="sa-raw">
-    <p>2026-11-11 02:14:07 INFO  start load_orders</p>
-    <p>2026-11-11 02:14:09 WARN  retry 1/3 ...</p>
-    <p>2026-11-11 02:14:31 WARN  retry 2/3 ...</p>
-    <p>Traceback (most recent call last):</p>
-    <p>  File "load.py", line 88, in merge</p>
-    <p>KeyError: 'customer_id'</p>
-    <p>2026-11-11 02:15:02 ERROR task failed</p>
-    <p>...</p>
-    <strong>4,812 lines read</strong>
+<div style="display: grid; grid-template-columns: 1fr 56px 1.1fr; align-items: center; margin-top: 10px">
+  <div style="min-width: 0">
+    <div class="sm-cap" style="margin-bottom: 8px">What the subagent read</div>
+    <div class="sm-raw">
+      <p>2026-11-11 02:14:07 INFO  start load_orders</p>
+      <p>2026-11-11 02:14:09 WARN  retry 1/3 ...</p>
+      <p>2026-11-11 02:14:31 WARN  retry 2/3 ...</p>
+      <p>Traceback (most recent call last):</p>
+      <p>  File "load.py", line 88, in merge</p>
+      <p>KeyError: 'customer_id'</p>
+      <p>2026-11-11 02:15:02 ERROR task failed</p>
+      <p>...</p>
+      <b>4,812 lines read</b>
+    </div>
   </div>
-  <div class="sa-arrow">→</div>
+  <svg class="dg" viewBox="0 0 56 60">
+    <defs><marker id="arrv-s09" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#543edc"/></marker></defs>
+    <path d="M6 30 H48" class="dg-line v" marker-end="url(#arrv-s09)"/>
+  </svg>
+  <div class="sm-code sm-sm">
+    <div class="ix-cap" style="margin-bottom: 8px">WHAT COMES BACK</div>
 
 ```json
 {
@@ -599,20 +519,10 @@ title: Only the verdict comes back
 }
 ```
 
+  </div>
 </div>
 
-<p class="sa-tip">Ask for evidence, so the main agent can check the claim.</p>
-
-<style>
-.sa-return { display: grid; grid-template-columns: 0.85fr 50px 1.3fr; align-items: center; gap: 8px; margin-top: 4px; }
-.sa-return > div, .sa-return > .slidev-code-wrapper { min-width: 0; }
-.sa-raw { background: #eeedf3; border-radius: 8px; padding: 14px 18px; font-family: ui-monospace, Menlo, monospace; color: #8a85a0; }
-.sa-raw p { font-size: 12px; margin: 0 0 4px; white-space: nowrap; overflow: hidden; }
-.sa-raw strong { display: block; margin-top: 10px; font-family: 'DM Sans', sans-serif; font-size: 17px; color: #4a4560; }
-.sa-arrow { font-size: 40px; color: #543edc; text-align: center; }
-.sa-return pre { font-size: 14px !important; line-height: 1.6 !important; }
-.sa-tip { margin-top: 30px; font-size: 21px; color: #543edc; }
-</style>
+<p class="sm-say" style="margin-top: 34px">Ask for evidence, so the main agent can check the claim.</p>
 
 <!--
 ~2 min. The other side of the boundary: the final reply is the only thing that crosses back, so design it. The subagent read almost 5,000 lines. The main agent gets six.
@@ -627,37 +537,45 @@ When the findings are too long for a verdict, have the subagent write them to a 
 ---
 layout: default
 title: Keep heavy inputs out of the main context
+label: 'Designing a subagent'
 ---
 
-# Keep heavy inputs out of the main <span class="dm-accent">context</span>
+# Keep heavy inputs out of the main context
 
-<div class="sa-prod">
-  <div class="sa-node sa-user">"What does the Q3 deck say about churn?"</div>
-  <div class="sa-arrow">→</div>
-  <div class="sa-node sa-dark">Main agent<span>text only</span></div>
-  <div class="sa-arrow">⇄</div>
-  <div class="sa-zone">
-    <div class="sa-node sa-outline">Vision subagent<span>small multimodal model</span></div>
-    <div class="sa-imgs"><div class="i-mdi-image-outline" /><div class="i-mdi-image-outline" /><div class="i-mdi-image-outline" /></div>
-    <p>Images stay here</p>
-  </div>
+<svg class="dg" viewBox="0 0 868 290">
+  <defs>
+    <marker id="arr-s10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#080635"/></marker>
+    <marker id="arrv-s10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#543edc"/></marker>
+  </defs>
+  <text x="0" y="40" class="dg-serif" style="font-size:20px">“What does the Q3 deck</text>
+  <text x="0" y="66" class="dg-serif" style="font-size:20px">say about churn?”</text>
+  <IxGlyph kind="head" :x="60" :y="150" :s="2" />
+  <text x="60" y="198" text-anchor="middle" class="dg-note">user</text>
+  <path d="M98 150 H232" class="dg-line" marker-end="url(#arr-s10)"/>
+  <IxGlyph kind="agent" :x="290" :y="150" :s="2.6" />
+  <text x="290" y="210" text-anchor="middle" class="dg-b">main agent</text>
+  <text x="290" y="230" text-anchor="middle" class="dg-note">text only</text>
+  <path d="M330 134 H494" class="dg-line" marker-end="url(#arr-s10)"/>
+  <text x="412" y="122" text-anchor="middle" class="dg-note">which slide?</text>
+  <path d="M494 168 H330" class="dg-line v" marker-end="url(#arrv-s10)"/>
+  <text x="412" y="192" text-anchor="middle" class="dg-b dg-violet">text</text>
+  <rect x="506" y="34" width="356" height="236" rx="16" class="dg-frame"/>
+  <text x="506" y="22" class="dg-cap">ITS OWN WINDOW</text>
+  <IxGlyph kind="agent" :x="600" :y="140" :s="2.2" />
+  <text x="600" y="196" text-anchor="middle" class="dg-b">vision subagent</text>
+  <text x="600" y="216" text-anchor="middle" class="dg-note">small multimodal model</text>
+  <g v-for="x in [690, 746, 802]" :key="x" style="fill:#fff;stroke:#8a88a3;stroke-width:2;stroke-linejoin:round;stroke-linecap:round">
+    <rect :x="x - 22" y="112" width="44" height="34" rx="4"/>
+    <circle :cx="x - 9" cy="123" r="3.5"/>
+    <path :d="`M${x - 20} 143 L${x - 6} 130 L${x + 4} 138 L${x + 10} 133 L${x + 20} 142`" style="fill:none"/>
+  </g>
+  <text x="746" y="182" text-anchor="middle" class="dg-b dg-violet">images stay here</text>
+</svg>
+
+<div style="margin-top: 14px">
+  <div class="ix-cap">IN PRODUCTION</div>
+  <p class="ix-line" style="font-size: 19px; margin-top: 4px">Trace every subagent: its brief, its tool calls, its answer.</p>
 </div>
-
-<p class="sa-tip">In production, trace every subagent: its brief, its tool calls, its answer.</p>
-
-<style>
-.sa-prod { display: grid; grid-template-columns: 1fr 44px 1fr 44px 1.3fr; align-items: center; margin-top: 24px; }
-.sa-node { border-radius: 10px; padding: 16px; text-align: center; font-size: 19px; display: flex; flex-direction: column; gap: 4px; }
-.sa-node span { font-size: 14px; opacity: .8; }
-.sa-user { background: #e9edff; color: #080635; }
-.sa-dark { background: #080635; color: #fff; }
-.sa-outline { border: 2px solid #543edc; color: #080635; background: #fff; }
-.sa-arrow { font-size: 30px; color: #543edc; text-align: center; }
-.sa-zone { border: 2px dashed #b3a7f2; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.sa-imgs { display: flex; gap: 10px; font-size: 34px; color: #686276; }
-.sa-zone p { margin: 0; font-size: 15px; color: #543edc; }
-.sa-tip { margin-top: 40px; font-size: 21px; color: #543edc; }
-</style>
 
 <!--
 ~2 min. The verdict slide was logs in, short text out. The same boundary works for any heavy input, also outside a coding agent. Example: an assistant that answers questions about internal documents, many of them slide decks.
@@ -674,49 +592,35 @@ Bridge: the vision subagent runs on a different model than the main agent. Picki
 ---
 layout: default
 title: Fan out, then let the main agent connect the dots
+label: 'Designing a subagent'
 ---
 
-# Fan out, then let the main agent connect the <span class="dm-accent">dots</span>
+# Fan out, then let the main agent connect the dots
 
-<svg class="sa-flow" viewBox="0 0 868 262" role="img" aria-label="The main agent sends a brief to three subagents in parallel, each returns a verdict, and the main agent combines them.">
+<svg class="dg" viewBox="0 0 868 290">
   <defs>
-    <marker id="sa-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#543edc" /></marker>
+    <marker id="arr-s11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#080635"/></marker>
+    <marker id="arrv-s11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#543edc"/></marker>
   </defs>
-  <g fill="none" stroke="#543edc" stroke-width="2" marker-end="url(#sa-arr)">
-    <path d="M172,131 C236,131 236,40 296,40" />
-    <path d="M172,131 L296,131" />
-    <path d="M172,131 C236,131 236,222 296,222" />
-    <path d="M532,40 C594,40 594,131 656,131" />
-    <path d="M532,131 L656,131" />
-    <path d="M532,222 C594,222 594,131 656,131" />
-  </g>
-  <text x="234" y="22" class="sa-edge">brief</text>
-  <text x="594" y="22" class="sa-edge">verdict</text>
-  <rect x="0" y="91" width="172" height="80" rx="10" fill="#080635" />
-  <text x="86" y="126" class="sa-node">Main agent</text>
-  <text x="86" y="151" class="sa-node-sub">large model · splits</text>
+  <IxGlyph kind="agent" :x="70" :y="144" :s="2.6" />
+  <text x="70" y="204" text-anchor="middle" class="dg-b">main agent</text>
+  <text x="70" y="224" text-anchor="middle" class="dg-note">large model · splits</text>
+  <path v-for="d in ['M110 144 C 200 144, 214 52, 290 52', 'M110 144 H290', 'M110 144 C 200 144, 214 236, 290 236']" :key="d" :d="d" class="dg-line" marker-end="url(#arr-s11)"/>
+  <text x="200" y="24" text-anchor="middle" class="dg-note">brief</text>
   <g v-for="(dag, i) in ['orders_daily', 'customers', 'inventory']" :key="dag">
-    <rect x="298" :y="8 + i * 91" width="234" height="64" rx="10" fill="#fff" stroke="#543edc" stroke-width="2" />
-    <text x="415" :y="35 + i * 91" class="sa-worker">{{ dag }}</text>
-    <text x="415" :y="57 + i * 91" class="sa-worker-sub">small model · read-only</text>
+    <rect x="300" :y="20 + i * 92" width="268" height="64" rx="8" class="ix-tag"/><rect x="300" :y="20 + i * 92" width="4" height="64" class="ix-bar"/>
+    <IxGlyph kind="agent" :x="332" :y="52 + i * 92" :s="1.1" />
+    <text x="358" :y="48 + i * 92" class="dg-b" style="font-family:ui-monospace,Menlo,monospace;font-size:16px">{{ dag }}</text>
+    <text x="358" :y="70 + i * 92" class="dg-note" style="font-size:13px">small model · read-only</text>
   </g>
-  <rect x="658" y="91" width="172" height="80" rx="10" fill="#080635" />
-  <text x="744" y="126" class="sa-node">Main agent</text>
-  <text x="744" y="151" class="sa-node-sub">large model · combines</text>
+  <path v-for="d in ['M578 52 C 654 52, 668 144, 756 144', 'M578 144 H756', 'M578 236 C 654 236, 668 144, 756 144']" :key="d" :d="d" class="dg-line v" marker-end="url(#arrv-s11)"/>
+  <text x="668" y="24" text-anchor="middle" class="dg-note">verdict</text>
+  <IxGlyph kind="agent" :x="798" :y="144" :s="2.6" />
+  <text x="798" y="204" text-anchor="middle" class="dg-b">main agent</text>
+  <text x="798" y="224" text-anchor="middle" class="dg-note">large model · combines</text>
 </svg>
 
-<div v-click class="sa-insight">2 of 3 failures share one cause: <code>customer_id</code> renamed upstream</div>
-
-<style>
-.sa-flow { width: 100%; height: auto; margin-top: 4px; font-family: 'DM Sans', sans-serif; }
-.sa-flow text { text-anchor: middle; }
-.sa-edge { font-size: 15px; fill: #686276; }
-.sa-node { font-size: 20px; font-weight: 600; fill: #fff; }
-.sa-node-sub { font-size: 13px; fill: #c8beff; }
-.sa-worker { font-size: 17px; font-weight: 700; fill: #080635; font-family: ui-monospace, Menlo, monospace; }
-.sa-worker-sub { font-size: 13px; fill: #543edc; }
-.sa-insight { margin: 22px auto 0; width: fit-content; background: #f5f3fc; border-left: 4px solid #543edc; padding: 12px 22px; font-size: 21px; color: #080635; }
-</style>
+<p v-click class="sm-say" style="text-align: center; margin-top: 12px">2 of 3 failures share one cause: <span style="font-family: ui-monospace, Menlo, monospace; font-size: 20px">customer_id</span> renamed upstream</p>
 
 <!--
 ~3 min. Because each subagent runs its own loop, you choose its tools and its model per agent, and several can run at once.
@@ -735,43 +639,41 @@ Bridge: we split per pipeline. Why that split, and not another?
 ---
 layout: default
 title: Split where each piece stands on its own
+label: 'Designing a subagent'
+clicks: 4
 ---
 
-# Split where each piece stands on its <span class="dm-accent">own</span>
+# Split where each piece stands on its own
 
-<div class="sa-cuts">
-  <div v-click="1" class="sa-cut">
-    <div class="sa-viz"><div class="sa-ag sa-wide"><span>orders_daily</span><span>customers</span><span>inventory</span></div></div>
-    <div class="sa-txt"><h3>One subagent, all logs</h3><p><em>✗</em>Its context fills up, like the main agent's did</p></div>
+<div style="display: flex; flex-direction: column; gap: 14px; margin-top: 14px">
+  <div v-click="1"><div :class="{ 'ix-done': $clicks > 1 }" style="display: grid; grid-template-columns: 400px 1fr; gap: 28px; align-items: center">
+    <svg class="dg" viewBox="0 0 400 70">
+      <rect x="2" y="4" width="396" height="62" rx="10" class="dg-window"/>
+      <g class="dg-slab-s"><g v-for="(log, i) in ['orders_daily', 'customers', 'inventory']" :key="log"><rect :x="14 + i * 128" y="16" width="116" height="38" rx="5"/><text :x="72 + i * 128" y="40" text-anchor="middle" style="font-family:ui-monospace,Menlo,monospace;font-size:13px">{{ log }}</text></g></g>
+    </svg>
+    <div class="sm-tag sm-plain"><b>One subagent, all logs</b><span>✗ Its context fills up, like the main agent's did</span></div>
+  </div></div>
+  <div v-click="2" style="display: grid; grid-template-columns: 400px 1fr; gap: 28px; align-items: center">
+    <svg class="dg" viewBox="0 0 400 70">
+      <g v-for="(log, i) in ['orders_daily', 'customers', 'inventory']" :key="log">
+        <rect :x="2 + i * 134" y="4" width="128" height="62" rx="10" class="dg-window"/>
+        <g class="dg-slab-v"><rect :x="10 + i * 134" y="16" width="112" height="38" rx="5"/><text :x="66 + i * 134" y="40" text-anchor="middle" style="font-family:ui-monospace,Menlo,monospace;font-size:13px">{{ log }}</text></g>
+      </g>
+    </svg>
+    <div class="sm-tag"><b style="color: #543edc">One per pipeline</b><span>✓ Each verdict stands alone, and they can be compared</span></div>
   </div>
-  <div v-click="2" class="sa-cut sa-good">
-    <div class="sa-viz"><div v-for="log in ['orders_daily', 'customers', 'inventory']" :key="log" class="sa-ag"><span>{{ log }}</span></div></div>
-    <div class="sa-txt"><h3>One per pipeline</h3><p><em>✓</em>Each verdict stands alone, and they can be compared</p></div>
-  </div>
-  <div v-click="3" class="sa-cut">
-    <div class="sa-viz"><div v-for="n in 10" :key="n" class="sa-ag sa-tiny"><i></i></div></div>
-    <div class="sa-txt"><h3>One per 500 log lines</h3><p><em>✗</em>The error and the retries before it end up apart</p></div>
+  <div v-click="3" style="display: grid; grid-template-columns: 400px 1fr; gap: 28px; align-items: center">
+    <svg class="dg" viewBox="0 0 400 70">
+      <g v-for="n in 10" :key="n">
+        <rect :x="2 + (n - 1) * 40" y="4" width="32" height="62" rx="7" class="dg-window"/>
+        <g class="dg-slab-s"><rect :x="9 + (n - 1) * 40" y="16" width="18" height="38" rx="3"/></g>
+      </g>
+    </svg>
+    <div class="sm-tag sm-plain"><b>One per 500 log lines</b><span>✗ The error and the retries before it end up apart</span></div>
   </div>
 </div>
 
-<p v-click="4" class="sa-tip">Keep together what must be read together.</p>
-
-<style>
-.sa-cuts { display: flex; flex-direction: column; gap: 14px; margin-top: 18px; }
-.sa-cut { display: grid; grid-template-columns: 1fr 360px; gap: 28px; align-items: center; padding: 12px 20px; border: 2px solid #d9d6e8; border-radius: 12px; }
-.sa-cut.sa-good { border-color: #543edc; background: #f5f3fc; }
-.sa-cut h3 { font-size: 19px; font-weight: 600; color: #080635; margin: 0 0 4px; }
-.sa-good h3 { color: #543edc; }
-.sa-viz { display: flex; gap: 8px; min-width: 0; }
-.sa-ag { display: flex; gap: 6px; padding: 7px; border: 2px solid #543edc; border-radius: 8px; background: #fff; }
-.sa-ag span { font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: #4a4560; background: #d9d6e8; border-radius: 4px; padding: 5px 7px; white-space: nowrap; }
-.sa-tiny { padding: 5px; }
-.sa-tiny i { display: block; width: 12px; height: 22px; background: #d9d6e8; border-radius: 3px; }
-.sa-cut p { margin: 0; font-size: 17px; color: #4a4560; line-height: 1.35; display: flex; gap: 10px; }
-.sa-cut em { font-style: normal; font-weight: 700; color: #686276; }
-.sa-good em { color: #543edc; }
-.sa-tip { margin-top: 22px; font-size: 21px; color: #543edc; }
-</style>
+<p v-click="4" class="sm-say" style="margin-top: 22px">Keep together what must be read together.</p>
 
 <!--
 ~2 min. Where you cut the task is a design decision, and it is yours. Three ways to split the same triage.
@@ -808,66 +710,37 @@ What to remember from this part: split independent parts, not a chain of depende
 ---
 layout: default
 title: Subagents are one kind of multi-agent system
+label: 'When to delegate'
 ---
 
-# Subagents are one kind of <span class="dm-accent">multi-agent</span> system
+# Subagents are one kind of multi-agent system
 
-<p class="sa-def-line">A <strong>multi-agent system</strong>: several agents, each with its own context, working on one task.</p>
+<p class="ix-line" style="margin: 0 0 14px; font-size: 20px">A <b>multi-agent system</b>: several agents, each with its own context, working on one task.</p>
 
-<svg class="sa-topo" viewBox="0 0 868 150" role="img" aria-label="Four multi-agent topologies: independent, centralized, decentralized and hybrid.">
-  <rect x="226" y="0" width="198" height="150" rx="12" fill="#f5f3fc" />
-  <g stroke="#9a95ab" stroke-width="2">
-    <line x1="45" y1="35" x2="100" y2="118" /><line x1="100" y1="35" x2="100" y2="118" /><line x1="155" y1="35" x2="100" y2="118" />
+<svg class="dg" viewBox="0 0 868 250">
+  <rect x="220" y="0" width="210" height="250" rx="12" style="fill:#f3f3f7"/>
+  <g class="dg-line g">
+    <path d="M53 58 L98 104 M108 58 V104 M163 58 L118 104"/>
+    <path d="M500 40 H590 M500 125 H590 M500 40 V125 M590 40 V125 M500 40 L590 125 M590 40 L500 125"/>
+    <path d="M767 58 L712 108 M767 58 V108 M767 58 L822 108"/>
   </g>
-  <rect x="80" y="106" width="40" height="26" rx="5" fill="#d9d6e8" />
-  <g fill="#fff" stroke="#543edc" stroke-width="2.5">
-    <circle cx="45" cy="35" r="14" /><circle cx="100" cy="35" r="14" /><circle cx="155" cy="35" r="14" />
-  </g>
-  <g stroke="#543edc" stroke-width="2">
-    <line x1="325" y1="35" x2="270" y2="118" /><line x1="325" y1="35" x2="325" y2="118" /><line x1="325" y1="35" x2="380" y2="118" />
-  </g>
-  <circle cx="325" cy="35" r="17" fill="#080635" />
-  <g fill="#fff" stroke="#543edc" stroke-width="2.5">
-    <circle cx="270" cy="118" r="14" /><circle cx="325" cy="118" r="14" /><circle cx="380" cy="118" r="14" />
-  </g>
-  <g stroke="#9a95ab" stroke-width="2">
-    <line x1="500" y1="38" x2="590" y2="38" /><line x1="500" y1="118" x2="590" y2="118" /><line x1="500" y1="38" x2="500" y2="118" />
-    <line x1="590" y1="38" x2="590" y2="118" /><line x1="500" y1="38" x2="590" y2="118" /><line x1="590" y1="38" x2="500" y2="118" />
-  </g>
-  <g fill="#fff" stroke="#543edc" stroke-width="2.5">
-    <circle cx="500" cy="38" r="14" /><circle cx="590" cy="38" r="14" /><circle cx="500" cy="118" r="14" /><circle cx="590" cy="118" r="14" />
-  </g>
-  <g stroke="#9a95ab" stroke-width="2">
-    <line x1="767" y1="35" x2="712" y2="118" /><line x1="767" y1="35" x2="767" y2="118" /><line x1="767" y1="35" x2="822" y2="118" />
-  </g>
-  <g stroke="#9a95ab" stroke-width="2" stroke-dasharray="4 4">
-    <line x1="712" y1="118" x2="767" y2="118" /><line x1="767" y1="118" x2="822" y2="118" />
-  </g>
-  <circle cx="767" cy="35" r="17" fill="#080635" />
-  <g fill="#fff" stroke="#543edc" stroke-width="2.5">
-    <circle cx="712" cy="118" r="14" /><circle cx="767" cy="118" r="14" /><circle cx="822" cy="118" r="14" />
+  <path d="M712 125 H822" class="dg-line g dash"/>
+  <path d="M325 60 L270 108 M325 60 V108 M325 60 L380 108" class="dg-line v"/>
+  <IxGlyph v-for="x in [53, 108, 163]" :key="'i' + x" kind="agent" tone="grey" :x="x" :y="40" :s="1.2" />
+  <g class="dg-slab-s"><rect x="78" y="108" width="60" height="24" rx="5"/><text x="108" y="124.5" text-anchor="middle" style="font-size:13px">merged</text></g>
+  <IxGlyph kind="agent" :x="325" :y="38" :s="1.6" />
+  <IxGlyph v-for="x in [270, 325, 380]" :key="'c' + x" kind="agent" :x="x" :y="125" :s="1.2" />
+  <IxGlyph v-for="p in [[500, 40], [590, 40], [500, 125], [590, 125]]" :key="'d' + p.join()" kind="agent" tone="grey" :x="p[0]" :y="p[1]" :s="1.2" />
+  <IxGlyph kind="agent" tone="grey" :x="767" :y="38" :s="1.6" />
+  <IxGlyph v-for="x in [712, 767, 822]" :key="'h' + x" kind="agent" tone="grey" :x="x" :y="125" :s="1.2" />
+  <g v-for="t in [{ x: 108, n: 'Independent', d: ['Parallel, no lead,', 'outputs merged'] }, { x: 325, n: 'Centralized', d: ['A lead splits', 'and combines'], on: true }, { x: 545, n: 'Decentralized', d: ['Peers talk', 'to each other'] }, { x: 767, n: 'Hybrid', d: ['A lead, plus', 'peer talk'] }]" :key="t.n">
+    <text :x="t.x" y="186" text-anchor="middle" class="dg-b" :style="{ fontSize: '19px', fill: t.on ? '#543edc' : '#080635' }">{{ t.n }}</text>
+    <text :x="t.x" y="210" text-anchor="middle" class="dg-note" style="font-size:15px">{{ t.d[0] }}</text>
+    <text :x="t.x" y="230" text-anchor="middle" class="dg-note" style="font-size:15px">{{ t.d[1] }}</text>
   </g>
 </svg>
 
-<div class="sa-topo-labels">
-  <div><h3>Independent</h3><p>Parallel, no lead, outputs merged</p></div>
-  <div class="sa-on"><h3>Centralized</h3><p>A lead splits and combines</p></div>
-  <div><h3>Decentralized</h3><p>Peers talk to each other</p></div>
-  <div><h3>Hybrid</h3><p>A lead, plus peer talk</p></div>
-</div>
-
-<p class="sa-source">Taxonomy from Google Research, <a href="https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/">Towards a science of scaling agent systems</a></p>
-
-<style>
-.sa-def-line { font-size: 21px; color: #080635; margin: 0 0 18px; }
-.sa-topo { width: 100%; height: auto; }
-.sa-topo-labels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 10px; text-align: center; }
-.sa-topo-labels h3 { font-size: 19px; margin: 0 0 4px; color: #4a4560; }
-.sa-topo-labels p { font-size: 15px; margin: 0; color: #686276; line-height: 1.35; }
-.sa-topo-labels .sa-on h3 { color: #543edc; }
-.sa-source { position: absolute; bottom: 52px; left: 56px; font-size: 12px; color: #686276; }
-.sa-source a { color: #543edc; text-decoration: underline; }
-</style>
+<p class="sm-src">Taxonomy from Google Research, <a href="https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/">Towards a science of scaling agent systems</a></p>
 
 <!--
 ~2 min. Step back and name what we built in Part 2: four agents working on one task.
@@ -887,31 +760,23 @@ Bridge: more agents means more model calls. What does that cost?
 ---
 layout: default
 title: A multi-agent run can cost 15× a chat
+label: 'When to delegate'
 ---
 
-# A multi-agent run can cost <span class="dm-accent">15×</span> a chat
+# A multi-agent run can cost 15× a chat
 
-<div class="sa-bars">
-  <div><span>Chat</span><p><i class="sa-bar" style="width: 6%"></i><strong>1×</strong></p></div>
-  <div><span>Single agent</span><p><i class="sa-bar" style="width: 24%"></i><strong>~4×</strong></p></div>
-  <div><span>Multi-agent</span><p><i class="sa-bar sa-hot" style="width: 88%"></i><strong>~15×</strong></p></div>
-</div>
+<svg class="dg" viewBox="0 0 868 240" style="margin-top: 18px">
+  <text x="0" y="14" class="dg-note">token use, relative to a chat</text>
+  <g v-for="(r, i) in [{ n: 'Chat', w: 40, v: '1×' }, { n: 'Single agent', w: 160, v: '~4×' }, { n: 'Multi-agent', w: 600, v: '~15×', on: true }]" :key="r.n">
+    <text x="150" :y="64 + i * 70" text-anchor="end" class="dg-b" style="font-size:19px">{{ r.n }}</text>
+    <rect x="170" :y="38 + i * 70" :width="r.w" height="40" rx="4" :style="{ fill: r.on ? '#543edc' : '#b4b2c6' }"/>
+    <text :x="186 + r.w" :y="68 + i * 70" class="dg-serif" :style="{ fontSize: '28px', fill: r.on ? '#543edc' : '#8a88a3' }">{{ r.v }}</text>
+  </g>
+</svg>
 
-<p class="sa-tip">Delegate when the task is worth that price.</p>
+<p class="sm-say" style="margin-top: 24px">Delegate when the task is worth that price.</p>
 
-<p class="sa-source">Token usage relative to a chat interaction. Source: Anthropic, <a href="https://www.anthropic.com/engineering/multi-agent-research-system">How we built our multi-agent research system</a>, June 2025</p>
-
-<style>
-.sa-bars { display: flex; flex-direction: column; gap: 24px; margin-top: 30px; }
-.sa-bars > div { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 18px; font-size: 21px; color: #080635; }
-.sa-bars p { display: flex; align-items: center; gap: 14px; margin: 0; }
-.sa-bar { display: block; height: 40px; background: #b3a7f2; border-radius: 4px; }
-.sa-hot { background: #543edc; }
-.sa-bars strong { font-size: 24px; color: #543edc; }
-.sa-tip { margin-top: 40px; font-size: 21px; color: #543edc; }
-.sa-source { position: absolute; bottom: 52px; left: 56px; font-size: 12px; color: #686276; }
-.sa-source a { color: #543edc; text-decoration: underline; }
-</style>
+<p class="sm-src">Token usage relative to a chat interaction. Source: Anthropic, <a href="https://www.anthropic.com/engineering/multi-agent-research-system">How we built our multi-agent research system</a>, June 2025</p>
 
 <!--
 ~2 min. Now the judgement part. Isolation has a price: every subagent starts empty, so it has to read its way in, and every one of those reads costs tokens.
@@ -924,59 +789,52 @@ So the main context gets smaller, but the total bill usually gets bigger. Delega
 ---
 layout: default
 title: Split independent parts, not a chain
+label: 'When to delegate'
+clicks: 2
 ---
 
-# Split independent parts, not a <span class="dm-accent">chain</span>
+# Split independent parts, not a chain
 
-<p class="sa-col-head">Google benchmarks: multi-agent vs one agent</p>
+<svg class="dg" viewBox="0 0 868 330">
+  <defs>
+    <marker id="arrv-s15" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#543edc"/></marker>
+    <marker id="arrg-s15" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b4b2c6"/></marker>
+  </defs>
+  <text x="868" y="14" text-anchor="end" class="dg-note">Google benchmarks: multi-agent vs one agent</text>
+  <text x="0" y="82" class="dg-b" style="font-size:19px">Independent parts</text>
+  <text x="0" y="106" class="dg-note">Each needs nothing</text>
+  <text x="0" y="126" class="dg-note">from the others</text>
+  <IxGlyph kind="agent" :x="250" :y="96" :s="1.6" />
+  <path v-for="d in ['M272 96 C 296 96, 300 56, 324 56', 'M272 96 H324', 'M272 96 C 296 96, 300 136, 324 136']" :key="d" :d="d" class="dg-line v" marker-end="url(#arrv-s15)"/>
+  <g v-for="(dag, i) in ['orders_daily', 'customers', 'inventory']" :key="dag" class="dg-slab-v"><rect x="330" :y="42 + i * 40" width="140" height="28" rx="5"/><text x="400" :y="61 + i * 40" text-anchor="middle" style="font-family:ui-monospace,Menlo,monospace;font-size:13px">{{ dag }}</text></g>
+  <path v-for="d in ['M474 56 C 498 56, 502 96, 526 96', 'M474 96 H526', 'M474 136 C 498 136, 502 96, 526 96']" :key="d" :d="d" class="dg-line v" marker-end="url(#arrv-s15)"/>
+  <IxGlyph kind="agent" :x="552" :y="96" :s="1.6" />
+  <g v-click="2">
+    <text x="868" y="102" text-anchor="end" class="dg-serif dg-violet" style="font-size:32px">+57 to +81%</text>
+    <text x="868" y="126" text-anchor="end" class="dg-note">financial analysis</text>
+  </g>
+  <path d="M0 178 H868" style="stroke:#e4e3ec;stroke-width:1.5"/>
+  <g v-click="1">
+    <text x="0" y="232" class="dg-b" style="font-size:19px">A chain split</text>
+    <text x="0" y="256" class="dg-b" style="font-size:19px">across agents</text>
+    <text x="0" y="282" class="dg-note">Each step needs</text>
+    <text x="0" y="302" class="dg-note">everything before it</text>
+    <g v-for="(step, i) in ['read error', 'find change', 'check impact', 'write fix']" :key="step">
+      <IxGlyph kind="agent" :x="270 + i * 120" :y="236" :s="1.4" />
+      <text :x="270 + i * 120" :y="280" text-anchor="middle" style="font-size:15px">{{ step }}</text>
+      <g v-if="i < 3">
+        <path :d="`M${292 + i * 120} 236 H${368 + i * 120}`" class="dg-line g dash" marker-end="url(#arrg-s15)"/>
+        <text :x="330 + i * 120" y="226" text-anchor="middle" class="dg-note" style="font-size:13px">brief</text>
+      </g>
+    </g>
+  </g>
+  <g v-click="2">
+    <text x="868" y="242" text-anchor="end" class="dg-serif" style="font-size:32px">−39 to −70%</text>
+    <text x="868" y="266" text-anchor="end" class="dg-note">planning</text>
+  </g>
+</svg>
 
-<div class="sa-split">
-  <div class="sa-row sa-good">
-    <div class="sa-row-label"><h3>Independent parts</h3><p>Each needs nothing from the others</p></div>
-    <div class="sa-fan">
-      <span class="sa-main">Main agent</span><em>→</em>
-      <div class="sa-stack"><span>orders_daily</span><span>customers</span><span>inventory</span></div>
-      <em>→</em><span class="sa-main">Main agent</span>
-    </div>
-    <div v-click="2" class="sa-num"><strong>+57 to +81%</strong><span>financial analysis</span></div>
-  </div>
-  <div v-click="1" class="sa-row">
-    <div class="sa-row-label"><h3>A chain split across agents</h3><p>Each step needs everything before it</p></div>
-    <div class="sa-chainrow">
-      <template v-for="(step, i) in ['read error', 'find change', 'check impact', 'write fix']" :key="step">
-        <span class="sa-link">{{ step }}<small>agent</small></span>
-        <em v-if="i < 3">→<small>brief</small></em>
-      </template>
-    </div>
-    <div v-click="2" class="sa-num"><strong>−39 to −70%</strong><span>planning</span></div>
-  </div>
-</div>
-
-<p class="sa-source">Benchmark results from Google Research, <a href="https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/">Towards a science of scaling agent systems</a></p>
-
-<style>
-.sa-col-head { text-align: right; font-size: 14px; color: #686276; margin: 6px 22px 6px 0; }
-.sa-split { display: flex; flex-direction: column; gap: 18px; }
-.sa-row { display: grid; grid-template-columns: 180px 1fr 150px; gap: 20px; align-items: center; padding: 16px 20px; border: 2px solid #d9d6e8; border-radius: 12px; }
-.sa-row.sa-good { border-color: #543edc; background: #f5f3fc; }
-.sa-row-label h3 { font-size: 20px; font-weight: 600; color: #080635; margin: 0 0 4px; }
-.sa-good .sa-row-label h3 { color: #543edc; }
-.sa-row-label p { font-size: 15px; color: #4a4560; margin: 0; line-height: 1.35; }
-.sa-fan, .sa-chainrow { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.sa-fan em, .sa-chainrow em { font-style: normal; color: #543edc; font-size: 22px; display: flex; flex-direction: column; align-items: center; line-height: 1; }
-.sa-chainrow small { font-size: 13px; color: #686276; margin-top: 2px; }
-.sa-main { background: #080635; color: #fff; border-radius: 8px; padding: 10px 12px; font-size: 15px; white-space: nowrap; }
-.sa-stack { display: flex; flex-direction: column; gap: 6px; }
-.sa-stack span { border: 2px solid #543edc; background: #fff; border-radius: 8px; padding: 4px 10px; font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: #080635; }
-.sa-link small { display: block; font-size: 13px; color: #543edc; margin-top: 2px; }
-.sa-link { flex: 1; text-align: center; border: 2px dashed #b3a7f2; background: #fff; border-radius: 8px; padding: 10px 6px; font-size: 15px; color: #080635; line-height: 1.25; }
-.sa-num { text-align: right; display: flex; flex-direction: column; gap: 2px; }
-.sa-num strong { font-size: 24px; color: #080635; }
-.sa-good .sa-num strong { color: #543edc; }
-.sa-num span { font-size: 14px; color: #686276; }
-.sa-source { position: absolute; bottom: 52px; left: 56px; font-size: 12px; color: #686276; }
-.sa-source a { color: #543edc; text-decoration: underline; }
-</style>
+<p class="sm-src">Benchmark results from Google Research, <a href="https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/">Towards a science of scaling agent systems</a></p>
 
 <!--
 ~2 min. Cost is one side. The other is whether splitting helps at all, and that depends on the shape of the work.
@@ -998,40 +856,45 @@ Benchmark first shown in the DEME workshop (Ege, Jan).
 ---
 layout: default
 title: Workflow or agent?
+label: 'When to delegate'
 ---
 
-# Workflow or <span class="dm-accent">agent</span>?
+# Workflow or agent?
 
-<div class="sa-wa">
-  <section>
-    <h2>Workflow</h2>
-    <p class="sa-wa-sub">Your code fixes the steps</p>
-    <div class="sa-pills"><span>extract</span><em>→</em><span>validate</span><em>→</em><span>summarise</span></div>
-    <p class="sa-wa-ex">Triage as a workflow: a for-loop over the scheduler's failed pipelines, one call per log</p>
-    <p class="sa-wa-when">Use it when you know the steps before you start</p>
-  </section>
-  <section class="sa-wa-agent">
-    <h2>Agent</h2>
-    <p class="sa-wa-sub">The model picks the steps</p>
-    <div class="sa-pills"><span>model</span><em>⇄</em><span>tools</span><em>↺</em></div>
-    <p class="sa-wa-ex">Triage as an agent: it decides what to read, what to delegate and when it is done</p>
-    <p class="sa-wa-when">Use it when the next step depends on what it finds</p>
-  </section>
-</div>
-
-<style>
-.sa-wa { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 10px; }
-.sa-wa section { border: 2px solid #d9d6e8; border-radius: 14px; padding: 22px 26px; display: flex; flex-direction: column; gap: 14px; }
-.sa-wa .sa-wa-agent { border-color: #543edc; background: #f5f3fc; }
-.sa-wa h2 { font-size: 28px; color: #080635; margin: 0; }
-.sa-wa-agent h2 { color: #543edc; }
-.sa-wa-sub { font-size: 19px; color: #686276; margin: -8px 0 0; }
-.sa-pills { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
-.sa-pills span { font-family: ui-monospace, Menlo, monospace; font-size: 16px; background: #fff; border: 2px solid #b3a7f2; color: #080635; border-radius: 8px; padding: 7px 12px; }
-.sa-pills em { font-style: normal; font-size: 22px; color: #543edc; }
-.sa-wa-ex { font-size: 18px; color: #4a4560; line-height: 1.4; margin: 0; }
-.sa-wa-when { font-size: 18px; color: #080635; font-weight: 600; margin: auto 0 0; padding-top: 12px; border-top: 1px solid #d9d6e8; }
-</style>
+<svg class="dg" viewBox="0 0 868 370">
+  <defs>
+    <marker id="arr-s16" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#080635"/></marker>
+    <marker id="arrv-s16" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#543edc"/></marker>
+  </defs>
+  <path d="M434 16 V356" class="dg-line g dash"/>
+  <text x="0" y="28" class="dg-cap">WORKFLOW</text>
+  <text x="0" y="58" class="dg-b" style="font-size:20px">Your code fixes the steps</text>
+  <g class="dg-slab">
+    <rect x="0" y="106" width="104" height="48" rx="8"/><text x="52" y="135" text-anchor="middle" style="font-family:ui-monospace,Menlo,monospace">extract</text>
+    <rect x="144" y="106" width="116" height="48" rx="8"/><text x="202" y="135" text-anchor="middle" style="font-family:ui-monospace,Menlo,monospace">validate</text>
+    <rect x="300" y="106" width="110" height="48" rx="8"/><text x="355" y="135" text-anchor="middle" style="font-family:ui-monospace,Menlo,monospace">summarise</text>
+  </g>
+  <path d="M106 130 H136" class="dg-line" marker-end="url(#arr-s16)"/>
+  <path d="M262 130 H292" class="dg-line" marker-end="url(#arr-s16)"/>
+  <text x="0" y="214" style="font-size:16px;fill:#5f5b78">Triage as a workflow: a for-loop over the</text>
+  <text x="0" y="236" style="font-size:16px;fill:#5f5b78">scheduler's failed pipelines, one call per log</text>
+  <path d="M0 278 H410" style="stroke:#e4e3ec;stroke-width:1.5"/>
+  <text x="0" y="314" class="dg-b" style="font-size:18px">Use it when you know the steps</text>
+  <text x="0" y="338" class="dg-b" style="font-size:18px">before you start</text>
+  <text x="474" y="28" class="dg-cap dg-violet">AGENT</text>
+  <text x="474" y="58" class="dg-b" style="font-size:20px">The model picks the steps</text>
+  <IxGlyph kind="agent" :x="540" :y="130" :s="2.2" />
+  <text x="540" y="182" text-anchor="middle" class="dg-b">model</text>
+  <path d="M570 112 C 610 76, 660 76, 692 104" class="dg-line v" marker-end="url(#arrv-s16)"/>
+  <path d="M692 156 C 660 184, 610 184, 572 150" class="dg-line v" marker-end="url(#arrv-s16)"/>
+  <g class="dg-slab"><rect x="704" y="106" width="130" height="48" rx="8"/><text x="769" y="135" text-anchor="middle">tools</text></g>
+  <text x="630" y="136" text-anchor="middle" class="dg-serif dg-violet" style="font-size:20px">loop</text>
+  <text x="474" y="214" style="font-size:16px;fill:#5f5b78">Triage as an agent: it decides what to read,</text>
+  <text x="474" y="236" style="font-size:16px;fill:#5f5b78">what to delegate and when it is done</text>
+  <path d="M474 278 H868" style="stroke:#e4e3ec;stroke-width:1.5"/>
+  <text x="474" y="314" class="dg-b" style="font-size:18px">Use it when the next step depends</text>
+  <text x="474" y="338" class="dg-b" style="font-size:18px">on what it finds</text>
+</svg>
 
 <!--
 ~2 min. One more choice comes before all of this: do you need an agent at all?
@@ -1050,34 +913,24 @@ Bridge: one thing to take home.
 ---
 layout: default
 title: Delegate the work, keep the answer
+label: 'When to delegate'
 ---
 
-# Delegate the work, keep the <span class="dm-accent">answer</span>
+# Delegate the work, keep the answer
 
-<p class="sa-lead">Use a subagent when the main agent needs the result of a piece of work, not the work itself.</p>
+<p class="ix-say" style="font-size: 26px; max-width: 92%; margin-top: 0">Use a subagent when the main agent needs the result of a piece of work, not the work itself.</p>
 
-<div class="sa-rules">
-  <div><b>Delegate</b><span>side tasks that need only a brief and return only a result</span></div>
-  <div><b>Keep</b><span>the chain of dependent steps in the main agent</span></div>
-  <div><b>Brief</b><span>everything it needs, pointing at the original data</span></div>
-  <div><b>Return</b><span>only what the main agent needs, with evidence</span></div>
+<div class="ix-rows" style="margin-top: 8px">
+  <div style="font-size: 20px; padding: 9px 0"><b style="min-width: 112px; font-size: 22px">Delegate</b>side tasks that need only a brief and return only a result</div>
+  <div style="font-size: 20px; padding: 9px 0"><b style="min-width: 112px; font-size: 22px">Keep</b>the chain of dependent steps in the main agent</div>
+  <div style="font-size: 20px; padding: 9px 0"><b style="min-width: 112px; font-size: 22px">Brief</b>everything it needs, pointing at the original data</div>
+  <div style="font-size: 20px; padding: 9px 0"><b style="min-width: 112px; font-size: 22px">Return</b>only what the main agent needs, with evidence</div>
 </div>
 
-<div v-click class="sa-measure">
-  <b>Then measure it on your task</b>
-  <span>Run the same eval with one agent and with subagents. Compare quality, tokens and time.</span>
+<div v-click style="margin-top: 16px">
+  <div class="ix-cap">THEN MEASURE IT ON YOUR TASK</div>
+  <p class="ix-line" style="font-size: 19px; margin-top: 4px">Run the same eval with one agent and with subagents. Compare quality, tokens and time.</p>
 </div>
-
-<style>
-.sa-lead { font-size: 20px; color: #080635; margin: 0; font-weight: 600; }
-.sa-rules { display: flex; flex-direction: column; margin-top: 14px; }
-.sa-rules > div { display: grid; grid-template-columns: 130px 1fr; align-items: baseline; padding: 9px 0; border-top: 1px solid #ece9f8; font-size: 20px; color: #080635; }
-.sa-rules > div:first-child { border-top: none; }
-.sa-rules b { color: #543edc; font-size: 17px; text-transform: uppercase; letter-spacing: .04em; }
-.sa-measure { margin-top: 18px; background: #f5f3fc; border-left: 4px solid #543edc; padding: 10px 22px; display: flex; flex-direction: column; gap: 4px; }
-.sa-measure b { font-size: 21px; color: #543edc; }
-.sa-measure span { font-size: 19px; color: #080635; }
-</style>
 
 <!--
 ~2 min. The one thing to remember: delegate the work, keep the answer. Use a subagent when the main thread needs the result of a piece of work, not the work itself.
