@@ -1,0 +1,44 @@
+/* Subagents and MCP chapters: HTML helpers (.sm-) in the Introduction's visual language.
+   Drawings use the Introduction's .dg classes (styles/introduction.css) and the shared IxGlyph / IxMap components; see introduction/patterns.md.
+   Colour has one meaning: navy = the system, violet = look here now, grey = context or done, coral = danger only.
+   No <style> blocks in the chapter files: chapter-only rules go here. */
+
+/* the user's question, quoted, as in the running example */
+.sm-ask { font-family: 'El Messiri', Georgia, serif; font-weight: 700; font-size: 24px; line-height: 1.2; color: #080635; margin: 0; }
+/* the takeaway line: violet serif, like "An agent is mostly a reader." */
+.sm-say { text-wrap: balance; font-family: 'El Messiri', Georgia, serif; font-weight: 700; font-size: 24px; line-height: 1.25; color: #543edc; margin: 0; }
+/* small caps caption, grey; .ix-cap is the violet one */
+.sm-cap { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #8a88a3; text-transform: uppercase; }
+/* the source of a fact: a grey line above the footer, never a coloured link */
+.sm-src { position: absolute; bottom: 50px; left: 56px; right: 120px; font-size: 13px; line-height: 1.35; color: #8a88a3; margin: 0; }
+.sm-src a { color: inherit; text-decoration: none; border-bottom: 1px solid #dcdbe8; }
+
+/* a tag: pale card, 4px bar on the left, bold label, one grey line (the HTML twin of .ix-tag + .ix-bar).
+   Bar colour: violet (default, look here now), navy (.sm-navy, the system), coral (.sm-coral, danger).
+   A point already said: wrap it in an element with class ix-done (never on the v-click element). */
+.sm-tag { background: #f3f3f7; border-radius: 6px; border-left: 4px solid #543edc; padding: 12px 18px; transition: border-color 0.4s; }
+.sm-tag > b { display: block; font-size: 19px; line-height: 1.3; color: #080635; transition: color 0.4s; }
+.sm-tag > span, .sm-tag > p { display: block; margin: 3px 0 0; font-size: 15px; line-height: 1.35; color: #8a88a3; }
+.sm-tag code { font-size: 14px; }
+.sm-tag.sm-navy { border-left-color: #080635; }
+.sm-tag.sm-coral { border-left-color: #fc6b51; background: #fff0ec; }
+.sm-tag.sm-plain { border-left-color: #b4b2c6; }
+.ix-done .sm-tag, .sm-tag.ix-done { border-left-color: #b4b2c6; }
+.ix-done .sm-tag > b, .sm-tag.ix-done > b { color: #8a88a3; }
+
+/* a labelled row inside a tag or panel: small caps key, value */
+.sm-kv { display: grid; grid-template-columns: 112px 1fr; align-items: baseline; gap: 10px; padding: 8px 0; border-top: 1px solid #e4e3ec; font-size: 17px; line-height: 1.35; color: #080635; }
+.sm-kv > i { font-style: normal; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #8a88a3; text-transform: uppercase; }
+.sm-kv code { font-size: 14px; }
+
+/* code next to a drawing: same frame as the evidence card */
+.sm-code { min-width: 0; }
+.sm-code .slidev-code-wrapper, .sm-code .slidev-code { margin: 0 !important; }
+.sm-code pre { font-size: 15px !important; line-height: 1.55 !important; border: 1px solid #e4e3ec; border-radius: 8px; }
+.sm-code.sm-lg pre { font-size: 18px !important; }
+.sm-code.sm-sm pre { font-size: 13.5px !important; }
+
+/* raw tool output or a log: grey mono text that reads as context, not as the point */
+.sm-raw { background: #f5f5f8; border: 1px solid #e4e3ec; border-radius: 8px; padding: 14px 18px; font-family: ui-monospace, Menlo, monospace; color: #8a88a3; }
+.sm-raw > p { font-size: 13px; line-height: 1.5; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sm-raw > b { display: block; margin-top: 10px; font-family: 'DM Sans', sans-serif; font-size: 17px; color: #080635; }
