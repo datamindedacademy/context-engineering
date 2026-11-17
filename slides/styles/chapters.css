@@ -1,11 +1,11 @@
-/* Chapter styles: course opening (co-), Introduction (ci-), Skills (cs-), RAG (cr-).
+/* Chapter styles: course opening (co-).
    Slidev 52.19.1 rejects <style> blocks in imported part files in the dev
    server (slide-import-guard), so slide-specific rules live here. Every rule
    starts with `.slidev-page` so that it wins over the shared rules.
    Colours come from the tokens in styles/index.css only. */
 
 /* Course opening (co-): the deck cover and the chapter dividers.
-   Both sit on the Heads-up stage (navy) with on-stage text, so they read as one
+   Both sit on the navy stage with on-stage text, so they read as one
    family. The cover keeps the theme's cover picture; the dividers drop the
    theme's loud section picture and show the plain stage, so they stay quieter
    than the cover. The divider rules key on `course-divider`, so every chapter
@@ -112,33 +112,3 @@
   letter-spacing: 0;
   color: var(--co-on-stage-muted);
 }
-
-/* Introduction: a code block that is the one visual of its slide (no
-   takeaway, 344 px band): the /context output and the AGENTS.md example.
-   Larger code so that seven or eight lines fill the band. */
-.slidev-page .slidev-layout.ce .ci-code { --slidev-code-font-size: 22px; --slidev-code-line-height: 1.45; --slidev-code-padding: 14px 22px; }
-
-/* RAG: hook slide, the evidence panel under the chat */
-.slidev-page .slidev-layout.ce .cr-evidence { margin-top: 20px; }
-
-/* RAG: embedding table. The numbers stay on one line; the text column wraps. */
-.slidev-page .slidev-layout.ce .cr-embed td:last-child { white-space: nowrap; }
-
-/* RAG: image embeddings (CLIP redraw). The question point is the one accent;
-   the image it finds is ink and bold, the other points stay muted. */
-.slidev-page .slidev-layout.ce .ce-d-note.cr-query { fill: var(--ce-accent); font-weight: 700; }
-.slidev-page .slidev-layout.ce .ce-d-note.cr-strong { fill: var(--ce-ink); font-weight: 700; }
-
-/* Skills: the hook and the payoff slide show the same six rows at the same
-   positions. Hook: each procedure of the instruction file is a navy bar
-   (instructions kind) with its name inside. Payoff: each row keeps the old
-   bar as a ghost outline (line-off, no fill); a short magenta part (skills
-   kind) is the one-line description, written beside it in ink. The request
-   is a red bar (your request kind) on both slides. */
-.slidev-page .slidev-layout.ce .cs-proc { fill: var(--ce-kind-instructions); }
-.slidev-page .slidev-layout.ce .cs-skill { fill: var(--ce-kind-skills); }
-.slidev-page .slidev-layout.ce .cs-req { fill: var(--ce-kind-user); }
-.slidev-page .slidev-layout.ce .cs-ghost { fill: none; stroke: var(--ce-line-off); stroke-width: 2; }
-.slidev-page .slidev-layout.ce .cs-on { font-size: var(--ce-fs-compact); font-weight: 600; fill: var(--ce-on-kind); dominant-baseline: central; }
-.slidev-page .slidev-layout.ce .cs-desc { font-size: var(--ce-fs-label); font-weight: 400; fill: var(--ce-ink); dominant-baseline: central; }
-.slidev-page .slidev-layout.ce .cs-desc .cs-name { font-weight: 700; }

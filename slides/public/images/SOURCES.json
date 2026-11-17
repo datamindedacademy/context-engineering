@@ -1,0 +1,254 @@
+[
+  {
+    "file": "intro/context-engineering-vs-prompt.png",
+    "author": "Anthropic",
+    "page": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+    "asset": "https://www-cdn.anthropic.com/images/4zrzovbb/website/faa261102e46c7f090a2402a49000ffae18c5dd6-2292x1290.png",
+    "note": "Original image, unmodified. Figure 'Prompt engineering vs. context engineering'."
+  },
+  {
+    "file": "intro/context-rot.png",
+    "author": "Chroma (Hong, Troynikov, Huber)",
+    "page": "https://research.trychroma.com/context-rot",
+    "asset": "https://www.trychroma.com/img/context_rot/hero_plot.png",
+    "note": "Original image, unmodified. Hero plot: Repeated Words task, performance vs input length for Claude Sonnet 4, GPT-4.1, Qwen3-32B, Gemini 2.5 Flash. Page now redirects to https://www.trychroma.com/research/context-rot."
+  },
+  {
+    "file": "intro/agent-loop.webp",
+    "author": "Anthropic",
+    "page": "https://www.anthropic.com/engineering/building-effective-agents",
+    "asset": "https://www.anthropic.com/_next/image?url=https%3A%2F%2Fwww-cdn.anthropic.com%2Fimages%2F4zrzovbb%2Fwebsite%2F58d9f10c985c4eb5d53798dea315f7bb5ab6249e-2401x1000.png&w=3840&q=75",
+    "note": "Copied from demegroup-ai-workshop/slides/public/images/essentials/agent-loop.webp (original image, unmodified)."
+  },
+  {
+    "file": "intro/context-strategies.png",
+    "author": "LangChain",
+    "page": "https://www.langchain.com/blog/context-engineering-for-agents",
+    "asset": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69cbaaa8d3aab32815f859f4_image-4.png",
+    "note": "Copied from demegroup-ai-workshop/slides/public/images/block1/context-strategies.png (original image, unmodified)."
+  },
+  {
+    "file": "skills/skill-context-window.png",
+    "author": "Anthropic",
+    "page": "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills",
+    "asset": "https://www-cdn.anthropic.com/images/4zrzovbb/website/441b9f6cc0d2337913c1f41b05357f16f51f702e-1650x929.jpg",
+    "note": "Figure 'Skills and the Context Window'. Converted JPEG to PNG, no other change. Same resolution as demegroup feedback/skill-context.jpg; no larger original found."
+  },
+  {
+    "file": "skills/skill-levels.png",
+    "author": "Anthropic",
+    "page": "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills",
+    "asset": "https://www-cdn.anthropic.com/images/4zrzovbb/website/a3bca2763d7892982a59c28aa4df7993aaae55ae-2292x673.jpg",
+    "note": "Progressive disclosure table (Level 1 metadata ~100 tokens, Level 2 SKILL.md body <5k, Level 3+ bundled files unlimited*). Converted JPEG to PNG, no other change. Alternative in same post: 'Bundling additional content' diagram, https://www-cdn.anthropic.com/images/4zrzovbb/website/191bf5dd4b6f8cfe6f1ebafe6243dd1641ed231c-1650x1069.jpg"
+  },
+  {
+    "file": "rag/contextual-retrieval-preprocessing.png",
+    "author": "Anthropic",
+    "page": "https://www.anthropic.com/news/contextual-retrieval",
+    "asset": "https://www-cdn.anthropic.com/images/4zrzovbb/website/2496e7c6fedd7ffaa043895c23a4089638b0c21b-3840x2160.png",
+    "note": "Original image, unmodified. Figure 'Contextual Retrieval Preprocessing'. The runtime panel is cut at the right edge in the original."
+  },
+  {
+    "file": "rag/contextual-retrieval-results.png",
+    "author": "Anthropic",
+    "page": "https://www.anthropic.com/news/contextual-retrieval",
+    "asset": "https://www-cdn.anthropic.com/images/4zrzovbb/website/93a70cfbb7cca35bb8d86ea0a23bdeeb699e8e58-3840x2160.png",
+    "note": "Original image, unmodified. Bar chart of average failed retrievals@20, including reranking (5.7% to 1.9%)."
+  },
+  {
+    "file": "rag/rag-lewis-2020.png",
+    "author": "Lewis et al. (2020), Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "page": "https://arxiv.org/abs/2005.11401",
+    "asset": "https://arxiv.org/pdf/2005.11401v4",
+    "note": "Figure 1, rendered from PDF page 2 at 432 dpi with pypdfium2 and cropped to the figure (caption excluded)."
+  },
+  {
+    "file": "rag/candidates/hf-tokenization-pipeline.svg",
+    "author": "Hugging Face (LLM Course, ch. 6)",
+    "page": "https://huggingface.co/learn/llm-course/chapter6/4",
+    "asset": "https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter6/tokenization_pipeline.svg",
+    "note": "Original SVG, unmodified (1776x1276 viewBox). Normalization -> pre-tokenization -> model (WordPiece) -> postprocessor on 'Hello how are U tday?'. Smallest text ~21 px at 800 wide: legible. Licence: course repo Apache-2.0. Dark variant: tokenization_pipeline-dark.svg."
+  },
+  {
+    "file": "rag/candidates/hf-full-nlp-pipeline.svg",
+    "author": "Hugging Face (LLM Course, ch. 2)",
+    "page": "https://huggingface.co/learn/llm-course/chapter2/2",
+    "asset": "https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter2/full_nlp_pipeline.svg",
+    "note": "Original SVG, unmodified (1839x661). Raw text -> tokenizer -> input IDs -> model -> logits -> predictions. Full width: smallest text ~12 px at 800 wide, too small. Legible if cropped to the left ~45% (Raw text / Tokenizer / Input IDs). Licence Apache-2.0."
+  },
+  {
+    "file": "rag/candidates/hf-bpe-subword.svg",
+    "author": "Hugging Face (LLM Course, ch. 2)",
+    "page": "https://huggingface.co/learn/llm-course/chapter2/4",
+    "asset": "https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter2/bpe_subword.svg",
+    "note": "Original SVG, unmodified (1826x172). One strip: Let's</w> do</w> token ization</w> !</w>. ~17 px at 800 wide, ~21 px at 980 wide: legible at full width. Licence Apache-2.0."
+  },
+  {
+    "file": "rag/candidates/tiktokenizer-screenshot.png",
+    "author": "Screenshot of Tiktokenizer by dqbd (David Duong)",
+    "page": "https://tiktokenizer.vercel.app/",
+    "asset": "screenshot taken 2026-11-09 with headless Chrome, 2x DPR",
+    "note": "Full page, gpt-4o encoding, default chat prompt (16 tokens). UI text ~9 px at 800 wide: too dense as a still. Live page has no X-Frame-Options/CSP: iframe-able. OpenAI's own tokenizer (platform.openai.com/tokenizer) sends X-Frame-Options: SAMEORIGIN, not iframe-able."
+  },
+  {
+    "file": "rag/candidates/tiktokenizer-screenshot-token-panel.png",
+    "author": "Screenshot of Tiktokenizer by dqbd (David Duong)",
+    "page": "https://tiktokenizer.vercel.app/",
+    "asset": "crop of tiktokenizer-screenshot.png",
+    "note": "Cropped to the coloured token panel (ChatML special tokens + 'You are a helpful assistant'). Mono text ~22 px at 800 wide: legible."
+  },
+  {
+    "file": "rag/candidates/alammar-queen-woman-girl-embeddings.png",
+    "author": "Jay Alammar, The Illustrated Word2vec",
+    "page": "https://jalammar.github.io/illustrated-word2vec/",
+    "asset": "https://jalammar.github.io/images/word2vec/queen-woman-girl-embeddings.png",
+    "note": "Original, unmodified (1403x751). Heat-map stripes of 50-d GloVe vectors for queen/woman/girl/boy/man/king/queen/water; shared columns show shared meaning. Words ~28 px at 800 wide: legible. Licence CC BY-NC-SA 4.0 (non-commercial: check for paid course)."
+  },
+  {
+    "file": "rag/candidates/alammar-king-analogy-viz.png",
+    "author": "Jay Alammar, The Illustrated Word2vec",
+    "page": "https://jalammar.github.io/illustrated-word2vec/",
+    "asset": "https://jalammar.github.io/images/word2vec/king-analogy-viz.png",
+    "note": "Original, unmodified (558x279). king - man + woman ~= queen stripes. Text ~31 px at 800 wide but 1.4x upscale (soft). Legible. CC BY-NC-SA 4.0."
+  },
+  {
+    "file": "rag/candidates/alammar-king-colored-embedding.png",
+    "author": "Jay Alammar, The Illustrated Word2vec",
+    "page": "https://jalammar.github.io/illustrated-word2vec/",
+    "asset": "https://jalammar.github.io/images/word2vec/king-colored-embedding.png",
+    "note": "Original, unmodified (1417x212). 50 numbers of the 'king' vector, colour-coded. Numbers ~4 px at 800 wide: too dense, redraw. CC BY-NC-SA 4.0."
+  },
+  {
+    "file": "rag/candidates/alammar-personality-two-persons.png",
+    "author": "Jay Alammar, The Illustrated Word2vec",
+    "page": "https://jalammar.github.io/illustrated-word2vec/",
+    "asset": "https://jalammar.github.io/images/word2vec/personality-two-persons.png",
+    "note": "Original, unmodified (439x260). Two-trait personality vectors as arrows plus table. Numbers ~14 px after 1.8x upscale: too small/low-res, redraw. CC BY-NC-SA 4.0."
+  },
+  {
+    "file": "rag/candidates/google-mlcc-embeddings_2D.png",
+    "author": "Google, Machine Learning Crash Course",
+    "page": "https://developers.google.com/machine-learning/crash-course/embeddings/embedding-space",
+    "asset": "https://developers.google.com/static/machine-learning/crash-course/images/embeddings_2D.png",
+    "note": "Original, unmodified (1404x850). Foods on 2 axes (dessertness, sandwichness). Labels ~11 px at 800 wide: too small, redraw (simple). Licence CC BY 4.0."
+  },
+  {
+    "file": "rag/candidates/google-mlcc-embeddings_3D_tangyuan.png",
+    "author": "Google, Machine Learning Crash Course",
+    "page": "https://developers.google.com/machine-learning/crash-course/embeddings/embedding-space",
+    "asset": "https://developers.google.com/static/machine-learning/crash-course/images/embeddings_3D_tangyuan.png",
+    "note": "Original, unmodified (1404x1062). Adds a 3rd axis (liquidness) to separate borscht and tangyuan. Labels ~14 px at 800 wide: too small, redraw. CC BY 4.0."
+  },
+  {
+    "file": "rag/candidates/alammar-cosine-similarity.png",
+    "author": "Jay Alammar, The Illustrated Word2vec",
+    "page": "https://jalammar.github.io/illustrated-word2vec/",
+    "asset": "https://jalammar.github.io/images/word2vec/cosine-similarity.png",
+    "note": "Original, unmodified (494x163). cosine_similarity(Jay, Person#1)=0.87 vs (Jay, Person#2)=-0.20 on 2-d vectors. Code text ~19 px at 800 wide; in-box numbers ~13 px. Legible except box numbers. CC BY-NC-SA 4.0. 5-d variant: embeddings-cosine-personality.png."
+  },
+  {
+    "file": "rag/candidates/alammar-embeddings-cosine-personality.png",
+    "author": "Jay Alammar, The Illustrated Word2vec",
+    "page": "https://jalammar.github.io/illustrated-word2vec/",
+    "asset": "https://jalammar.github.io/images/word2vec/embeddings-cosine-personality.png",
+    "note": "Original, unmodified (554x163). Same as cosine-similarity.png with 5-d vectors (0.66 / -0.37). In-box numbers ~11 px at 800 wide: too dense, prefer the 2-d version. CC BY-NC-SA 4.0."
+  },
+  {
+    "file": "rag/candidates/sbert-SemanticSearch.png",
+    "author": "Sentence-Transformers (SBERT) docs",
+    "page": "https://sbert.net/examples/sentence_transformer/applications/semantic-search/README.html",
+    "asset": "https://raw.githubusercontent.com/huggingface/sentence-transformers/main/docs/img/SemanticSearch.png",
+    "note": "Original, unmodified (339x345). Query point next to the relevant document in a 2-d embedding space. Low-res: show at ~450 px tall (text ~21 px): legible; at 800 wide it is a 2.4x upscale (blurry). Licence Apache-2.0."
+  },
+  {
+    "file": "rag/candidates/chunkviz-screenshot.png",
+    "author": "Screenshot of ChunkViz v0.1 by Greg Kamradt",
+    "page": "https://chunkviz.up.railway.app/",
+    "asset": "screenshot taken 2026-11-09 with headless Chrome, 2x DPR",
+    "note": "Character splitter, chunk size 25, overlap 0 on Paul Graham essay; coloured chunks. Chunk text ~8 px at 800 wide: too dense as a still, use the live page. Live page sends no X-Frame-Options/CSP: iframe-able (use zoom/scale)."
+  },
+  {
+    "file": "rag/candidates/elastic-lexical-retrieve-score.png",
+    "author": "Elastic",
+    "page": "https://www.elastic.co/what-is/hybrid-search",
+    "asset": "https://images.contentstack.io/v3/assets/bltefdd0b53724fa2ce/blt8f4940673d06cce3/6936f5ccf27a386c7bf58391/diagram-hybrid-search-elasticsearch-lexical-search-retrieve-and-score.webp",
+    "note": "Converted WebP to PNG, no other change (2701x1119). Hybrid pipeline: query -> lexical (BM25f) + semantic (vector) -> retrieve and score -> combine and rank (RRF/linear) -> refinement -> ranked results. Small text ~8 px, box titles ~12 px at 800 wide: too dense, redraw (good structure to copy). No open licence stated."
+  },
+  {
+    "file": "rag/candidates/elastic-rrf-formula.png",
+    "author": "Elastic",
+    "page": "https://www.elastic.co/what-is/hybrid-search",
+    "asset": "https://images.contentstack.io/v3/assets/bltefdd0b53724fa2ce/blt0432786c505db9ec/6936f615a9975234d805bc8c/diagram-hybrid-search-reciprocal-rank_fusion-scoring-formula.webp",
+    "note": "Converted WebP to PNG (2701x441). score_rrf(doc) = 1/(k+rank_lex) + 1/(k+rank_sem). ~27 px at 800 wide: legible. Could also be typeset with KaTeX. No open licence stated."
+  },
+  {
+    "file": "rag/candidates/elastic-lexical-retail.png",
+    "author": "Elastic",
+    "page": "https://www.elastic.co/what-is/hybrid-search",
+    "asset": "https://images.contentstack.io/v3/assets/bltefdd0b53724fa2ce/blt91fc8ec8d8538068/6936f4f56458098a7f2a3cc7/diagram-hybrid-search-lexical-search-socring-algorithm-diagram-retail.webp",
+    "note": "Converted WebP to PNG (2701x1064). Lexical: query 'shoes' -> analysis -> inverted index -> exact token match (TF-IDF, BM25f). Titles ~12 px at 800 wide: too small, redraw. Pair with elastic-semantic-retail.png."
+  },
+  {
+    "file": "rag/candidates/elastic-semantic-retail.png",
+    "author": "Elastic",
+    "page": "https://www.elastic.co/what-is/hybrid-search",
+    "asset": "https://images.contentstack.io/v3/assets/bltefdd0b53724fa2ce/bltd4c98b9a736e8764/6936f562f8653a7fc8b16754/diagram-hybrid-search-semantic-search-embedding-model-diagram-retail.webp",
+    "note": "Converted WebP to PNG (2701x1065). Semantic: 'blue waterproof trail runners...' -> embedding -> vector DB -> similarity -> results. Titles ~12 px at 800 wide: too small, redraw."
+  },
+  {
+    "file": "rag/candidates/weaviate-hybrid-search.png",
+    "author": "Weaviate",
+    "page": "https://weaviate.io/blog/hybrid-search-explained",
+    "asset": "https://weaviate.io/assets/images/hybrid-search-2242a956a4d86dba7f67814dc2077800.png",
+    "note": "Original, unmodified (1280x960). Branded illustration: vector search + keyword (BM25) search merge into hybrid search. Labels ~15 px at 800 wide, mostly decorative. No licence stated."
+  },
+  {
+    "file": "rag/candidates/weaviate-hybrid-merger-light.png",
+    "author": "Weaviate",
+    "page": "https://weaviate.io/blog/hybrid-search-fusion-algorithms",
+    "asset": "https://weaviate.io/assets/images/Weaviate-release-1-20_hybrid_merger_light-97527f29eb7c037d6cde4d0b15e992df.png",
+    "note": "Original, unmodified (1601x749). Score fusion: vector 0.8 + BM25 0.7 = 1.5 -> rank 3 in merged table (relative score fusion, not RRF). Full: ~11 px at 800 wide; legible if cropped to x 380-1210. Dark variant exists. No licence stated."
+  },
+  {
+    "file": "rag/candidates/sbert-bi-vs-cross-encoder.png",
+    "author": "Sentence-Transformers (SBERT) docs",
+    "page": "https://sbert.net/examples/cross_encoder/applications/README.html",
+    "asset": "https://raw.githubusercontent.com/huggingface/sentence-transformers/main/docs/img/Bi_vs_Cross-Encoder.png",
+    "note": "Original, unmodified (479x267). Bi-encoder (BERT->pooling->u,v->cosine) vs cross-encoder (BERT on both sentences -> classifier 0..1). Labels ~20 px at 800 wide after 1.67x upscale (soft); '0...1' ~13 px. Legible. Apache-2.0."
+  },
+  {
+    "file": "rag/candidates/sbert-InformationRetrieval.png",
+    "author": "Sentence-Transformers (SBERT) docs",
+    "page": "https://sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html",
+    "asset": "https://raw.githubusercontent.com/huggingface/sentence-transformers/main/docs/img/InformationRetrieval.png",
+    "note": "Original, unmodified (945x279). Retrieve & re-rank: query -> bi-encoder retrieval over document collection -> candidates -> cross-encoder re-ranker -> ranked hits. ~15 px at 800 wide, ~18 px at 980: borderline; show full width or redraw. Apache-2.0."
+  },
+  {
+    "file": "rag/candidates/pinecone-hnsw-search.png",
+    "author": "Pinecone (James Briggs), Faiss series: HNSW",
+    "page": "https://www.pinecone.io/learn/series/faiss/hnsw/",
+    "asset": "https://cdn.sanity.io/images/vr8gru94/production/e63ca5c638bc3cd61cc1cd2ab33b101d82170426-1920x1080.png",
+    "note": "Original, unmodified (1920x1080). Search path from entry point down 3 layers to nearest neighbour of the query vector. Hand-drawn labels ~24 px at 800 wide: legible. No licence stated (Pinecone site)."
+  },
+  {
+    "file": "rag/candidates/pinecone-hnsw-layered-graph.png",
+    "author": "Pinecone (James Briggs), Faiss series: HNSW",
+    "page": "https://www.pinecone.io/learn/series/faiss/hnsw/",
+    "asset": "https://cdn.sanity.io/images/vr8gru94/production/42d4a3ffc43e5dc2758ba8e5d2ef29d4c4d78254-1920x1040.png",
+    "note": "Original, unmodified (1920x1040). Layered graph: layer 2 (entry layer, few long links) to layer 0 (all nodes). Labels ~22 px at 800 wide: legible. No licence stated."
+  },
+  {
+    "file": "rag/candidates/pinecone-nsw-greedy-search.png",
+    "author": "Pinecone (James Briggs), Faiss series: HNSW",
+    "page": "https://www.pinecone.io/learn/series/faiss/hnsw/",
+    "asset": "https://cdn.sanity.io/images/vr8gru94/production/5ca4fca27b2a9bf89b06748b39b7b6238fd4548c-1920x1080.png",
+    "note": "Original, unmodified (1920x1080). Flat NSW greedy routing from entry point to nearest neighbour of query. Labels ~25 px at 800 wide: legible. No licence stated."
+  },
+  {
+    "file": "rag/candidates/ragas-component-wise-metrics.png",
+    "author": "Ragas (Exploding Gradients / vibrantlabsai)",
+    "page": "https://docs.ragas.io/en/stable/concepts/metrics/",
+    "asset": "https://raw.githubusercontent.com/vibrantlabsai/ragas/main/docs/_static/imgs/component-wise-metrics.png",
+    "note": "Original, unmodified (1000x563). 'ragas score': generation (faithfulness, answer relevancy) vs retrieval (context precision, context recall). Metric names ~26 px at 800 wide; captions ~11 px and contain a typo ('acurate'). Legible if captions are ignored; better to redraw. Repo Apache-2.0. Asset is in the docs repo but not linked from current metrics pages."
+  }
+]

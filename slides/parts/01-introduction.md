@@ -9,7 +9,7 @@ title: "Introduction"
 # Introduction
 
 <!--
-Owner: Ege. 22 content slides, one file per slide in `introduction/pages/`. The outline is `introduction/outline.md`.
+Owner: Ege. 24 content slides, one file per slide in `introduction/pages/`. The outline is `introduction/outline.md`.
 
 The line of the chapter:
 1. What the agent sees: an agent is a model in a loop, and everything it knows about your task is in one window of fixed size. Context engineering is deciding what goes in it, so the agent gets your task right.

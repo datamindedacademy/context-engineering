@@ -57,7 +57,7 @@ Course overview
 
 Day 1 starts with the Introduction: what an agent sees, and why a full context window makes it worse. Then two technologies: Skills and Subagents.
 Day 2 starts with a recap of day 1. Then two more technologies: MCP and RAG.
-Each of the four technologies controls what enters the context window. The Introduction ends with a map that shows which part each one controls.
+Each of the four technologies controls what enters the context window. The Introduction ends on one window, before and after the four technologies, and shows the part of it that each one changes.
 
 Bridge: "We start with the Introduction: what an agent is, and what it sees."
 -->
