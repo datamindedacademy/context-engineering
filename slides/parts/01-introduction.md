@@ -298,7 +298,7 @@ label: "Intro · The growing part"
 <table>
 <thead><tr><th>Reloaded from disk</th><th>Only in the summary</th></tr></thead>
 <tbody>
-<tr><td>CLAUDE.md and auto memory</td><td>Instructions you typed in the chat</td></tr>
+<tr><td>Instruction files and auto memory</td><td>Instructions you typed in the chat</td></tr>
 <tr><td>Skill descriptions</td><td>Tool results and error messages</td></tr>
 <tr><td>Up to five recent files</td><td>Rules that load for one folder</td></tr>
 </tbody>
@@ -454,7 +454,7 @@ label: "Intro · In practice"
 <tbody>
 <tr><td><code>/compact</code> + a focus</td><td>The conversation becomes a summary of what you name</td></tr>
 <tr><td><code>/clear</code></td><td>The conversation is gone; the fixed part loads again</td></tr>
-<tr><td><code>CLAUDE.md</code></td><td>What you write once loads at the start of every session</td></tr>
+<tr><td>Instruction file</td><td>What you write once loads at the start of every session</td></tr>
 </tbody>
 </table>
 </div>
@@ -553,7 +553,7 @@ class: ce
 label: "Intro · In practice"
 ---
 
-# In Claude Code, /context shows the budget of your session part by part
+# The /context command shows the budget of your session part by part
 
 <div class="ce-visual ci-code">
 <p class="ce-codelabel">Terminal output · /context</p>

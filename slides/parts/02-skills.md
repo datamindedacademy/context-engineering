@@ -32,27 +32,24 @@ label: "Skills"
 # An instruction file grows until every task pays for every procedure
 
 <div class="ce-visual">
-<CeDiagram :height="316" label="CLAUDE.md, in the window for every task, holds six procedures as long bars: how to review a pull request, how to write release notes, how to fill in a PDF form, how to run a database migration, how to deploy to staging, how to triage a bug report. Below, the request: rename a variable.">
-  <text class="ce-d-lane" x="0" y="14">CLAUDE.md, in the window for every task</text>
-  <rect class="cs-proc" x="0" y="26" width="760" height="32" rx="6" />
-  <text class="cs-on" x="16" y="42">How to review a pull request</text>
-  <rect class="cs-proc" x="0" y="64" width="780" height="32" rx="6" />
-  <text class="cs-on" x="16" y="80">How to write release notes</text>
-  <rect class="cs-proc" x="0" y="102" width="868" height="32" rx="6" />
-  <text class="cs-on" x="16" y="118">How to fill in a PDF form</text>
-  <rect class="cs-proc" x="0" y="140" width="820" height="32" rx="6" />
-  <text class="cs-on" x="16" y="156">How to run a database migration</text>
-  <rect class="cs-proc" x="0" y="178" width="700" height="32" rx="6" />
-  <text class="cs-on" x="16" y="194">How to deploy to staging</text>
-  <rect class="cs-proc" x="0" y="216" width="740" height="32" rx="6" />
-  <text class="cs-on" x="16" y="232">How to triage a bug report</text>
-  <text class="ce-d-lane" x="0" y="274">Your request</text>
-  <rect class="cs-req" x="0" y="284" width="300" height="32" rx="6" />
-  <text class="cs-on" x="16" y="300">Rename a variable</text>
-</CeDiagram>
+<CeContextWindow
+  title="Instruction file, in the window for every task"
+  :highlight="['procedures', 'request']"
+  :ring="false"
+  :segments="[
+    { id: 'p1', kind: 'instructions', part: 'procedures', label: 'Review', flex: 1 },
+    { id: 'p2', kind: 'instructions', part: 'procedures', label: 'Notes', flex: 1 },
+    { id: 'p3', kind: 'instructions', part: 'procedures', label: 'PDF', flex: 1 },
+    { id: 'p4', kind: 'instructions', part: 'procedures', label: 'Migrate', flex: 1 },
+    { id: 'p5', kind: 'instructions', part: 'procedures', label: 'Deploy', flex: 1 },
+    { id: 'p6', kind: 'instructions', part: 'procedures', label: 'Triage', flex: 1 },
+    { id: 'request', kind: 'user', part: 'request', label: 'Rename a\nvariable', flex: 1.2 },
+    { id: 'free', kind: 'free', label: 'Free', flex: 0.5 },
+  ]"
+/>
 </div>
 
-<div class="ce-source"><b>Illustrative:</b> an invented instruction file; bar lengths are not measured.</div>
+<div class="ce-source"><b>Illustrative:</b> an invented instruction file with six procedures; sizes are not measured.</div>
 
 <!--
 S-02 (A1 hook, first content slide)
@@ -357,30 +354,23 @@ label: "Skills · Comparisons"
 # As skills, the six procedures cost six descriptions until a task needs one
 
 <div class="ce-visual">
-<CeDiagram :height="316" label="The same six procedures as skills. Each long bar of the first slide is now an outline; inside it, a short magenta bar and a one-line description: review-pr, release-notes, pdf, db-migration, deploy, bug-triage. Below, the same request: rename a variable.">
-  <text class="ce-d-lane" x="0" y="14">Skill descriptions, in the window for every task, about 100 tokens each</text>
-  <rect class="cs-ghost" x="1" y="27" width="758" height="30" rx="6" />
-  <rect class="cs-skill" x="0" y="26" width="40" height="32" rx="6" />
-  <text class="cs-desc" x="54" y="42"><tspan class="cs-name">review-pr:</tspan> Reviews a pull request. Use when asked to review.</text>
-  <rect class="cs-ghost" x="1" y="65" width="778" height="30" rx="6" />
-  <rect class="cs-skill" x="0" y="64" width="40" height="32" rx="6" />
-  <text class="cs-desc" x="54" y="80"><tspan class="cs-name">release-notes:</tspan> Writes release notes. Use when a version is tagged.</text>
-  <rect class="cs-ghost" x="1" y="103" width="866" height="30" rx="6" />
-  <rect class="cs-skill" x="0" y="102" width="40" height="32" rx="6" />
-  <text class="cs-desc" x="54" y="118"><tspan class="cs-name">pdf:</tspan> Reads, fills in and merges PDFs. Use for any .pdf file.</text>
-  <rect class="cs-ghost" x="1" y="141" width="818" height="30" rx="6" />
-  <rect class="cs-skill" x="0" y="140" width="40" height="32" rx="6" />
-  <text class="cs-desc" x="54" y="156"><tspan class="cs-name">db-migration:</tspan> Runs a database migration. Use when the schema changes.</text>
-  <rect class="cs-ghost" x="1" y="179" width="698" height="30" rx="6" />
-  <rect class="cs-skill" x="0" y="178" width="40" height="32" rx="6" />
-  <text class="cs-desc" x="54" y="194"><tspan class="cs-name">deploy:</tspan> Deploys a branch to staging. Use when asked to deploy.</text>
-  <rect class="cs-ghost" x="1" y="217" width="738" height="30" rx="6" />
-  <rect class="cs-skill" x="0" y="216" width="40" height="32" rx="6" />
-  <text class="cs-desc" x="54" y="232"><tspan class="cs-name">bug-triage:</tspan> Triages a bug report. Use when a new issue arrives.</text>
-  <text class="ce-d-lane" x="0" y="274">Your request</text>
-  <rect class="cs-req" x="0" y="284" width="300" height="32" rx="6" />
-  <text class="cs-on" x="16" y="300">Rename a variable</text>
-</CeDiagram>
+<CeContextWindow
+  title="Six skill descriptions, about 100 tokens each"
+  :highlight="['descriptions', 'request']"
+  :ring="false"
+  ghost-from="d1"
+  :ghost="0.744"
+  :segments="[
+    { id: 'd1', kind: 'skills', part: 'descriptions', label: '', flex: 0.14 },
+    { id: 'd2', kind: 'skills', part: 'descriptions', label: '', flex: 0.14 },
+    { id: 'd3', kind: 'skills', part: 'descriptions', label: '', flex: 0.14 },
+    { id: 'd4', kind: 'skills', part: 'descriptions', label: '', flex: 0.14 },
+    { id: 'd5', kind: 'skills', part: 'descriptions', label: '', flex: 0.14 },
+    { id: 'd6', kind: 'skills', part: 'descriptions', label: '', flex: 0.14 },
+    { id: 'request', kind: 'user', part: 'request', label: 'Rename a\nvariable', flex: 1.2 },
+    { id: 'free', kind: 'free', label: 'Free', flex: 5.66 },
+  ]"
+/>
 </div>
 
 <div class="ce-source"><b>Illustrative:</b> invented skills. <cite>Source: Anthropic, <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">Agent Skills overview</a></cite></div>
