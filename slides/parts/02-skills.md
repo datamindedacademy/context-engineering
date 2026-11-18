@@ -4,7 +4,7 @@ class: course-divider
 title: "Skills"
 ---
 
-<p class="section-index">Day 1</p>
+<p class="section-index">Day 2</p>
 
 # Skills
 
