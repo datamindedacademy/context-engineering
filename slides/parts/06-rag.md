@@ -4,7 +4,7 @@ class: course-divider
 title: "RAG"
 ---
 
-<p class="section-index">Day 2</p>
+<p class="section-index">Day 1</p>
 
 # RAG
 

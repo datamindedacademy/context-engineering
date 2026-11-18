@@ -40,11 +40,11 @@ After the course you can:
 | Day | Chapter | Duration |
 | --- | ------- | -------- |
 | 1 | Introduction | 0.5h |
-| 1 | Skills | 1.5h to 2h |
-| 1 | Subagents | 1h |
+| 1 | RAG | 1.5h to 2h |
+| 1 | MCP | 2h |
 | 2 | Recap of day 1 | |
-| 2 | MCP | 2h |
-| 2 | RAG | 1.5h to 2h |
+| 2 | Skills | 1.5h to 2h |
+| 2 | Subagents | 1h |
 
 ## Repository layout
 
