@@ -68,7 +68,7 @@ Already true on `main` (checked 2026-11-17), listed so it stays true:
 The RAG chapter is rebuilt around two challenges and five knobs on one pipeline. What the MCP chapter's bridge into RAG should change:
 
 - **The two questions.** The bridge still asks the rental car and "last time" questions. The new ones: "Can I travel to Japan with my passport?" (about a later trip) and "Give me an itinerary that fits my preferences from my past trips."
-- **The tool.** `search_travel_documents(query)` stays, now behind an MCP server. The RAG chapter does not cover access control (user decision); it gives notice of poisoning only.
+- **The tool.** `search_travel_documents(query)` is a custom tool in the harness that returns only the relevant passages (no MCP server for it). The RAG chapter does not cover access control; it gives notice of poisoning only.
 - **The workshop pointer** ("Jan's RAG workshop") stays only as an optional `[speaker: …]` line in RAG; a person's name does not go on a slide.
 - **Travel documents** in `RUNNING-EXAMPLE.md` now hold passport and visa papers and saved guides with entry rules; the insurance policy is gone.
 

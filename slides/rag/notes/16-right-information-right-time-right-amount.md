@@ -1,0 +1,7 @@
+The trip request comes back, in grey, next to its itinerary. Give an agent the right information, at the right time, in the right amount. When the course began, the trip planner could not fill this itinerary. Each chapter of the course filled one part of it. The shortlist and the trip file kept the 1,500 euro in view from the first search. The planning skill gave the procedure, and its budget check the total cost. Each search ran in a subagent and came back as a shortlist of three, out of about 200 options. The flights and the hotel came from the providers, as MCP servers. The area and the kind of hotel came from the trip files of past trips, through retrieval. The window the course started with is now built.
+
+[click] Right information means the passages that answer, each with its source. The hotel row comes from the traveller's own trip file, and it names that file.
+
+[click] Right time means loaded when the step needs it. The planning skill loaded when the trip request came in, and its new line searched the travel documents before the hotel search.
+
+[click] Right amount means as much as the answer needs. Retrieval searched wide and passed on a few passages, never all the travel documents. Manus ends its article on context engineering with the thought that the agentic future will be built one context at a time (https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus).

@@ -1,0 +1,9 @@
+This is the trip planner as the MCP chapter left it. It keeps a shortlist and a trip file. It has the planning skill, with the budget check. It sends each search to a subagent. And it reaches five providers as MCP servers: flights, hotels, calendar, weather and maps. The trip planner is a what-if, as in the rest of the course.
+
+[click] The traveller is thinking about a later trip, and asks: "Can I travel to Japan with my passport?" The model answers from what it learned in training and from what is in its window. Neither holds this traveller's passport, so the answer is a general guess: it depends on your nationality, check the entry rules. A wrong yes is expensive. The traveller is turned back at the border.
+
+[click] The answer is in two of the traveller's own files: the passport, and a guide with the entry rules that the traveller saved. The model has never seen either. None of the providers holds them. The planning skill holds the procedure, and no papers.
+
+[click] The second question is about the Lisbon trip: "Give me an itinerary that fits my preferences from my past trips." The instructions already say vegetarian and walks a lot. The past trips say more: which area the traveller liked, and what kind of hotel. The traveller has been to Lisbon before, and that trip left its trip file and its itinerary on disk. The trip file the agent writes for this trip joins them when the trip is over.
+
+[click] Tags from the loop come back here. The model doesn't know your data. And it keeps no memory: the last trip was another conversation, and its trip file sits on disk, outside the window. The passport, the visa papers, the saved guides and the trip files of past trips together are the travel documents. They are private to the traveller, like a company's documents, and they grow with every trip. Training a model on them is slow, and they change after every trip. The simplest fix is to put all the travel documents in the window.

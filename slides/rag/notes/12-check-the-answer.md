@@ -1,0 +1,7 @@
+Knob five sits between the draft and the traveller.
+
+[click] Take the plain pipeline with only this knob on, so the old passport reaches the draft as before. In self-reflection the generator checks its own draft against its passages. Corrective retrieval graded the passages before the answer; self-reflection reads the answer after. Here the draft says your passport expired in 2024, and its only source is the old passport, which expired that year. The claim has no current source, so the draft does not go out. It is the same as rereading your answer against the cards before you hand it over (https://arxiv.org/abs/2310.11511).
+
+[click] You write this check into the instructions as a short checklist. After each search: are the passages relevant, and are they enough to answer? If not: what is missing? Search again. It is better to search twice and answer well.
+
+[click] Search again is an arrow from the answer back to the retriever, and the straight pipeline bends into a loop. Corrective retrieval also searched again, as a fixed step inside the pipeline. Here the model decides when to search and what to search for, so the model that wrote the answers also chooses the searches. That is agentic RAG. The itinerary question needed this: its second search waits for the area that the first search finds. The generalist librarian did one lookup for every request; this one chains lookups and decides where to look next, like the specialist. The loop is the agent loop this course started with, and the trip planner already runs in it.
