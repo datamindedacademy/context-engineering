@@ -25,11 +25,11 @@ The deck uses [Slidev imports](https://sli.dev/features/importing-slides). Each 
 | --- | --- | --- | --- |
 | `slides.md` | Deck settings, cover, overview, and chapter order | | Shared |
 | `parts/01-introduction.md` (chapter divider) and `introduction/` (one page per slide in `pages/`, described in `outline.md`) | Introduction | 1 | Ege |
-| `parts/02-skills.md` | Skills | 1 | Ege |
-| `parts/03-subagents.md` | Subagents | 1 | Mario |
+| `parts/06-rag.md` | RAG | 1 | Ege |
+| `parts/05-mcp.md` | MCP | 1 | Mario |
 | `parts/04-recap.md` | Recap of day 1 | 2 | TBD |
-| `parts/05-mcp.md` | MCP | 2 | Mario |
-| `parts/06-rag.md` | RAG | 2 | Ege |
+| `parts/02-skills.md` | Skills | 2 | Ege |
+| `parts/03-subagents.md` | Subagents | 2 | Mario |
 
 The Introduction keeps its outline and its slides in sync: after a change, run `python3 -I .claude/skills/course-rework/scripts/check_sync.py slides/introduction` from the repository root. `introduction/parked/` holds slides that left the Introduction and belong to the MCP and Subagents chapters. The `course-rework` skill in `.claude/skills/` is the method used for the rework.
 
