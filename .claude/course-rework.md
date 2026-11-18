@@ -6,8 +6,8 @@ Read by every agent of the course-rework-v2 skill, after its `rules.md`. The sto
 
 - Slidev root: `slides/` (holds `slides.md`, `package.json`, `components/`, `setup/preparser.ts`, `vite.config.ts`).
 - Chapters this rework may edit: `slides/introduction/`, `slides/skills/`, `slides/rag/` (owner Ege).
-  - `slides/rag/` uses the v2 layout (pages with words only, `notes/`, chapter drawings in `slides/components/rag/`).
-  - `slides/introduction/` and `slides/skills/` still use the old layout (inline notes, a Narrative in the outline, SVG in the pages). The coordinator moves a chapter with `split_notes.py` before agents work on it. `slides/introduction/parked/` holds slides that belong to the MCP and Subagents chapters: leave them.
+  - All three use the v2 layout: pages with words only, speaker notes in `notes/`, and the drawings in `slides/components/rag/`, `slides/components/intro/` and `slides/components/skills/` (component names start with `Rag`, `Intro` and `Skill`).
+  - `slides/introduction/parked/` holds slides that belong to the MCP and Subagents chapters, still in the old layout: leave them.
 - Chapters owned by someone else (never edit): Subagents and MCP (`slides/parts/03-subagents.md`, `slides/parts/05-mcp.md`), the Recap, and the chapter dividers in `slides/parts/` except their notes when the user asks.
 - Deck settings and chapter order: `slides/slides.md`. Only the coordinator edits it, and only when the user asks.
 - Component list: `slides/COMPONENTS.md` (regenerate with `component_catalog.py slides`).

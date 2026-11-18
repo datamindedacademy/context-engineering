@@ -1,0 +1,9 @@
+Even with both moves, a long task fills the window. For the trip planner, every search adds a search result, and here the window is nearly at the limit. The goal is to keep the agent working when that happens.
+
+[click] The first way to make the pile smaller loses nothing. An old tool result that has done its job goes to a file, and in the window only a short reference stays: where the file is and what is in it. If a later step needs a part, the agent reads just that part. On the desk, the timetable printout goes into a drawer, and a sticky note on the desk says which drawer. One production team puts it as a rule: their compression strategies are always designed to be restorable. You can build this into the harness, so it happens as the window fills.
+
+[click] The second way is a summary, and it has a name: compaction. When the window nears its limit, the older part of the conversation is replaced by a short summary, and work goes on from there. The trip request is part of that older part, so a good summary keeps it, with the 1,500 euro, word for word. The summary can be written to a file as well, so a later step or a later conversation can read it back. Compaction saves the most space, but it loses detail, and one model provider warns that overly aggressive compaction can lose subtle but critical context whose importance only becomes apparent later. On the desk, you clear it and keep one summary page, and whatever that page leaves out is gone.
+
+[click] So use references first, and a summary only when references no longer free enough space. A developer advocate at another model provider puts it in one line: keep the full result while it fits, then the kind you can undo, and the summary last.
+
+[click] Either way, the window has room again. Shrinking deals with what is already in the window. Some work should never enter this window at all.

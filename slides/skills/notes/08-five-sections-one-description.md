@@ -1,0 +1,5 @@
+This is the window with the weather question, as it was before the skill, in grey: the instructions with their five sections, the tool list and the question on top. The model reads all of it on every turn.
+
+[click] The five sections leave the window and wait in the skill, on disk. One line of description takes their place, and everything above it drops down. What the model reads on every turn is now much shorter, and the space at the top is free for the work of the task. The preferences stay at full size, because every message needs them; only trip requests need the planning steps. The weather question now pays for one line instead of five sections.
+
+[click] Compare the two homes. The instructions are loaded for every message, and nobody decides. A skill loads when a trip request matches its description, and the agent decides. When the Lisbon trip request comes, the agent loads what this trip needs: SKILL.md and the itinerary format. The traveller types only the trip request, and every trip gets the same procedure in the same words. One step of that procedure, adding up the costs, runs a script instead of the model. The first trip's itinerary shows why.

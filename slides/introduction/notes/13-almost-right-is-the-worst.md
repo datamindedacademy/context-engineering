@@ -1,0 +1,5 @@
+Here is the one page in the trip planner's pile that holds the answer: the listing of the hotel it wants, for the traveller's dates, at this year's price.
+
+[click] Pages about something else do little harm. Call all the extra pages noise. In one study, adding random documents even made the answers better.
+
+[click] Pages that are almost right mislead the model. For the trip planner, that is the same hotel on other dates, the same listing with last year's prices, or a review of a similar hotel in the same area. Each one looks like the answer and gives the wrong dates, the wrong price or the wrong hotel. On a desk, it is two memos on the same subject where only one answers your question. With attention stretched thin, the model mixes them up. In the same study, the passages that scored high in the search but did not hold the answer made the answers worse. Another study found that even one such passage lowers the score. The closer a page looks to the answer, the more it misleads, and every extra search result brings more of them. The tool descriptions are pages in the window too.
