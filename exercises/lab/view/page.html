@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support agent viewer</title>
+<style>
+/*CONTEXT_CSS*/
+body { height: 100vh; display: flex; flex-direction: column; }
+.layout { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); }
+.chat { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); background: var(--panel); }
+.chat-top { padding: 10px 14px; border-bottom: 1px solid var(--line); display: grid; gap: 4px; }
+.chat-top select { width: 100%; max-width: none; }
+.meta { font-size: 12.5px; color: var(--muted); }
+.thread { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.turn { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; cursor: pointer; background: var(--bg); }
+.turn.sel { border-color: var(--violet); box-shadow: 0 0 0 1px var(--violet); }
+.turn .msg { white-space: pre-wrap; }
+.turn .user { border-left: 3px solid var(--s-ticket); padding-left: 8px; margin-bottom: 8px; }
+.turn .tools { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.turn .tool { font: 11.5px ui-monospace, Menlo, monospace; background: var(--k-tool_result); color: var(--s-tool_result);
+  border: 1px solid var(--s-tool_result); border-radius: 10px; padding: 0 7px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.turn.err .msg:last-child { color: var(--coral); }
+.context { overflow-y: auto; padding: 16px; min-width: 0; }
+.hint { color: var(--muted); padding: 40px 20px; text-align: center; }
+.hint code { font: 13px ui-monospace, Menlo, monospace; }
+@media (max-width: 900px) {
+  body { height: auto; }
+  .layout { grid-template-columns: 1fr; }
+  .chat { border-right: none; border-bottom: 1px solid var(--line); }
+  .thread { max-height: 50vh; }
+}
+</style>
+<script>
+/*CONTEXT_JS*/
+</script>
+</head>
+<body>
+<header><h1>Support agent viewer</h1></header>
+<div class="layout">
+  <section class="chat">
+    <div class="chat-top">
+      <select id="conv" title="Conversations, newest first"></select>
+      <span class="meta" id="meta"></span>
+    </div>
+    <div class="thread" id="thread"></div>
+  </section>
+  <section class="context" id="context"></section>
+</div>
+
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+const DATA = JSON.parse(document.getElementById("data").textContent);
+for (const c of DATA.conversations)
+  for (const t of c.turns)
+    for (const e of t.events)
+      for (const b of e.blocks || []) b.text = DATA.texts[b.text_ref];
+
+const ui = CV.newUi();
+const $ = id => document.getElementById(id);
+const { esc } = CV;
+const state = { conv: null, turn: 0 };
+const short = text => String(text || "").replace(/^Ticket from /, "").replace(/\s+/g, " ").slice(0, 70);
+
+// The selection lives in the address (#conversation/turn), so a reload keeps it.
+function readHash() {
+  const [id, turn] = decodeURIComponent(location.hash.slice(1)).split("/");
+  state.conv = DATA.conversations.find(c => c.id === id) || DATA.conversations[0] || null;
+  const n = state.conv ? state.conv.turns.length : 0;
+  state.turn = Math.min(Math.max(1, +turn || n), n) - 1;
+}
+function writeHash() {
+  if (state.conv) history.replaceState(null, "", `#${encodeURIComponent(state.conv.id)}/${state.turn + 1}`);
+}
+
+function render() {
+  $("conv").innerHTML = DATA.conversations.map(c =>
+    `<option value="${esc(c.id)}"${c === state.conv ? " selected" : ""}>${esc(c.started_at.replace("T", " ").slice(0, 16))} · ${esc(short(c.title))}</option>`).join("");
+  if (!state.conv) {
+    $("thread").innerHTML = "";
+    $("meta").textContent = "";
+    $("context").innerHTML = `<div class="hint">No conversations yet. Run the agent, then reload this page:<br><br>
+      <code>uv run python -m agent broken-headphones</code></div>`;
+    return;
+  }
+  const c = state.conv;
+  $("meta").textContent = [c.model, `${c.turns.length} message${c.turns.length === 1 ? "" : "s"}`].filter(Boolean).join(" · ");
+  $("thread").innerHTML = c.turns.map((t, i) => {
+    const calls = t.events.filter(e => e.type === "call")
+      .flatMap(e => (e.response?.tool_calls || []).map(x => `${x.function.name}(${x.function.arguments})`));
+    const bad = t.reply == null || /error|cancel/.test(t.status);
+    return `<div class="turn${i === state.turn ? " sel" : ""}${bad ? " err" : ""}" data-i="${i}">
+      <div class="user msg">${esc(t.message)}</div>
+      ${calls.length ? `<div class="tools">${calls.map(x => `<span class="tool" title="${esc(x)}">${esc(x)}</span>`).join("")}</div>` : ""}
+      <div class="msg">${esc(t.reply ?? "No reply: the run stopped before the end.")}</div>
+    </div>`;
+  }).join("");
+  $("thread").querySelector(".turn.sel")?.scrollIntoView({ block: "nearest" });
+  renderContext();
+}
+
+function renderContext() {
+  const t = state.conv?.turns[state.turn];
+  if (!t) { $("context").innerHTML = `<div class="hint">This conversation has no messages.</div>`; return; }
+  const key = `${state.conv.id}/${state.turn}`;
+  const m = CV.model(t.events);
+  $("context").innerHTML = CV.runPanel(key, m, CV.scaleMax([m]), ui, { reply: false });
+}
+
+$("conv").onchange = e => {
+  state.conv = DATA.conversations.find(c => c.id === e.target.value);
+  state.turn = state.conv.turns.length - 1;
+  writeHash(); render();
+};
+$("thread").addEventListener("click", e => {
+  const turn = e.target.closest(".turn"); if (!turn) return;
+  state.turn = +turn.dataset.i; writeHash(); render();
+});
+CV.bindClicks($("context"), ui, renderContext);
+window.addEventListener("hashchange", () => { readHash(); render(); });
+
+readHash(); render();
+</script>
+</body>
+</html>

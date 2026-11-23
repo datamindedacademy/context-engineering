@@ -1,0 +1,4932 @@
+[
+  {
+    "order_id": "1008",
+    "customer_id": "c-1042",
+    "placed_at": "2019-04-23T09:48:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-BS-160",
+        "name": "Bed sheet set, 160 x 200",
+        "quantity": 1,
+        "unit_price": 44.0
+      },
+      {
+        "sku": "CL-RJ-110",
+        "name": "Rain jacket",
+        "quantity": 1,
+        "unit_price": 89.0
+      },
+      {
+        "sku": "CL-TS-003",
+        "name": "Cotton T-shirts, pack of 3",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ],
+    "subtotal": 158.0,
+    "shipping_fee": 0.0,
+    "total": 158.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1028",
+    "customer_id": "c-1042",
+    "placed_at": "2019-05-22T17:08:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-RJ-110",
+        "name": "Rain jacket",
+        "quantity": 1,
+        "unit_price": 89.0
+      },
+      {
+        "sku": "CL-JN-032",
+        "name": "Straight-leg jeans",
+        "quantity": 1,
+        "unit_price": 54.0
+      },
+      {
+        "sku": "HO-TW-004",
+        "name": "Bath towels, set of 4",
+        "quantity": 1,
+        "unit_price": 29.9
+      }
+    ],
+    "subtotal": 172.9,
+    "shipping_fee": 0.0,
+    "total": 172.9,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1037",
+    "customer_id": "c-1042",
+    "placed_at": "2019-07-13T14:17:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-PL-002",
+        "name": "Plant pots, set of 2",
+        "quantity": 2,
+        "unit_price": 21.0
+      },
+      {
+        "sku": "HO-LM-012",
+        "name": "LED desk lamp",
+        "quantity": 2,
+        "unit_price": 39.0
+      }
+    ],
+    "subtotal": 120.0,
+    "shipping_fee": 0.0,
+    "total": 120.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1051",
+    "customer_id": "c-1042",
+    "placed_at": "2019-09-04T16:31:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-LM-012",
+        "name": "LED desk lamp",
+        "quantity": 1,
+        "unit_price": 39.0
+      }
+    ],
+    "subtotal": 39.0,
+    "shipping_fee": 4.99,
+    "total": 43.99,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1062",
+    "customer_id": "c-1042",
+    "placed_at": "2019-09-20T15:42:00",
+    "status": "cancelled",
+    "items": [
+      {
+        "sku": "HO-LM-012",
+        "name": "LED desk lamp",
+        "quantity": 2,
+        "unit_price": 39.0
+      }
+    ],
+    "subtotal": 78.0,
+    "shipping_fee": 0.0,
+    "total": 78.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1076",
+    "customer_id": "c-1042",
+    "placed_at": "2019-09-21T17:56:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-TS-003",
+        "name": "Cotton T-shirts, pack of 3",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ],
+    "subtotal": 25.0,
+    "shipping_fee": 4.99,
+    "total": 29.99,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1093",
+    "customer_id": "c-1042",
+    "placed_at": "2019-09-22T10:13:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-VC-220",
+        "name": "Cordless vacuum cleaner",
+        "quantity": 1,
+        "unit_price": 189.0
+      }
+    ],
+    "subtotal": 189.0,
+    "shipping_fee": 0.0,
+    "total": 189.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1102",
+    "customer_id": "c-1042",
+    "placed_at": "2019-09-24T19:22:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-JN-032",
+        "name": "Straight-leg jeans",
+        "quantity": 1,
+        "unit_price": 54.0
+      },
+      {
+        "sku": "EL-MS-120",
+        "name": "Wireless mouse",
+        "quantity": 1,
+        "unit_price": 24.9
+      }
+    ],
+    "subtotal": 78.9,
+    "shipping_fee": 0.0,
+    "total": 78.9,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1111",
+    "customer_id": "c-1042",
+    "placed_at": "2019-11-13T16:31:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-SW-M01",
+        "name": "Merino sweater",
+        "quantity": 1,
+        "unit_price": 69.0
+      }
+    ],
+    "subtotal": 69.0,
+    "shipping_fee": 0.0,
+    "total": 69.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1120",
+    "customer_id": "c-1042",
+    "placed_at": "2019-12-08T13:40:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-SW-300",
+        "name": "Smartwatch",
+        "quantity": 1,
+        "unit_price": 149.0
+      },
+      {
+        "sku": "CL-RJ-110",
+        "name": "Rain jacket",
+        "quantity": 1,
+        "unit_price": 89.0
+      }
+    ],
+    "subtotal": 238.0,
+    "shipping_fee": 0.0,
+    "total": 238.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1128",
+    "customer_id": "c-1042",
+    "placed_at": "2020-01-08T09:48:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-SW-M01",
+        "name": "Merino sweater",
+        "quantity": 1,
+        "unit_price": 69.0
+      },
+      {
+        "sku": "EL-EB-110",
+        "name": "Wireless earbuds",
+        "quantity": 1,
+        "unit_price": 59.0
+      }
+    ],
+    "subtotal": 128.0,
+    "shipping_fee": 0.0,
+    "total": 128.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1146",
+    "customer_id": "c-1042",
+    "placed_at": "2020-01-10T15:06:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-TS-003",
+        "name": "Cotton T-shirts, pack of 3",
+        "quantity": 1,
+        "unit_price": 25.0
+      },
+      {
+        "sku": "HO-PN-028",
+        "name": "Non-stick frying pan, 28 cm",
+        "quantity": 1,
+        "unit_price": 27.5
+      }
+    ],
+    "subtotal": 52.5,
+    "shipping_fee": 0.0,
+    "total": 52.5,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1155",
+    "customer_id": "c-1042",
+    "placed_at": "2020-04-02T12:15:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-HD-001",
+        "name": "External SSD 1 TB",
+        "quantity": 1,
+        "unit_price": 99.0
+      },
+      {
+        "sku": "CL-TS-003",
+        "name": "Cotton T-shirts, pack of 3",
+        "quantity": 1,
+        "unit_price": 25.0
+      },
+      {
+        "sku": "HO-BL-049",
+        "name": "Countertop blender",
+        "quantity": 1,
+        "unit_price": 49.0
+      }
+    ],
+    "subtotal": 173.0,
+    "shipping_fee": 0.0,
+    "total": 173.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1165",
+    "customer_id": "c-1042",
+    "placed_at": "2020-04-25T10:25:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-SN-042",
+        "name": "Running shoes",
+        "quantity": 1,
+        "unit_price": 95.0
+      }
+    ],
+    "subtotal": 95.0,
+    "shipping_fee": 0.0,
+    "total": 95.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1174",
+    "customer_id": "c-1042",
+    "placed_at": "2020-05-01T19:34:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-WC-080",
+        "name": "Webcam 1080p",
+        "quantity": 2,
+        "unit_price": 49.0
+      },
+      {
+        "sku": "HO-BL-049",
+        "name": "Countertop blender",
+        "quantity": 1,
+        "unit_price": 49.0
+      },
+      {
+        "sku": "EL-CB-005",
+        "name": "USB-C cable, 2 m",
+        "quantity": 1,
+        "unit_price": 9.9
+      }
+    ],
+    "subtotal": 156.9,
+    "shipping_fee": 0.0,
+    "total": 156.9,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1184",
+    "customer_id": "c-1042",
+    "placed_at": "2020-05-16T17:44:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-SN-042",
+        "name": "Running shoes",
+        "quantity": 1,
+        "unit_price": 95.0
+      },
+      {
+        "sku": "EL-KB-410",
+        "name": "Mechanical keyboard",
+        "quantity": 1,
+        "unit_price": 79.0
+      },
+      {
+        "sku": "HO-BL-049",
+        "name": "Countertop blender",
+        "quantity": 2,
+        "unit_price": 49.0
+      }
+    ],
+    "subtotal": 272.0,
+    "shipping_fee": 0.0,
+    "total": 272.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1193",
+    "customer_id": "c-1042",
+    "placed_at": "2020-06-19T14:53:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-KT-030",
+        "name": "Electric kettle",
+        "quantity": 2,
+        "unit_price": 34.9
+      }
+    ],
+    "subtotal": 69.8,
+    "shipping_fee": 0.0,
+    "total": 69.8,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1212",
+    "customer_id": "c-1042",
+    "placed_at": "2020-07-29T09:12:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-KB-410",
+        "name": "Mechanical keyboard",
+        "quantity": 1,
+        "unit_price": 79.0
+      },
+      {
+        "sku": "CL-RJ-110",
+        "name": "Rain jacket",
+        "quantity": 1,
+        "unit_price": 89.0
+      }
+    ],
+    "subtotal": 168.0,
+    "shipping_fee": 0.0,
+    "total": 168.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1221",
+    "customer_id": "c-1042",
+    "placed_at": "2020-09-25T18:21:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-PB-020",
+        "name": "Power bank 20,000 mAh",
+        "quantity": 1,
+        "unit_price": 32.0
+      }
+    ],
+    "subtotal": 32.0,
+    "shipping_fee": 4.99,
+    "total": 36.99,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1240",
+    "customer_id": "c-1042",
+    "placed_at": "2020-10-16T13:40:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-GL-002",
+        "name": "Leather gloves",
+        "quantity": 1,
+        "unit_price": 39.0
+      },
+      {
+        "sku": "EL-SP-310",
+        "name": "Bluetooth speaker",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ],
+    "subtotal": 84.0,
+    "shipping_fee": 0.0,
+    "total": 84.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1255",
+    "customer_id": "c-1042",
+    "placed_at": "2020-11-06T16:55:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-HD-001",
+        "name": "External SSD 1 TB",
+        "quantity": 2,
+        "unit_price": 99.0
+      },
+      {
+        "sku": "EL-SP-310",
+        "name": "Bluetooth speaker",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ],
+    "subtotal": 243.0,
+    "shipping_fee": 0.0,
+    "total": 243.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1267",
+    "customer_id": "c-1042",
+    "placed_at": "2020-11-19T16:07:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-JN-032",
+        "name": "Straight-leg jeans",
+        "quantity": 1,
+        "unit_price": 54.0
+      },
+      {
+        "sku": "HO-PL-002",
+        "name": "Plant pots, set of 2",
+        "quantity": 1,
+        "unit_price": 21.0
+      }
+    ],
+    "subtotal": 75.0,
+    "shipping_fee": 0.0,
+    "total": 75.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1286",
+    "customer_id": "c-1042",
+    "placed_at": "2021-02-16T11:26:00",
+    "status": "returned",
+    "items": [
+      {
+        "sku": "EL-TB-064",
+        "name": "Sonic electric toothbrush (charger included)",
+        "quantity": 1,
+        "unit_price": 64.0
+      },
+      {
+        "sku": "HO-ST-006",
+        "name": "Food storage boxes, set of 6",
+        "quantity": 1,
+        "unit_price": 18.9
+      }
+    ],
+    "subtotal": 82.9,
+    "shipping_fee": 0.0,
+    "total": 82.9,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1300",
+    "customer_id": "c-1042",
+    "placed_at": "2021-02-19T13:40:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-CB-005",
+        "name": "USB-C cable, 2 m",
+        "quantity": 1,
+        "unit_price": 9.9
+      },
+      {
+        "sku": "EL-PB-020",
+        "name": "Power bank 20,000 mAh",
+        "quantity": 1,
+        "unit_price": 32.0
+      },
+      {
+        "sku": "HO-LM-012",
+        "name": "LED desk lamp",
+        "quantity": 1,
+        "unit_price": 39.0
+      }
+    ],
+    "subtotal": 80.9,
+    "shipping_fee": 0.0,
+    "total": 80.9,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1319",
+    "customer_id": "c-1042",
+    "placed_at": "2021-03-02T20:59:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-KB-410",
+        "name": "Mechanical keyboard",
+        "quantity": 1,
+        "unit_price": 79.0
+      }
+    ],
+    "subtotal": 79.0,
+    "shipping_fee": 0.0,
+    "total": 79.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1339",
+    "customer_id": "c-1042",
+    "placed_at": "2021-03-04T16:19:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-ST-006",
+        "name": "Food storage boxes, set of 6",
+        "quantity": 1,
+        "unit_price": 18.9
+      },
+      {
+        "sku": "EL-SW-300",
+        "name": "Smartwatch",
+        "quantity": 1,
+        "unit_price": 149.0
+      },
+      {
+        "sku": "CL-SK-005",
+        "name": "Wool socks, pack of 5",
+        "quantity": 1,
+        "unit_price": 19.9
+      }
+    ],
+    "subtotal": 187.8,
+    "shipping_fee": 0.0,
+    "total": 187.8,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1347",
+    "customer_id": "c-1042",
+    "placed_at": "2021-05-13T12:27:00",
+    "status": "returned",
+    "items": [
+      {
+        "sku": "CL-SK-005",
+        "name": "Wool socks, pack of 5",
+        "quantity": 1,
+        "unit_price": 19.9
+      }
+    ],
+    "subtotal": 19.9,
+    "shipping_fee": 4.99,
+    "total": 24.89,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1362",
+    "customer_id": "c-1042",
+    "placed_at": "2021-05-19T15:42:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-EK-150",
+        "name": "E-reader",
+        "quantity": 1,
+        "unit_price": 129.0
+      }
+    ],
+    "subtotal": 129.0,
+    "shipping_fee": 0.0,
+    "total": 129.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1378",
+    "customer_id": "c-1042",
+    "placed_at": "2021-06-09T19:58:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-HP-200",
+        "name": "Over-ear wireless headphones",
+        "quantity": 1,
+        "unit_price": 89.0
+      },
+      {
+        "sku": "EL-EK-150",
+        "name": "E-reader",
+        "quantity": 2,
+        "unit_price": 129.0
+      }
+    ],
+    "subtotal": 347.0,
+    "shipping_fee": 0.0,
+    "total": 347.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1388",
+    "customer_id": "c-1042",
+    "placed_at": "2021-06-12T17:08:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-RJ-110",
+        "name": "Rain jacket",
+        "quantity": 1,
+        "unit_price": 89.0
+      }
+    ],
+    "subtotal": 89.0,
+    "shipping_fee": 0.0,
+    "total": 89.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1402",
+    "customer_id": "c-1042",
+    "placed_at": "2021-06-24T19:22:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-KB-410",
+        "name": "Mechanical keyboard",
+        "quantity": 2,
+        "unit_price": 79.0
+      },
+      {
+        "sku": "EL-EK-150",
+        "name": "E-reader",
+        "quantity": 1,
+        "unit_price": 129.0
+      }
+    ],
+    "subtotal": 287.0,
+    "shipping_fee": 0.0,
+    "total": 287.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1417",
+    "customer_id": "c-1042",
+    "placed_at": "2021-08-30T10:37:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-LM-012",
+        "name": "LED desk lamp",
+        "quantity": 1,
+        "unit_price": 39.0
+      },
+      {
+        "sku": "EL-SW-300",
+        "name": "Smartwatch",
+        "quantity": 2,
+        "unit_price": 149.0
+      },
+      {
+        "sku": "CL-GL-002",
+        "name": "Leather gloves",
+        "quantity": 2,
+        "unit_price": 39.0
+      }
+    ],
+    "subtotal": 415.0,
+    "shipping_fee": 0.0,
+    "total": 415.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1428",
+    "customer_id": "c-1042",
+    "placed_at": "2021-09-10T09:48:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-HP-200",
+        "name": "Over-ear wireless headphones",
+        "quantity": 2,
+        "unit_price": 89.0
+      }
+    ],
+    "subtotal": 178.0,
+    "shipping_fee": 0.0,
+    "total": 178.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1443",
+    "customer_id": "c-1042",
+    "placed_at": "2021-10-18T12:03:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-SK-005",
+        "name": "Wool socks, pack of 5",
+        "quantity": 2,
+        "unit_price": 19.9
+      },
+      {
+        "sku": "EL-WC-080",
+        "name": "Webcam 1080p",
+        "quantity": 1,
+        "unit_price": 49.0
+      }
+    ],
+    "subtotal": 88.8,
+    "shipping_fee": 0.0,
+    "total": 88.8,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1460",
+    "customer_id": "c-2087",
+    "placed_at": "2021-11-21T17:20:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-TB-064",
+        "name": "Sonic electric toothbrush (charger included)",
+        "quantity": 1,
+        "unit_price": 64.0
+      }
+    ],
+    "subtotal": 64.0,
+    "shipping_fee": 0.0,
+    "total": 64.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1468",
+    "customer_id": "c-1042",
+    "placed_at": "2021-11-23T13:28:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-VC-220",
+        "name": "Cordless vacuum cleaner",
+        "quantity": 1,
+        "unit_price": 189.0
+      },
+      {
+        "sku": "EL-KB-410",
+        "name": "Mechanical keyboard",
+        "quantity": 2,
+        "unit_price": 79.0
+      },
+      {
+        "sku": "CL-GL-002",
+        "name": "Leather gloves",
+        "quantity": 2,
+        "unit_price": 39.0
+      }
+    ],
+    "subtotal": 425.0,
+    "shipping_fee": 0.0,
+    "total": 425.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1479",
+    "customer_id": "c-2087",
+    "placed_at": "2021-12-02T12:39:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-HP-200",
+        "name": "Over-ear wireless headphones",
+        "quantity": 1,
+        "unit_price": 89.0
+      }
+    ],
+    "subtotal": 89.0,
+    "shipping_fee": 0.0,
+    "total": 89.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1488",
+    "customer_id": "c-1042",
+    "placed_at": "2021-12-08T09:48:00",
+    "status": "returned",
+    "items": [
+      {
+        "sku": "HO-LM-012",
+        "name": "LED desk lamp",
+        "quantity": 1,
+        "unit_price": 39.0
+      },
+      {
+        "sku": "HO-KT-030",
+        "name": "Electric kettle",
+        "quantity": 2,
+        "unit_price": 34.9
+      },
+      {
+        "sku": "HO-VC-220",
+        "name": "Cordless vacuum cleaner",
+        "quantity": 1,
+        "unit_price": 189.0
+      }
+    ],
+    "subtotal": 297.8,
+    "shipping_fee": 0.0,
+    "total": 297.8,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1504",
+    "customer_id": "c-1042",
+    "placed_at": "2022-01-01T13:04:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-TS-003",
+        "name": "Cotton T-shirts, pack of 3",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ],
+    "subtotal": 25.0,
+    "shipping_fee": 4.99,
+    "total": 29.99,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1519",
+    "customer_id": "c-1042",
+    "placed_at": "2022-01-02T16:19:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-SN-042",
+        "name": "Running shoes",
+        "quantity": 1,
+        "unit_price": 95.0
+      }
+    ],
+    "subtotal": 95.0,
+    "shipping_fee": 0.0,
+    "total": 95.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1539",
+    "customer_id": "c-2087",
+    "placed_at": "2022-01-18T12:39:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-TB-064",
+        "name": "Sonic electric toothbrush (charger included)",
+        "quantity": 1,
+        "unit_price": 64.0
+      }
+    ],
+    "subtotal": 64.0,
+    "shipping_fee": 0.0,
+    "total": 64.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1553",
+    "customer_id": "c-1042",
+    "placed_at": "2022-02-07T14:53:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-LM-012",
+        "name": "LED desk lamp",
+        "quantity": 1,
+        "unit_price": 39.0
+      },
+      {
+        "sku": "EL-HD-001",
+        "name": "External SSD 1 TB",
+        "quantity": 1,
+        "unit_price": 99.0
+      },
+      {
+        "sku": "HO-KT-030",
+        "name": "Electric kettle",
+        "quantity": 2,
+        "unit_price": 34.9
+      }
+    ],
+    "subtotal": 207.8,
+    "shipping_fee": 0.0,
+    "total": 207.8,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1561",
+    "customer_id": "c-1042",
+    "placed_at": "2022-02-27T10:01:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-LM-012",
+        "name": "LED desk lamp",
+        "quantity": 2,
+        "unit_price": 39.0
+      },
+      {
+        "sku": "HO-VC-220",
+        "name": "Cordless vacuum cleaner",
+        "quantity": 1,
+        "unit_price": 189.0
+      },
+      {
+        "sku": "EL-TB-064",
+        "name": "Sonic electric toothbrush (charger included)",
+        "quantity": 2,
+        "unit_price": 64.0
+      }
+    ],
+    "subtotal": 395.0,
+    "shipping_fee": 0.0,
+    "total": 395.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1576",
+    "customer_id": "c-2087",
+    "placed_at": "2022-03-07T13:16:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-SC-001",
+        "name": "Knitted scarf",
+        "quantity": 2,
+        "unit_price": 22.0
+      },
+      {
+        "sku": "HO-PL-002",
+        "name": "Plant pots, set of 2",
+        "quantity": 1,
+        "unit_price": 21.0
+      }
+    ],
+    "subtotal": 65.0,
+    "shipping_fee": 0.0,
+    "total": 65.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1590",
+    "customer_id": "c-2087",
+    "placed_at": "2022-03-12T15:30:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-EB-110",
+        "name": "Wireless earbuds",
+        "quantity": 2,
+        "unit_price": 59.0
+      }
+    ],
+    "subtotal": 118.0,
+    "shipping_fee": 0.0,
+    "total": 118.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1602",
+    "customer_id": "c-1042",
+    "placed_at": "2022-03-18T15:42:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-CF-090",
+        "name": "Drip coffee maker",
+        "quantity": 1,
+        "unit_price": 59.9
+      },
+      {
+        "sku": "EL-EK-150",
+        "name": "E-reader",
+        "quantity": 1,
+        "unit_price": 129.0
+      },
+      {
+        "sku": "HO-LM-012",
+        "name": "LED desk lamp",
+        "quantity": 1,
+        "unit_price": 39.0
+      }
+    ],
+    "subtotal": 227.9,
+    "shipping_fee": 0.0,
+    "total": 227.9,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1610",
+    "customer_id": "c-2087",
+    "placed_at": "2022-03-21T11:50:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-PB-020",
+        "name": "Power bank 20,000 mAh",
+        "quantity": 2,
+        "unit_price": 32.0
+      },
+      {
+        "sku": "EL-KB-410",
+        "name": "Mechanical keyboard",
+        "quantity": 2,
+        "unit_price": 79.0
+      },
+      {
+        "sku": "HO-TW-004",
+        "name": "Bath towels, set of 4",
+        "quantity": 2,
+        "unit_price": 29.9
+      }
+    ],
+    "subtotal": 281.8,
+    "shipping_fee": 0.0,
+    "total": 281.8,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1626",
+    "customer_id": "c-1042",
+    "placed_at": "2022-04-14T15:06:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-TS-003",
+        "name": "Cotton T-shirts, pack of 3",
+        "quantity": 2,
+        "unit_price": 25.0
+      },
+      {
+        "sku": "EL-SP-310",
+        "name": "Bluetooth speaker",
+        "quantity": 2,
+        "unit_price": 45.0
+      }
+    ],
+    "subtotal": 140.0,
+    "shipping_fee": 0.0,
+    "total": 140.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1635",
+    "customer_id": "c-1042",
+    "placed_at": "2022-04-15T12:15:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-MS-120",
+        "name": "Wireless mouse",
+        "quantity": 1,
+        "unit_price": 24.9
+      },
+      {
+        "sku": "CL-JN-032",
+        "name": "Straight-leg jeans",
+        "quantity": 1,
+        "unit_price": 54.0
+      },
+      {
+        "sku": "EL-SP-310",
+        "name": "Bluetooth speaker",
+        "quantity": 2,
+        "unit_price": 45.0
+      }
+    ],
+    "subtotal": 168.9,
+    "shipping_fee": 0.0,
+    "total": 168.9,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1645",
+    "customer_id": "c-1042",
+    "placed_at": "2022-05-05T10:25:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-TB-064",
+        "name": "Sonic electric toothbrush (charger included)",
+        "quantity": 1,
+        "unit_price": 64.0
+      }
+    ],
+    "subtotal": 64.0,
+    "shipping_fee": 0.0,
+    "total": 64.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1664",
+    "customer_id": "c-2087",
+    "placed_at": "2022-05-11T17:44:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-SW-M01",
+        "name": "Merino sweater",
+        "quantity": 1,
+        "unit_price": 69.0
+      }
+    ],
+    "subtotal": 69.0,
+    "shipping_fee": 0.0,
+    "total": 69.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1683",
+    "customer_id": "c-1042",
+    "placed_at": "2022-05-30T12:03:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-EB-110",
+        "name": "Wireless earbuds",
+        "quantity": 1,
+        "unit_price": 59.0
+      }
+    ],
+    "subtotal": 59.0,
+    "shipping_fee": 0.0,
+    "total": 59.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1700",
+    "customer_id": "c-2087",
+    "placed_at": "2022-07-09T17:20:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-PN-028",
+        "name": "Non-stick frying pan, 28 cm",
+        "quantity": 1,
+        "unit_price": 27.5
+      }
+    ],
+    "subtotal": 27.5,
+    "shipping_fee": 4.99,
+    "total": 32.49,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1720",
+    "customer_id": "c-2087",
+    "placed_at": "2022-08-06T13:40:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-KB-410",
+        "name": "Mechanical keyboard",
+        "quantity": 1,
+        "unit_price": 79.0
+      },
+      {
+        "sku": "CL-SN-042",
+        "name": "Running shoes",
+        "quantity": 1,
+        "unit_price": 95.0
+      }
+    ],
+    "subtotal": 174.0,
+    "shipping_fee": 0.0,
+    "total": 174.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1735",
+    "customer_id": "c-1042",
+    "placed_at": "2022-08-16T16:55:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-MS-120",
+        "name": "Wireless mouse",
+        "quantity": 1,
+        "unit_price": 24.9
+      },
+      {
+        "sku": "CL-GL-002",
+        "name": "Leather gloves",
+        "quantity": 1,
+        "unit_price": 39.0
+      }
+    ],
+    "subtotal": 63.9,
+    "shipping_fee": 0.0,
+    "total": 63.9,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1753",
+    "customer_id": "c-1042",
+    "placed_at": "2022-08-31T10:13:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-BL-049",
+        "name": "Countertop blender",
+        "quantity": 1,
+        "unit_price": 49.0
+      },
+      {
+        "sku": "EL-PB-020",
+        "name": "Power bank 20,000 mAh",
+        "quantity": 1,
+        "unit_price": 32.0
+      },
+      {
+        "sku": "EL-HD-001",
+        "name": "External SSD 1 TB",
+        "quantity": 1,
+        "unit_price": 99.0
+      }
+    ],
+    "subtotal": 180.0,
+    "shipping_fee": 0.0,
+    "total": 180.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1762",
+    "customer_id": "c-2087",
+    "placed_at": "2022-09-03T19:22:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-TW-004",
+        "name": "Bath towels, set of 4",
+        "quantity": 2,
+        "unit_price": 29.9
+      }
+    ],
+    "subtotal": 59.8,
+    "shipping_fee": 0.0,
+    "total": 59.8,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1772",
+    "customer_id": "c-2087",
+    "placed_at": "2022-11-09T17:32:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-PN-028",
+        "name": "Non-stick frying pan, 28 cm",
+        "quantity": 1,
+        "unit_price": 27.5
+      },
+      {
+        "sku": "EL-EK-150",
+        "name": "E-reader",
+        "quantity": 2,
+        "unit_price": 129.0
+      },
+      {
+        "sku": "CL-RJ-110",
+        "name": "Rain jacket",
+        "quantity": 1,
+        "unit_price": 89.0
+      }
+    ],
+    "subtotal": 374.5,
+    "shipping_fee": 0.0,
+    "total": 374.5,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1782",
+    "customer_id": "c-2087",
+    "placed_at": "2022-11-23T15:42:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-TB-064",
+        "name": "Sonic electric toothbrush (charger included)",
+        "quantity": 1,
+        "unit_price": 64.0
+      },
+      {
+        "sku": "CL-RJ-110",
+        "name": "Rain jacket",
+        "quantity": 1,
+        "unit_price": 89.0
+      }
+    ],
+    "subtotal": 153.0,
+    "shipping_fee": 0.0,
+    "total": 153.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1794",
+    "customer_id": "c-1042",
+    "placed_at": "2022-12-13T15:54:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-TS-003",
+        "name": "Cotton T-shirts, pack of 3",
+        "quantity": 1,
+        "unit_price": 25.0
+      },
+      {
+        "sku": "EL-HP-200",
+        "name": "Over-ear wireless headphones",
+        "quantity": 1,
+        "unit_price": 89.0
+      },
+      {
+        "sku": "CL-JN-032",
+        "name": "Straight-leg jeans",
+        "quantity": 1,
+        "unit_price": 54.0
+      }
+    ],
+    "subtotal": 168.0,
+    "shipping_fee": 0.0,
+    "total": 168.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1804",
+    "customer_id": "c-1042",
+    "placed_at": "2022-12-28T13:04:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-BS-160",
+        "name": "Bed sheet set, 160 x 200",
+        "quantity": 2,
+        "unit_price": 44.0
+      },
+      {
+        "sku": "EL-KB-410",
+        "name": "Mechanical keyboard",
+        "quantity": 1,
+        "unit_price": 79.0
+      },
+      {
+        "sku": "CL-SW-M01",
+        "name": "Merino sweater",
+        "quantity": 1,
+        "unit_price": 69.0
+      }
+    ],
+    "subtotal": 236.0,
+    "shipping_fee": 0.0,
+    "total": 236.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1822",
+    "customer_id": "c-1042",
+    "placed_at": "2023-01-08T19:22:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-KB-410",
+        "name": "Mechanical keyboard",
+        "quantity": 2,
+        "unit_price": 79.0
+      },
+      {
+        "sku": "HO-LM-012",
+        "name": "LED desk lamp",
+        "quantity": 1,
+        "unit_price": 39.0
+      },
+      {
+        "sku": "CL-JN-032",
+        "name": "Straight-leg jeans",
+        "quantity": 1,
+        "unit_price": 54.0
+      }
+    ],
+    "subtotal": 251.0,
+    "shipping_fee": 0.0,
+    "total": 251.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1835",
+    "customer_id": "c-2087",
+    "placed_at": "2023-02-02T20:35:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-ST-006",
+        "name": "Food storage boxes, set of 6",
+        "quantity": 1,
+        "unit_price": 18.9
+      },
+      {
+        "sku": "HO-PN-028",
+        "name": "Non-stick frying pan, 28 cm",
+        "quantity": 1,
+        "unit_price": 27.5
+      },
+      {
+        "sku": "CL-GL-002",
+        "name": "Leather gloves",
+        "quantity": 1,
+        "unit_price": 39.0
+      }
+    ],
+    "subtotal": 85.4,
+    "shipping_fee": 0.0,
+    "total": 85.4,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1848",
+    "customer_id": "c-2087",
+    "placed_at": "2023-02-05T09:48:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-RJ-110",
+        "name": "Rain jacket",
+        "quantity": 1,
+        "unit_price": 89.0
+      }
+    ],
+    "subtotal": 89.0,
+    "shipping_fee": 0.0,
+    "total": 89.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1863",
+    "customer_id": "c-1042",
+    "placed_at": "2023-02-16T12:03:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-SW-M01",
+        "name": "Merino sweater",
+        "quantity": 1,
+        "unit_price": 69.0
+      }
+    ],
+    "subtotal": 69.0,
+    "shipping_fee": 0.0,
+    "total": 69.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1871",
+    "customer_id": "c-2087",
+    "placed_at": "2023-02-20T20:11:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-HP-200",
+        "name": "Over-ear wireless headphones",
+        "quantity": 2,
+        "unit_price": 89.0
+      },
+      {
+        "sku": "CL-SK-005",
+        "name": "Wool socks, pack of 5",
+        "quantity": 1,
+        "unit_price": 19.9
+      },
+      {
+        "sku": "EL-EK-150",
+        "name": "E-reader",
+        "quantity": 2,
+        "unit_price": 129.0
+      }
+    ],
+    "subtotal": 455.9,
+    "shipping_fee": 0.0,
+    "total": 455.9,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1883",
+    "customer_id": "c-2087",
+    "placed_at": "2023-02-24T20:23:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-HP-200",
+        "name": "Over-ear wireless headphones",
+        "quantity": 2,
+        "unit_price": 89.0
+      }
+    ],
+    "subtotal": 178.0,
+    "shipping_fee": 0.0,
+    "total": 178.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1893",
+    "customer_id": "c-2087",
+    "placed_at": "2023-03-11T18:33:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-GL-002",
+        "name": "Leather gloves",
+        "quantity": 1,
+        "unit_price": 39.0
+      }
+    ],
+    "subtotal": 39.0,
+    "shipping_fee": 4.99,
+    "total": 43.99,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1906",
+    "customer_id": "c-1042",
+    "placed_at": "2023-03-26T19:46:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-PB-020",
+        "name": "Power bank 20,000 mAh",
+        "quantity": 1,
+        "unit_price": 32.0
+      },
+      {
+        "sku": "EL-EB-110",
+        "name": "Wireless earbuds",
+        "quantity": 1,
+        "unit_price": 59.0
+      }
+    ],
+    "subtotal": 91.0,
+    "shipping_fee": 0.0,
+    "total": 91.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1915",
+    "customer_id": "c-2087",
+    "placed_at": "2023-03-28T16:55:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-BS-160",
+        "name": "Bed sheet set, 160 x 200",
+        "quantity": 2,
+        "unit_price": 44.0
+      }
+    ],
+    "subtotal": 88.0,
+    "shipping_fee": 0.0,
+    "total": 88.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1932",
+    "customer_id": "c-2087",
+    "placed_at": "2023-04-03T09:12:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-GL-002",
+        "name": "Leather gloves",
+        "quantity": 1,
+        "unit_price": 39.0
+      }
+    ],
+    "subtotal": 39.0,
+    "shipping_fee": 4.99,
+    "total": 43.99,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1947",
+    "customer_id": "c-1042",
+    "placed_at": "2023-04-11T12:27:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-ST-006",
+        "name": "Food storage boxes, set of 6",
+        "quantity": 2,
+        "unit_price": 18.9
+      },
+      {
+        "sku": "EL-CB-005",
+        "name": "USB-C cable, 2 m",
+        "quantity": 1,
+        "unit_price": 9.9
+      },
+      {
+        "sku": "HO-PN-028",
+        "name": "Non-stick frying pan, 28 cm",
+        "quantity": 1,
+        "unit_price": 27.5
+      }
+    ],
+    "subtotal": 75.2,
+    "shipping_fee": 0.0,
+    "total": 75.2,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1962",
+    "customer_id": "c-3310",
+    "placed_at": "2023-04-13T15:42:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-PB-020",
+        "name": "Power bank 20,000 mAh",
+        "quantity": 1,
+        "unit_price": 32.0
+      },
+      {
+        "sku": "EL-EB-110",
+        "name": "Wireless earbuds",
+        "quantity": 1,
+        "unit_price": 59.0
+      }
+    ],
+    "subtotal": 91.0,
+    "shipping_fee": 0.0,
+    "total": 91.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Noor Haddad",
+      "street": "Example street 40",
+      "city": "Brussels",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1971",
+    "customer_id": "c-3310",
+    "placed_at": "2023-04-16T12:51:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-BL-049",
+        "name": "Countertop blender",
+        "quantity": 2,
+        "unit_price": 49.0
+      },
+      {
+        "sku": "EL-MS-120",
+        "name": "Wireless mouse",
+        "quantity": 1,
+        "unit_price": 24.9
+      },
+      {
+        "sku": "HO-TW-004",
+        "name": "Bath towels, set of 4",
+        "quantity": 2,
+        "unit_price": 29.9
+      }
+    ],
+    "subtotal": 182.7,
+    "shipping_fee": 0.0,
+    "total": 182.7,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Noor Haddad",
+      "street": "Example street 40",
+      "city": "Brussels",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1979",
+    "customer_id": "c-2087",
+    "placed_at": "2023-04-24T20:59:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-VC-220",
+        "name": "Cordless vacuum cleaner",
+        "quantity": 1,
+        "unit_price": 189.0
+      },
+      {
+        "sku": "EL-EK-150",
+        "name": "E-reader",
+        "quantity": 1,
+        "unit_price": 129.0
+      }
+    ],
+    "subtotal": 318.0,
+    "shipping_fee": 0.0,
+    "total": 318.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "1996",
+    "customer_id": "c-3310",
+    "placed_at": "2023-04-26T13:16:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-PL-002",
+        "name": "Plant pots, set of 2",
+        "quantity": 1,
+        "unit_price": 21.0
+      }
+    ],
+    "subtotal": 21.0,
+    "shipping_fee": 4.99,
+    "total": 25.99,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Noor Haddad",
+      "street": "Example street 40",
+      "city": "Brussels",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2010",
+    "customer_id": "c-2087",
+    "placed_at": "2023-05-12T15:30:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-KT-030",
+        "name": "Electric kettle",
+        "quantity": 1,
+        "unit_price": 34.9
+      },
+      {
+        "sku": "HO-TW-004",
+        "name": "Bath towels, set of 4",
+        "quantity": 2,
+        "unit_price": 29.9
+      }
+    ],
+    "subtotal": 94.7,
+    "shipping_fee": 0.0,
+    "total": 94.7,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2018",
+    "customer_id": "c-1042",
+    "placed_at": "2023-05-26T11:38:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-SC-001",
+        "name": "Knitted scarf",
+        "quantity": 2,
+        "unit_price": 22.0
+      },
+      {
+        "sku": "HO-BS-160",
+        "name": "Bed sheet set, 160 x 200",
+        "quantity": 1,
+        "unit_price": 44.0
+      },
+      {
+        "sku": "CL-RJ-110",
+        "name": "Rain jacket",
+        "quantity": 1,
+        "unit_price": 89.0
+      }
+    ],
+    "subtotal": 177.0,
+    "shipping_fee": 0.0,
+    "total": 177.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2030",
+    "customer_id": "c-1042",
+    "placed_at": "2023-06-19T11:50:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-KT-030",
+        "name": "Electric kettle",
+        "quantity": 1,
+        "unit_price": 34.9
+      }
+    ],
+    "subtotal": 34.9,
+    "shipping_fee": 4.99,
+    "total": 39.89,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2040",
+    "customer_id": "c-1042",
+    "placed_at": "2023-07-11T09:00:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-LM-012",
+        "name": "LED desk lamp",
+        "quantity": 1,
+        "unit_price": 39.0
+      },
+      {
+        "sku": "EL-WC-080",
+        "name": "Webcam 1080p",
+        "quantity": 1,
+        "unit_price": 49.0
+      }
+    ],
+    "subtotal": 88.0,
+    "shipping_fee": 0.0,
+    "total": 88.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2059",
+    "customer_id": "c-2087",
+    "placed_at": "2023-07-12T16:19:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-BL-049",
+        "name": "Countertop blender",
+        "quantity": 1,
+        "unit_price": 49.0
+      }
+    ],
+    "subtotal": 49.0,
+    "shipping_fee": 4.99,
+    "total": 53.99,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2079",
+    "customer_id": "c-2087",
+    "placed_at": "2023-07-13T12:39:00",
+    "status": "cancelled",
+    "items": [
+      {
+        "sku": "CL-RJ-110",
+        "name": "Rain jacket",
+        "quantity": 1,
+        "unit_price": 89.0
+      }
+    ],
+    "subtotal": 89.0,
+    "shipping_fee": 0.0,
+    "total": 89.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2098",
+    "customer_id": "c-3310",
+    "placed_at": "2023-07-13T19:58:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-SK-005",
+        "name": "Wool socks, pack of 5",
+        "quantity": 2,
+        "unit_price": 19.9
+      },
+      {
+        "sku": "CL-JN-032",
+        "name": "Straight-leg jeans",
+        "quantity": 1,
+        "unit_price": 54.0
+      }
+    ],
+    "subtotal": 93.8,
+    "shipping_fee": 0.0,
+    "total": 93.8,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Noor Haddad",
+      "street": "Example street 40",
+      "city": "Brussels",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2107",
+    "customer_id": "c-2087",
+    "placed_at": "2023-08-24T16:07:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-SP-310",
+        "name": "Bluetooth speaker",
+        "quantity": 2,
+        "unit_price": 45.0
+      }
+    ],
+    "subtotal": 90.0,
+    "shipping_fee": 0.0,
+    "total": 90.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2123",
+    "customer_id": "c-1042",
+    "placed_at": "2023-08-27T20:23:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-PB-020",
+        "name": "Power bank 20,000 mAh",
+        "quantity": 2,
+        "unit_price": 32.0
+      }
+    ],
+    "subtotal": 64.0,
+    "shipping_fee": 0.0,
+    "total": 64.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2132",
+    "customer_id": "c-2087",
+    "placed_at": "2023-09-17T17:32:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-HD-001",
+        "name": "External SSD 1 TB",
+        "quantity": 1,
+        "unit_price": 99.0
+      },
+      {
+        "sku": "EL-PB-020",
+        "name": "Power bank 20,000 mAh",
+        "quantity": 1,
+        "unit_price": 32.0
+      },
+      {
+        "sku": "EL-MS-120",
+        "name": "Wireless mouse",
+        "quantity": 1,
+        "unit_price": 24.9
+      }
+    ],
+    "subtotal": 155.9,
+    "shipping_fee": 0.0,
+    "total": 155.9,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2149",
+    "customer_id": "c-3310",
+    "placed_at": "2023-10-02T10:49:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-EK-150",
+        "name": "E-reader",
+        "quantity": 2,
+        "unit_price": 129.0
+      },
+      {
+        "sku": "EL-SW-300",
+        "name": "Smartwatch",
+        "quantity": 1,
+        "unit_price": 149.0
+      }
+    ],
+    "subtotal": 407.0,
+    "shipping_fee": 0.0,
+    "total": 407.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Noor Haddad",
+      "street": "Example street 40",
+      "city": "Brussels",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2166",
+    "customer_id": "c-2087",
+    "placed_at": "2023-10-10T15:06:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-RJ-110",
+        "name": "Rain jacket",
+        "quantity": 2,
+        "unit_price": 89.0
+      }
+    ],
+    "subtotal": 178.0,
+    "shipping_fee": 0.0,
+    "total": 178.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2186",
+    "customer_id": "c-1042",
+    "placed_at": "2023-10-21T11:26:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-ST-006",
+        "name": "Food storage boxes, set of 6",
+        "quantity": 1,
+        "unit_price": 18.9
+      }
+    ],
+    "subtotal": 18.9,
+    "shipping_fee": 4.99,
+    "total": 23.89,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2201",
+    "customer_id": "c-1042",
+    "placed_at": "2023-10-22T14:41:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-SN-042",
+        "name": "Running shoes",
+        "quantity": 2,
+        "unit_price": 95.0
+      },
+      {
+        "sku": "EL-SW-300",
+        "name": "Smartwatch",
+        "quantity": 2,
+        "unit_price": 149.0
+      }
+    ],
+    "subtotal": 488.0,
+    "shipping_fee": 0.0,
+    "total": 488.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2216",
+    "customer_id": "c-1042",
+    "placed_at": "2023-11-12T17:56:00",
+    "status": "cancelled",
+    "items": [
+      {
+        "sku": "CL-RJ-110",
+        "name": "Rain jacket",
+        "quantity": 1,
+        "unit_price": 89.0
+      }
+    ],
+    "subtotal": 89.0,
+    "shipping_fee": 0.0,
+    "total": 89.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2225",
+    "customer_id": "c-2087",
+    "placed_at": "2023-11-13T14:05:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-BS-160",
+        "name": "Bed sheet set, 160 x 200",
+        "quantity": 1,
+        "unit_price": 44.0
+      },
+      {
+        "sku": "CL-JN-032",
+        "name": "Straight-leg jeans",
+        "quantity": 1,
+        "unit_price": 54.0
+      }
+    ],
+    "subtotal": 98.0,
+    "shipping_fee": 0.0,
+    "total": 98.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2233",
+    "customer_id": "c-2087",
+    "placed_at": "2023-11-14T10:13:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-TW-004",
+        "name": "Bath towels, set of 4",
+        "quantity": 1,
+        "unit_price": 29.9
+      }
+    ],
+    "subtotal": 29.9,
+    "shipping_fee": 4.99,
+    "total": 34.89,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2249",
+    "customer_id": "c-2087",
+    "placed_at": "2023-11-15T14:29:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-ST-006",
+        "name": "Food storage boxes, set of 6",
+        "quantity": 1,
+        "unit_price": 18.9
+      },
+      {
+        "sku": "EL-HD-001",
+        "name": "External SSD 1 TB",
+        "quantity": 1,
+        "unit_price": 99.0
+      }
+    ],
+    "subtotal": 117.9,
+    "shipping_fee": 0.0,
+    "total": 117.9,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2262",
+    "customer_id": "c-2087",
+    "placed_at": "2023-11-25T15:42:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-KT-030",
+        "name": "Electric kettle",
+        "quantity": 1,
+        "unit_price": 34.9
+      }
+    ],
+    "subtotal": 34.9,
+    "shipping_fee": 4.99,
+    "total": 39.89,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2277",
+    "customer_id": "c-2087",
+    "placed_at": "2023-12-03T18:57:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-SK-005",
+        "name": "Wool socks, pack of 5",
+        "quantity": 1,
+        "unit_price": 19.9
+      }
+    ],
+    "subtotal": 19.9,
+    "shipping_fee": 4.99,
+    "total": 24.89,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2293",
+    "customer_id": "c-2087",
+    "placed_at": "2024-01-08T10:13:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-KB-410",
+        "name": "Mechanical keyboard",
+        "quantity": 1,
+        "unit_price": 79.0
+      }
+    ],
+    "subtotal": 79.0,
+    "shipping_fee": 0.0,
+    "total": 79.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2313",
+    "customer_id": "c-1042",
+    "placed_at": "2024-01-17T18:33:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-SW-M01",
+        "name": "Merino sweater",
+        "quantity": 1,
+        "unit_price": 69.0
+      }
+    ],
+    "subtotal": 69.0,
+    "shipping_fee": 0.0,
+    "total": 69.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2329",
+    "customer_id": "c-1042",
+    "placed_at": "2024-01-23T10:49:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-MS-120",
+        "name": "Wireless mouse",
+        "quantity": 2,
+        "unit_price": 24.9
+      },
+      {
+        "sku": "CL-SW-M01",
+        "name": "Merino sweater",
+        "quantity": 1,
+        "unit_price": 69.0
+      },
+      {
+        "sku": "EL-EK-150",
+        "name": "E-reader",
+        "quantity": 1,
+        "unit_price": 129.0
+      }
+    ],
+    "subtotal": 247.8,
+    "shipping_fee": 0.0,
+    "total": 247.8,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2343",
+    "customer_id": "c-1042",
+    "placed_at": "2024-02-14T12:03:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-TW-004",
+        "name": "Bath towels, set of 4",
+        "quantity": 1,
+        "unit_price": 29.9
+      }
+    ],
+    "subtotal": 29.9,
+    "shipping_fee": 4.99,
+    "total": 34.89,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2356",
+    "customer_id": "c-1042",
+    "placed_at": "2024-02-21T13:16:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-SW-300",
+        "name": "Smartwatch",
+        "quantity": 2,
+        "unit_price": 149.0
+      }
+    ],
+    "subtotal": 298.0,
+    "shipping_fee": 0.0,
+    "total": 298.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2368",
+    "customer_id": "c-1042",
+    "placed_at": "2024-03-06T13:28:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-EK-150",
+        "name": "E-reader",
+        "quantity": 1,
+        "unit_price": 129.0
+      }
+    ],
+    "subtotal": 129.0,
+    "shipping_fee": 0.0,
+    "total": 129.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2380",
+    "customer_id": "c-3310",
+    "placed_at": "2024-03-13T13:40:00",
+    "status": "returned",
+    "items": [
+      {
+        "sku": "CL-RJ-110",
+        "name": "Rain jacket",
+        "quantity": 1,
+        "unit_price": 89.0
+      },
+      {
+        "sku": "CL-JN-032",
+        "name": "Straight-leg jeans",
+        "quantity": 1,
+        "unit_price": 54.0
+      },
+      {
+        "sku": "EL-SP-310",
+        "name": "Bluetooth speaker",
+        "quantity": 2,
+        "unit_price": 45.0
+      }
+    ],
+    "subtotal": 233.0,
+    "shipping_fee": 0.0,
+    "total": 233.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Noor Haddad",
+      "street": "Example street 40",
+      "city": "Brussels",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2395",
+    "customer_id": "c-1042",
+    "placed_at": "2024-03-14T16:55:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-CB-005",
+        "name": "USB-C cable, 2 m",
+        "quantity": 1,
+        "unit_price": 9.9
+      },
+      {
+        "sku": "EL-PB-020",
+        "name": "Power bank 20,000 mAh",
+        "quantity": 1,
+        "unit_price": 32.0
+      }
+    ],
+    "subtotal": 41.9,
+    "shipping_fee": 4.99,
+    "total": 46.89,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2411",
+    "customer_id": "c-2087",
+    "placed_at": "2024-03-16T20:11:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-CF-090",
+        "name": "Drip coffee maker",
+        "quantity": 1,
+        "unit_price": 59.9
+      },
+      {
+        "sku": "EL-PB-020",
+        "name": "Power bank 20,000 mAh",
+        "quantity": 2,
+        "unit_price": 32.0
+      },
+      {
+        "sku": "CL-GL-002",
+        "name": "Leather gloves",
+        "quantity": 1,
+        "unit_price": 39.0
+      }
+    ],
+    "subtotal": 162.9,
+    "shipping_fee": 0.0,
+    "total": 162.9,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2421",
+    "customer_id": "c-1042",
+    "placed_at": "2024-04-09T18:21:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-TW-004",
+        "name": "Bath towels, set of 4",
+        "quantity": 1,
+        "unit_price": 29.9
+      },
+      {
+        "sku": "HO-PN-028",
+        "name": "Non-stick frying pan, 28 cm",
+        "quantity": 1,
+        "unit_price": 27.5
+      }
+    ],
+    "subtotal": 57.4,
+    "shipping_fee": 0.0,
+    "total": 57.4,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2439",
+    "customer_id": "c-1042",
+    "placed_at": "2024-05-19T12:39:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-SC-001",
+        "name": "Knitted scarf",
+        "quantity": 2,
+        "unit_price": 22.0
+      },
+      {
+        "sku": "CL-TS-003",
+        "name": "Cotton T-shirts, pack of 3",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ],
+    "subtotal": 69.0,
+    "shipping_fee": 0.0,
+    "total": 69.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2454",
+    "customer_id": "c-1042",
+    "placed_at": "2024-05-28T15:54:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-TW-004",
+        "name": "Bath towels, set of 4",
+        "quantity": 1,
+        "unit_price": 29.9
+      },
+      {
+        "sku": "EL-HD-001",
+        "name": "External SSD 1 TB",
+        "quantity": 1,
+        "unit_price": 99.0
+      }
+    ],
+    "subtotal": 128.9,
+    "shipping_fee": 0.0,
+    "total": 128.9,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2473",
+    "customer_id": "c-1042",
+    "placed_at": "2024-07-01T10:13:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-WC-080",
+        "name": "Webcam 1080p",
+        "quantity": 1,
+        "unit_price": 49.0
+      },
+      {
+        "sku": "CL-TS-003",
+        "name": "Cotton T-shirts, pack of 3",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ],
+    "subtotal": 74.0,
+    "shipping_fee": 0.0,
+    "total": 74.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2492",
+    "customer_id": "c-2087",
+    "placed_at": "2024-07-25T17:32:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-KT-030",
+        "name": "Electric kettle",
+        "quantity": 1,
+        "unit_price": 34.9
+      }
+    ],
+    "subtotal": 34.9,
+    "shipping_fee": 4.99,
+    "total": 39.89,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2508",
+    "customer_id": "c-2087",
+    "placed_at": "2024-08-04T09:48:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-KB-410",
+        "name": "Mechanical keyboard",
+        "quantity": 1,
+        "unit_price": 79.0
+      }
+    ],
+    "subtotal": 79.0,
+    "shipping_fee": 0.0,
+    "total": 79.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2517",
+    "customer_id": "c-4471",
+    "placed_at": "2024-08-08T18:57:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-WC-080",
+        "name": "Webcam 1080p",
+        "quantity": 2,
+        "unit_price": 49.0
+      },
+      {
+        "sku": "EL-KB-410",
+        "name": "Mechanical keyboard",
+        "quantity": 1,
+        "unit_price": 79.0
+      }
+    ],
+    "subtotal": 177.0,
+    "shipping_fee": 0.0,
+    "total": 177.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Jonas Peeters",
+      "street": "Example street 81",
+      "city": "Leuven",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2525",
+    "customer_id": "c-1042",
+    "placed_at": "2024-09-11T14:05:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-RJ-110",
+        "name": "Rain jacket",
+        "quantity": 1,
+        "unit_price": 89.0
+      }
+    ],
+    "subtotal": 89.0,
+    "shipping_fee": 0.0,
+    "total": 89.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2538",
+    "customer_id": "c-3310",
+    "placed_at": "2024-09-12T15:18:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-KT-030",
+        "name": "Electric kettle",
+        "quantity": 1,
+        "unit_price": 34.9
+      },
+      {
+        "sku": "HO-ST-006",
+        "name": "Food storage boxes, set of 6",
+        "quantity": 1,
+        "unit_price": 18.9
+      }
+    ],
+    "subtotal": 53.8,
+    "shipping_fee": 0.0,
+    "total": 53.8,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Noor Haddad",
+      "street": "Example street 40",
+      "city": "Brussels",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2548",
+    "customer_id": "c-4471",
+    "placed_at": "2024-10-03T13:28:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-CF-090",
+        "name": "Drip coffee maker",
+        "quantity": 1,
+        "unit_price": 59.9
+      }
+    ],
+    "subtotal": 59.9,
+    "shipping_fee": 0.0,
+    "total": 59.9,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Jonas Peeters",
+      "street": "Example street 81",
+      "city": "Leuven",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2562",
+    "customer_id": "c-1042",
+    "placed_at": "2024-10-07T15:42:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-HD-001",
+        "name": "External SSD 1 TB",
+        "quantity": 1,
+        "unit_price": 99.0
+      }
+    ],
+    "subtotal": 99.0,
+    "shipping_fee": 0.0,
+    "total": 99.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2577",
+    "customer_id": "c-1042",
+    "placed_at": "2024-11-26T18:57:00",
+    "status": "cancelled",
+    "items": [
+      {
+        "sku": "EL-TB-064",
+        "name": "Sonic electric toothbrush (charger included)",
+        "quantity": 1,
+        "unit_price": 64.0
+      }
+    ],
+    "subtotal": 64.0,
+    "shipping_fee": 0.0,
+    "total": 64.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2597",
+    "customer_id": "c-2087",
+    "placed_at": "2024-12-03T14:17:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-CB-005",
+        "name": "USB-C cable, 2 m",
+        "quantity": 1,
+        "unit_price": 9.9
+      },
+      {
+        "sku": "HO-ST-006",
+        "name": "Food storage boxes, set of 6",
+        "quantity": 1,
+        "unit_price": 18.9
+      },
+      {
+        "sku": "HO-LM-012",
+        "name": "LED desk lamp",
+        "quantity": 2,
+        "unit_price": 39.0
+      }
+    ],
+    "subtotal": 106.8,
+    "shipping_fee": 0.0,
+    "total": 106.8,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2606",
+    "customer_id": "c-1042",
+    "placed_at": "2024-12-04T11:26:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-SC-001",
+        "name": "Knitted scarf",
+        "quantity": 1,
+        "unit_price": 22.0
+      },
+      {
+        "sku": "CL-SK-005",
+        "name": "Wool socks, pack of 5",
+        "quantity": 2,
+        "unit_price": 19.9
+      }
+    ],
+    "subtotal": 61.8,
+    "shipping_fee": 0.0,
+    "total": 61.8,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2620",
+    "customer_id": "c-3310",
+    "placed_at": "2024-12-10T13:40:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-MS-120",
+        "name": "Wireless mouse",
+        "quantity": 1,
+        "unit_price": 24.9
+      }
+    ],
+    "subtotal": 24.9,
+    "shipping_fee": 4.99,
+    "total": 29.89,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Noor Haddad",
+      "street": "Example street 40",
+      "city": "Brussels",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2631",
+    "customer_id": "c-1042",
+    "placed_at": "2024-12-28T12:51:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-LM-012",
+        "name": "LED desk lamp",
+        "quantity": 1,
+        "unit_price": 39.0
+      },
+      {
+        "sku": "CL-SK-005",
+        "name": "Wool socks, pack of 5",
+        "quantity": 1,
+        "unit_price": 19.9
+      }
+    ],
+    "subtotal": 58.9,
+    "shipping_fee": 0.0,
+    "total": 58.9,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2651",
+    "customer_id": "c-1042",
+    "placed_at": "2025-01-05T20:11:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-VC-220",
+        "name": "Cordless vacuum cleaner",
+        "quantity": 1,
+        "unit_price": 189.0
+      }
+    ],
+    "subtotal": 189.0,
+    "shipping_fee": 0.0,
+    "total": 189.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2667",
+    "customer_id": "c-4471",
+    "placed_at": "2025-01-15T12:27:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-CB-005",
+        "name": "USB-C cable, 2 m",
+        "quantity": 1,
+        "unit_price": 9.9
+      }
+    ],
+    "subtotal": 9.9,
+    "shipping_fee": 4.99,
+    "total": 14.89,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Jonas Peeters",
+      "street": "Example street 81",
+      "city": "Leuven",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2687",
+    "customer_id": "c-2087",
+    "placed_at": "2025-01-19T20:47:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-KB-410",
+        "name": "Mechanical keyboard",
+        "quantity": 2,
+        "unit_price": 79.0
+      },
+      {
+        "sku": "EL-TB-064",
+        "name": "Sonic electric toothbrush (charger included)",
+        "quantity": 1,
+        "unit_price": 64.0
+      }
+    ],
+    "subtotal": 222.0,
+    "shipping_fee": 0.0,
+    "total": 222.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2706",
+    "customer_id": "c-2087",
+    "placed_at": "2025-01-28T15:06:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-JN-032",
+        "name": "Straight-leg jeans",
+        "quantity": 2,
+        "unit_price": 54.0
+      },
+      {
+        "sku": "EL-HP-200",
+        "name": "Over-ear wireless headphones",
+        "quantity": 1,
+        "unit_price": 89.0
+      }
+    ],
+    "subtotal": 197.0,
+    "shipping_fee": 0.0,
+    "total": 197.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2719",
+    "customer_id": "c-2087",
+    "placed_at": "2025-02-02T16:19:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-PB-020",
+        "name": "Power bank 20,000 mAh",
+        "quantity": 2,
+        "unit_price": 32.0
+      },
+      {
+        "sku": "CL-JN-032",
+        "name": "Straight-leg jeans",
+        "quantity": 1,
+        "unit_price": 54.0
+      }
+    ],
+    "subtotal": 118.0,
+    "shipping_fee": 0.0,
+    "total": 118.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2738",
+    "customer_id": "c-3310",
+    "placed_at": "2025-03-03T11:38:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-KB-410",
+        "name": "Mechanical keyboard",
+        "quantity": 1,
+        "unit_price": 79.0
+      },
+      {
+        "sku": "HO-BS-160",
+        "name": "Bed sheet set, 160 x 200",
+        "quantity": 1,
+        "unit_price": 44.0
+      }
+    ],
+    "subtotal": 123.0,
+    "shipping_fee": 0.0,
+    "total": 123.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Noor Haddad",
+      "street": "Example street 40",
+      "city": "Brussels",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2747",
+    "customer_id": "c-1042",
+    "placed_at": "2025-03-04T20:47:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-PL-002",
+        "name": "Plant pots, set of 2",
+        "quantity": 1,
+        "unit_price": 21.0
+      }
+    ],
+    "subtotal": 21.0,
+    "shipping_fee": 4.99,
+    "total": 25.99,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2760",
+    "customer_id": "c-2087",
+    "placed_at": "2025-03-19T09:00:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-SN-042",
+        "name": "Running shoes",
+        "quantity": 2,
+        "unit_price": 95.0
+      }
+    ],
+    "subtotal": 190.0,
+    "shipping_fee": 0.0,
+    "total": 190.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2771",
+    "customer_id": "c-1042",
+    "placed_at": "2025-03-25T20:11:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-SC-001",
+        "name": "Knitted scarf",
+        "quantity": 2,
+        "unit_price": 22.0
+      },
+      {
+        "sku": "CL-JN-032",
+        "name": "Straight-leg jeans",
+        "quantity": 1,
+        "unit_price": 54.0
+      },
+      {
+        "sku": "HO-ST-006",
+        "name": "Food storage boxes, set of 6",
+        "quantity": 1,
+        "unit_price": 18.9
+      }
+    ],
+    "subtotal": 116.9,
+    "shipping_fee": 0.0,
+    "total": 116.9,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2785",
+    "customer_id": "c-5502",
+    "placed_at": "2025-03-27T10:25:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-BS-160",
+        "name": "Bed sheet set, 160 x 200",
+        "quantity": 1,
+        "unit_price": 44.0
+      },
+      {
+        "sku": "CL-SK-005",
+        "name": "Wool socks, pack of 5",
+        "quantity": 1,
+        "unit_price": 19.9
+      }
+    ],
+    "subtotal": 63.9,
+    "shipping_fee": 0.0,
+    "total": 63.9,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Ines Martens",
+      "street": "Example street 72",
+      "city": "Mechelen",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2804",
+    "customer_id": "c-1042",
+    "placed_at": "2025-04-01T17:44:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-BL-049",
+        "name": "Countertop blender",
+        "quantity": 1,
+        "unit_price": 49.0
+      },
+      {
+        "sku": "EL-CB-005",
+        "name": "USB-C cable, 2 m",
+        "quantity": 2,
+        "unit_price": 9.9
+      }
+    ],
+    "subtotal": 68.8,
+    "shipping_fee": 0.0,
+    "total": 68.8,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2812",
+    "customer_id": "c-4471",
+    "placed_at": "2025-05-05T13:52:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-SW-M01",
+        "name": "Merino sweater",
+        "quantity": 2,
+        "unit_price": 69.0
+      },
+      {
+        "sku": "CL-RJ-110",
+        "name": "Rain jacket",
+        "quantity": 1,
+        "unit_price": 89.0
+      },
+      {
+        "sku": "CL-JN-032",
+        "name": "Straight-leg jeans",
+        "quantity": 1,
+        "unit_price": 54.0
+      }
+    ],
+    "subtotal": 281.0,
+    "shipping_fee": 0.0,
+    "total": 281.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Jonas Peeters",
+      "street": "Example street 81",
+      "city": "Leuven",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2827",
+    "customer_id": "c-5502",
+    "placed_at": "2025-05-05T16:07:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-EK-150",
+        "name": "E-reader",
+        "quantity": 1,
+        "unit_price": 129.0
+      }
+    ],
+    "subtotal": 129.0,
+    "shipping_fee": 0.0,
+    "total": 129.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Ines Martens",
+      "street": "Example street 72",
+      "city": "Mechelen",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2835",
+    "customer_id": "c-1042",
+    "placed_at": "2025-05-22T12:15:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-GL-002",
+        "name": "Leather gloves",
+        "quantity": 1,
+        "unit_price": 39.0
+      }
+    ],
+    "subtotal": 39.0,
+    "shipping_fee": 4.99,
+    "total": 43.99,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2847",
+    "customer_id": "c-2087",
+    "placed_at": "2025-05-26T12:27:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-SW-300",
+        "name": "Smartwatch",
+        "quantity": 1,
+        "unit_price": 149.0
+      }
+    ],
+    "subtotal": 149.0,
+    "shipping_fee": 0.0,
+    "total": 149.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2863",
+    "customer_id": "c-2087",
+    "placed_at": "2025-06-05T16:43:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-SW-M01",
+        "name": "Merino sweater",
+        "quantity": 2,
+        "unit_price": 69.0
+      },
+      {
+        "sku": "EL-TB-064",
+        "name": "Sonic electric toothbrush (charger included)",
+        "quantity": 1,
+        "unit_price": 64.0
+      },
+      {
+        "sku": "HO-CF-090",
+        "name": "Drip coffee maker",
+        "quantity": 1,
+        "unit_price": 59.9
+      }
+    ],
+    "subtotal": 261.9,
+    "shipping_fee": 0.0,
+    "total": 261.9,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2878",
+    "customer_id": "c-1042",
+    "placed_at": "2025-06-16T19:58:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-SW-300",
+        "name": "Smartwatch",
+        "quantity": 1,
+        "unit_price": 149.0
+      }
+    ],
+    "subtotal": 149.0,
+    "shipping_fee": 0.0,
+    "total": 149.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2893",
+    "customer_id": "c-1042",
+    "placed_at": "2025-07-04T10:13:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-PL-002",
+        "name": "Plant pots, set of 2",
+        "quantity": 1,
+        "unit_price": 21.0
+      },
+      {
+        "sku": "CL-GL-002",
+        "name": "Leather gloves",
+        "quantity": 1,
+        "unit_price": 39.0
+      },
+      {
+        "sku": "HO-KT-030",
+        "name": "Electric kettle",
+        "quantity": 1,
+        "unit_price": 34.9
+      }
+    ],
+    "subtotal": 94.9,
+    "shipping_fee": 0.0,
+    "total": 94.9,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2912",
+    "customer_id": "c-1042",
+    "placed_at": "2025-07-22T17:32:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-BL-049",
+        "name": "Countertop blender",
+        "quantity": 1,
+        "unit_price": 49.0
+      },
+      {
+        "sku": "EL-SP-310",
+        "name": "Bluetooth speaker",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ],
+    "subtotal": 94.0,
+    "shipping_fee": 0.0,
+    "total": 94.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2932",
+    "customer_id": "c-4471",
+    "placed_at": "2025-08-02T13:52:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-SP-310",
+        "name": "Bluetooth speaker",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ],
+    "subtotal": 45.0,
+    "shipping_fee": 4.99,
+    "total": 49.99,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Jonas Peeters",
+      "street": "Example street 81",
+      "city": "Leuven",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2946",
+    "customer_id": "c-1042",
+    "placed_at": "2025-08-17T15:06:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-EB-110",
+        "name": "Wireless earbuds",
+        "quantity": 1,
+        "unit_price": 59.0
+      },
+      {
+        "sku": "HO-BS-160",
+        "name": "Bed sheet set, 160 x 200",
+        "quantity": 1,
+        "unit_price": 44.0
+      },
+      {
+        "sku": "CL-SW-M01",
+        "name": "Merino sweater",
+        "quantity": 1,
+        "unit_price": 69.0
+      }
+    ],
+    "subtotal": 172.0,
+    "shipping_fee": 0.0,
+    "total": 172.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2955",
+    "customer_id": "c-2087",
+    "placed_at": "2025-08-21T12:15:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-SN-042",
+        "name": "Running shoes",
+        "quantity": 2,
+        "unit_price": 95.0
+      },
+      {
+        "sku": "HO-BL-049",
+        "name": "Countertop blender",
+        "quantity": 1,
+        "unit_price": 49.0
+      },
+      {
+        "sku": "CL-SK-005",
+        "name": "Wool socks, pack of 5",
+        "quantity": 1,
+        "unit_price": 19.9
+      }
+    ],
+    "subtotal": 258.9,
+    "shipping_fee": 0.0,
+    "total": 258.9,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2965",
+    "customer_id": "c-4471",
+    "placed_at": "2025-08-25T10:25:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-PB-020",
+        "name": "Power bank 20,000 mAh",
+        "quantity": 1,
+        "unit_price": 32.0
+      }
+    ],
+    "subtotal": 32.0,
+    "shipping_fee": 4.99,
+    "total": 36.99,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Jonas Peeters",
+      "street": "Example street 81",
+      "city": "Leuven",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2985",
+    "customer_id": "c-3310",
+    "placed_at": "2025-09-17T18:45:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-EB-110",
+        "name": "Wireless earbuds",
+        "quantity": 1,
+        "unit_price": 59.0
+      },
+      {
+        "sku": "HO-VC-220",
+        "name": "Cordless vacuum cleaner",
+        "quantity": 1,
+        "unit_price": 189.0
+      }
+    ],
+    "subtotal": 248.0,
+    "shipping_fee": 0.0,
+    "total": 248.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Noor Haddad",
+      "street": "Example street 40",
+      "city": "Brussels",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "2996",
+    "customer_id": "c-3310",
+    "placed_at": "2025-09-26T17:56:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-SW-300",
+        "name": "Smartwatch",
+        "quantity": 1,
+        "unit_price": 149.0
+      }
+    ],
+    "subtotal": 149.0,
+    "shipping_fee": 0.0,
+    "total": 149.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Noor Haddad",
+      "street": "Example street 40",
+      "city": "Brussels",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "3006",
+    "customer_id": "c-1042",
+    "placed_at": "2025-10-04T15:06:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-SN-042",
+        "name": "Running shoes",
+        "quantity": 1,
+        "unit_price": 95.0
+      },
+      {
+        "sku": "CL-RJ-110",
+        "name": "Rain jacket",
+        "quantity": 1,
+        "unit_price": 89.0
+      },
+      {
+        "sku": "HO-PN-028",
+        "name": "Non-stick frying pan, 28 cm",
+        "quantity": 2,
+        "unit_price": 27.5
+      }
+    ],
+    "subtotal": 239.0,
+    "shipping_fee": 0.0,
+    "total": 239.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "3020",
+    "customer_id": "c-2087",
+    "placed_at": "2025-11-19T17:20:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-HP-200",
+        "name": "Over-ear wireless headphones",
+        "quantity": 1,
+        "unit_price": 89.0
+      }
+    ],
+    "subtotal": 89.0,
+    "shipping_fee": 0.0,
+    "total": 89.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "3036",
+    "customer_id": "c-2087",
+    "placed_at": "2025-12-21T09:36:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-BS-160",
+        "name": "Bed sheet set, 160 x 200",
+        "quantity": 1,
+        "unit_price": 44.0
+      }
+    ],
+    "subtotal": 44.0,
+    "shipping_fee": 4.99,
+    "total": 48.99,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "3047",
+    "customer_id": "c-1042",
+    "placed_at": "2025-12-28T20:47:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-BS-160",
+        "name": "Bed sheet set, 160 x 200",
+        "quantity": 2,
+        "unit_price": 44.0
+      },
+      {
+        "sku": "HO-PN-028",
+        "name": "Non-stick frying pan, 28 cm",
+        "quantity": 1,
+        "unit_price": 27.5
+      },
+      {
+        "sku": "EL-EK-150",
+        "name": "E-reader",
+        "quantity": 1,
+        "unit_price": 129.0
+      }
+    ],
+    "subtotal": 244.5,
+    "shipping_fee": 0.0,
+    "total": 244.5,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "3058",
+    "customer_id": "c-1042",
+    "placed_at": "2026-01-03T19:58:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-LM-012",
+        "name": "LED desk lamp",
+        "quantity": 2,
+        "unit_price": 39.0
+      },
+      {
+        "sku": "HO-PL-002",
+        "name": "Plant pots, set of 2",
+        "quantity": 1,
+        "unit_price": 21.0
+      }
+    ],
+    "subtotal": 99.0,
+    "shipping_fee": 0.0,
+    "total": 99.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "3084",
+    "customer_id": "c-3310",
+    "placed_at": "2026-01-08T09:24:00",
+    "status": "returned",
+    "items": [
+      {
+        "sku": "EL-MS-120",
+        "name": "Wireless mouse",
+        "quantity": 1,
+        "unit_price": 24.9
+      },
+      {
+        "sku": "CL-GL-002",
+        "name": "Leather gloves",
+        "quantity": 1,
+        "unit_price": 39.0
+      }
+    ],
+    "subtotal": 63.9,
+    "shipping_fee": 0.0,
+    "total": 63.9,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Noor Haddad",
+      "street": "Example street 40",
+      "city": "Brussels",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "3067",
+    "customer_id": "c-1042",
+    "placed_at": "2026-01-08T16:07:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-CF-090",
+        "name": "Drip coffee maker",
+        "quantity": 1,
+        "unit_price": 59.9
+      }
+    ],
+    "subtotal": 59.9,
+    "shipping_fee": 0.0,
+    "total": 59.9,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "3093",
+    "customer_id": "c-1042",
+    "placed_at": "2026-01-14T18:33:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-SN-042",
+        "name": "Running shoes",
+        "quantity": 1,
+        "unit_price": 95.0
+      }
+    ],
+    "subtotal": 95.0,
+    "shipping_fee": 0.0,
+    "total": 95.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "3105",
+    "customer_id": "c-1042",
+    "placed_at": "2026-01-25T18:45:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-JN-032",
+        "name": "Straight-leg jeans",
+        "quantity": 1,
+        "unit_price": 54.0
+      }
+    ],
+    "subtotal": 54.0,
+    "shipping_fee": 0.0,
+    "total": 54.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "3118",
+    "customer_id": "c-5502",
+    "placed_at": "2026-01-29T19:58:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-CF-090",
+        "name": "Drip coffee maker",
+        "quantity": 1,
+        "unit_price": 59.9
+      }
+    ],
+    "subtotal": 59.9,
+    "shipping_fee": 0.0,
+    "total": 59.9,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Ines Martens",
+      "street": "Example street 72",
+      "city": "Mechelen",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "4417",
+    "customer_id": "c-1042",
+    "placed_at": "2026-02-12T10:37:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-HP-200",
+        "name": "Over-ear wireless headphones",
+        "quantity": 1,
+        "unit_price": 89.0
+      }
+    ],
+    "subtotal": 89.0,
+    "shipping_fee": 0.0,
+    "total": 89.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Lena Vos",
+      "street": "Example street 12",
+      "city": "Ghent",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": "Backordered at checkout: ships when back in stock."
+  },
+  {
+    "order_id": "5011",
+    "customer_id": "c-4471",
+    "placed_at": "2026-02-24T16:31:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CL-SW-M01",
+        "name": "Merino sweater",
+        "quantity": 1,
+        "unit_price": 69.0
+      }
+    ],
+    "subtotal": 69.0,
+    "shipping_fee": 0.0,
+    "total": 69.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Jonas Peeters",
+      "street": "Example street 81",
+      "city": "Leuven",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "5120",
+    "customer_id": "c-2087",
+    "placed_at": "2026-03-02T17:20:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-TB-064",
+        "name": "Sonic electric toothbrush (charger included)",
+        "quantity": 1,
+        "unit_price": 64.0
+      }
+    ],
+    "subtotal": 64.0,
+    "shipping_fee": 0.0,
+    "total": 64.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "5133",
+    "customer_id": "c-2087",
+    "placed_at": "2026-03-09T18:33:00",
+    "status": "shipped",
+    "items": [
+      {
+        "sku": "HO-BL-049",
+        "name": "Countertop blender",
+        "quantity": 1,
+        "unit_price": 49.0
+      }
+    ],
+    "subtotal": 49.0,
+    "shipping_fee": 4.99,
+    "total": 53.99,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Sam De Clercq",
+      "street": "Example street 17",
+      "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "5140",
+    "customer_id": "c-3310",
+    "placed_at": "2026-03-16T13:40:00",
+    "status": "shipped",
+    "items": [
+      {
+        "sku": "HO-KT-030",
+        "name": "Electric kettle",
+        "quantity": 1,
+        "unit_price": 34.9
+      },
+      {
+        "sku": "EL-CB-005",
+        "name": "USB-C cable, 2 m",
+        "quantity": 1,
+        "unit_price": 9.9
+      }
+    ],
+    "subtotal": 44.8,
+    "shipping_fee": 4.99,
+    "total": 49.79,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Noor Haddad",
+      "street": "Example street 40",
+      "city": "Brussels",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  }
+]
