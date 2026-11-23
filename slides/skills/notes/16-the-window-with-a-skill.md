@@ -1,5 +1,0 @@
-This is the trip planner's window before that skill, in grey: the instructions with the five sections, the tool list and the trip request. The model reads all of it on every turn.
-
-[click] With a trip request on top, the skill takes the five sections out in the same way, and one line of description stays. What the model reads on every turn shrinks to what every message needs: the instructions with the preferences, the description and the tool list. The steps and the files come in only when a trip request needs them, and the script runs outside and sends back only the total. Only the description stays in the window, and exact work goes in a script.
-
-[click] The skill tells the agent how to plan. The reading of the search results still happens in this one window. The search results land here one after the other, flights, then hotels, and fill the space the skill freed. The agent keeps a shortlist of each, but a shortlist shrinks a search result only after the whole result has landed here and been read. The next chapter gives the agent a third search, for activities, and then three search results of about two hundred options each land in one window.

@@ -1,5 +1,0 @@
-When you write a skill, the description is the first line to get right. It is level 1: the only part of a skill that is always in the window, and the model reads it next to the description of every other skill. A vague description means the skill does not load, or loads for the wrong task. "Helps with trips" names no task and no moment.
-
-[click] A description can also be too broad. "Use for any question about travel" loads for "Is it warm in Lisbon in May?" too, and that question needs none of the skill. Then the weather question pays for all of SKILL.md.
-
-[click] The model provider's best-practices guide gives the rule: say what the skill does and when to use it. The description in the trip planner's SKILL.md does both. What: it plans a trip from a trip request, with flights, hotel, a plan for each day and the total cost. When: the traveller asks to plan or change a trip. It is the label on the drawer of the filing cabinet. Source: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices. Once the skill loads, every line of SKILL.md costs tokens too, so the body needs the same care as the description.

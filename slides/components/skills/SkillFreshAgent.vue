@@ -1,34 +1,50 @@
-<!-- Skills, writing a skill ("A fresh agent tests the skill"). Draws the slide; the words come from the page's frontmatter `diagram:`.
-  0 agent X and its window: instructions, a skill for writing skills, the whole conversation.
-  Clicks: 1 the draft skill and one test prompt go to agent Y, in its own window (instructions, the two violet slabs), 2 the takeaway between the windows.
-  diagram: instructions, x { cap, skill: [2], conversation: [2] }, hand { label, note }, y { cap, draft: [2], prompt: [2] }, takeaway: [2]. -->
+<!-- Skills, "Test on your own tickets". A stack of your own tickets and a fresh agent on the left; its window (SkillWindow, same frame as "A skill may not load") holds the same instructions, the skill's one description, the tool list and the ticket, all grey, and the SKILL.md body above the ticket, violet; on the right, the steps the agent takes, checked one by one. Where it guesses, the skill is unclear: fix that line and run again.
+  State 01: the tickets, the fresh agent and its window (the body violet). Clicks: 1 the steps it follows (each with a check), 2 the step where it guesses (violet question mark) with its note, 3 the arrow back to the body (violet again) and the fix line. The checked steps turn grey once the next click passes.
+  diagram: tickets: [three ticket ids, the front one last], own: [2 lines], agent, window { cap, base: [instructions, tool list, ticket], descs: [one skill name], body }, cap, steps: [four; the last is the guess], guess: [2 lines], fix. -->
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useDg } from '../../composables/useDg'
 const { t } = useDg()
+// the loaded body above the ticket: in focus from the start, and again when the fix goes back to it
+const more = computed(() => [{ label: t.value.window.body, h: 64, mono: true, size: 14, hi: [0, 3] }])
+// the step rows on the right: top of each, height
+const RX = 590, RW = 232, RH = 36, ROW = [74, 118, 162, 206]
+const ok = (y: number) => `M${RX + RW + 10} ${y + 18} l5 5 l9 -10`
+const MONO = { fontFamily: 'ui-monospace, Menlo, monospace', fontSize: '14px' }
 </script>
 
 <template>
-  <svg class="dg" viewBox="0 0 868 380">
-    <IxGlyph kind="agent" :x="205" :y="30" :s="1.6" />
-    <rect x="110" y="60" width="190" height="250" rx="12" class="dg-window" />
-    <DgSlab :x="122" :y="268" :w="166" :h="30" :label="t.instructions" />
-    <DgSlab :x="122" :y="214" :w="166" :h="48" :label="t.x?.skill" :size="14" :lh="18" />
-    <!-- plain SVG: DgSlab centres these two lines 2 px higher -->
-    <g class="dg-slab-s"><rect x="122" y="88" width="166" height="120" rx="5" /><text v-for="(l, i) in t.x?.conversation" :key="i" x="205" :y="145 + i * 20" text-anchor="middle">{{ l }}</text></g>
-    <text x="205" y="334" text-anchor="middle" class="dg-cap">{{ t.x?.cap }}</text>
-    <g v-click="1">
-      <DgArrow d="M300 120 H554" />
-      <text x="427" y="96" text-anchor="middle">{{ t.hand?.label }}</text>
-      <text x="427" y="112" text-anchor="middle" class="dg-note">{{ t.hand?.note }}</text>
-      <IxGlyph kind="agent" :x="663" :y="30" :s="1.6" />
-      <rect x="568" y="60" width="190" height="250" rx="12" class="dg-window" />
-      <DgSlab :x="580" :y="268" :w="166" :h="30" :label="t.instructions" />
-      <DgSlab :x="580" :y="218" :w="166" :h="44" :label="t.y?.draft" :size="14" :lh="18" tone="violet" />
-      <DgSlab :x="580" :y="168" :w="166" :h="44" :label="t.y?.prompt" :size="14" :lh="18" tone="violet" />
-      <text x="663" y="334" text-anchor="middle" class="dg-cap">{{ t.y?.cap }}</text>
+  <svg class="dg" viewBox="0 0 868 330">
+    <g v-for="(id, k) in t.tickets" :key="k">
+      <rect :x="40 + k * 10" :y="34 + k * 10" width="180" height="46" rx="6" class="ix-card" />
+      <text v-if="k === t.tickets.length - 1" :x="58 + k * 10" :y="62 + k * 10" :style="MONO">{{ id }}</text>
     </g>
-    <g v-click="2">
-      <text v-for="(l, i) in t.takeaway" :key="i" x="434" :y="212 + i * 28" text-anchor="middle" class="dg-serif dg-violet" style="font-size:22px">{{ l }}</text>
-    </g>
+    <text x="140" y="130" text-anchor="middle" class="dg-b" style="font-size:16px">{{ t.own[0] }}</text>
+    <text x="140" y="150" text-anchor="middle" class="dg-note">{{ t.own[1] }}</text>
+    <IxGlyph kind="agent" :x="140" :y="222" :s="2.2" />
+    <text x="140" y="276" text-anchor="middle" class="dg-b">{{ t.agent }}</text>
+    <path d="M172 222 H316" class="dg-line g dash" />
+
+    <SkillWindow :h="290" :cap="t.window.cap" :base="t.window.base" :descs="t.window.descs" :more="more" muted>
+      <template #default="{ s, ix }">
+        <DgStep v-slot="{ now: n }" :at="1" after="done" :cap="t.cap" :cx="RX" :cy="58">
+          <g v-for="(st, i) in t.steps.slice(0, 3)" :key="i">
+            <DgTag :x="RX" :y="ROW[i]" :w="RW" :h="RH" :lines="st" :size="15" :bold="false" bar="navy" />
+            <path :d="ok(ROW[i])" class="dg-line" :class="n ? '' : 'g'" style="stroke-width:2.5" />
+          </g>
+        </DgStep>
+        <DgStep v-slot="{ now: n }" :at="2" after="done">
+          <DgTag :x="RX" :y="ROW[3]" :w="RW" :h="RH" :lines="t.steps[3]" :size="15" :hi="n" />
+          <circle :cx="RX + RW + 21" :cy="ROW[3] + 18" r="12" :style="{ fill: n ? '#543edc' : '#b4b2c6', transition: 'fill 0.4s' }" />
+          <text :x="RX + RW + 21" :y="ROW[3] + 23" text-anchor="middle" style="fill:#fff; font-weight:700; font-size:15px">?</text>
+          <text :x="RX" y="268" class="dg-b" :class="{ 'dg-violet': n }" style="font-size:17px">{{ t.guess[0] }}</text>
+          <text :x="RX" y="290" class="dg-note">{{ t.guess[1] }}</text>
+        </DgStep>
+        <DgStep :at="3">
+          <DgArrow :d="`M${RX - 4} ${ROW[3] + 18} C ${RX - 34} ${ROW[3] + 18}, ${RX - 34} ${s[ix.more].y + s[ix.more].h / 2}, ${s[ix.more].x + s[ix.more].w + 6} ${s[ix.more].y + s[ix.more].h / 2}`" tone="violet" />
+          <text :x="RX" y="320" class="dg-b dg-violet" style="font-size:17px">{{ t.fix }}</text>
+        </DgStep>
+      </template>
+    </SkillWindow>
   </svg>
 </template>

@@ -1,9 +1,0 @@
-A turn is one call to the model, and every call starts from zero. Your chat assistant seems to remember what you said five messages ago. In fact, the software around it sends the whole conversation again every time you press enter. One model provider's documentation says: in its stateless mode, you must pass the full history of the conversation with each request. Source: https://aistudio.google.com/docs/function-calling. An agent works the same way, and in an agent one message from the traveller can mean many turns, one per round of the loop. Here is the harness, and here is the model. Before every turn, the harness clears a desk and lays out every page again, in order, from the bottom up. Turn one.
-
-[click] At the bottom are the instructions, written by whoever built the agent, which in this room is you. For the trip planner, the traveller's preferences sit there: no flights before 08:00, vegetarian, walks a lot. Then comes the list of tools it may use. The model can't see the harness. It only knows that a tool exists because a description of it is written here, in what it reads. On top of that sits the trip request. The harness sends all of it to the model.
-
-[click] Turn two. The model has kept nothing from turn one, so the harness sends all of that again, plus the call to search_flights and its search result: the raw list of flights the search found.
-
-[click] Turn three: everything again, plus the call to search_hotels and another search result, the raw list of hotels. That search result now stays in the pile. The harness sends it again on every turn that follows, whether the task still needs it or not.
-
-[click] So the pile has two parts. One is there from the start, before the traveller asks anything. The other starts with the trip request and grows with every turn: every call and every search result. Nothing leaves on its own, and the model rereads all of it at every turn. And each search result holds far more than the agent needs.

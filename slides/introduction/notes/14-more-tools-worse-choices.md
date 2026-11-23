@@ -1,7 +1,0 @@
-The tool list sits in the window from the first turn, and it grows as the agent grows. Right now the trip planner has two tools, search_flights and search_hotels.
-
-[click] Then you add providers: fares, the traveller's calendar, the weather, maps. Each one brings its own tools, and every tool comes with a name and a description. To use a tool, the model matches the task against all those descriptions and picks the one that fits best. With two tools that do clearly different things, that is easy. With dozens, several with similar names, more than one looks like a fit, each description gets only a thin share of the look, and the model can pick one that sounds right and does the wrong thing. On the desk, the tool list is a long menu of errands.
-
-[click] In one experiment a model was given the descriptions of all the available tools and had to pick the right one. It picked right about fourteen times out of a hundred.
-
-[click] When a search first narrowed the list down to the one tool most likely to fit, the right tool got used forty-three times out of a hundred, three times as often. The model and the tasks stayed the same; only the list got shorter. So every tool on the list costs some of the look. That is why, at the end of this chapter, every tool gets a description the model can tell apart from its neighbours, and why a later chapter connects many providers without putting all their tools in the window up front. Search results, near misses and tools all compete for the same attention, so the work is in choosing what sits in the window.

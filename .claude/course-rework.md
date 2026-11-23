@@ -16,6 +16,7 @@ Read by every agent of the course-rework-v2 skill, after its `rules.md`. The sto
 - Styles: `slides/styles/introduction.css` holds the `.dg` drawing classes; `slides/style.css` is deck-wide. Nobody owns them: list the change you need in your report. Never change `slides/theme/` (the shared Dataminded theme).
 - Images: `slides/public/images/<chapter>/`, referenced as `/images/<chapter>/...`.
 - Scratch folder: `$CLAUDE_JOB_DIR/tmp/rework` when set, else `<repo>/.rework/` (in `.gitignore`).
+- Course brief: `slides/COURSE-BRIEF.md` (the room, the presenters, the focus, the narrative pattern of every chapter).
 
 ## Page frontmatter
 
@@ -24,5 +25,5 @@ Read by every agent of the course-rework-v2 skill, after its `rules.md`. The sto
 
 ## House rules
 
-- Citation line (user decision 2026-11-17): `<p class="sm-src">Authors or organisation, short title, year</p>`, bottom left, on a slide with a sourced fact. Add `v-click="N"` when the fact appears at click N.
-- The running example is the trip planner of `slides/RUNNING-EXAMPLE.md`; each chapter outline says what the agent already has.
+- Citation line (user decisions 2026-11-17 and 2026-11-19): `<p class="sm-src">Authors or organisation, short title, year</p>`, bottom left, only on a slide that shows a picture from a source (a screenshot, a published figure) or a specific value or measure. Other sourced claims keep their source in the card and the notes, with no line. Add `v-click="N"` when the picture or value appears at click N.
+- The running example is the store's support agent of `slides/RUNNING-EXAMPLE.md` (since 2026-11-19); the course brief says how chapters use it.

@@ -1,7 +1,0 @@
-Knob two works on the question, at query time. The documents were embedded once, when they were added. The traveller's message is embedded every time a question comes in, with the same embedding model, so the question lands in the same space as the chunks. Here it is the visa question.
-
-[click] Query rewriting turns the question into what to look for. The model rewrites the visa question as two searches: the date of expiry of the current passport, and the entry rules for Japan. The itinerary question splits too, into what the traveller liked on past trips and the hotels in that area. The second search needs the area from the first, and a fixed pipeline runs both at once, so that chain waits for the agent.
-
-[click] Routing sends each search to the right source. The passport search goes to the identity papers, and the entry rules to the saved guides; the past trips stay out of it. A search for hotels open now goes to the hotels provider over MCP. The librarian does both jobs: she turns the request into the words of the catalogue, and walks to the right drawer.
-
-[click] Hybrid search runs two searches at once and merges the lists. One searches by meaning. The other, keyword search, scores a passage by the rare words it shares with the question, which helps with a passport number or a country name. In the space, a shared word put the passport-control line far away; for an exact term, the shared word is the useful part. The search now returns a long list, longer than the model should read.

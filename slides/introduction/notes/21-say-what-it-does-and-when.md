@@ -1,9 +1,0 @@
-The first is to say what a thing does and when to use it. A carpenter knows every tool on the bench from years of using them. The model has no such experience. It keeps no memory, so at every turn it meets its tools for the first time, and all it has is the label on each one. That label is the description you write: a name and a few lines in its window.
-
-[click] Say you add the fares provider, with a tool called search_fares. Here are the two as the agent sees them. search_flights: searches flights. search_fares: searches fares. Neither says when to use it. From these lines you can't tell which one to call, and neither can the model.
-
-[click] The agent can only choose what it can tell apart. Every provider you add puts more tools on the list, the model picks worse as the list grows, and two tools that look alike make it worse still.
-
-[click] Here are the same two tools, with a description that says what each does and when to use it. search_flights finds flights on fixed dates; use it when the dates are fixed. search_fares finds the cheapest fares over a month; use it when the dates are flexible. The trip request says only "in May", so now the model has a reason to pick: the dates are flexible, so it calls search_fares. On the desk, the description is the label on a drawer of the filing cabinet, and it decides whether the drawer gets opened at all. One team measured how often this goes wrong: its agent had the documentation ready to load, and in more than half of the cases it never loaded it.
-
-[click] The same two lines go on everything you hand the agent: a document, a procedure, a brief for a second agent. In your own agent, read each tool description on its own, and check that it says when to use the tool and that you can tell it apart from its neighbour. If it doesn't, rewrite it. The second principle is about what comes back from a tool.

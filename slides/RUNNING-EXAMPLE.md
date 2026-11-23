@@ -1,22 +1,34 @@
-# Running example: the trip planner
+# Running example: the support agent
 
-One agent appears in every chapter. Each chapter starts with a problem that this agent has, and shows the method that repairs it.
+One agent appears in every chapter and in every exercise. Each chapter opens with a problem that this agent has, and the chapter's context engineering method solves it.
+
+The example is hypothetical. The store, its rules and its systems are invented.
+
+## The store
+
+A large online store. It sells everyday goods (electronics, home, clothing), ships them, and takes them back. The store has no name for now.
 
 ## The agent
 
-A personal trip planner. The traveller gives it a trip request. The agent returns an itinerary that fits the dates, the budget and the preferences of the traveller.
+The store's customer support agent. Customers write to support when something goes wrong with an order: a broken item, a missing item, a late parcel, a wrong charge, a return.
 
-**The trip request used on the slides:**
+For each ticket, the agent:
 
-> Plan a 4-day trip to Lisbon in May for two people, for at most 1,500 euro.
+1. Reads what the customer wrote.
+2. Finds the facts of the order.
+3. Applies the store's rules.
+4. Takes the actions those rules allow (a return label, a refund, a replacement).
+5. Writes the reply.
 
-The money is always "the 1,500 euro" on slides and in notes. The word "budget" means only the context window (see the lexicon).
+The people:
 
-The agent starts as a bare loop with two tools: `search_flights` and `search_hotels`. It gets one new capability per chapter. In the Introduction's repair it also gets a file tool, to write and read the trip file. In the Skills chapter it runs the skill's scripts with a tool that runs code: the harness can run code.
+- **The builder** is a data engineer who builds the agent.
+- **The support team** owns the store's rules and the procedures for each kind of issue. They decide how a case is handled; the builder makes the agent do it.
+- **The customer** writes the ticket and reads the reply. The customer never sees the agent's context.
 
-## Lexicon
+The agent starts as a bare loop with one tool that reads the customer's orders. It gets one new capability per chapter, and it keeps what it got in earlier chapters.
 
-Use these terms and no synonyms.
+## Terms
 
 **General terms**
 
@@ -29,53 +41,40 @@ Use these terms and no synonyms.
 | tool result | What a tool returns. It enters the context window. |
 | context window | The fixed-size input of the model. |
 | context | The content that is in the context window at one step. |
-| budget | The context window seen as a limited resource. Never the money. |
-| instructions | The text the builder of the agent puts at the start of every context: what some call the system prompt. Holds the preferences. |
+| budget | The context window seen as a limited resource. Never money. |
+| instructions | The text the builder puts at the start of every context: what some call the system prompt. |
 
 **Terms of the example**
 
 | Term | Meaning |
 | --- | --- |
-| traveller | The person who uses the agent. |
-| trip request | The message from the traveller that starts a task. |
-| itinerary | The final answer: flights, hotel and a plan for each day, with the total cost. |
-| search result | The raw output of a search tool. Large: one flight search returns about 200 options. |
-| shortlist | The three best options from a search result, with one line of reasons each. |
-| trip file | `trip.md`. The agent writes decisions and open points here during the task. Every past trip leaves its own trip file. |
-| preferences | Facts about the traveller that hold for every trip: no flights before 08:00, vegetarian, walks a lot. |
-| planning procedure | The fixed steps the agent follows for every trip, and the format of the itinerary. |
-| budget check | The script that adds up the costs and compares them with the 1,500 euro. Not to be confused with the budget (the context window). |
-| provider | An external system the agent reaches: flights, hotels, calendar, weather, maps. |
-| travel documents | The traveller's own files and history: passport and visa papers, the trip files and itineraries of past trips, notes from earlier trips, saved guides (with entry rules). Private to the traveller, like a company's documents; it grows with every trip. The preferences in the instructions are the fixed facts (vegetarian, walks a lot); the past trips show more (which area, what kind of hotel). |
+| the store | The online store. |
+| customer | The person who writes to support. |
+| ticket | The customer's message that starts a task. |
+| reply | The agent's answer to the customer. |
+| resolution | The reply plus the actions the agent took. |
+| order history | All past orders of the customer. Large. |
+| case notes | A file where the agent writes the facts it found, its decisions and the open points during a ticket. Every closed ticket leaves its case notes. |
+| past cases | The case notes and replies of closed tickets. They grow with every ticket. |
+| policies | The store's written rules: returns, shipping, refunds, warranty, the help center articles. Many pages; the support team updates them often. |
+| systems | The store's internal software that the agent reaches: orders, shipping, payments, returns. |
+| procedure | The support team's fixed steps for one kind of issue, and the format of the reply. |
+| finding | What a subagent returns: what it found and what it proposes, in a few lines. |
 
-## Problem and method per chapter
+**Policies and procedures are different things.** A policy says what the store allows. A procedure says how the team handles one kind of case, step by step. RAG brings in policies. Skills bring in procedures.
 
-| Chapter | Problem the audience sees | Method |
-| --- | --- | --- |
-| Introduction | One flight search puts 200 options in the window. The agent needs three. After the hotel search, the agent loses the 1,500 euro under its search results. | The window as a budget. Keep a shortlist (compress). Write decisions to the trip file (write). |
-| Skills | The traveller repeats the planning procedure and the itinerary format in every trip request. Then they move it to the system prompt, and it grows. | The planning procedure becomes a skill. |
-| Skills, scripts | The agent adds up the costs itself and the total is wrong. | The budget check becomes a script in the skill. Exact work is code, judgement is the model. |
-| Subagents | Flights, hotels and activities are three searches. Three search results fill one window. | One subagent per search. Each returns a shortlist. The main agent combines them into the itinerary. |
-| MCP | The agent does not know when the traveller is free, or what the weather will be. Every provider needs its own integration. With five providers, the tool definitions fill the window before the task starts. | Providers as MCP servers. Few tools, compact tool results. |
-| RAG | "Can I travel to Japan with my passport?" (a later trip) and "Give me an itinerary that fits my preferences from my past trips." The model has never seen the travel documents, and no provider holds them. A few files fit in the window; a history of many trips and saved guides does not, and the providers' hotel and map reviews already fill it. | Retrieval over the travel documents, as a custom tool that returns only the relevant passages: five knobs on one pipeline, and only documents that someone you trust added (poisoning). |
+## The chain of problems
 
-## How each chapter uses the example
+Each chapter starts from the agent as the previous chapter left it. Its problem is the one that the previous method did not solve.
 
-Every chapter follows the same three beats:
+| Chapter | The agent has | Problem | Obvious fix, and why it fails | Method | Still wrong at the end |
+| --- | --- | --- | --- | --- | --- |
+| Introduction | A bare loop and one tool that reads the orders | The tool returns the whole order history; the agent needs one order. Many turns later, all of it is still in the window. | Give it everything: more in the window makes the answers worse. | The window as a budget. Keep only what the step needs (load it just in time). Write the case notes (write outside). | The agent answers from what models know about stores in general, not from this store's rules. |
+| RAG | Plus the case notes | The answer to a rule question is in the policies, and the answer to "how did we handle this before?" is in the past cases. The model has seen neither. | Paste the policies into the instructions: they do not fit, and they change. | Retrieval over the policies and the past cases, as a tool that returns only the relevant passages, each with its source. | The agent knows the rule but not the facts of the order, and it cannot act. |
+| MCP | Plus the search over the policies and past cases | The facts and the actions are in the systems. | Write glue code for each system, in each agent: every system needs its own, and the tool definitions fill the window before the ticket arrives. | The systems as MCP servers. | The agent can do everything, and does it its own way: it skips checks, and each reply has a different form. |
+| Skills | Plus the systems | The support team's procedures. Typed into each request, they change each time. Moved into the instructions, they grow with every kind of issue, and every turn reads all of them. | Put every procedure in the instructions: see the problem. | One skill per procedure, loaded when a ticket needs it. Exact steps are scripts in the skill. | A ticket with several issues puts several investigations, and all their tool results, in one window. |
+| Subagents | Plus the skills | The window fills with the raw results of each investigation, and the agent mixes up which fact belongs to which issue. | Do the investigations one after the other in the same window: the raw results of each stay in it. | One subagent per investigation, each in its own window. Each returns a finding; the main agent combines them into one resolution. | (End of the course.) |
 
-1. **Problem.** The chapter opens with the trip request and shows where the agent fails. No method is named yet.
-2. **Method.** The chapter explains the method in general terms. The example steps back here, so the concept does not depend on travel.
-3. **Repair.** The chapter returns to the same failure and shows the agent with the method in place.
+## The exercises
 
-What stays the same across chapters:
-
-- The trip request, the traveller and the numbers: 4 days, two people, 1,500 euro, about 200 options per search.
-- The agent keeps what it got in earlier chapters. In the Subagents chapter it already has the planning skill. In the RAG chapter it already has the providers.
-- The introduction presents the agent and the trip request once, in two or three slides, before the first problem.
-- The Introduction may preview later chapters only at goal level: what we want and the kind of method. It names the chapters only on its last slide.
-- The example is hypothetical. One "what if" pill per chapter, on the first slide where the trip planner appears (pattern 13 in `introduction/patterns.md`). The trip request card and the itinerary card are drawn as that pattern shows, in every chapter.
-
-What the example does not cover:
-
-- Cost and caching, security, and how to write a good skill description. These slides use their own short examples or none.
-- No real brand names for providers.
+The exercises use the same agent as the slides, in the chapter order: RAG, then MCP, then Skills, then Subagents. The owner of each chapter chooses what its exercise is.

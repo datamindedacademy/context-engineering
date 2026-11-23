@@ -1,0 +1,13 @@
+~2.5 min. The first component is chunking: how you cut each document into chunks. The simplest way, and the first step of the exercise notebook, cuts every 200 characters. Here is what that does to the current returns page. One chunk ends with "Clothing may be tried on. Tags must", and the next one starts with "still be attached." That is the rule the sweater ticket needs, and no chunk holds it. A chunk that starts in the middle of a rule is hard to find and hard to read.
+
+[click] So cut where the meaning holds: at a heading, a paragraph, a list item. Cut at its headings, the returns page keeps the rule in one chunk. That is the first TODO of the notebook. The creators of contextual retrieval say the same: "The choice of chunk size, chunk boundary, and chunk overlap can affect retrieval performance." https://www.anthropic.com/news/contextual-retrieval
+
+[click] The second half of chunking. A chunk loses its document. Here is the first chunk of the archived returns page: "You can return most items within 14 days of delivery." Nothing in the chunk says that the page is archived. The date and the status are in the page's front matter, the block of fields at the top of the page, and the chunk does not carry them. To the search and to the model, it reads like the current rule: the near miss of the last part.
+
+[click] So give each chunk its document's context: a line in front that says where it comes from, before the chunk is embedded. Here: "Returns policy, archived: replaced on 15 January 2026." The model provider that named this contextual retrieval has a model write that line for every chunk (https://www.anthropic.com/news/contextual-retrieval). That costs one model call per chunk, at indexing time, once. In our store the context is already in the front matter, so code can write the line without a model: do in code what needs no model. The exercise index puts the page title in front of each section; both returns pages are called "Returns", so the date and the status must go in too.
+
+The line helps the model see that the passage is old. To keep the archived page out for sure, keep the status and the date in the metadata of every chunk and filter in code before the passages come back: the fourth step of the notebook. A filter on a date or a status is exact where an embedding is vague.
+
+The consultant again: a photocopied page with no header. The assistant cannot tell which binder it came from, or which year. Stamp every copy with its binder and its date.
+
+Bridge: the chunks now hold whole rules and say where they come from. What decides which chunk counts as close to a query is the next component.

@@ -1,7 +1,0 @@
-A long task produces things the agent needs later: its plan, how far it got, what it decided. For the trip planner, those are its decisions: the flight it chose, and what is still open. The goal is to keep them for later steps, and for later trips. Kept only in the window, they sink into the middle of the pile, the part that is read worst. On the desk, the answer is a notebook next to it.
-
-[click] So the agent writes them to a file, its notes, with a tool you give it. They leave the pile. A file is outside the window: it has no size limit, and what is in it doesn't sink. One production team calls the file system the ultimate context: unlimited in size, persistent by nature, and directly operable by the agent itself.
-
-[click] When a later step needs them, the agent reads back only that part, or searches the file for one line. What it reads back lands on top of the pile, the newest part, and the end of the pile is read better than the middle.
-
-[click] The notes also outlast the window. When the pile gets shrunk, or a new conversation starts from a blank page, the agent reads its notes and picks up where it left off. The model keeps no memory between conversations, and the file keeps it instead. For the trip planner, the notes of this trip are still there when the traveller sends the next trip request, and later in the course the agent searches them as past trips. So the window stays small, and the notes outlast it. Keeping the notes up to date costs steps and tokens of its own.

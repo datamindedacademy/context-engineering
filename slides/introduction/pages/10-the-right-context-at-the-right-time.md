@@ -1,0 +1,23 @@
+---
+layout: default
+outline: 10
+label: 'Context engineering'
+class: sm
+clicks: 2
+notes: introduction/notes/10-the-right-context-at-the-right-time.md
+diagram:
+  window:
+    cap: CONTEXT WINDOW
+    base: [instructions, tool list, ticket]
+  call: tool call
+  result: tool result
+  full: everything every tool returned
+  needs: just this step's result
+  free: free
+  name: CONTEXT ENGINEERING
+  rule: keep only what the step needs in the window
+---
+
+# The right context at the right time
+
+<IntroRightContext />

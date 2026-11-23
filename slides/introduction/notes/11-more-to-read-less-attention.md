@@ -1,5 +1,0 @@
-Here is the best explanation we have. To write its answer, the model looks across everything on the desk and weighs every piece against every other piece. There is only so much looking to go around, and that is called attention. It works like a fixed amount of reading time for the whole desk: three pages share it, or twenty do.
-
-[click] With a few pages on the desk, there are few pairs to weigh, and each one gets a good look.
-
-[click] Put more pages on the same desk, and the pairs multiply while the attention stays the same, so each pair gets less. One model provider describes it this way: the attention is stretched thin. Source: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents. Nothing is deleted. Every page is still there, and each one gets less of a look. That is what happens to the trip planner many turns later. The trip request never left the desk, but next to every earlier search result it gets only a thin share of the look, and the 1,500 euro slips. And the look is not even. Some parts of the pile get less of it than others.
