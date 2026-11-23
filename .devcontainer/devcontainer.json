@@ -5,7 +5,7 @@
     "ghcr.io/va-h/devcontainers-features/uv:1": {},
     "ghcr.io/devcontainers/features/node:1": {}
   },
-  "postCreateCommand": "uv sync",
+  "postCreateCommand": "uv sync && cd exercises && uv run python -m store.search --rebuild",
   "customizations": {
     "vscode": {
       "extensions": ["ms-python.python", "ms-toolsai.jupyter", "charliermarsh.ruff"]
