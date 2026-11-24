@@ -41,7 +41,9 @@ def _load(name: str):
     return json.loads((DATA / f"{name}.json").read_text())
 
 
-def _read_document(path: Path) -> Document:
+def read_document(path: Path) -> Document:
+    """A policy or a past case: the front matter as meta, the rest as text."""
+    path = path.resolve()
     raw = path.read_text()
     meta = {}
     if raw.startswith("---\n"):
@@ -49,7 +51,11 @@ def _read_document(path: Path) -> Document:
         for line in head.splitlines():
             key, _, value = line.partition(":")
             meta[key.strip()] = value.strip().strip('"')
-    return Document(path=str(path.relative_to(DATA)), meta=meta, text=raw.strip())
+    text = raw.strip()
+    if "ticket" in meta:  # a past case: the customer's message is part of the case
+        text = f"Ticket: {meta['ticket']}\n\n{text}"
+    name = path.relative_to(DATA) if path.is_relative_to(DATA) else Path(path.parent.name) / path.name
+    return Document(path=str(name), meta=meta, text=text)
 
 
 class Store:
@@ -137,10 +143,10 @@ class Store:
     # --- documents ----------------------------------------------------------
 
     def policies(self) -> list[Document]:
-        return [_read_document(p) for p in sorted((DATA / "policies").glob("*.md"))]
+        return [read_document(p) for p in sorted((DATA / "policies").glob("*.md"))]
 
     def past_cases(self) -> list[Document]:
-        return [_read_document(p) for p in sorted((DATA / "past_cases").glob("*.md"))]
+        return [read_document(p) for p in sorted((DATA / "past_cases").glob("*.md"))]
 
 
 store = Store()  # the store of this process: one conversation, one store

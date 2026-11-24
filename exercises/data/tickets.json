@@ -26,5 +26,19 @@
     "sent_at": "2026-03-18T15:05:00",
     "chapter": "Warm-up",
     "text": "The merino sweater I bought last month is too small. Can I send it back?"
+  },
+  {
+    "ticket_id": "cracked-vacuum",
+    "customer_id": "c-5502",
+    "sent_at": "2026-03-18T09:20:00",
+    "chapter": "RAG",
+    "text": "The vacuum cleaner from order 5150 arrived with a cracked dust container. I want a refund."
+  },
+  {
+    "ticket_id": "silent-earbud",
+    "customer_id": "c-5502",
+    "sent_at": "2026-03-18T16:40:00",
+    "chapter": "Skills",
+    "text": "I opened the earbuds I ordered this month and the left one makes no sound at all. What can you do?"
   }
 ]

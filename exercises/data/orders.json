@@ -4872,6 +4872,32 @@
     "notes": ""
   },
   {
+    "order_id": "5144",
+    "customer_id": "c-5502",
+    "placed_at": "2026-03-06T17:44:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "EL-EB-110",
+        "name": "Wireless earbuds",
+        "quantity": 1,
+        "unit_price": 59.0
+      }
+    ],
+    "subtotal": 59.0,
+    "shipping_fee": 0.0,
+    "total": 59.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Ines Martens",
+      "street": "Example street 72",
+      "city": "Mechelen",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
     "order_id": "5133",
     "customer_id": "c-2087",
     "placed_at": "2026-03-09T18:33:00",
@@ -4892,6 +4918,32 @@
       "name": "Sam De Clercq",
       "street": "Example street 17",
       "city": "Antwerp",
+      "country": "BE"
+    },
+    "payment_method": "card",
+    "notes": ""
+  },
+  {
+    "order_id": "5150",
+    "customer_id": "c-5502",
+    "placed_at": "2026-03-10T11:50:00",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "HO-VC-220",
+        "name": "Cordless vacuum cleaner",
+        "quantity": 1,
+        "unit_price": 189.0
+      }
+    ],
+    "subtotal": 189.0,
+    "shipping_fee": 0.0,
+    "total": 189.0,
+    "currency": "EUR",
+    "shipping_address": {
+      "name": "Ines Martens",
+      "street": "Example street 72",
+      "city": "Mechelen",
       "country": "BE"
     },
     "payment_method": "card",
