@@ -14,10 +14,7 @@
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="bar">
-      <select id="conv" aria-label="Conversation, newest first"></select>
-      <span class="model" id="model"></span>
-    </div>
+    <details class="runs" id="runs"><summary id="run-now"></summary><ul id="run-list"></ul></details>
     <div id="run"></div>
   </div>
 </header>
@@ -66,38 +63,50 @@ function go(i) {
   render();
 }
 
+const CHEV = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
+const CHEV_DOWN = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>';
+const when = c => { const d = new Date(c.started_at); return isNaN(d) ? c.started_at : d.toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); };
+
 function render() {
-  $("conv").innerHTML = DATA.conversations.map(c =>
-    `<option value="${esc(c.id)}"${c === state.conv ? " selected" : ""}>${esc(c.started_at.replace("T", " ").slice(0, 16))} · ${esc(short(c.title))}</option>`).join("");
-  $("view").hidden = !state.conv; $("empty").hidden = !!state.conv; $("conv").hidden = !state.conv;
-  if (!state.conv) { $("run").innerHTML = ""; $("model").textContent = ""; return; }
-  $("model").textContent = state.conv.model;
+  $("view").hidden = !state.conv; $("empty").hidden = !!state.conv; $("runs").hidden = !state.conv;
+  if (!state.conv) { $("run").innerHTML = ""; return; }
+  // The run picker: the run on the page, and behind a click every recorded run.
+  $("run-now").innerHTML = `<span>Run</span><b>${esc(short(state.conv.title))}</b><span>${esc(when(state.conv))}</span>${CHEV_DOWN}`;
+  $("run-list").innerHTML = DATA.conversations.map(c => {
+    const l = c === state.conv ? state.line : CV.timeline(c);
+    return `<li><button data-conv="${esc(c.id)}" aria-current="${c === state.conv}"><b>${esc(short(c.title))}</b>
+      <span>${esc(when(c))}</span><span class="num">${l.calls.length} call${l.calls.length === 1 ? "" : "s"} · ${fmt(l.read)} tokens</span></button></li>`;
+  }).join("");
   renderRun(); renderCall();
 }
 
-// The top: per message, what the customer wrote and one button per model call.
+// The top: the facts of the run, then per message what the customer wrote and one button per model call.
 // The bar in a button is the window at that call, on one scale for the whole run.
 function renderRun() {
-  const line = state.line, max = Math.max(1, line.peak);
+  const line = state.line, max = Math.max(1, line.peak), size = state.conv.context_window;
   const button = c => {
     const h = v => (v / max * 100).toFixed(2) + "%";
-    return `<button class="call" data-call="${c.index}" aria-current="${c.index === state.call}" title="Call ${c.n}: the model read ${fmt(c.total)} tokens, then wrote ${esc(wroteName(c))}">
-      <span class="n">call ${c.n}</span>
+    const then = c.wrote.tools ? `then called <code>${esc(wroteName(c)).replace(/_/g, "_<wbr>")}</code>` : "then wrote the reply";
+    return `<button class="call" data-call="${c.index}" aria-current="${c.index === state.call}">
+      <b>Call ${c.n}</b>
       <span class="bar-v" aria-hidden="true"><i class="f-fixed" style="height:${h(c.system)}"></i><i class="f-ticket" style="height:${h(c.total - c.system - c.fresh)}"></i><i class="f-new" style="height:${h(c.fresh)}"></i></span>
-      <span class="tok num">${fmt(c.total)}</span><span class="wrote">→&nbsp;${esc(wroteName(c)).replace(/_/g, "_<wbr>")}</span></button>`;
+      <span class="read num">read ${fmt(c.total)} tokens</span><span class="then">${then}</span></button>`;
   };
-  let html = "";
+  let html = `<dl class="facts">
+    <div><dt>Model</dt><dd>${esc(state.conv.model || "unknown")}</dd></div>
+    <div><dt>Its context window</dt><dd class="num">${size ? fmt(size) + " tokens" : "unknown"}</dd></div>
+    <div><dt>Model calls</dt><dd class="num">${line.calls.length}</dd></div>
+    <div><dt>Read over the run</dt><dd class="num">${fmt(line.read)} tokens</dd></div></dl>`;
   state.conv.turns.forEach((t, ti) => {
     const steps = line.steps.filter(s => s.turn === ti);
-    html += `<p class="message">${esc(t.message.replace(/^Ticket from [^\n]*\n\n/, ""))}</p>`;
+    html += `<div class="message"><span class="lbl">${ti === 0 && state.conv.ticket_id ? "Ticket" : "Message"}</span><p>${esc(t.message.replace(/^Ticket from [^\n]*\n\n/, ""))}</p></div>`;
     const calls = steps.filter(s => s.type === "call").map(s => s.call);
-    for (const lane of [...new Set(calls.map(c => c.lane))]) {
-      html += `<div class="strip">${line.lanes.length > 1 ? `<span class="lane">${esc(lane)}</span>` : ""}${calls.filter(c => c.lane === lane).map(button).join("")}`;
-      html += `</div>`;
-    }
+    if (calls.length) html += `<span class="lbl strip-head">Model calls: pick one</span>`;
+    for (const lane of [...new Set(calls.map(c => c.lane))])
+      html += `<div class="strip">${line.lanes.length > 1 ? `<span class="lane">${esc(lane)}</span>` : ""}${calls.filter(c => c.lane === lane).map(button).join("")}</div>`;
     for (const s of steps) if (s.type === "note" || (s.type === "reply" && s.bad)) html += `<p class="note">${esc(s.text)}</p>`;
   });
-  $("run").innerHTML = html + `<p class="total num"><b>${fmt(line.read)}</b> tokens read in total</p>`;
+  $("run").innerHTML = html;
 }
 
 function renderCall() {
@@ -108,14 +117,8 @@ function renderCall() {
   let html = `<div class="sum"><h1 class="num">Call ${call.n} of ${count}${state.line.lanes.length > 1 ? ` · ${esc(call.lane)}` : ""} · ${fmt(call.total)} tokens</h1>
     <p class="split num"><span><i class="sw f-fixed"></i>${fmt(call.system)} fixed</span><span><i class="sw f-ticket"></i>${fmt(ticket)} this ticket</span>${call.fresh ? `<span><i class="sw f-new"></i>+${fmt(call.fresh)} new</span>` : ""}</p></div>`;
   html += size
-    ? `<div class="real"><div class="track"><i style="width:${(call.total / size * 100).toFixed(3)}%"></i></div><p class="num">${pct(call.total, size)} of the model's ${fmt(size)}-token window</p></div>`
-    : `<div class="real"><p>window size unknown</p></div>`;
-
-  const w = call.wrote, wOpen = state.open === "wrote";
-  let wrote = w.reply;
-  if (w.tools) wrote = w.tools.map(t => { let a = t.args; try { a = JSON.stringify(JSON.parse(t.args), null, 2); } catch {} return `${t.name}(${a})`; }).join("\n\n");
-  html += `<div class="row wrote-row${wOpen ? " open" : ""}"><button data-open="wrote" aria-expanded="${wOpen}"><span class="name">model wrote → ${w.tools ? `<code>${esc(wroteName(call))}</code>` : "reply"}</span></button>
-    ${wOpen ? `<div class="body">${text(wrote, !!w.tools)}</div>` : ""}</div>`;
+    ? `<div class="real"><div class="track"><i style="width:${(call.total / size * 100).toFixed(3)}%"></i></div><p class="num"><b>${pct(call.total, size)}</b> of the model's ${fmt(size)}-token window</p></div>`
+    : `<div class="real"><p>The size of the model's window is unknown.</p></div>`;
 
   html += `<p class="cap">Context window</p><div class="window">`;
   for (let i = slabs.length - 1; i >= 0; i--) {
@@ -125,16 +128,24 @@ function renderCall() {
       ? `<div class="body parts">${s.parts.map(p => `<details class="${p.isNew ? "new" : ""}"${s.parts.length === 1 ? " open" : ""}>
           <summary><span>${esc(p.label)}</span><span class="tok num">${fmt(p.tokens)}</span></summary>${text(p.text)}</details>`).join("")}</div>`
       : `<div class="body">${text(s.parts[0].text, s.kind === "tool call")}</div>`;
-    html += `<div class="row${s.isNew ? " new" : ""}${open ? " open" : ""}"><button data-open="${i}" aria-expanded="${open}">
+    html += `<div class="row${s.isNew ? " new" : ""}${open ? " open" : ""}"><button data-open="${i}" aria-expanded="${open}">${CHEV}
       <span class="name">${label(s)}</span><span class="share" aria-hidden="true"><i class="f-${tone(s)}" style="width:${(s.tokens / call.total * 100).toFixed(2)}%"></i></span>
       <span class="tok num">${fmt(s.tokens)}</span><span class="tag">${s.isNew ? "new" : ""}</span></button>${body}</div>`;
   }
   html += `</div>`;
   if (call.dropped.length) html += `<p class="gone">left the window: ${call.dropped.map(b => { const n = CV.nameOf(b); return esc(n.detail ? `${n.kind} · ${n.detail}` : n.kind); }).join(", ")}</p>`;
+
+  const w = call.wrote, wOpen = state.open === "wrote";
+  let wrote = w.reply;
+  if (w.tools) wrote = w.tools.map(t => { let a = t.args; try { a = JSON.stringify(JSON.parse(t.args), null, 2); } catch {} return `${t.name}(${a})`; }).join("\n\n");
+  html += `<div class="row then-row${wOpen ? " open" : ""}"><button data-open="wrote" aria-expanded="${wOpen}">${CHEV}<span class="name">Then the model ${w.tools ? `called <code>${esc(wroteName(call))}</code>` : "wrote the reply"}</span></button>
+    ${wOpen ? `<div class="body">${text(wrote, !!w.tools)}</div>` : ""}</div>`;
   $("view").innerHTML = html;
 }
 
-$("conv").onchange = e => { location.hash = encodeURIComponent(e.target.value); };
+$("run-list").addEventListener("click", e => { const b = e.target.closest("[data-conv]"); if (b) { $("runs").open = false; location.hash = encodeURIComponent(b.dataset.conv); } });
+document.addEventListener("click", e => { if (!e.target.closest("#runs")) $("runs").open = false; });
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("runs").open = false; });
 $("run").addEventListener("click", e => { const b = e.target.closest(".call"); if (b) go(+b.dataset.call); });
 $("view").addEventListener("click", e => {
   const b = e.target.closest("[data-open]"); if (!b) return;
