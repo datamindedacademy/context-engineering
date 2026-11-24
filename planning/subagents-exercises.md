@@ -33,7 +33,7 @@ run by a student, not yet tested in a codespace.
   so no agent goes over 100. `cancel-the-blender` asks to cancel 5133: 64 + 53.99 = 117.99.
 - **Sonnet main, Haiku subagents (EX 2).** With Haiku as main agent, runs tried the 53.99 refund
   after the 64 one, then sent a blender or a toothbrush as a workaround, or sent the charger twice.
-  Sonnet as main: 7 of 7 clean. EX 3 asks to switch back to Haiku to see it trip.
+  Sonnet as main: 7 of 7 clean. EX 3.5 (optional) asks to switch back to Haiku to see it trip.
 - **No opencode step.** The subagents' tools are in-process Python, so opencode has nothing to connect to.
 
 ## Measured (one or two runs each, so indicative)
@@ -82,3 +82,8 @@ Measured on OpenRouter, Sonnet 5.5 main + Haiku 5.5 subagents unless said otherw
   gets 20 requests per minute (4 of 6 parallel runs failed with 429); on `cancel-the-blender` it sent
   the 64 euro duplicate to a team lead too (3 of 3), reading "above 100 euro, a team lead approves" as
   "issue nothing".
+- **EX 3 split (later the same day).** EX 3 runs on Sonnet and is about who sees the 117.99. The Haiku
+  main agent and the `plan` tool moved to an optional EX 3.5: it costs time and is about model size and
+  tool design more than subagents. EX 5 adds `plan` to the one agent only if the student did EX 3.5.
+- **The store refuses a SKU that is not in the order.** A Haiku main agent sent `send_replacement(5133,
+  sku="noop")` right after a refused refund, and the store accepted it.

@@ -133,6 +133,8 @@ class Store:
 
     def send_replacement(self, order_id: str, sku: str, what: str) -> dict:
         order = self.order(order_id)
+        if sku not in {i["sku"] for i in order["items"]}:
+            raise StoreError(f"Refused: order {order['order_id']} has no item with SKU {sku}.")
         if any(a["action"] == "replacement" and a["order_id"] == order["order_id"] and a["sku"] == sku
                for a in self.actions):
             raise StoreError(f"Refused: a replacement for {sku} on order {order['order_id']} "

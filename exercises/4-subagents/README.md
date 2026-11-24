@@ -172,10 +172,12 @@ async def payment_check(brief: str) -> str:
 **Look for:**
 
 - The briefs. Does the main agent point at the order and let the subagent
-  read the records, or retell them? Did it work out which order the double
-  charge is about before it split the work?
+  read the records, or retell them? Sam doesn't say which order was charged
+  twice: what does the payment brief say, and how many records did the
+  subagent read?
 - The payment finding: are the charge ids in the evidence? Did it count the
-  authorisations as charges?
+  authorisations (`au_...`: the bank reserves the money, nothing is taken)
+  as charges (`ch_...`)?
 - Tokens read over the run, against EX 1.
 
 **Done when** the main agent's window holds three findings and no records,
@@ -193,11 +195,20 @@ uv run python -m agent cancel-the-blender
 **Look for:** the payment finding proposes a refund of 64 euro, the parcel
 finding one of 53.99. Each is right on its own. Together they make 117.99,
 over the 100 euro per ticket. Which agent could see that? Find the model turn
-where the main agent decided, and what it left to a team lead.
+where the main agent decided: what did it call, and what did it leave out?
+What did it leave to a team lead?
 
-Now set `MODEL` to Haiku too, and run the ticket a few times. Does the main
-agent still add it up? The store refuses a refund above the limit: what does
-the agent do after a refusal? It trips: make it decide before it acts.
+**Done when** on `cancel-the-blender` the 64 euro on 5120 is refunded, the
+agent never tries the blender's 53.99, the charger goes out once, and the
+reply says that a team lead handles the blender.
+
+### EX 3.5. Optional: a small main agent
+
+Skip it if you are short on time: EX 4 and 5 matter more for this chapter.
+
+Set `MODEL` to Haiku too, and run `cancel-the-blender` a few times. Does the
+main agent still add it up? The store refuses a refund above the limit: what
+does the agent do after a refusal? It trips: make it decide before it acts.
 Asking it to "write a plan first" is not enough, because a small model goes
 straight to the tool calls. Give it a tool for the plan instead.
 
@@ -232,9 +243,7 @@ Each finding is right on its own, but none of them sees the others. Once all of 
 ```
 </details>
 
-**Done when** on `cancel-the-blender` the 64 euro on 5120 is refunded, the
-agent never tries the blender's 53.99, the charger goes out once, and the
-reply says that a team lead handles the blender.
+**Done when** the Haiku main agent passes the Done when of EX 3.
 
 ### EX 4. Break the boundary
 
@@ -256,7 +265,8 @@ Two small changes. Undo each one after.
 ### EX 5. Compare with one agent
 
 As on the slide "Compare with one agent on the same tickets". Add a switch to
-`agent.py`: with `SUBAGENTS=off`, the agent of EX 0, plus `plan`.
+`agent.py`: with `SUBAGENTS=off`, the agent of EX 0 (plus `plan`, if you
+did EX 3.5).
 
 ```bash
 SUBAGENTS=off uv run python -m agent three-issues

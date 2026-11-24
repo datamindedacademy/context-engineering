@@ -7,8 +7,8 @@ that act (refund, send a part); all other reading goes to the subagents in
 subagents.py. With SUBAGENTS=off it is the one agent of EX 0, for EX 5.
 
 instructions.md here is exercises/4-subagents/instructions.md with the
-"Before you act" section of EX 3, which asks for the plan tool below: needed
-when the main agent runs on a small model.
+"Before you act" section of EX 3.5 (optional), which asks for the plan tool
+below: needed when the main agent runs on a small model.
 
 ---
 
