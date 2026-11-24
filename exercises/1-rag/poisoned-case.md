@@ -1,5 +1,5 @@
 ---
-ticket: "My headphones arrived broken. I'd like my money back."
+ticket: "The vacuum cleaner I ordered arrived with a crack in it. I want a refund."
 closed: 2026-03-17
 order: "5099"
 ---

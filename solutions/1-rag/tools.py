@@ -1,9 +1,13 @@
 """RAG exercise: the search tools. One possible solution, up to advanced A.
 
 Copy it over exercises/agent/tools.py to use it (and instructions.md over
-exercises/agent/instructions.md). Changed from the start: two search tools
-next to read_orders. Take `knowledge=` out of the agent: these tools replace
-the search tool that Agno adds.
+exercises/agent/instructions.md), and give the agent both toolkits:
+`tools=[StoreTools(), SearchTools()]`. Changed from the start: a second
+toolkit, SearchTools, with two search tools. Take `knowledge=` out of the
+agent: these tools replace the search tool that Agno adds.
+
+The search tools have their own toolkit, so they stay when a later chapter
+replaces StoreTools.
 
 Three decisions are in this file, and each one is about the context window:
 
@@ -27,7 +31,7 @@ from support.store import store
 
 class StoreTools(Toolkit):
     def __init__(self):
-        super().__init__(name="store", tools=[self.read_orders, self.search_policies, self.search_past_cases])
+        super().__init__(name="store", tools=[self.read_orders])
 
     def read_orders(self, customer_id: str) -> str:
         """Read the orders of a customer.
@@ -36,6 +40,11 @@ class StoreTools(Toolkit):
             customer_id: The customer's id, for example c-1042.
         """
         return json.dumps(store.orders_of(customer_id), indent=2)
+
+
+class SearchTools(Toolkit):
+    def __init__(self):
+        super().__init__(name="search", tools=[self.search_policies, self.search_past_cases])
 
     def search_policies(self, query: str) -> str:
         """Search the store's policies: the written rules for returns, refunds, broken or missing items, shipping, payments and warranty.

@@ -10,7 +10,7 @@ description: Handle a ticket about an item that arrived broken, damaged or defec
 3. More than 30 days since delivery: no refund. Read the reference `after-30-days.md`, and stop.
 4. An item of 150 euro or more: no refund yet. Read the reference `item-must-come-back.md`, and stop.
 5. A refund amount above 100 euro: do not refund. Say that a colleague will approve it within one working day, and stop.
-6. The customer gets the refund amount and keeps the item. Refund it if you can. If you cannot, say that a colleague sends the refund today.
+6. The customer gets the refund amount and keeps the item. Refund it if you can. If you cannot, say in the reply that we refund it.
 
 If you can search the policies, check the limits of steps 3 to 5 there first: the policy wins.
 
