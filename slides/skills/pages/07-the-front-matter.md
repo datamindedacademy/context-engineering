@@ -33,6 +33,6 @@ diagram:
         - { main: "who may invoke it, and more", note: extensions to the standard }
 ---
 
-# SKILL.md opens with front matter: a name and a description
+# SKILL.md opens with a name and a description
 
 <SkillFrontMatter />

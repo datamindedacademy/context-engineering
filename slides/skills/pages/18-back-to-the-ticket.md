@@ -7,7 +7,7 @@ clicks: 4
 notes: skills/notes/18-back-to-the-ticket.md
 diagram:
   tickets:
-    - lines: ["“My headphones from order 4417", "arrived broken. I'd like", "my money back.”"]
+    - lines: ["“My headphones arrived", "broken. I'd like my", "money back.”"]
       customer: Lena Vos
     - lines: ["“I opened the earbuds I ordered this", "month and the left one makes no", "sound at all. What can you do?”"]
       customer: Ines Martens
@@ -17,15 +17,15 @@ diagram:
       cells: [broken-item, broken-item]
       notes: ['', no “broken” in the ticket]
     - cap: FACTS
-      cells: ['delivered 3 March, 15 days ago', 'delivered 9 March, 9 days ago']
+      cells: ['2 weeks after delivery', 'about 1 week after delivery']
     - cap: RESOLUTION
-      cells: ['refund 89 euro, keep the item', 'refund 59 euro, keep the item']
+      cells: ['refund about 90 euro, keep the item', 'refund about 60 euro, keep the item']
     - cap: REPLY
       cells:
-        - [Sorry, Refunded 89 euro, Keep them, Money in 5 working days]
-        - [Sorry, Refunded 59 euro, Keep them, Money in 5 working days]
+        - [Sorry, Refunded in full, Keep them, Money within a week]
+        - [Sorry, Refunded in full, Keep them, Money within a week]
 ---
 
-# Back to the ticket: both tickets follow the team's procedure
+# Back to the ticket: both follow the procedure
 
 <SkillBothTickets />

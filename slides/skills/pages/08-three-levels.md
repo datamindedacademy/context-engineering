@@ -31,6 +31,6 @@ diagram:
       note: a reference, or a script's output
 ---
 
-# A skill enters the window in three levels, each when needed
+# A skill enters the window in three levels
 
 <SkillThreeLevels />

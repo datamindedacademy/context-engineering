@@ -30,7 +30,7 @@ Set once for the whole course; every chapter's storyboard starts from it (course
 - The course rule and main message, carried by every chapter: the right context at the right time; remove fluff and keep only what is necessary.
 - The second message, in every technology chapter: test the method on your own tickets. It closes Part 3 (When to use it or not) as the easiest test of the chapter's method (Subagents: one agent against subagents on the same tickets; MCP: test the tools on real tickets). Depth comes in later courses.
 - Move names, the same in every chapter and in the notes: load it just in time, write it outside, shrink what is there, isolate it. "Load it just in time" is a tool or search that brings in only what the step needs; "shrink what is there" cuts what is already in the window. Other names (write, select, compress, isolate) are not used, also not in the notes.
-- The four moves come back in every chapter, but the diagram is designed separately, later, and its place in the technology chapters is decided then (user, 23 November 2026: not happy with the current diagram). Until then, a chapter names its move in the notes of the slide that shows it, as Mario's chapters do ("this is isolate"), and storyboards leave no slide for the diagram.
+- The four moves come back in every chapter. The four moves diagram is the shared component built for the Introduction, `components/dg/DgFourMoves.vue` (user, 24 November 2026): each technology chapter shows it small, with its own move lit, on the slide that shows its method, and names the move in that slide's notes.
 - Do in code what needs no model: a principle of the Introduction; technology chapters name it where it applies (Skills: scripts) and do not explain it again.
 
 ## The narrative pattern of a technology chapter
@@ -60,6 +60,7 @@ The Introduction does not follow the technology pattern. It is introductory: pri
 - It opens with the support agent and its first ticket, and teaches what the model reads at each step, why more in the window makes answers worse, the course rule, do in code what needs no model, and the four moves by name.
 - It sets up the objects that the technology chapters reuse, and draws them the way they come back: the context window as a vertical frame that fills from the floor up; the slabs for instructions, tool list and ticket; the reply written at the end of a full window; quality dropping as the window fills; the orders tool; the case notes.
 - Every technology chapter links back to it where its problem or its method meets one of these objects. The Introduction may say that later chapters drill each move down; it does not give each chapter one move on a slide.
+- The support agent gets its own short slide before the first example (user, 24 November 2026).
 - It ends with a "What to remember" slide in the same form as the technology chapters.
 - `[open]` Separator slides inside the Introduction.
 
@@ -68,6 +69,7 @@ The Introduction does not follow the technology pattern. It is introductory: pri
 - `slides/RUNNING-EXAMPLE.md`: the store's support agent, in every chapter (since 19 November 2026). The file holds only the description; how a chapter uses it lives in that chapter's outline.
 - Terms come from that file, word for word, in every chapter (dry run: Mario's and Ege's slides named the window's content differently).
 - Concrete values, from the exercise fixtures (`exercises/store/fixtures/` on the `exercises/setup` branch): ticket text, order numbers, dates, record counts and store rules (for example the 100 euro refund limit). Slides and exercises use the same tickets (`tickets.json`). A value that a chapter needs and the fixtures lack is added to the fixtures with Mario, not invented on a slide (decided 23 November 2026).
+- Few numbers on a slide (user, 24 November 2026): numbers add cognitive load. No order ids, customer ids or case numbers on slides; name things by what they are ("last month's order", "an older order"). Round what stays and say "about" (90 euro, not 89; about 90 orders). Prefer the relative form ("5 days past the limit") over a raw count ("34 days"). Keep a number only when the point of the slide needs it; a published number stays exact where the slide cites its source. The exact values stay in the notes and the cards.
 
 ## Speaker notes
 
@@ -78,7 +80,7 @@ The form of Mario's chapters, in every chapter:
 
 ## Evidence and names
 
-- Citation line only on a slide with a picture from a source (a screenshot, a published figure) or a specific value or measure. Other sourced claims keep their source in the card and the notes.
+- Citation line only for a published source (a paper, an article, a vendor page) behind a number, a chart, a quote or a screenshot on that slide. One form in every chapter, the form of the MCP and Subagents chapters: `<p class="sm-src">Source: Author, <a href="URL">Title</a>, Month Year</p>` (the year alone when the month is unknown). No citation for the presenters' own data or the course exercise. Other sourced claims keep their source in the card and the notes (user, 24 November 2026).
 - Vendor and product names: where the example's systems are real products (MCP: Shopify, Stripe) and on the history line; generic labels elsewhere.
 - Sourced numbers that are not the point of a slide: in the notes only.
 - Screenshots are cropped to the sentence the room must read, large enough to read at a glance.

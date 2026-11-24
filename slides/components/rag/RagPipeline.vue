@@ -1,25 +1,25 @@
 <!-- RAG, the chapter's pipeline (shared: "Index once, search every time" builds it, "The components you can tune" marks its four components, the Part 2 slides show it small with their component lit). Pages use it and never redraw it.
-  Two rows. INDEXING TIME (once, and again when documents change): documents -chunking-> chunks -embedding-> index. QUERY TIME (on every search): query -embedding-> search (fed by the index) -closest few | reranking-> passages -> the context window.
-  The four components: 1 chunking, 2 embedding (on both rows), 3 search (hybrid search once knobs are on), 4 reranking (the search-to-passages step, once knobs are on).
-  Large (default): sized by its wrapper, viewBox 868 x 320. Small: the corner version, 300 px wide (top 150 px, right 56 px, under a two-line title), placed top right by the component itself (position absolute), all grey, no words, the knob numbers only, the lit component violet.
-  lit: chunking | embedding | search | reranking: that component violet. knobs: show the four numbered markers, "hybrid search" and "reranking" (default false large, true small). knobsAt: the markers appear one per click from this click (1 at knobsAt, 2 at knobsAt + 1, ...), each violet at its click. build: the large picture builds from this click: 0 caps and documents, build chunking and chunks, build + 1 embedding and index, build + 2 the query and the search, build + 3 the passages (each with a grey source dot) and the window; each part is violet at its click and navy after (large only). grey: every part grey (a callback); lit stays violet.
-  diagram (optional, defaults in the component): pipeline { indexing, indexingNote, query, queryNote, documents, chunking, chunks, embedding, index, queryBox, search, hybrid: [2 lines], closest, reranking, passages, window }. -->
+  Two rows. INDEXING TIME (once, and again when documents change): documents -chunking-> chunks -embedding-> index. QUERY TIME (on every search): query -embedding-> search (fed by the index) -closest few | refining-> passages -> the context window.
+  The four components, with general names: 1 chunking, 2 embedding (on both rows), 3 the search method (the search box reads "search method" once knobs are on), 4 refining (the search-to-passages step: everything done to the results after the search, reranking first; labelled once knobs are on).
+  Large (default): sized by its wrapper, viewBox 868 x 320. Small: the corner version, 300 px wide (top 100 px, right 56 px, under a one-line title), placed top right by the component itself (position absolute), all grey, no words, the knob numbers only, the lit component violet.
+  lit: chunking | embedding | search | refining: that component violet. knobs: show the four numbered markers, "search method" and "refining" (default false large, true small). knobsAt: the markers appear one per click from this click (1 at knobsAt, 2 at knobsAt + 1, ...), each violet at its click. build: the large picture builds from this click: 0 caps and documents, build chunking and chunks, build + 1 embedding and index, build + 2 the query and the search, build + 3 the passages (each with a grey source dot) and the window; each part is violet at its click and navy after (large only). grey: every part grey (a callback); lit stays violet.
+  diagram (optional, defaults in the component): pipeline { indexing, indexingNote, query, queryNote, documents, chunking, chunks, embedding, index, queryBox, search, method: [2 lines], closest, refining, passages, window }. -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDg } from '../../composables/useDg'
 
-type Comp = 'chunking' | 'embedding' | 'search' | 'reranking'
+type Comp = 'chunking' | 'embedding' | 'search' | 'refining'
 const p = withDefaults(defineProps<{ small?: boolean, lit?: Comp | '', knobs?: boolean, knobsAt?: number, build?: number, grey?: boolean }>(), { lit: '', knobs: undefined })
 const { t, now, clicks } = useDg()
 
 const D = {
   indexing: 'INDEXING TIME', indexingNote: 'once, and again when documents change', query: 'QUERY TIME', queryNote: 'on every search',
   documents: 'documents', chunking: 'chunking', chunks: 'chunks', embedding: 'embedding', index: 'index', queryBox: 'query',
-  search: 'search', hybrid: ['hybrid', 'search'], closest: 'closest few', reranking: 'reranking', passages: 'passages', window: 'CONTEXT WINDOW',
+  search: 'search', method: ['search', 'method'], closest: 'closest few', refining: 'refining', passages: 'passages', window: 'CONTEXT WINDOW',
 }
 const w = computed(() => ({ ...D, ...(t.value.pipeline ?? {}) }))
 const showKnobs = computed(() => p.knobs ?? p.small)
-const ORDER: Comp[] = ['chunking', 'embedding', 'search', 'reranking']
+const ORDER: Comp[] = ['chunking', 'embedding', 'search', 'refining']
 const markerNow = (c: Comp) => p.knobsAt != null && now(p.knobsAt + ORDER.indexOf(c))
 const hot = (c: Comp) => p.lit === c || markerNow(c)
 const quiet = computed(() => p.grey || p.small)
@@ -43,12 +43,12 @@ const mx = (m: { c: Comp, x: number }) => (p.small && m.c === 'search' ? 450 : m
 const my = (m: { c: Comp, y: number }) => (p.small && m.c === 'search' ? 256 : m.y)
 const MARKERS: { c: Comp, n: number, x: number, y: number }[] = [
   { c: 'chunking', n: 1, x: 159, y: 96 }, { c: 'embedding', n: 2, x: 353, y: 96 }, { c: 'embedding', n: 2, x: 258, y: 256 },
-  { c: 'search', n: 3, x: 400, y: 230 }, { c: 'reranking', n: 4, x: 543, y: 256 },
+  { c: 'search', n: 3, x: 400, y: 230 }, { c: 'refining', n: 4, x: 543, y: 256 },
 ]
 </script>
 
 <template>
-  <div :style="small ? { position: 'absolute', top: '150px', right: '56px', width: '300px' } : { width: '100%' }">
+  <div :style="small ? { position: 'absolute', top: '100px', right: '56px', width: '300px' } : { width: '100%' }">
     <svg class="dg" viewBox="0 0 868 320" style="display: block; width: 100%; height: auto">
       <g v-if="!small">
         <text x="0" y="24" class="dg-cap">{{ w.indexing }}</text>
@@ -88,12 +88,12 @@ const MARKERS: { c: Comp, n: number, x: number, y: number }[] = [
         <DgArrow :width="small ? 6 : 2" d="M450 158 V222" :tone="toneK(2)" />
         <g :class="boxK(2, 'search')"><rect x="400" y="230" width="100" height="52" rx="8" :style="boxStyle('search')" /></g>
         <template v-if="!small">
-          <text v-for="(l, i) in (showKnobs ? w.hybrid : [w.search])" :key="i" x="450" :y="(showKnobs ? 252 : 261) + i * 19" text-anchor="middle" :style="lblK(2, 'search')">{{ l }}</text>
+          <text v-for="(l, i) in (showKnobs ? w.method : [w.search])" :key="i" x="450" :y="(showKnobs ? 252 : 261) + i * 19" text-anchor="middle" :style="lblK(2, 'search')">{{ l }}</text>
         </template>
       </DgStep>
       <DgStep :at="B + 3" :appear="stepped">
-        <DgArrow :width="small ? 6 : 2" d="M504 256 H582" :tone="live(3) ? 'violet' : showKnobs ? tone('reranking') : quiet ? 'grey' : 'navy'" />
-        <text v-if="!small" x="543" y="234" text-anchor="middle" :style="live(3) ? lblK(3) : showKnobs ? lbl('reranking') : lbl()">{{ showKnobs ? w.reranking : w.closest }}</text>
+        <DgArrow :width="small ? 6 : 2" d="M504 256 H582" :tone="live(3) ? 'violet' : showKnobs ? tone('refining') : quiet ? 'grey' : 'navy'" />
+        <text v-if="!small" x="543" y="234" text-anchor="middle" :style="live(3) ? lblK(3) : showKnobs ? lbl('refining') : lbl()">{{ showKnobs ? w.refining : w.closest }}</text>
         <g v-for="k in 3" :key="k" :class="quiet ? '' : 'dg-slab-v'">
           <rect x="590" :y="234 + (k - 1) * 16" width="80" height="12" rx="3" :style="{ ...(quiet ? { fill: '#fff', stroke: '#b4b2c6' } : {}), strokeWidth: small ? 4 : 1.5 }" />
         </g>

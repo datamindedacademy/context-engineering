@@ -38,6 +38,20 @@ Three proposals and a judge (`.rework/rag-rework/restructure/`): 14 slides. The 
 - The header and the cards are in `outline.md`; this file keeps the story and the log.
 - The dividers are pages with a card each (the sync check needs a card for every page of the chapter), so the slide numbers moved. Storyboard card 1 to 4 is outline card 1 to 4; 5 to 8 is 6 to 9; 9 to 14 is 11 to 16; 15 to 19 is 18 to 22; 20 is 23; 21 to 27 is 25 to 31. The dividers are 5 (How RAG works), 10 (Designing a good RAG), 17 (When to use RAG, or not) and 24 (Extras). The Slides column of the table below follows the outline.
 
+### Feedback round 1 (24 November 2026, user decisions)
+
+- Citations, whole deck: a line only for a published source (paper, article, vendor page) behind a number, a chart or a quote on the slide, in Mario's form (`Source: Author, <a href>Title</a>, Month Year`). Every "Course exercise" line deleted (2, 10, 15, 16, 20, 23). Slide 3's history line became the Source line of Lewis et al., May 2020; the history is in its notes. Reformatted: 17 (Anthropic, Sep 2024), 30 (Faysse et al., 2025), 31 (Li et al., Jul 2024).
+- Titles: every flow title is a short claim on one line (Mario's "Only the finding comes back"); the full sentence stays as the card's Headline.
+- Slide 4: two columns "What it provides" and "What to keep in mind", three short items each, at most one short line under each.
+- Part 1 order: a new slide 6 "Retrieve first, then generate" (classic RAG: question, retriever, passages, model, answer); then the tool slide (in an agent, retrieval sits behind a tool; the model writes a query and gets passages back; the rest is hidden); then search by meaning, indexing and query time, the near miss. Nothing merged: Part 1 grows by one slide (the user allowed one). The Extras shift by one (25 to 32).
+- The near miss: no archived page anywhere in the flow (an index should not hold one). The new near miss is the size guide (`policies/size-guide.md`): a current page about sweaters and sizes that says the item can go back but gives no time limit. Measured on the exercise index (24 November 2026, policies only, archived page left out): "can I return a sweater that is too small" puts the size guide first and the returns rule seventh; the exercise's own query "return window for clothing" puts the size guide first and the returns rule second. No scores on the slide.
+- Part 2 components have general names: chunking, embedding, the search method, refining (everything done to the results after the search; reranking is the main example). RagPipeline and the corner pipeline say "search method" and "refining".
+- Each component slide runs: why it matters, how it works, what you tune; titles in the form "<Component>: <claim>". Chunking says why we chunk at all (one idea per chunk, a whole page blurs into one point and fills the window), then where to cut, then the context line (a size guide chunk). The search method slide runs meaning (finds, misses), keyword search (finds, misses), then hybrid search.
+- Refining: the reranking example moved to the new near miss (measured: the returns rule from seventh to third, kept among three); the "still archived: filter it in code" beat is gone.
+- The four moves: slide 3 shows `DgFourMoves` small with load it just in time lit; its notes name the Introduction's move.
+- Numbers (coordinator, 24 November 2026): no order, customer or case ids on slides (one exact identifier stays on the plain search slide, which is about exact matching); round the numbers that stay and say "about" (45 policy pages, about 90th, about 190 euro, 3 in 4); a relative form over a raw count; keep a number only when the point needs it; published numbers with a Source line stay exact. Exact values stay in the notes and the cards.
+- Extras: the rewrite slide no longer shows the archived page or the old refused case (measured: the ticket finds another customer's sweater case; the rewritten query finds the returns policy first).
+
 ## The story
 
 
@@ -52,12 +66,12 @@ From: when an agent must answer from their own documents, they paste the documen
 | Part | Question | GOAL | TRADE-OFF | Slides | Minutes |
 | --- | --- | --- | --- | --- | --- |
 | The problem | Why does the support agent get this ticket wrong, and why not paste the documents in? | The reply follows this store's policies and the way the team handled such cases before. | The answer is in the policies and the past cases, but they change, grow with every ticket and bury the answer when pasted in whole. | 1 to 4 | 7 |
-| How RAG works | What happens between the query and the passages? | Know what the search tool does inside, so you know where it can fail. | A search by meaning finds what the words miss, and finds what is close but wrong. | 5 to 9 | 7.5 |
-| Designing a good RAG | Which components of a RAG can you tune, so the search returns the passage that answers and not a near miss? | The right passage is among the few that reach the window. | Each component you tune adds work at indexing time or at search time. | 10 to 16 | 12 |
-| When to use RAG, or not | When is an index the right way to bring documents in, and when are the prompt or a plain search better? | Each set of documents reaches the window the cheapest way that still finds the answer. | An index finds by meaning at any size, but you must build it, keep it current and guard who writes to it. | 17 to 22 | 10 |
-| What to remember | What do you take away? | | | 23 | 1.5 |
-| Extras | Good slides outside the flow, for the presenter to integrate later. | | | 24 to 31 | |
+| How RAG works | What happens between the query and the passages? | Know what the search tool does inside, so you know where it can fail. | A search by meaning finds what the words miss, and finds what is close but wrong. | 5 to 10 | 9 |
+| Designing a good RAG | Which components of a RAG can you tune, so the search returns the passage that answers and not a near miss? | The right passage is among the few that reach the window. | Each component you tune adds work at indexing time or at search time. | 11 to 17 | 12 |
+| When to use RAG, or not | When is an index the right way to bring documents in, and when are the prompt or a plain search better? | Each set of documents reaches the window the cheapest way that still finds the answer. | An index finds by meaning at any size, but you must build it, keep it current and guard who writes to it. | 18 to 23 | 10 |
+| What to remember | What do you take away? | | | 24 | 1.5 |
+| Extras | Good slides outside the flow, for the presenter to integrate later. | | | 25 to 32 | |
 
-Each Part opens with a divider ("RAG · Part N of 3"), and an Extras divider precedes the Extras. Each divider is a page with a card of Type "Section divider" (no beat, no headline). No slide shows GOAL and TRADE-OFF (decision of 23 November).
+Each Part opens with a divider ("RAG · Part N of 3"), and an Extras divider precedes the Extras. Each divider is a page with a card of Type "Section divider" (no beat, no headline). No slide shows GOAL and TRADE-OFF (decision of 23 November). Since feedback round 1 the dividers are 5, 11, 18 and 25.
 
 The cards: `outline.md`, one card per slide and per divider. Story changes are logged here and made on the cards.

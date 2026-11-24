@@ -1,4 +1,4 @@
-<!-- RAG, "Paste it all in". The same ticket (RagTicket, grey); every policy and every past case pasted into the window; the passage that answers is one line among look-alikes. The window is not full: the documents fit, they bury the answer. Same window geometry as "The generic reply" and "One search" (y 26, h 262), so the floor does not jump. State 01: the ticket column and the window with the instructions, the tool list and the ticket. Clicks: 1 the policies and the past cases drop in (two slabs of grey rows) with a bracket and their sizes, 2 one row of the policies turns violet: the passage that answers, with its note; two rows turn to grey outlines (an archived policy row and a past case row): the look-alikes beside it, with their note, 3 a new past case drops onto the pile (the past cases grow), the bracket stretches to it and turns violet: all of it is read again on every turn (a note at the top right).
+<!-- RAG, "Paste it all in". The same ticket (RagTicket, grey); every policy and every past case pasted into the window; the passage that answers is one line among look-alikes. The window is not full: the documents fit, they bury the answer. Same window geometry as "The generic reply" and "One search" (y 26, h 262), so the floor does not jump. State 01: the ticket column and the window with the instructions, the tool list and the ticket. Clicks: 1 the policies and the past cases drop in (two slabs of grey rows) with a bracket and their sizes, 2 one row of the policies turns violet: the passage that answers, with its note; two other rows of the policies turn to grey outlines (the size guide and the holiday returns page): the look-alikes beside it, with their note, 3 a new past case drops onto the pile (the past cases grow), the bracket stretches to it and turns violet: all of it is read again on every turn (a note at the top right).
   diagram: ticket: [3 lines], customer, agent, window { cap, base: [instructions, tool list, ticket], policies, cases }, size: [3 lines, the last one grey], passage: [2 lines], lookalike: [2 lines], turn: [2 lines]. -->
 <script setup lang="ts">
 import { computed } from 'vue'
@@ -12,10 +12,10 @@ const slabs = computed(() => [
   { h: 76, at: 1 },
   { h: 12, at: 3 },
 ])
-// rows of each document slab: the policies have 3 (0 the archived look-alike, 2 the passage that answers), the past cases 5 (2 the refused 2024 case)
+// rows of each document slab: the policies have 3 (0 and 1 the look-alikes, 2 the passage that answers), the past cases 5
 const ROWS = [3, 5]
 const HIT = 2
-const LOOK = [0, 2]
+const LOOK = [[0, 1], []]
 const on2 = computed(() => now(2) || past(2))
 // the policies' rows sit 3 lower: their first row is outlined, under the label
 const rowY = (r: number, i = 4) => (i === 3 ? 24 : 21) + r * 11
@@ -32,7 +32,7 @@ const rowY = (r: number, i = 4) => (i === 3 ? 24 : 21) + r * 11
             <g v-if="i === 3 && r - 1 === HIT && on2" class="dg-slab-v">
               <rect :x="box.x + 8" :y="box.y + rowY(r - 1, i)" :width="box.w - 16" height="12" rx="3" />
             </g>
-            <rect v-else-if="r - 1 === LOOK[i - 3] && on2" :x="box.x + 8" :y="box.y + rowY(r - 1, i)" :width="box.w - 16" height="12" rx="3" style="fill:#fff; stroke:#8a88a3; stroke-width:1.5" />
+            <rect v-else-if="LOOK[i - 3].includes(r - 1) && on2" :x="box.x + 8" :y="box.y + rowY(r - 1, i)" :width="box.w - 16" height="12" rx="3" style="fill:#fff; stroke:#8a88a3; stroke-width:1.5" />
             <rect v-else :x="box.x + 12" :y="box.y + rowY(r - 1, i) + 3" :width="box.w - 24" height="6" rx="3" style="fill:#d9d8e3; stroke:none" />
           </template>
         </g>

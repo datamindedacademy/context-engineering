@@ -1,6 +1,6 @@
 <!-- Skills, "One procedure per ticket". The ticket and the agent on the left (SkillTicket); the window (SkillWindow, same frame as "The instructions grow") holds five short skill descriptions instead of five procedures; one procedure enters for this ticket, as tall as on "The instructions grow". The method's name and the history line under the drawing.
-  State 01: the ticket, the agent and the window with the five descriptions. Clicks: 1 the broken-item description turns violet (its description matches the ticket), with its note, 2 the tool call and the procedure drop in, with their note, 3 the caption: the method's name and the history line.
-  diagram: ticket: [3 lines], customer, agent, window { cap, base: [instructions, tool list, ticket] }, descs: [five skill names], match: [2 or 3 lines], call, proc: [label, sub], enters: [2 lines], name, history. -->
+  State 01: the ticket, the agent and the window with the five descriptions. Clicks: 1 the broken-item description turns violet (its description matches the ticket), with its note, 2 the tool call and the procedure drop in, with their note, 3 the caption: the method's name and the history line, and the small four moves diagram (DgFourMoves) right of the window, load it just in time lit.
+  diagram: ticket: [3 lines], customer, agent, window { cap, base: [instructions, tool list, ticket] }, descs: [five skill names], match: [2 or 3 lines], call, proc: [label, sub], enters: [2 lines], name, history, move: the move's name under the small diagram. -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDg } from '../../composables/useDg'
@@ -34,6 +34,9 @@ const PROC = computed(() => 4 + (t.value.descs ?? []).length)
           <DgStep v-slot="{ now }" :at="2">
             <text x="580" :y="s[ix.more + 1].y + 12" class="dg-b" :class="{ 'dg-violet': now }" style="font-size:17px">{{ t.enters[0] }}</text>
             <text x="580" :y="s[ix.more + 1].y + 34" class="dg-note">{{ t.enters[1] }}</text>
+          </DgStep>
+          <DgStep :at="3">
+            <DgFourMoves small :x="600" :y="118" :s="0.28" lit="load" :names="[t.move, '', '', '']" />
           </DgStep>
         </template>
       </SkillWindow>

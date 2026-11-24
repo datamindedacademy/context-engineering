@@ -6,7 +6,7 @@ class: sm
 clicks: 3
 notes: skills/notes/03-one-procedure-per-ticket.md
 diagram:
-  ticket: ["“My headphones from order 4417", "arrived broken. I'd like", "my money back.”"]
+  ticket: ["“My headphones arrived", "broken. I'd like my", "money back.”"]
   customer: Lena Vos
   agent: support agent
   window:
@@ -22,8 +22,9 @@ diagram:
   enters: [the procedure enters, only for this ticket]
   name: AGENT SKILLS
   history: Created by Anthropic in 2025. Now an open standard that OpenAI, Microsoft and Google support.
+  move: Load it just in time
 ---
 
-# A skill loads each procedure only for the ticket that needs it
+# A skill loads only the procedure a ticket needs
 
 <SkillOneProcedure />

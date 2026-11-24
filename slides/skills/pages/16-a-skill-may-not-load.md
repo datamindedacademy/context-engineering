@@ -6,7 +6,7 @@ class: sm
 clicks: 3
 notes: skills/notes/16-a-skill-may-not-load.md
 diagram:
-  ticket: ["“The vacuum cleaner from", "order 5150 arrived with a", "cracked dust container.", "I want a refund.”"]
+  ticket: ["“The vacuum cleaner", "arrived with a cracked", "dust container.", "I want a refund.”"]
   customer: Ines Martens
   agent: support agent
   window:
@@ -17,12 +17,12 @@ diagram:
     cap: NOT LOADED THIS TIME
     file: broken-item/SKILL.md
     step: ['6. Refund amount above the', 'refund limit: do not refund.']
-  call: refund(5150, 189.00)
-  danger: ['189 euro, above the limit', nothing in the window says stop]
+  call: refund(about 190 euro)
+  danger: [above the limit, nothing in the window says stop]
   result: [refused, above 100 euro per ticket]
   held: [the refund tool refuses, 'a check in code, on every ticket']
 ---
 
-# A step that must always hold can't depend on a skill loading
+# A must-hold step can't depend on a skill
 
 <SkillMayNotLoad />

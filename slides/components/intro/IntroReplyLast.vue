@@ -1,5 +1,5 @@
-<!-- Introduction, "The reply comes last". Callback of "The whole order history" (IntroOrderHistory, same geometry), all grey: the ticket, the agent, the full window with the order history and the order the ticket needs. Clicks: 1 the reply mark at the top of the window (a coral line, as in the Subagents chapter), its note on the left and the reply's words on the right, joined to the mark by a coral connector, 2 three look-alike rows appear (the same box as the needed order) and one turns coral: the order the reply took its facts from, with its label; the order number in the reply's words turns coral.
-  diagram: ticket: [2 lines], customer, agent, window { cap, base: [instructions, tool list, ticket], call, history }, right: [2 lines], reply: [2 lines], quote: [2 lines], wrong: [2 lines]. -->
+<!-- Introduction, "The reply comes last". Callback of "The whole order history" (IntroOrderHistory, same geometry), all grey: the ticket, the agent, the full window with the order history and the order the ticket needs. Clicks: 1 the reply mark at the top of the window (a coral line, as in the Subagents chapter), its note on the left and the reply's words on the right, joined to the mark by a coral connector, 2 three look-alike rows appear (the same box as the needed order) and one turns coral: the order the reply took its facts from, with its label; the date in the reply's words (diagram.hit) turns coral.
+  diagram: ticket: [2 lines], customer, agent, window { cap, base: [instructions, tool list, ticket], call, history }, right: [2 lines], reply: [2 lines], quote: [2 lines], hit: the words of the quote that turn coral, wrong: [2 lines]. -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDg } from '../../composables/useDg'
@@ -11,11 +11,11 @@ const slabs = computed(() => [
   { label: t.value.window.call, h: 22, size: 14, mono: true, muted: true },
   { h: 176 },
 ])
-// the quote's lines split around the wrong order's number (from diagram.wrong[0], "order 1794, ..."), so the number can turn coral at click 2
-const wrongNo = computed(() => (String(t.value.wrong?.[0] ?? '').match(/order\s+(\S+?),?(\s|$)/) ?? [])[1] ?? '')
+// the quote's lines split around diagram.hit (the wrong order's date), so those words can turn coral at click 2
 const quoteParts = computed(() => (t.value.quote ?? []).map((l: string) => {
-  const k = wrongNo.value ? l.indexOf(wrongNo.value) : -1
-  return k < 0 ? [l, '', ''] : [l.slice(0, k), wrongNo.value, l.slice(k + wrongNo.value.length)]
+  const hit = String(t.value.hit ?? '')
+  const k = hit ? l.indexOf(hit) : -1
+  return k < 0 ? [l, '', ''] : [l.slice(0, k), hit, l.slice(k + hit.length)]
 }))
 // rows of the order history, as in IntroOrderHistory: 11 rows, the needed order on row 7
 const ROWS = 11, HIT = 7, WRONG = 2, ALIKE = [4, 10]

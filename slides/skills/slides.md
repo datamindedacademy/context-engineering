@@ -1,5 +1,5 @@
 ---
-src: ./pages/01-left-out-or-typed-in.md
+src: ./pages/01-typed-from-memory.md
 ---
 
 ---
@@ -71,7 +71,7 @@ src: ./pages/18-back-to-the-ticket.md
 ---
 
 ---
-src: ./pages/19-test-on-your-own-tickets.md
+src: ./pages/19-test-with-another-agent.md
 ---
 
 ---

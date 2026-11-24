@@ -1,5 +1,5 @@
 <!-- Introduction, "What to remember about context engineering". Four takeaways in four columns, in the form of the Subagents and MCP chapters, each with one small drawing from the chapter.
-  State 01: column 1 (the model rereads its whole window). Clicks: 1 to 3 one column each (2 more to read, worse answers: the falling line; 3 keep only what the step needs: a small window with one violet slab and the case notes beside it; 4 do in code what needs no model: code, and only its output in the window). The frame, the words and the violet parts of the drawing are violet only in the current column; done columns turn navy.
+  State 01: column 1 (the model rereads its whole window). Clicks: 1 to 3 one column each (2 more to read, worse answers: the falling line; 3 keep only what the step needs: the small four moves diagram (DgFourMoves), load it just in time and write it outside lit; 4 do in code what needs no model: code, and only its output in the window). The frame, the words and the violet parts of the drawing are violet only in the current column; done columns turn navy.
   diagram: cols: [[lines], [lines], [lines], [lines]] (two or three lines each), code. -->
 <script setup lang="ts">
 import { useDg } from '../../composables/useDg'
@@ -33,14 +33,9 @@ const line = (x0: number) => 'M' + SCORES.map((v, i) => `${x0 - 60 + i * 120 / 7
       <DgArrow :d="line(cx(1))" :tone="now(1) ? 'violet' : 'navy'" :head="false" :width="3" />
     </DgStep>
 
-    <!-- 3: keep only what the step needs, the rest in the case notes -->
+    <!-- 3: keep only what the step needs: the four moves (DgFourMoves, small), with the two this chapter showed lit -->
     <DgStep :at="2">
-      <rect :x="cx(2) - 62" y="36" width="64" height="148" rx="8" class="dg-window" />
-      <g class="dg-slab"><rect :x="cx(2) - 56" y="164" width="52" height="14" rx="3" /><rect :x="cx(2) - 56" y="146" width="52" height="14" rx="3" /></g>
-      <g class="dg-slab-s"><rect :x="cx(2) - 56" y="128" width="52" height="14" rx="3" /></g>
-      <g :class="now(2) ? 'dg-slab-v' : 'dg-slab-s'"><rect :x="cx(2) - 56" y="110" width="52" height="14" rx="3" /></g>
-      <IxGlyph kind="doc" :x="cx(2) + 46" :y="80" :s="1.4" />
-      <DgArrow :d="`M${cx(2) + 46} 104 C ${cx(2) + 46} 116, ${cx(2) + 24} 117, ${cx(2) + 8} 117`" :tone="now(2) ? 'violet' : 'navy'" dash />
+      <DgFourMoves small :x="cx(2) - 80" :y="58" :s="0.36" :lit="['load', 'write']" :quiet="!now(2)" :caption="false" />
     </DgStep>
 
     <!-- 4: do in code what needs no model -->

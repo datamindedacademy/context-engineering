@@ -40,6 +40,6 @@ diagram:
       - { main: your reply form, note: the same on every ticket }
 ---
 
-# Write only what the model can't know: your steps and format
+# Write only what the model can't know
 
 <SkillOnlyYourSteps />

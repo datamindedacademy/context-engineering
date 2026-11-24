@@ -2,11 +2,22 @@
 layout: default
 outline: 23
 label: 'Extras'
-clicks: 0
+class: sm
+clicks: 2
 notes: skills/notes/23-where-skills-come-from.md
-diagram: {}
+diagram:
+  steps:
+    - cap: 2025 · LAUNCH
+      main: Anthropic
+      note: ['launches skills:', folders an agent, loads when needed]
+    - cap: 2025 · OPEN STANDARD
+      main: Agent Skills
+      note: [SKILL.md needs only, a name and a description]
+  today:
+    cap: TODAY · DOCUMENTED BY
+    names: [Anthropic, OpenAI, Microsoft, Google]
 ---
 
-# Where skills come from
+# One provider's skills became an open standard
 
-TODO: new slide
+<SkillOpenStandard />

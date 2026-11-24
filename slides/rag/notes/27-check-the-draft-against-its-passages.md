@@ -1,0 +1,13 @@
+~2 min. A ticket from the exercises: a vacuum cleaner arrived with a cracked dust container, and the customer wants a refund. The agent searched once, found the policy for items broken on arrival, and wrote a draft of two claims: you get a full refund, and you can keep the vacuum cleaner. Before the draft goes out, the agent checks it.
+
+[click] For each claim, find the passage that supports it. The first claim has one: the policy for broken items, a full refund within 30 days of delivery. (Fixture: `policies/broken-on-arrival.md`.)
+
+[click] The second claim has a passage too, but the passage limits it: no return and no photo, only for items under 150 euro. The orders tool says this vacuum cleaner costs about 190 euro (189 in the fixtures). So for this item, no passage supports the claim. A claim without a passage is the sign that the search did not bring in enough. One model provider's guide on hallucinations describes the same check: "have Claude verify each claim by finding a supporting quote after it generates a response. If it can't find a quote, it must retract the claim." https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations (Fixtures: `policies/broken-on-arrival.md`, `orders.json` order 5150.)
+
+[click] Here the agent does more than retract: it searches again, for the rule the first passage pointed to, items of 150 euro or more. The search finds that policy: a photo of the damage is required, the item must come back first, and a refund above 100 euro needs the approval of a team lead. So the reply asks for a photo, sends a return label, and does not promise the refund yet: the full refund waits for the item and a team lead. That is the reply the exercise expects, and the exercise says why the second search works: the passages often name the next rule. (Fixture: `policies/large-items.md`; exercise: `rag_exercises.md`, Advanced B.)
+
+Research did this first as a trained model: Self-RAG (2023) trains a model to decide when to retrieve and to grade its own output against the passages. https://arxiv.org/abs/2310.11511 Corrective RAG (2024) grades the passages before the answer and searches elsewhere when they are poor. https://arxiv.org/abs/2401.15884 With an agent you do not need either: a few lines in the instructions ask for the check, and the search tool is already there. The fixed pipeline becomes a loop, and the model chooses when to search again. It costs one more model turn, and one more search when a claim fails.
+
+Rereading your answer against your notes before you hand it in: each sentence needs a note behind it.
+
+Where it fits, if you bring it into the flow: in Part 3, after the repaired ticket, as the next step when one search is not enough.

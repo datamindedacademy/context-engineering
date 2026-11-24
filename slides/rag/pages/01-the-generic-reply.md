@@ -24,6 +24,6 @@ diagram:
     caseSrc: "past case: a return accepted in January"
 ---
 
-# The agent answers the ticket from stores in general, not from this store
+# The agent answers from stores in general
 
 <RagGenericReply />

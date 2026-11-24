@@ -3,7 +3,7 @@ layout: default
 outline: 6
 label: 'How skills work'
 class: sm
-clicks: 3
+clicks: 4
 notes: skills/notes/06-a-skill-is-a-folder.md
 diagram:
   cap: THE SKILL ON DISK
@@ -15,12 +15,17 @@ diagram:
     - rows: [scripts/, refund_facts.py]
       main: Code the agent can run
       note: optional
-    - rows: [references/]
-      none: this skill has none
+    - rows: [references/, partner-items.md, warranty.md]
+      pill: WHAT IF
       main: Longer documents
       note: optional, read only when a step needs them
+  where:
+    cap: WHERE THE FOLDER LIVES
+    places:
+      - { main: In the repo, note: "a project skill, for everyone who works in it" }
+      - { main: In your home folder, note: "a personal skill, in all your projects" }
 ---
 
-# A skill is a folder: SKILL.md, plus scripts and references
+# A skill is a folder with a SKILL.md
 
 <SkillFolder />

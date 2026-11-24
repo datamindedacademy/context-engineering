@@ -29,6 +29,6 @@ diagram:
   say: Most know-how ends up outside a skill.
 ---
 
-# Four questions decide if know-how belongs in a skill
+# Four questions decide if it belongs in a skill
 
 <SkillFourQuestions />

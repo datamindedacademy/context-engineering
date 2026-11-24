@@ -6,7 +6,7 @@ A skill is a folder with a SKILL.md: front matter with a name and a description,
 
 [click] Say what the skill does and when to use it, so it loads on the right tickets. Write only what the model can't know: your steps and your reply form. Rare cases go to references.
 
-[click] A skill is for the steps that only some tickets need. What every ticket needs stays in the instructions, and what must always hold goes in code. Then test it with a fresh agent on your own tickets.
+[click] A skill is for the steps that only some tickets need. What every ticket needs stays in the instructions, and what must always hold goes in code. Then build it with one agent and test it with another, fresh one, on your own tickets.
 
 In one line: a skill brings in the team's procedure only when a ticket needs it.
 

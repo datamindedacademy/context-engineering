@@ -32,6 +32,6 @@ diagram:
     note: 'names the customer’s words: “no sound”'
 ---
 
-# Describe what the skill does and when to use it
+# Say what the skill does and when to use it
 
 <SkillWhatAndWhen />

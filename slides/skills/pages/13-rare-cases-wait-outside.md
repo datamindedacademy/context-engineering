@@ -38,6 +38,6 @@ diagram:
     note: only by the ticket that needs it
 ---
 
-# Move rare cases to references, so most tickets never read them
+# Move rare cases to references
 
 <SkillRareCases />

@@ -4,7 +4,7 @@ The model has its training and its window, nothing else. What the tools return s
 
 [click] More to read, worse answers: given more to read, the same model does the same task worse, and the reply comes last, in the fullest window.
 
-[click] Keep only what the step needs: the right context at the right time. Load it just in time with a tool that returns only what the step needs; write it outside, in the case notes. The later chapters go deeper into each of the four moves.
+[click] Keep only what the step needs: the right context at the right time. The picture is the four moves, with the two lit that the support agent keeps after this chapter: load it just in time, with an orders tool that returns only the order the ticket needs; write it outside, in the case notes. The later chapters go deeper into each of the four moves, and each one lights its own.
 
 [click] Do in code what needs no model: a step with one right answer runs in code, and only its output costs tokens.
 

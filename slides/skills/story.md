@@ -70,6 +70,16 @@ Each card got its Visual line (see `outline.md`). The anchor is the four moves o
 - The part dividers have cards of their own in `outline.md` (`Type: Section divider`), so the sync check covers every slide of `skills/slides.md`. The numbers of the working copy changed: 1 to 4 stay; 5 to 8 became 6 to 9; 9 to 11 became 11 to 13; 12 to 16 became 15 to 19; 17 became 20; the Extras 18 to 21 became 22 to 25. The dividers are 5, 10, 14 and 21.
 - The from-to pair below is `[added]`: the storyboard had none. The presenter must accept it.
 
+### Feedback round 1 (24 November 2026, user decisions)
+
+- Numbers, the whole deck: no order ids, customer ids or case numbers on the slides; the ticket text loses its order number ("My headphones arrived broken. I'd like my money back."); round what stays and say "about" (90 euro, not 89); prefer the relative form ("2 weeks after delivery", "past the limit") over a count; keep a number only when the slide's point needs it. Real file text keeps what the file holds, cut to the lines the room must read. Exact values stay in the notes and the cards.
+- Titles: every flow title is a short claim on one line; the full sentence stays as the card's Headline.
+- Slide 1 was abstract (three runs of one ticket). New example: two colleagues type the procedure from memory, in different words, for the same kind of ticket; side by side, each typed request, the resolution and the reply it led to (one refunds at once and the customer keeps the headphones; the other asks for a photo and the headphones back). The working name is now "Typed from memory".
+- Slide 4: too much text. The columns are "What it provides" and "What to keep in mind", the wording of the RAG chapter; three short items each, at most one short sub line.
+- Slide 6: also where a skill lives: in the repo (a project skill, shared with everyone who works there) or in your home folder (a personal skill, in all your projects), with generic labels. The folder shows two reference files made up for the slide, `partner-items.md` (the rare case of slide 13) and `warranty.md`.
+- Slide 19: the message is "build a skill with one agent, test it with another". One agent helps you write the skill from how you handled real tickets; a second, fresh agent with only the skill gets a ticket; where it guesses, the skill is unclear; fix and run again. "On your own tickets" stays. The working name is now "Test with another agent".
+- Slide 3 shows the small four moves diagram with load it just in time lit (course brief).
+
 ## The story
 
 **Question.** How does the agent handle every ticket the support team's way, without reading every procedure on every turn?

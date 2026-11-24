@@ -11,14 +11,14 @@ diagram:
     base: [instructions, tool list, ticket]
   desc: description
   body: SKILL.md body
-  call: refund_facts.py 4417
+  call: run refund_facts.py
   script: refund_facts.py
   code: [store = Store(), order = store.order(…), 'print(f"order: …")']
   outside: [runs outside the window, its code never enters]
-  output: ["order: 4417", "delivered: 03 March 2026", "days since delivery: 15", …]
+  output: ["delivered: 03 March 2026", "days since delivery: 15 …", …]
   back: [only the output comes back, a few lines]
 ---
 
-# A script runs outside the window; only its output comes back
+# Only the script's output enters the window
 
 <SkillScript />

@@ -10,7 +10,7 @@ const descs = computed(() => [{ label: t.value.desc, mono: false, size: 14 }])
 const more = computed(() => [
   { label: t.value.body, h: 56, tone: 'soft', muted: true },
   { label: t.value.call, h: 22, size: 13, mono: true, at: 1 },
-  { h: 88, at: 2 },
+  { h: 70, at: 2 },
 ])
 </script>
 

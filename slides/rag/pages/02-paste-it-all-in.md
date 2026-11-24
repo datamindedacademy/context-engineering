@@ -14,14 +14,12 @@ diagram:
     base: [instructions, tool list, ticket]
     policies: policies
     cases: past cases
-  size: [44 policy pages, about 200 past cases, "about 25,000 tokens"]
+  size: [about 45 policy pages, about 200 past cases, "about 25,000 tokens"]
   passage: [the passage that answers, "30 days, tags attached"]
-  lookalike: [two look-alikes beside it, "archived: 14 days · 2024 case: refused"]
+  lookalike: [two look-alikes beside it, "size guide · holiday returns"]
   turn: [read again on every turn, past cases grow with every ticket]
 ---
 
-# Pasting every policy and past case in buries the one passage that answers
+# Pasting it all in buries the answer
 
 <RagPasteAll />
-
-<p class="sm-src" v-click="1">Course exercise, the store's policies and past cases, 2026</p>

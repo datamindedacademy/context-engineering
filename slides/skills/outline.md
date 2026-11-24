@@ -27,9 +27,9 @@ The chapter follows the narrative pattern of the course brief (`slides/COURSE-BR
 
 - No goal slide and no remember slide per part. "What to remember about skills" holds the takeaways: four columns, one small drawing each from the chapter, one per click, no example.
 - No separate why or history slide in the flow. The history is one line on "One procedure per ticket". The Extras keep "Why skills" and "Where skills come from".
-- The four moves diagram is designed later, across chapters. Until then, the notes name the move where a slide shows it: "write it outside" (the procedure on disk) and "load it just in time" (the skill loads on a match). Isolate stays with Subagents.
+- The four moves diagram (`DgFourMoves`, the Introduction's) shows small on "One procedure per ticket", with load it just in time lit (course brief, 24 November 2026). The notes name the move where a slide shows it: "write it outside" (the procedure on disk) and "load it just in time" (the skill loads on a match). Isolate stays with Subagents.
 - Scripts come up in "A script runs outside the window" and in the repair. "Deterministic where you can" sits in the Extras. Do in code what needs no model: name it, do not explain it again.
-- Evaluation comes up once, on "Test a skill with a fresh agent on your own tickets". Deeper evaluation is for a later course.
+- Evaluation comes up once, on "Build a skill with one agent, test it with another" (on your own tickets). Deeper evaluation is for a later course.
 
 ## Voice
 
@@ -49,7 +49,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - Problem: the support team's procedures. Typed into each request, they change each time. Moved into the instructions, they grow with every kind of issue, and every turn reads all of them.
 - Method: one skill per procedure, loaded when a ticket needs it. Exact steps are scripts in the skill.
 - Where it appears: the problem and "Back to the ticket" are about the ticket. Part 1 steps back to generic labels; the front matter slide shows a generic SKILL.md beside the example's, with only the necessary fields. Parts 2 and 3 show each rule and each choice on the support agent.
-- Ticket values: placeholders until the exercises. Concrete values come from the exercise fixtures (`exercises/store/fixtures/` on the `exercises/setup` branch). A value the chapter needs and the fixtures lack is added with Mario, never invented on a slide.
+- Ticket values: placeholders until the exercises. Concrete values come from the exercise fixtures (`exercises/store/fixtures/` on the `exercises/setup` branch). A value the chapter needs and the fixtures lack is added with Mario, never invented on a slide. Few numbers on a slide (user, 24 November 2026): no order ids, customer ids or case numbers; the ticket text without its order number; round what stays and say "about"; prefer the relative form ("2 weeks after delivery"). The exact values stay in the notes and the cards.
 - Candidates, not yet accepted: `[added]` the broken-item procedure as the skill `broken-on-arrival`; `[added]` the refund limit of `policies/payments` as the rule that must always hold; `[added]` a script that checks the days since delivery against the window of `broken-on-arrival`.
 - Still wrong at the end: a ticket with several issues puts several investigations, and all their tool results, in one window. Subagents start there; the slides do not say it.
 
@@ -61,16 +61,17 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - Citation line only on a slide with a picture from a source or a specific value or measure. Source names appear there and in the notes.
 - The creators' numbers (about 100 tokens per skill, a body under 500 lines) go in the notes only.
 
-## 1. Left out or typed in
-- **Title**: Left out or typed in, the procedure changes with every ticket
+## 1. Typed from memory
+- **Title**: Typed from memory, one ticket ends two ways
 - **Section**: The problem
 - **Beat**: what can go wrong
-- **Headline**: Left out or typed in, the procedure changes with every ticket.
-- **Visual**: example: the same ticket run three times, three different ways of handling it.
-- **Open**: `[verify]` with the course model that three runs of `broken-headphones` differ in these ways (refund at once; photo and return; 34 days from the order date). The exercise is not yet tested with a model.
+- **Headline**: Typed into each request from memory, the procedure changes with who types it, and so do the resolution and the reply.
+- **Visual**: contrast: the same headphones ticket, typed in by two colleagues from memory. Side by side: each typed request, then the resolution and the reply it led to (one refunds at once and the customer keeps the headphones; the other asks for a photo and the headphones back). No order number, no amounts on the slide.
+- **Sources**: the policy (a full refund within 30 days of delivery; no photo and no return needed under 150 euro): `exercises/store/fixtures/policies/broken-on-arrival.md`; the procedure: `exercises/procedures/broken-item.md`; the ticket `broken-headphones` (order 4417, 89 euro, ordered 12 February, delivered 3 March): `tickets.json`, `orders.json`, `shipments.json` (branch `origin/exercises/rag-skills`).
+- **Open**: the two typed requests and their replies are made up for the slide (the exercise's simple step 2 asks the room to imagine colleagues who type the procedure from memory). `[verify]` with the course model that each typed request leads to the resolution shown; no model run yet.
 
 ## 2. The instructions grow
-- **Title**: Moved into the instructions, every procedure is read on every turn
+- **Title**: In the instructions, every turn reads all five
 - **Section**: The problem
 - **Beat**: what can go wrong
 - **Headline**: Moved into the instructions, every procedure is read on every turn.
@@ -78,20 +79,20 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Open**: `[verify]` the measured sizes in the notes (five procedures about 1,000 tokens, broken item about 340), measured on the exercise files; no source on this card.
 
 ## 3. One procedure per ticket
-- **Title**: A skill loads each procedure only for the ticket that needs it
+- **Title**: A skill loads only the procedure a ticket needs
 - **Section**: The problem
 - **Beat**: solved
 - **Headline**: A skill loads each procedure only for the ticket that needs it.
-- **Visual**: mechanism: five short descriptions in the window; one procedure enters for this ticket. Caption AGENT SKILLS, one history line (Anthropic, 2025; now an open standard the major providers support).
+- **Visual**: mechanism: five short descriptions in the window; one procedure enters for this ticket. Caption AGENT SKILLS, one history line (Anthropic, 2025; now an open standard the major providers support). The small four moves diagram (`DgFourMoves`) with load it just in time lit, at the last click (course brief).
 - **Sources**: Introducing Agent Skills (Anthropic, 2025): https://claude.com/blog/skills; Agent Skills open standard: https://agentskills.io; verified in `research/B.md` (G1).
 - **Open**: the history is one line on this slide, with the names (user, 23 November 2026): created by Anthropic in 2025, now an open standard that the other model providers support. The article's cropped screenshot stays in the Extras slide "Why skills". `[verify]` the wording of the adoption: `research/B.md` confirms "Anthropic, OpenAI, Microsoft and Google document support" and warns against "every provider".
 
 ## 4. What you get, what you pay
-- **Title**: Skills buy the team's steps, and cost a description that must match
+- **Title**: The team's steps, but the description decides
 - **Section**: The problem
 - **Beat**: goal
 - **Headline**: Skills buy the team's steps, and cost a description that must match.
-- **Visual**: contrast: what you get and what you pay, in Mario's form.
+- **Visual**: contrast: WHAT IT PROVIDES and WHAT TO KEEP IN MIND (the wording of the RAG chapter), in Mario's form: three items per column, a few words each, at most one short sub line.
 - **Sources**: the refund limit in the notes (100 euro per ticket without approval): `exercises/store/fixtures/policies/payments.md` (branch `origin/exercises/rag-skills`).
 - **Open**: `[added]` the three costs, each paid back in Part 2 or Part 3.
 
@@ -101,15 +102,16 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Type**: Section divider
 
 ## 6. A skill is a folder
-- **Title**: A skill is a folder: SKILL.md, plus scripts and references
+- **Title**: A skill is a folder with a SKILL.md
 - **Section**: How skills work
 - **Beat**: under the hood
-- **Headline**: A skill is a folder: SKILL.md, plus scripts and references.
-- **Visual**: example: the real folder of the broken-item skill: SKILL.md, scripts, references.
-- **Sources**: Introducing Agent Skills (Anthropic, 2025): https://claude.com/blog/skills; verified in `research/B.md` (G1: "folders that include instructions, scripts, and resources").
+- **Headline**: A skill is a folder: SKILL.md, plus scripts and references; the folder lives in the repo or in your home folder.
+- **Visual**: example: the folder of the broken-item skill: the real SKILL.md and script, and two reference files made up for the slide (`partner-items.md`, `warranty.md`, marked WHAT IF). Then where the folder lives: in the repo (a project skill, shared with everyone who works in it) or in your home folder (a personal skill, in all your projects). Generic labels, no paths.
+- **Sources**: Introducing Agent Skills (Anthropic, 2025): https://claude.com/blog/skills; verified in `research/B.md` (G1: "folders that include instructions, scripts, and resources"). Where skills live, checked 24 November 2026: Agent Skills, How to add skills support to your agent: https://agentskills.io/client-implementation/adding-skills-support ("Project-level (relative to the working directory): Skills specific to a project or repository"; "User-level (relative to the home directory): Skills available across all projects for a given user"; "the Agent Skills specification does not mandate where skill directories live"); Extend Claude with skills (Anthropic): https://code.claude.com/docs/en/skills ("Save it under your home directory to get it in every project, commit it to a repository to share it with everyone who works there").
+- **Open**: `references/partner-items.md` and `references/warranty.md` are made up for the slide: the exercise's skill has no references. `partner-items.md` is the rare case of "Rare cases wait outside" (`policies/marketplace.md`); `warranty.md` fits step 4 of the skill ("Tell the customer about the warranty"; `policies/warranty.md`). The place of the folder is a convention of the tools, not part of the standard: the slide says "in the repo" and "in your home folder" and names no path.
 
 ## 7. The front matter
-- **Title**: SKILL.md opens with front matter: a name and a description
+- **Title**: SKILL.md opens with a name and a description
 - **Section**: How skills work
 - **Beat**: under the hood
 - **Headline**: SKILL.md opens with front matter: a name and a description.
@@ -117,7 +119,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Sources**: Agent Skills specification: https://agentskills.io/specification; Extend Claude with skills (Anthropic): https://code.claude.com/docs/en/skills; verified in `research/B.md` (G2).
 
 ## 8. Three levels
-- **Title**: A skill enters the window in three levels, each when needed
+- **Title**: A skill enters the window in three levels
 - **Section**: How skills work
 - **Beat**: under the hood
 - **Headline**: A skill enters the window in three levels, each when needed.
@@ -126,7 +128,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Open**: `[verify]` the measured sizes in the notes (the list with one skill about 140 tokens, the broken-item body about 300), measured on the exercise files; no source on this card.
 
 ## 9. A script runs outside the window
-- **Title**: A script runs outside the window; only its output comes back
+- **Title**: Only the script's output enters the window
 - **Section**: How skills work
 - **Beat**: under the hood
 - **Headline**: A script runs outside the window; only its output comes back.
@@ -139,7 +141,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Type**: Section divider
 
 ## 11. What and when
-- **Title**: Describe what the skill does and when to use it
+- **Title**: Say what the skill does and when to use it
 - **Section**: Designing a good skill
 - **Beat**: solved
 - **Headline**: Describe what the skill does and when to use it.
@@ -148,7 +150,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Open**: `[added]` "one skill per procedure" as a note here, or as a fourth rule of its own (`[verify]` no creators' source yet). The notes say it as a fact of the example only. `[verify]` that the vague description ("Helps with broken items.") does not load on `silent-earbud` with the course model (the skills exercise still checks this); the slide says "may not load".
 
 ## 12. Only what it can't know
-- **Title**: Write only what the model can't know: your steps and format
+- **Title**: Write only what the model can't know
 - **Section**: Designing a good skill
 - **Beat**: solved
 - **Headline**: Write only what the model can't know: your steps and format.
@@ -157,13 +159,13 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Open**: the steps and reply form are the real lines of `solutions/skills/skills/broken-item/SKILL.md`; the general-advice draft on the left is made up for the slide (the notes say so).
 
 ## 13. Rare cases wait outside
-- **Title**: Move rare cases to references, so most tickets never read them
+- **Title**: Move rare cases to references
 - **Section**: Designing a good skill
 - **Beat**: solved
 - **Headline**: Move rare cases to references, so most tickets never read them.
 - **Visual**: mechanism: rare cases in a reference file, read only by the ticket that needs it.
 - **Sources**: Skill authoring best practices (Anthropic): https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices; verified in `research/CD.md` (G2: references one level deep, unread files cost nothing).
-- **Open**: `[verify]` the rare case: items sold by a partner (`policies/marketplace.md`), a what if, since the broken-item skill has no references. The presenter confirms it or names another. The three real tickets are `broken-headphones`, `silent-earbud` and `cracked-vacuum` of `tickets.json`.
+- **Open**: `[verify]` the rare case: items sold by a partner (`policies/marketplace.md`), a what if, since the broken-item skill has no references. The same file, `references/partner-items.md`, is in the folder of "A skill is a folder" (made up there too, with `warranty.md`). The presenter confirms it or names another. The three real tickets are `broken-headphones`, `silent-earbud` and `cracked-vacuum` of `tickets.json`.
 
 ## 14. Part 3 divider
 - **Title**: When to use a skill, or not
@@ -171,7 +173,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Type**: Section divider
 
 ## 15. Always needed stays put
-- **Title**: What every ticket needs stays in the instructions, not in a skill
+- **Title**: What all tickets need stays in the instructions
 - **Section**: When to use a skill, or not
 - **Beat**: under the hood
 - **Headline**: What every ticket needs stays in the instructions, not in a skill.
@@ -179,7 +181,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Open**: keep the contrast here, or move it to the end of Part 1 (Mario's contrast slot). `[verify]` no checked source yet; `research/CD.md` (G6, not researched) lists one related line of the Agent Skills overview.
 
 ## 16. A skill may not load
-- **Title**: A step that must always hold can't depend on a skill loading
+- **Title**: A must-hold step can't depend on a skill
 - **Section**: When to use a skill, or not
 - **Beat**: what can go wrong
 - **Headline**: A step that must always hold can't depend on a skill loading.
@@ -188,28 +190,28 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Open**: `[added]` the must-hold rule is the refund limit of `policies/payments` (step 6 of the skill), shown on `cracked-vacuum` as a what if: the skill does not load. `[verify]` no model run; the refusal text is the store's own message.
 
 ## 17. Four questions
-- **Title**: Four questions decide if know-how belongs in a skill
+- **Title**: Four questions decide if it belongs in a skill
 - **Section**: When to use a skill, or not
 - **Beat**: solved
 - **Headline**: Four questions decide if know-how belongs in a skill.
 - **Visual**: words: four questions as a small decision flow, in Mario's form.
 
 ## 18. Back to the ticket
-- **Title**: Back to the ticket: both tickets follow the team's procedure
+- **Title**: Back to the ticket: both follow the procedure
 - **Section**: When to use a skill, or not
 - **Beat**: solved
 - **Headline**: Back to the ticket: both tickets follow the team's procedure.
-- **Visual**: callback: both tickets, the headphones and the silent earbud, follow the same steps and reply form.
+- **Visual**: callback: both tickets, the headphones and the silent earbud, follow the same steps and reply form. Rounded values on the slide (about 90 and about 60 euro, 2 weeks and 1 week after delivery); the exact values in the notes.
 - **Sources**: the values of `broken-headphones` (order 4417, delivered 3 March, 15 days, refund 89 euro) and `silent-earbud` (order 5144, delivered 9 March, 9 days, refund 59 euro): the fixtures and the trainer notes of `exercises/skills_exercises.md`; the limits: `policies/broken-on-arrival.md`, `policies/payments.md` (branch `origin/exercises/rag-skills`).
-- **Open**: the script is `refund_facts.py` of the solution skill. `[verify]` with the course model that the solution agent reaches both resolutions, and the same steps and form on three runs of each (the notes say so); the replies on the slide show the team's form filled with these values, not a recorded run.
+- **Open**: the script is `refund_facts.py` of the solution skill. `[verify]` with the course model that the solution agent reaches both resolutions, and the same steps and form on three runs of each (the notes say so); the replies on the slide show the team's form, not a recorded run.
 
-## 19. Test on your own tickets
-- **Title**: Test a skill with a fresh agent on your own tickets
+## 19. Test with another agent
+- **Title**: Build a skill with one agent, test it with another
 - **Section**: When to use a skill, or not
 - **Beat**: solved
-- **Headline**: Test a skill with a fresh agent on your own tickets.
-- **Visual**: mechanism: a fresh agent gets its instructions and tools, the skill and a ticket (the chapter's window, the skill's body in focus); where it guesses, the skill is unclear.
-- **Sources**: Skill authoring best practices (Anthropic): https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices; verified in `research/CD.md` (G3).
+- **Headline**: Build a skill with one agent from how you handled your own tickets, and test it with a second, fresh agent on those tickets.
+- **Visual**: mechanism: your own tickets and how you handled them go to one agent, which helps you write SKILL.md; a second, fresh agent gets only the skill and one ticket; where it guesses, the skill is unclear; fix that line and run again. No ticket ids on the slide.
+- **Sources**: Skill authoring best practices (Anthropic): https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices ("Work with one instance of Claude ('Claude A') to create a Skill that is used by other instances ('Claude B')"; "Give Claude B (with the Skill loaded) actual tasks, not test scenarios"); verified in `research/CD.md` (G3). Agent Skills, Best practices for skill creators: https://agentskills.io/skill-creation/best-practices ("Complete a real task in conversation with an agent, providing context, corrections, and preferences along the way. Then extract the reusable pattern into a skill."; "Run the skill against real tasks"), checked 24 November 2026. No citation line: the slide shows no quote or number.
 - **Open**: `[speaker: name the later course on evaluation]`. The ticket is `cracked-vacuum`, as in advanced exercise C; the guessed step (must the item come back?) is a what if, `[verify]` with the course model.
 
 ## 20. What to remember about skills
@@ -226,30 +228,34 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Type**: Section divider
 
 ## 22. Why skills
-- **Title**: Why skills
+- **Title**: Agents needed a portable way to carry expertise
 - **Section**: Extras
 - **Beat**: under the hood
 - **Headline**: General agents needed a portable way to carry a team's expertise.
+- **Visual**: evidence: the provider's 2025 article, its sentence on portable expertise underlined (`/images/skills/05-why-skills.png`).
 - **Sources**: Equipping agents for the real world with Agent Skills (Anthropic Engineering, 2025): https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills; verified in `research/B.md` (G1, and section 4 for the screenshot).
 
 ## 23. Where skills come from
-- **Title**: Where skills come from
+- **Title**: One provider's skills became an open standard
 - **Section**: Extras
 - **Beat**: under the hood
 - **Headline**: Skills began at one provider in 2025 and are now an open standard.
-- **Sources**: Introducing Agent Skills (Anthropic, 2025): https://claude.com/blog/skills; https://agentskills.io; verified in `research/B.md` (G1).
+- **Visual**: contrast: one provider's launch, then the open standard, then the four providers that document it.
+- **Sources**: Introducing Agent Skills (Anthropic, 2025): https://claude.com/blog/skills; https://agentskills.io; https://agentskills.io/specification (two required fields); provider docs https://learn.chatgpt.com/docs/build-skills, https://code.visualstudio.com/docs/copilot/customization/agent-skills, https://geminicli.com/docs/cli/skills/; verified in `research/B.md` (G1, G2).
 
 ## 24. Deterministic where you can
-- **Title**: Deterministic where you can
+- **Title**: A script gives the same count every run
 - **Section**: Extras
 - **Beat**: under the hood
 - **Headline**: A step in words can come out different; as a script, it can't.
-- **Sources**: Equipping agents for the real world with Agent Skills (Anthropic Engineering, 2025): https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills; verified in `research/B.md` (G4: "because code is deterministic").
-- **Open**: `[verify]` the guide's "Prefer scripts for deterministic operations" is quoted in `research/CD.md` (G5) but not checked.
+- **Visual**: contrast: the step "count the days since delivery" run three times in words (one run counts from the order date) and three times as `refund_facts.py` (the same answer). Weeks on the slide, rounded (about 2 weeks; about 5 weeks, past the limit); the exact days in the notes.
+- **Sources**: Equipping agents for the real world with Agent Skills (Anthropic Engineering, 2025): https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills; verified in `research/B.md` (G4: "because code is deterministic"). Skill authoring best practices (Anthropic): https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices, "Prefer scripts for deterministic operations" and the low-freedom bullets, checked 23 November 2026. Values: order 4417 (placed 12 February 2026), delivered 3 March, today 18 March, from the fixtures; the policy `broken-on-arrival` counts 30 days from delivery.
+- **Open**: `[verify]` with the course model that a run in words can count from the order date. Until then the notes call the wrong run an illustration, not a measured result.
 
 ## 25. Progressive disclosure table
-- **Title**: Progressive disclosure table
+- **Title**: The provider's numbers for each level
 - **Section**: Extras
 - **Beat**: under the hood
 - **Headline**: The provider's own table gives the size and timing of each level.
-- **Sources**: Agent Skills overview (Anthropic): https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview; verified in `research/B.md` (G3).
+- **Visual**: evidence: the provider's table of the three levels, cropped to the table (`/images/skills/skill-levels.png`).
+- **Sources**: The table image: Equipping agents for the real world with Agent Skills (Anthropic Engineering, 2025): https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills (image source recorded in commit af2a134; the article's text says the bundled context is "effectively unbounded", checked 23 November 2026; the table's asterisk has no footnote). Agent Skills overview (Anthropic): https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview; verified in `research/B.md` (G3).
