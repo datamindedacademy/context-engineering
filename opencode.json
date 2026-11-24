@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "openrouter/qwen/qwen4-max",
+  "provider": {
+    "openrouter": {
+      "options": { "apiKey": "{env:MODEL_API_KEY}" },
+      "models": {
+        "qwen/qwen4-max": { "name": "Qwen4 Max" }
+      }
+    }
+  }
+}
