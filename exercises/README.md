@@ -72,15 +72,20 @@ viewer. That also opens it:
 uv run python -m lab.view
 ```
 
-- **Left: the conversation.** Pick one, newest first. Click a message to see
-  its context.
-- **Right: the context window of that message.** One small window per model
-  call, filling from the floor up, as on the slides. Below, the window of the
-  selected call and the list of what the model read, block by block, with a
-  token count each. Violet marks what is new since the call before. Click a
-  block to read its text.
-- **Tokens read over the run** adds up every call: the model rereads the whole
-  window at every step.
+- **Left: the run.** The ticket, one row per model call, and the reply. The
+  bar in each row is the window at that call: the system (instructions and
+  tool list), the context, and in violet what is new. Pick a call, or step
+  through the calls with the arrow keys.
+- **Middle: the context window of that call**, as on the slides. It fills from
+  the floor up: instructions, tool list, ticket, then every tool call and
+  tool result. The height of a slab follows its tokens. Violet marks what is
+  new since the call before. The dashed slab on top is what the model writes
+  next.
+- **Right: the text of the slab you click.** The instructions and the tool
+  list open into their parts, with a token count each.
+- **At the top:** tokens in the fullest window, and tokens read over the run.
+  The second adds up every call: the model rereads the whole window at every
+  step.
 
 Token counts per block use one tokenizer (OpenAI's o200k) for every model, so
 they are estimates.

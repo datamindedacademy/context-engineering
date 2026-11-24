@@ -4,49 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Support agent viewer</title>
+<!-- The fonts of the slides. Without a network the page falls back to Arial and Georgia. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=El+Messiri:wght@700&display=swap">
 <style>
 /*CONTEXT_CSS*/
-body { height: 100vh; display: flex; flex-direction: column; }
-.layout { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); }
-.chat { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); background: var(--panel); }
-.chat-top { padding: 10px 14px; border-bottom: 1px solid var(--line); display: grid; gap: 4px; }
-.chat-top select { width: 100%; max-width: none; }
-.meta { font-size: 12.5px; color: var(--muted); }
-.thread { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-.turn { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; cursor: pointer; background: var(--bg); }
-.turn.sel { border-color: var(--violet); box-shadow: 0 0 0 1px var(--violet); }
-.turn .msg { white-space: pre-wrap; }
-.turn .user { border-left: 3px solid var(--s-ticket); padding-left: 8px; margin-bottom: 8px; }
-.turn .tools { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
-.turn .tool { font: 11.5px ui-monospace, Menlo, monospace; background: var(--k-tool_result); color: var(--s-tool_result);
-  border: 1px solid var(--s-tool_result); border-radius: 10px; padding: 0 7px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.turn.err .msg:last-child { color: var(--coral); }
-.context { overflow-y: auto; padding: 16px; min-width: 0; }
-.hint { color: var(--muted); padding: 40px 20px; text-align: center; }
-.hint code { font: 13px ui-monospace, Menlo, monospace; }
-@media (max-width: 900px) {
-  body { height: auto; }
-  .layout { grid-template-columns: 1fr; }
-  .chat { border-right: none; border-bottom: 1px solid var(--line); }
-  .thread { max-height: 50vh; }
-}
 </style>
 <script>
 /*CONTEXT_JS*/
 </script>
 </head>
 <body>
-<header><h1>Support agent viewer</h1></header>
-<div class="layout">
-  <section class="chat">
-    <div class="chat-top">
-      <select id="conv" title="Conversations, newest first"></select>
-      <span class="meta" id="meta"></span>
-    </div>
-    <div class="thread" id="thread"></div>
+<header class="bar">
+  <h1>Support agent viewer</h1>
+  <select id="conv" aria-label="Conversation, newest first"></select>
+  <div class="totals" id="totals"></div>
+</header>
+
+<main class="cols" id="cols">
+  <section class="col" aria-labelledby="h-run">
+    <h2 id="h-run">The run</h2>
+    <p class="hint">One row per model call. Pick a call to see what the model read.</p>
+    <ol class="steps" id="steps"></ol>
+    <ul class="key">
+      <li><i style="background:var(--ink);opacity:.55"></i>the system</li>
+      <li><i style="background:var(--soft-bar)"></i>context</li>
+      <li><i style="background:var(--violet)"></i>new at this call</li>
+    </ul>
   </section>
-  <section class="context" id="context"></section>
-</div>
+
+  <section class="col" aria-labelledby="h-window">
+    <div class="stage">
+      <div class="pager">
+        <button id="prev" aria-label="The call before"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></button>
+        <p class="cap" id="h-window">Context window</p>
+        <button id="next" aria-label="The next call"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button>
+      </div>
+      <div class="window" id="window"></div>
+      <p class="under num" id="under"></p>
+    </div>
+  </section>
+
+  <section class="col reader" id="reader" aria-live="polite"></section>
+</main>
+<div class="empty" id="empty" hidden>No conversations yet. Run the agent, then reload this page:<br><br>
+  <code>uv run python -m agent broken-headphones</code></div>
 
 <script type="application/json" id="data">/*DATA*/</script>
 <script>
@@ -56,67 +57,127 @@ for (const c of DATA.conversations)
     for (const e of t.events)
       for (const b of e.blocks || []) b.text = DATA.texts[b.text_ref];
 
-const ui = CV.newUi();
 const $ = id => document.getElementById(id);
-const { esc } = CV;
-const state = { conv: null, turn: 0 };
+const { esc, fmt } = CV;
+const WINDOW_H = 520, SLAB_MIN = 30;
+const state = { conv: null, line: null, call: 0, slab: null };   // slab: an index, or "next"
 const short = text => String(text || "").replace(/^Ticket from /, "").replace(/\s+/g, " ").slice(0, 70);
+const label = s => `${esc(s.kind)}${s.detail ? (s.group ? ` · ${esc(s.detail)}` : ` · <code>${esc(s.detail)}</code>`) : ""}`;
 
-// The selection lives in the address (#conversation/turn), so a reload keeps it.
+// The selection lives in the address (#conversation/call), so a reload keeps it.
 function readHash() {
-  const [id, turn] = decodeURIComponent(location.hash.slice(1)).split("/");
+  const [id, n] = decodeURIComponent(location.hash.slice(1)).split("/");
   state.conv = DATA.conversations.find(c => c.id === id) || DATA.conversations[0] || null;
-  const n = state.conv ? state.conv.turns.length : 0;
-  state.turn = Math.min(Math.max(1, +turn || n), n) - 1;
+  state.line = state.conv ? CV.timeline(state.conv) : null;
+  const count = state.line ? state.line.calls.length : 0;
+  state.call = Math.min(Math.max(1, +n || count), count) - 1;
+  state.slab = null;
 }
 function writeHash() {
-  if (state.conv) history.replaceState(null, "", `#${encodeURIComponent(state.conv.id)}/${state.turn + 1}`);
+  if (state.conv) history.replaceState(null, "", `#${encodeURIComponent(state.conv.id)}/${state.call + 1}`);
+}
+function go(i) {
+  const count = state.line.calls.length;
+  if (i < 0 || i >= count || i === state.call) return;
+  state.call = i; state.slab = null; writeHash(); render();
 }
 
 function render() {
   $("conv").innerHTML = DATA.conversations.map(c =>
     `<option value="${esc(c.id)}"${c === state.conv ? " selected" : ""}>${esc(c.started_at.replace("T", " ").slice(0, 16))} · ${esc(short(c.title))}</option>`).join("");
-  if (!state.conv) {
-    $("thread").innerHTML = "";
-    $("meta").textContent = "";
-    $("context").innerHTML = `<div class="hint">No conversations yet. Run the agent, then reload this page:<br><br>
-      <code>uv run python -m agent broken-headphones</code></div>`;
+  $("cols").hidden = !state.conv; $("empty").hidden = !!state.conv; $("conv").hidden = !state.conv;
+  if (!state.conv) { $("totals").innerHTML = ""; return; }
+  const line = state.line;
+  $("totals").innerHTML = `<span><b class="num">${fmt(line.peak)}</b>tokens in the fullest window</span>
+    <span title="The model rereads the whole window at every call: the sum over all calls."><b class="num">${fmt(line.read)}</b>tokens read over the run</span>
+    <span>${esc(state.conv.model)}</span>`;
+  renderSteps(); renderWindow(); renderReader();
+}
+
+function renderSteps() {
+  const line = state.line, max = Math.max(1, line.peak);
+  let lane = null;
+  $("steps").innerHTML = line.steps.map(s => {
+    if (s.type === "message") return `<li class="quote"><span class="who">${s.first && state.conv.ticket_id ? "The ticket" : "Message"}</span>${esc(s.text.replace(/^Ticket from [^\n]*\n\n/, ""))}</li>`;
+    if (s.type === "reply") return `<li class="quote reply${s.bad ? " bad" : ""}" title="${esc(s.text)}"><span class="who">The reply</span><span class="text">${esc(s.text)}</span></li>`;
+    if (s.type === "note") return `<li class="note">${esc(s.text)}</li>`;
+    const c = s.call, pct = v => (v / max * 100).toFixed(2) + "%";
+    const what = c.wrote.tools ? `calls <code>${esc(c.wrote.tools.map(t => t.name).join(", "))}</code>` : "writes the reply";
+    const head = line.lanes.length > 1 && c.lane !== lane ? `<li class="lane">${esc(lane = c.lane)}</li>` : "";
+    return `${head}<li><button class="step" data-call="${c.index}" aria-current="${c.index === state.call}">
+      <span class="n num">${c.n}</span><span class="what">${what}</span><span class="tok num">${fmt(c.total)}</span>
+      <span class="meter" aria-hidden="true"><i class="m-sys" style="width:${pct(c.system)}"></i><i class="m-ctx" style="width:${pct(c.total - c.system - c.fresh)}"></i>${c.fresh ? `<i class="m-new" style="width:${pct(c.fresh)}"></i>` : ""}</span>
+    </button></li>`;
+  }).join("");
+  $("steps").querySelector('[aria-current="true"]')?.scrollIntoView({ block: "nearest" });
+}
+
+function currentSlabs() {
+  const call = state.line.calls[state.call];
+  const slabs = call ? CV.slabs(call) : [];
+  if (state.slab == null && slabs.length) {  // open on what is new; at the first call, on the ticket
+    const fresh = slabs.map((s, i) => s.isNew ? i : -1).filter(i => i >= 0);
+    state.slab = fresh.length ? fresh[fresh.length - 1] : slabs.length - 1;
+  }
+  return { call, slabs };
+}
+
+function renderWindow() {
+  const { call, slabs } = currentSlabs(), count = state.line.calls.length;
+  $("prev").disabled = state.call <= 0; $("next").disabled = state.call >= count - 1;
+  if (!call) { $("window").innerHTML = ""; $("under").textContent = "No model calls in this conversation."; return; }
+  const max = Math.max(1, state.line.peak);
+  const html = slabs.map((s, i) => {
+    const h = Math.max(SLAB_MIN, Math.round(s.tokens / max * WINDOW_H));
+    return `<button class="slab${s.sys ? " sys" : ""}${s.isNew ? " new" : ""}" data-slab="${i}" aria-pressed="${state.slab === i}" style="height:${h}px">
+      <span class="name">${label(s)}</span><span class="tok num">${fmt(s.tokens)}</span></button>`;
+  });
+  const w = call.wrote;
+  html.push(`<button class="slab next" data-slab="next" aria-pressed="${state.slab === "next"}" style="height:${SLAB_MIN}px">
+    <span class="name">the model writes: ${w.tools ? `<code>${esc(w.tools.map(t => t.name).join(", "))}</code>` : "the reply"}</span></button>`);
+  $("window").style.minHeight = (WINDOW_H + 20) + "px";
+  $("window").innerHTML = html.join("");
+  $("under").textContent = `Call ${state.call + 1} of ${count} · the model read ${fmt(call.total)} tokens`;
+}
+
+function renderReader() {
+  const { call, slabs } = currentSlabs();
+  if (!call) { $("reader").innerHTML = ""; return; }
+  const gone = call.dropped.length
+    ? `<p class="gone">Left the window since the call before: ${call.dropped.map(b => { const n = CV.nameOf(b); return esc(n.detail ? `${n.kind} · ${n.detail}` : n.kind); }).join(", ")}.</p>` : "";
+  if (state.slab === "next") {
+    const w = call.wrote;
+    const body = w.tools ? w.tools.map(t => { let a = t.args; try { a = JSON.stringify(JSON.parse(t.args), null, 2); } catch {} return `${t.name}(${a})`; }).join("\n\n") : w.reply;
+    $("reader").innerHTML = `${gone}<h2>The model writes</h2>
+      <p class="meta">Not in this window yet. ${w.tools ? "The harness runs the tool, and both the call and its result are in the next window." : "This is the reply to the customer."}</p>
+      <pre>${esc(body)}</pre>`;
     return;
   }
-  const c = state.conv;
-  $("meta").textContent = [c.model, `${c.turns.length} message${c.turns.length === 1 ? "" : "s"}`].filter(Boolean).join(" · ");
-  $("thread").innerHTML = c.turns.map((t, i) => {
-    const calls = t.events.filter(e => e.type === "call")
-      .flatMap(e => (e.response?.tool_calls || []).map(x => `${x.function.name}(${x.function.arguments})`));
-    const bad = t.reply == null || /error|cancel/.test(t.status);
-    return `<div class="turn${i === state.turn ? " sel" : ""}${bad ? " err" : ""}" data-i="${i}">
-      <div class="user msg">${esc(t.message)}</div>
-      ${calls.length ? `<div class="tools">${calls.map(x => `<span class="tool" title="${esc(x)}">${esc(x)}</span>`).join("")}</div>` : ""}
-      <div class="msg">${esc(t.reply ?? "No reply: the run stopped before the end.")}</div>
-    </div>`;
-  }).join("");
-  $("thread").querySelector(".turn.sel")?.scrollIntoView({ block: "nearest" });
-  renderContext();
+  const s = slabs[state.slab];
+  if (!s) { $("reader").innerHTML = gone; return; }
+  const meta = `<p class="meta"><span class="num">${fmt(s.tokens)} tokens</span> · ${s.isNew ? "<b>new at this call</b>" : call.n === 1 ? "in the window from the first call" : "read again at this call"}</p>`;
+  const body = s.group
+    ? `<div class="parts">${s.parts.map(p => `<details class="${p.isNew ? "new" : ""}"${s.parts.length === 1 ? " open" : ""}>
+        <summary><b>${esc(p.label)}</b><span class="tok num">${fmt(p.tokens)}</span></summary><pre>${esc(p.text)}</pre></details>`).join("")}</div>`
+    : `<pre>${esc(s.parts[0].text)}</pre>`;
+  $("reader").innerHTML = `${gone}<h2>${label(s)}</h2>${meta}${body}`;
 }
 
-function renderContext() {
-  const t = state.conv?.turns[state.turn];
-  if (!t) { $("context").innerHTML = `<div class="hint">This conversation has no messages.</div>`; return; }
-  const key = `${state.conv.id}/${state.turn}`;
-  const m = CV.model(t.events);
-  $("context").innerHTML = CV.runPanel(key, m, CV.scaleMax([m]), ui, { reply: false });
-}
-
-$("conv").onchange = e => {
-  state.conv = DATA.conversations.find(c => c.id === e.target.value);
-  state.turn = state.conv.turns.length - 1;
-  writeHash(); render();
-};
-$("thread").addEventListener("click", e => {
-  const turn = e.target.closest(".turn"); if (!turn) return;
-  state.turn = +turn.dataset.i; writeHash(); render();
+$("conv").onchange = e => { location.hash = encodeURIComponent(e.target.value); };
+$("steps").addEventListener("click", e => { const b = e.target.closest(".step"); if (b) go(+b.dataset.call); });
+$("prev").onclick = () => go(state.call - 1);
+$("next").onclick = () => go(state.call + 1);
+$("window").addEventListener("click", e => {
+  const b = e.target.closest(".slab"); if (!b) return;
+  state.slab = b.dataset.slab === "next" ? "next" : +b.dataset.slab;
+  for (const x of $("window").children) x.setAttribute("aria-pressed", x === b);
+  renderReader();
 });
-CV.bindClicks($("context"), ui, renderContext);
+document.addEventListener("keydown", e => {
+  if (!state.line || e.target.closest("select, pre, summary") || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); go(state.call + 1); }
+  if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); go(state.call - 1); }
+});
 window.addEventListener("hashchange", () => { readHash(); render(); });
 
 readHash(); render();
