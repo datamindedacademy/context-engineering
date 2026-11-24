@@ -1,6 +1,6 @@
-"""A Shopify-like admin server. Provided, you don't change it.
+"""The shop platform's admin server. Provided, you don't change it.
 
-A stand-in for a big vendor server, not Shopify's real one. It is built the
+A stand-in for the server a big e-commerce platform ships. It is built the
 way many servers are: generated from the REST API, one tool per endpoint.
 So it has the shape of one: dozens of tools, descriptions written for
 developers, every optional filter as an input, full JSON records as results,
@@ -10,7 +10,7 @@ It answers with the same store data as the orders server. Endpoints the
 support agent has no use for answer with empty lists, and most writes are
 refused.
 
-    python 2-mcp/servers/shopify.py
+    python 2-mcp/servers/shop_admin.py
 """
 
 import inspect
@@ -25,7 +25,7 @@ from support.store import Store, StoreError
 from support.generate import CATALOG
 
 store = Store()
-mcp = MCPServer("shopify", log_level="WARNING")
+mcp = MCPServer("shop-admin", log_level="WARNING")
 
 SHOP = "kids-and-co.example"
 API = "/admin/api/2026-01"
@@ -34,7 +34,7 @@ API = "/admin/api/2026-01"
 # --- the store data, in the API's shape ---------------------------------------
 
 def _gid(kind: str, id_: str) -> str:
-    return f"gid://shopify/{kind}/{id_}"
+    return f"gid://shop/{kind}/{id_}"
 
 
 def _order(o: dict) -> dict:
@@ -66,8 +66,8 @@ def _order(o: dict) -> dict:
         "tags": "backorder" if "ackorder" in (o.get("notes") or "") else "",
         "note": o.get("notes"),
         "source_name": "web",
-        "gateway": "shopify_payments",
-        "payment_gateway_names": ["shopify_payments"],
+        "gateway": "shop_payments",
+        "payment_gateway_names": ["shop_payments"],
         "customer": {"id": o["customer_id"], "admin_graphql_api_id": _gid("Customer", o["customer_id"])},
         "shipping_address": {**o["shipping_address"], "address1": o["shipping_address"]["street"]},
         "billing_address": {**o["shipping_address"], "address1": o["shipping_address"]["street"]},
@@ -107,7 +107,7 @@ def _product(sku: str, title: str, price: float) -> dict:
         "handle": title.lower().replace(" ", "-").replace(",", ""), "vendor": "Kids & Co",
         "product_type": sku.split("-")[0], "status": "active", "published_scope": "web", "tags": "",
         "variants": [{"id": pid + 1, "sku": sku, "price": f"{price:.2f}", "inventory_policy": "deny",
-                      "inventory_management": "shopify", "inventory_quantity": 12, "taxable": True,
+                      "inventory_management": "shop", "inventory_quantity": 12, "taxable": True,
                       "requires_shipping": True, "weight": 0.5, "weight_unit": "kg"}],
         "options": [{"name": "Title", "values": ["Default Title"]}], "images": [],
     }
@@ -163,7 +163,7 @@ def count_orders(customer_id=None, **_):
 def list_order_transactions(order_id, **_):
     _order_or_404(order_id)
     return _out("transactions", [
-        {"id": c["charge_id"], "order_id": int(c["order_id"]), "kind": "sale", "gateway": "shopify_payments",
+        {"id": c["charge_id"], "order_id": int(c["order_id"]), "kind": "sale", "gateway": "shop_payments",
          "status": "success" if c["status"] == "succeeded" else c["status"], "amount": f"{c['amount']:.2f}",
          "currency": c["currency"], "created_at": c["created_at"] + "+01:00", "test": False,
          "payment_details": {"credit_card_number": c["method"].replace("card ", "")}}
@@ -192,7 +192,7 @@ def list_fulfillments(order_id, **_):
         return _out("fulfillments", [])
     return _out("fulfillments", [{
         "id": int(o["order_id"]) * 10 + 1, "order_id": int(o["order_id"]), "status": "success",
-        "created_at": s["events"][0]["at"] + "+01:00", "service": "manual", "shipment_status": None,
+        "service": "manual", "shipment_status": None,
         "tracking_company": s["carrier"], "tracking_number": s["tracking_number"],
         "tracking_numbers": [s["tracking_number"]], "tracking_urls": [f"https://track.example/{s['tracking_number']}"],
         "line_items": _order(o)["line_items"]}])

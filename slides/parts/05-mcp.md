@@ -9,7 +9,7 @@ title: "MCP"
 # MCP
 
 <!--
-Owner: Mario. Duration: 2h: 45 min theory (about 36.5 min of slides, the rest for questions), 75 min exercise (exercise still to design).
+Owner: Mario. Duration: 2h: 45 min theory (about 36.5 min of slides, the rest for questions), 75 min exercise (exercises/2-mcp/README.md).
 
 The flow, the same for every chapter:
 1. The problem (~5.5 min): the support agent knows the store's rules but can't see the delivery date, so it refuses a refund the customer is owed. A hand-written tool fixes it, until a second agent needs the same tool and a second system (Stripe, for the refund) needs one in every agent: agents × systems. MCP is the shared protocol, with its own slide: one open standard, and ready-made servers from Stripe and Shopify.

@@ -1,7 +1,7 @@
 # MCP exercises
 
 
-The support ticket to use for all of it is `broken-headphones`:
+The main support ticket for these exercises is `broken-headphones`:
 
 > My headphones from order 4417 arrived broken. I'd like my money back.
 
@@ -13,15 +13,14 @@ Run the agent as it is today on the ticket, from the `exercises/` folder:
 uv run python -m agent broken-headphones
 ```
 
-Then open `runs/view.html` in a browser, pick the newest conversation and click
-the reply. (`uv run python -m support.view` rebuilds the page and opens it.)
+Then `uv run python -m support.view` to analyze your session
 
 **Look for:** which tool did the agent call, what did it get back, and what
-does the reply say about when the headphones arrived?
+does the reply do about the delivery date it can't see?
 
 Order 4417 was placed on 12 February, was on backorder, and was delivered on
 3 March. The right answer counts from the delivery date. The delivery date is
-only in the shipping system.
+only in the shipping system which our agent does not have access to yet.
 
 ---
 
@@ -30,7 +29,7 @@ only in the shipping system.
 ### EX 1. Swap the function tool for the orders server
 
 Today the agent reads orders with a Python function, `read_orders` in
-`agent/tools.py`. An MCP server offers the same data:
+`agent/tools.py`. An MCP server we built for you offers the same data:
 `2-mcp/servers/orders.py`. Open it: two functions marked
 `@mcp.tool()`, and `mcp.run()` at the bottom. A server is a separate program:
 the agent starts it with `python 2-mcp/servers/orders.py` and
@@ -53,20 +52,20 @@ Run `broken-headphones` and open the page.
 **Look for:**
 
 - The tool definitions now come from the server: `find_orders` and
-  `read_order`. Click one. Is it any different from the definition of the
-  old `read_orders` function? (It isn't: to the model, an MCP tool is just a
-  tool.)
-- How many tokens do the definitions take in the first call? How much did
-  `read_orders` take, and how much did its result take?
-- Read the reply. When does the agent say the headphones were delivered?
-  Where did it get that date?
+  `read_order`. Click one. How does it differ from the definition of the
+  old `read_orders` function?
+- Compared with EX 0, the definitions take more tokens and the results far
+  fewer. Which change comes from MCP, and which from how `orders.py` was
+  written?
 
-### EX 2. Connect the Shopify server too
+### EX 2. Connect the shop's admin server too
 
-Add a second server next to the orders server:
+The platform the store's shop runs on ships its own MCP server: 46 tools for
+orders, customers, products, refunds and more. More tools should make a more
+capable agent, so add it next to the orders server and see if it helps:
 
 ```python
-MCPTools(command="python 2-mcp/servers/shopify.py"),
+MCPTools(command="python 2-mcp/servers/shop_admin.py"),
 ```
 
 Run the same ticket again.
@@ -76,13 +75,16 @@ Run the same ticket again.
 - The window before the ticket arrives. How many tool definitions are
   there now, and how many tokens do they take?
 - Tokens read over the run, compared with step 1.
-- Which tools did the agent call? How many of the Shopify tools did it use,
-  and how many Shopify definitions did it read at every call?
-- Open a few Shopify definitions. Who were these descriptions written for?
+- Which tools did the agent call? Did any of the new tools help it answer?
+  How many of their definitions did it read at every call?
+- Open a few of the new definitions. Who were these descriptions written for?
+
+Did the agent get better? If not, take the server out: a server you don't
+use still costs its definitions at every call.
 
 ---
 
-## build the shipping server
+## Build the shipping server
 
 The store's shipping system is in-house: nobody ships an MCP server for it.
 You write one, with the official MCP Python SDK.
@@ -93,7 +95,9 @@ Open `2-mcp/servers/shipping.py` and do the three TODOs:
 
 1. A tool, with `@mcp.tool()`. Its name, its inputs and its docstring are
    all the model sees.
-2. Its result: what the agent needs to answer the customer, as text.
+2. Its result: what the agent needs to answer the customer, as text, both
+   for a parcel that arrived (`4417`) and for one still on its way (`5140`,
+   the kettle of the `where-is-my-kettle` ticket).
    `store.shipment("4417")` gives you the full record.
 3. Its errors: when the store raises `StoreError`, raise `ToolError` with a
    message that tells the model what to do next. Any other exception reaches
@@ -108,10 +112,11 @@ agent:
 mcp-inspector uv run python 2-mcp/servers/shipping.py
 ```
 
-It opens in your browser. Under **Servers**, switch the server on.
+It opens in your browser. Under **Servers**, switch the server on (it is
+listed as `uv`, the command that starts it).
 
 - **Tools**: pick your tool. Is its description the one you meant to write?
-- Call it with `4417`, then with `9999` (no such order), then with `2577`
+- Call it with `4417`, `5140`, then with `9999` (no such order), then with `2577`
   (an order that was cancelled). What does the model get back in each case?
   Does your error tell it what to do next?
 
@@ -119,9 +124,10 @@ It opens in your browser. Under **Servers**, switch the server on.
 ### EX 5. Connect it
 
 Add it to the agent, next to the orders server, and run `broken-headphones`
-again. Take the Shopify server out first.
+again.
 
-**Done when** the agent says the headphones were delivered on 3 March.
+**Done when** the agent says the headphones were delivered on 3 March, and
+`where-is-my-kettle` gets the promised date, 20 March.
 
 ### EX 6. Same server, another app
 
@@ -152,11 +158,12 @@ opencode
 
 "When was order 4417 delivered?"
 
-**Look for:** opencode calls your `shipment` tool, with the same name,
-description and inputs the agent saw. You wrote no code for opencode: the
-server stayed the same, only the client changed.
+**Look for:** opencode calls your tool as `shipping_shipment`: it puts the
+server's name in front, so the tools of two servers can't clash. The
+description and inputs are the ones the agent saw. You wrote no code for
+opencode: the server stayed the same, only the client changed.
 
-#### Dig deeper: start the server yourself
+#### Dig deeper (optional): start the server yourself
 
 So far the client starts the server: one server process per client, gone
 when the client stops. A server can also run on its own and wait for
@@ -202,7 +209,7 @@ real tickets":
 3. Fix your shipping server: the name, the description, the inputs, the
    result, the errors. The packing scans in the shipment record matter for
    one of these tickets.
-4. Keep the Shopify server, but give the agent only the tools it needs:
+4. Put the shop admin server back, but give the agent only the tools it needs:
    `MCPTools(..., include_tools=[...])`. What do the definitions cost now?
 5. Run the three tickets again and fill in a before/after table: solved or
    not, tool calls, tokens in the fullest window, tokens read over the run.
@@ -248,11 +255,10 @@ the app or the user? What changes compared with a tool?
 ## Debrief questions
 
 - What does one server cost before the ticket arrives?
-- The agent never used the Shopify tools, but it read all 46 definitions
-  at every call. What did that cost? Why did it still pick the right tools,
-  and what could make it pick the wrong ones (a weaker model, vaguer
-  descriptions)?
-- The Shopify server can refund (`create_refund`), even though the
+- The agent read all 46 shop admin definitions at every call, and called
+  tools that couldn't answer the ticket. What did that cost? What would
+  have kept it away from them (fewer tools, clearer descriptions)?
+- The shop admin server can refund (`create_refund`), even though the
   instructions say the agent can't. Who decided the agent gets that power?
 - Would the shipping system need an MCP server at all, or would a plain
   function do? (The three questions from Part 3.)
