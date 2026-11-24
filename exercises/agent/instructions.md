@@ -11,7 +11,11 @@ For each ticket:
 
 ## What you can do
 
-You can read the customer's orders. You cannot change anything in the store yet: no refunds, no return labels, no replacements. If the customer needs one, say in the reply what will happen and that a colleague will follow up.
+You can read the customer's orders. You cannot change anything in the store yet: no refunds, no return labels, no replacements. A colleague reads every reply before it goes out and carries out what it says. If the customer needs one of these, say in the reply what will happen.
+
+## Store rules
+
+- Broken on arrival: full refund within 30 days of delivery. The 30 days count from the delivery date, not the order date.
 
 ## The reply
 

@@ -3,12 +3,39 @@
   "image": "mcr.microsoft.com/devcontainers/python:3.14-bookworm",
   "features": {
     "ghcr.io/va-h/devcontainers-features/uv:1": {},
+    // Node runs the MCP Inspector (mcp-inspector, installed by setup.sh).
     "ghcr.io/devcontainers/features/node:1": {}
   },
-  "postCreateCommand": "uv sync && cd exercises && uv run python -m agent.knowledge",
+  // Codespaces asks for this when the codespace is created. The agent reads MODEL_API_KEY
+  // from the environment first, so with this secret set nobody has to edit .env.
+  "secrets": {
+    "MODEL_API_KEY": {
+      "description": "OpenRouter API key, used by the support agent and by opencode."
+    }
+  },
+  // The opencode installer only adds itself to ~/.bashrc; this puts it on the PATH of every shell.
+  "remoteEnv": { "PATH": "${containerEnv:PATH}:/home/vscode/.opencode/bin" },
+  // Install the project, create exercises/.env from the example if it isn't there yet,
+  // and install opencode (configured in opencode.json at the repo root).
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  // Open VS Code only once setup is done, so the tasks in .vscode/tasks.json find everything installed.
+  "waitFor": "postCreateCommand",
   "customizations": {
     "vscode": {
-      "extensions": ["ms-python.python", "ms-toolsai.jupyter", "charliermarsh.ruff"]
+      "settings": {
+        // The coding assistant in this course is opencode: hide Copilot Chat and the other
+        // built-in AI features, and keep the chat side bar closed.
+        "chat.disableAIFeatures": true,
+        "github.copilot.enable": { "*": false },
+        "workbench.secondarySideBar.defaultVisibility": "hidden",
+        "terminal.integrated.enablePersistentSessions": false
+      },
+      "extensions": [
+        "ms-python.python",
+        "ms-toolsai.jupyter",
+        "charliermarsh.ruff",
+        "sst-dev.opencode"
+      ]
     }
   }
 }

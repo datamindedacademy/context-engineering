@@ -43,8 +43,8 @@ agent = Agent(
         # and asks it for its tools (tools/list) at the start of every run.
         MCPTools(command="python 2-mcp/servers/orders.py"),
         MCPTools(command="python 2-mcp/servers/shipping.py"),
-        # Simple, step 2: the big vendor server. Watch the window fill.
-        # MCPTools(command="python 2-mcp/servers/shopify.py"),
+        # EX 2: the big vendor server. Watch the window fill.
+        # MCPTools(command="python 2-mcp/servers/shop_admin.py"),
     ],
     db=InMemoryDb(),  # keeps the conversation while the program runs; adds nothing to the context
     tool_call_limit=10,  # stops a run that keeps calling tools; raise it if you need more

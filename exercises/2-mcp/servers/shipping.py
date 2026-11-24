@@ -6,7 +6,7 @@ when a parcel arrived, where it is now, what was packed in it.
 
 Test it without an agent, in the MCP Inspector (from the exercises/ folder):
 
-    npx @modelcontextprotocol/inspector uv run python 2-mcp/servers/shipping.py
+    mcp-inspector uv run python 2-mcp/servers/shipping.py
 
 Then connect it to the agent, as you did with the orders server.
 """

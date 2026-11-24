@@ -58,8 +58,15 @@ After the course you can:
 ## Getting started in GitHub Codespaces
 
 Click the badge above, or **Code → Codespaces → Create codespace on main** on the
-repository page. The devcontainer builds Python 3.14 and `uv`, then runs `uv sync`.
-The first build takes a few minutes.
+repository page. The devcontainer builds Python 3.14, `uv` and Node, runs `uv sync`,
+creates `exercises/.env` and installs opencode. The first build takes a few minutes; if a
+setup step fails, the creation log ends with the steps to rerun. Codespaces asks for a
+`MODEL_API_KEY` secret when you create the codespace: fill it in, and you don't have to
+edit `.env`.
+
+When the codespace opens, VS Code asks whether to allow automatic tasks in this folder:
+choose **Allow**. That opens a terminal at the bottom. Press **Ctrl+Esc** to open
+[opencode](#a-coding-assistant) next to the editor.
 
 ## Getting started locally
 
@@ -70,6 +77,23 @@ uv sync
 ```
 
 Run anything through `uv run`.
+
+## A coding assistant
+
+The devcontainer installs [opencode](https://opencode.ai), a coding assistant for the
+terminal. `opencode.json` at the root of the repository points it at OpenRouter with
+`qwen/qwen4-max`, and it uses the same `MODEL_API_KEY` as the exercises. It reads the key
+from the environment, not from `exercises/.env`: with the Codespaces secret set that works
+out of the box, otherwise `export MODEL_API_KEY=...` first. In VS Code, press **Ctrl+Esc**
+(**Cmd+Esc** on a Mac) to open it next to the editor, or run **Tasks: Run Task → opencode**
+and pick the folder to start it in. Or start it in a terminal, from the folder you work in:
+
+```bash
+cd exercises
+opencode
+```
+
+Use it to read code you didn't write, or to draft a tool or an MCP server.
 
 ## Further reading
 
