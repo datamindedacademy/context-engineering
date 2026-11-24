@@ -11,7 +11,7 @@ context window.
 | --- | --- | --- |
 | `agent/` | The agent, for all chapters: the Agno agent (`agent.py`), its tools (`tools.py`) and its instructions (`instructions.md`). | Yes. This is your code. |
 | `data/` | The store's data: customers, orders, shipments, charges, tickets, policies and past cases. Today is always 18 March 2026. | No. Read it. |
-| `1-rag/`, `2-mcp/`, `3-skills/`, `4-subagents/` | One folder per chapter, in course order: the exercises (`README.md`), the files you need for them and a `solution/`. | As the exercises say. |
+| `1-rag/`, `2-mcp/`, `3-skills/`, `4-subagents/` | One folder per chapter, in course order: the exercises (`README.md`), and the files you need for them. | As the exercises say. |
 | `runs/` | The traces, one file per conversation, and the page over them, `view.html`. Created when you run the agent. | No. |
 
 You keep one agent for the whole course. Each chapter adds a capability to

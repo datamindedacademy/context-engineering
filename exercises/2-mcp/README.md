@@ -207,7 +207,7 @@ the app or the user? What changes compared with a tool?
 
 ## Notes for trainers (not for students)
 
-**Solutions** are in `2-mcp/solution/`: `agent.py` (orders and shipping
+**Solutions** are in `solutions/2-mcp/`, at the root of the repository: `agent.py` (orders and shipping
 connected, Shopify commented out) and `shipping.py` (the medium level).
 No solutions for the advanced options yet.
 
