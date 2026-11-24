@@ -1,0 +1,30 @@
+[
+  {
+    "ticket_id": "broken-headphones",
+    "customer_id": "c-1042",
+    "sent_at": "2026-03-18T10:12:00",
+    "chapter": "MCP",
+    "text": "My headphones from order 4417 arrived broken. I'd like my money back."
+  },
+  {
+    "ticket_id": "three-issues",
+    "customer_id": "c-2087",
+    "sent_at": "2026-03-18T08:47:00",
+    "chapter": "Subagents",
+    "text": "Order 5120 came without the charger, 5133 is late, and I was charged twice."
+  },
+  {
+    "ticket_id": "where-is-my-kettle",
+    "customer_id": "c-3310",
+    "sent_at": "2026-03-18T12:30:00",
+    "chapter": "Warm-up",
+    "text": "Hi, I ordered a kettle two days ago. When will it arrive?"
+  },
+  {
+    "ticket_id": "sweater-return",
+    "customer_id": "c-4471",
+    "sent_at": "2026-03-18T15:05:00",
+    "chapter": "Warm-up",
+    "text": "The merino sweater I bought last month is too small. Can I send it back?"
+  }
+]

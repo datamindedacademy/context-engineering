@@ -1,0 +1,1582 @@
+[
+  {
+    "charge_id": "ch_1008_1",
+    "order_id": "1008",
+    "customer_id": "c-1042",
+    "amount": 158.0,
+    "currency": "EUR",
+    "created_at": "2019-04-23T09:48:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1028_1",
+    "order_id": "1028",
+    "customer_id": "c-1042",
+    "amount": 172.9,
+    "currency": "EUR",
+    "created_at": "2019-05-22T17:08:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1037_1",
+    "order_id": "1037",
+    "customer_id": "c-1042",
+    "amount": 120.0,
+    "currency": "EUR",
+    "created_at": "2019-07-13T14:17:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1051_1",
+    "order_id": "1051",
+    "customer_id": "c-1042",
+    "amount": 43.99,
+    "currency": "EUR",
+    "created_at": "2019-09-04T16:31:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1076_1",
+    "order_id": "1076",
+    "customer_id": "c-1042",
+    "amount": 29.99,
+    "currency": "EUR",
+    "created_at": "2019-09-21T17:56:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1093_1",
+    "order_id": "1093",
+    "customer_id": "c-1042",
+    "amount": 189.0,
+    "currency": "EUR",
+    "created_at": "2019-09-22T10:13:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1102_1",
+    "order_id": "1102",
+    "customer_id": "c-1042",
+    "amount": 78.9,
+    "currency": "EUR",
+    "created_at": "2019-09-24T19:22:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1111_1",
+    "order_id": "1111",
+    "customer_id": "c-1042",
+    "amount": 69.0,
+    "currency": "EUR",
+    "created_at": "2019-11-13T16:31:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1120_1",
+    "order_id": "1120",
+    "customer_id": "c-1042",
+    "amount": 238.0,
+    "currency": "EUR",
+    "created_at": "2019-12-08T13:40:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1128_1",
+    "order_id": "1128",
+    "customer_id": "c-1042",
+    "amount": 128.0,
+    "currency": "EUR",
+    "created_at": "2020-01-08T09:48:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1146_1",
+    "order_id": "1146",
+    "customer_id": "c-1042",
+    "amount": 52.5,
+    "currency": "EUR",
+    "created_at": "2020-01-10T15:06:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1155_1",
+    "order_id": "1155",
+    "customer_id": "c-1042",
+    "amount": 173.0,
+    "currency": "EUR",
+    "created_at": "2020-04-02T12:15:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1165_1",
+    "order_id": "1165",
+    "customer_id": "c-1042",
+    "amount": 95.0,
+    "currency": "EUR",
+    "created_at": "2020-04-25T10:25:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1174_1",
+    "order_id": "1174",
+    "customer_id": "c-1042",
+    "amount": 156.9,
+    "currency": "EUR",
+    "created_at": "2020-05-01T19:34:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1184_1",
+    "order_id": "1184",
+    "customer_id": "c-1042",
+    "amount": 272.0,
+    "currency": "EUR",
+    "created_at": "2020-05-16T17:44:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1193_1",
+    "order_id": "1193",
+    "customer_id": "c-1042",
+    "amount": 69.8,
+    "currency": "EUR",
+    "created_at": "2020-06-19T14:53:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1212_1",
+    "order_id": "1212",
+    "customer_id": "c-1042",
+    "amount": 168.0,
+    "currency": "EUR",
+    "created_at": "2020-07-29T09:12:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1221_1",
+    "order_id": "1221",
+    "customer_id": "c-1042",
+    "amount": 36.99,
+    "currency": "EUR",
+    "created_at": "2020-09-25T18:21:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1240_1",
+    "order_id": "1240",
+    "customer_id": "c-1042",
+    "amount": 84.0,
+    "currency": "EUR",
+    "created_at": "2020-10-16T13:40:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1255_1",
+    "order_id": "1255",
+    "customer_id": "c-1042",
+    "amount": 243.0,
+    "currency": "EUR",
+    "created_at": "2020-11-06T16:55:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1267_1",
+    "order_id": "1267",
+    "customer_id": "c-1042",
+    "amount": 75.0,
+    "currency": "EUR",
+    "created_at": "2020-11-19T16:07:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1286_1",
+    "order_id": "1286",
+    "customer_id": "c-1042",
+    "amount": 82.9,
+    "currency": "EUR",
+    "created_at": "2021-02-16T11:26:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1300_1",
+    "order_id": "1300",
+    "customer_id": "c-1042",
+    "amount": 80.9,
+    "currency": "EUR",
+    "created_at": "2021-02-19T13:40:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1319_1",
+    "order_id": "1319",
+    "customer_id": "c-1042",
+    "amount": 79.0,
+    "currency": "EUR",
+    "created_at": "2021-03-02T20:59:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1339_1",
+    "order_id": "1339",
+    "customer_id": "c-1042",
+    "amount": 187.8,
+    "currency": "EUR",
+    "created_at": "2021-03-04T16:19:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1347_1",
+    "order_id": "1347",
+    "customer_id": "c-1042",
+    "amount": 24.89,
+    "currency": "EUR",
+    "created_at": "2021-05-13T12:27:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1362_1",
+    "order_id": "1362",
+    "customer_id": "c-1042",
+    "amount": 129.0,
+    "currency": "EUR",
+    "created_at": "2021-05-19T15:42:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1378_1",
+    "order_id": "1378",
+    "customer_id": "c-1042",
+    "amount": 347.0,
+    "currency": "EUR",
+    "created_at": "2021-06-09T19:58:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1388_1",
+    "order_id": "1388",
+    "customer_id": "c-1042",
+    "amount": 89.0,
+    "currency": "EUR",
+    "created_at": "2021-06-12T17:08:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1402_1",
+    "order_id": "1402",
+    "customer_id": "c-1042",
+    "amount": 287.0,
+    "currency": "EUR",
+    "created_at": "2021-06-24T19:22:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1417_1",
+    "order_id": "1417",
+    "customer_id": "c-1042",
+    "amount": 415.0,
+    "currency": "EUR",
+    "created_at": "2021-08-30T10:37:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1428_1",
+    "order_id": "1428",
+    "customer_id": "c-1042",
+    "amount": 178.0,
+    "currency": "EUR",
+    "created_at": "2021-09-10T09:48:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1443_1",
+    "order_id": "1443",
+    "customer_id": "c-1042",
+    "amount": 88.8,
+    "currency": "EUR",
+    "created_at": "2021-10-18T12:03:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1460_1",
+    "order_id": "1460",
+    "customer_id": "c-2087",
+    "amount": 64.0,
+    "currency": "EUR",
+    "created_at": "2021-11-21T17:20:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_1468_1",
+    "order_id": "1468",
+    "customer_id": "c-1042",
+    "amount": 425.0,
+    "currency": "EUR",
+    "created_at": "2021-11-23T13:28:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1479_1",
+    "order_id": "1479",
+    "customer_id": "c-2087",
+    "amount": 89.0,
+    "currency": "EUR",
+    "created_at": "2021-12-02T12:39:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_1488_1",
+    "order_id": "1488",
+    "customer_id": "c-1042",
+    "amount": 297.8,
+    "currency": "EUR",
+    "created_at": "2021-12-08T09:48:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1504_1",
+    "order_id": "1504",
+    "customer_id": "c-1042",
+    "amount": 29.99,
+    "currency": "EUR",
+    "created_at": "2022-01-01T13:04:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1519_1",
+    "order_id": "1519",
+    "customer_id": "c-1042",
+    "amount": 95.0,
+    "currency": "EUR",
+    "created_at": "2022-01-02T16:19:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1539_1",
+    "order_id": "1539",
+    "customer_id": "c-2087",
+    "amount": 64.0,
+    "currency": "EUR",
+    "created_at": "2022-01-18T12:39:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_1553_1",
+    "order_id": "1553",
+    "customer_id": "c-1042",
+    "amount": 207.8,
+    "currency": "EUR",
+    "created_at": "2022-02-07T14:53:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1561_1",
+    "order_id": "1561",
+    "customer_id": "c-1042",
+    "amount": 395.0,
+    "currency": "EUR",
+    "created_at": "2022-02-27T10:01:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1576_1",
+    "order_id": "1576",
+    "customer_id": "c-2087",
+    "amount": 65.0,
+    "currency": "EUR",
+    "created_at": "2022-03-07T13:16:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_1590_1",
+    "order_id": "1590",
+    "customer_id": "c-2087",
+    "amount": 118.0,
+    "currency": "EUR",
+    "created_at": "2022-03-12T15:30:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_1602_1",
+    "order_id": "1602",
+    "customer_id": "c-1042",
+    "amount": 227.9,
+    "currency": "EUR",
+    "created_at": "2022-03-18T15:42:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1610_1",
+    "order_id": "1610",
+    "customer_id": "c-2087",
+    "amount": 281.8,
+    "currency": "EUR",
+    "created_at": "2022-03-21T11:50:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_1626_1",
+    "order_id": "1626",
+    "customer_id": "c-1042",
+    "amount": 140.0,
+    "currency": "EUR",
+    "created_at": "2022-04-14T15:06:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1635_1",
+    "order_id": "1635",
+    "customer_id": "c-1042",
+    "amount": 168.9,
+    "currency": "EUR",
+    "created_at": "2022-04-15T12:15:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1645_1",
+    "order_id": "1645",
+    "customer_id": "c-1042",
+    "amount": 64.0,
+    "currency": "EUR",
+    "created_at": "2022-05-05T10:25:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1664_1",
+    "order_id": "1664",
+    "customer_id": "c-2087",
+    "amount": 69.0,
+    "currency": "EUR",
+    "created_at": "2022-05-11T17:44:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_1683_1",
+    "order_id": "1683",
+    "customer_id": "c-1042",
+    "amount": 59.0,
+    "currency": "EUR",
+    "created_at": "2022-05-30T12:03:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1700_1",
+    "order_id": "1700",
+    "customer_id": "c-2087",
+    "amount": 32.49,
+    "currency": "EUR",
+    "created_at": "2022-07-09T17:20:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_1720_1",
+    "order_id": "1720",
+    "customer_id": "c-2087",
+    "amount": 174.0,
+    "currency": "EUR",
+    "created_at": "2022-08-06T13:40:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_1735_1",
+    "order_id": "1735",
+    "customer_id": "c-1042",
+    "amount": 63.9,
+    "currency": "EUR",
+    "created_at": "2022-08-16T16:55:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1753_1",
+    "order_id": "1753",
+    "customer_id": "c-1042",
+    "amount": 180.0,
+    "currency": "EUR",
+    "created_at": "2022-08-31T10:13:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1762_1",
+    "order_id": "1762",
+    "customer_id": "c-2087",
+    "amount": 59.8,
+    "currency": "EUR",
+    "created_at": "2022-09-03T19:22:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_1772_1",
+    "order_id": "1772",
+    "customer_id": "c-2087",
+    "amount": 374.5,
+    "currency": "EUR",
+    "created_at": "2022-11-09T17:32:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_1782_1",
+    "order_id": "1782",
+    "customer_id": "c-2087",
+    "amount": 153.0,
+    "currency": "EUR",
+    "created_at": "2022-11-23T15:42:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_1794_1",
+    "order_id": "1794",
+    "customer_id": "c-1042",
+    "amount": 168.0,
+    "currency": "EUR",
+    "created_at": "2022-12-13T15:54:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1804_1",
+    "order_id": "1804",
+    "customer_id": "c-1042",
+    "amount": 236.0,
+    "currency": "EUR",
+    "created_at": "2022-12-28T13:04:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1822_1",
+    "order_id": "1822",
+    "customer_id": "c-1042",
+    "amount": 251.0,
+    "currency": "EUR",
+    "created_at": "2023-01-08T19:22:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1835_1",
+    "order_id": "1835",
+    "customer_id": "c-2087",
+    "amount": 85.4,
+    "currency": "EUR",
+    "created_at": "2023-02-02T20:35:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_1848_1",
+    "order_id": "1848",
+    "customer_id": "c-2087",
+    "amount": 89.0,
+    "currency": "EUR",
+    "created_at": "2023-02-05T09:48:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_1863_1",
+    "order_id": "1863",
+    "customer_id": "c-1042",
+    "amount": 69.0,
+    "currency": "EUR",
+    "created_at": "2023-02-16T12:03:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1871_1",
+    "order_id": "1871",
+    "customer_id": "c-2087",
+    "amount": 455.9,
+    "currency": "EUR",
+    "created_at": "2023-02-20T20:11:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_1883_1",
+    "order_id": "1883",
+    "customer_id": "c-2087",
+    "amount": 178.0,
+    "currency": "EUR",
+    "created_at": "2023-02-24T20:23:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_1893_1",
+    "order_id": "1893",
+    "customer_id": "c-2087",
+    "amount": 43.99,
+    "currency": "EUR",
+    "created_at": "2023-03-11T18:33:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_1906_1",
+    "order_id": "1906",
+    "customer_id": "c-1042",
+    "amount": 91.0,
+    "currency": "EUR",
+    "created_at": "2023-03-26T19:46:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1915_1",
+    "order_id": "1915",
+    "customer_id": "c-2087",
+    "amount": 88.0,
+    "currency": "EUR",
+    "created_at": "2023-03-28T16:55:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_1932_1",
+    "order_id": "1932",
+    "customer_id": "c-2087",
+    "amount": 43.99,
+    "currency": "EUR",
+    "created_at": "2023-04-03T09:12:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_1947_1",
+    "order_id": "1947",
+    "customer_id": "c-1042",
+    "amount": 75.2,
+    "currency": "EUR",
+    "created_at": "2023-04-11T12:27:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_1962_1",
+    "order_id": "1962",
+    "customer_id": "c-3310",
+    "amount": 91.0,
+    "currency": "EUR",
+    "created_at": "2023-04-13T15:42:00",
+    "status": "succeeded",
+    "method": "card **** 7310"
+  },
+  {
+    "charge_id": "ch_1971_1",
+    "order_id": "1971",
+    "customer_id": "c-3310",
+    "amount": 182.7,
+    "currency": "EUR",
+    "created_at": "2023-04-16T12:51:00",
+    "status": "succeeded",
+    "method": "card **** 7310"
+  },
+  {
+    "charge_id": "ch_1979_1",
+    "order_id": "1979",
+    "customer_id": "c-2087",
+    "amount": 318.0,
+    "currency": "EUR",
+    "created_at": "2023-04-24T20:59:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_1996_1",
+    "order_id": "1996",
+    "customer_id": "c-3310",
+    "amount": 25.99,
+    "currency": "EUR",
+    "created_at": "2023-04-26T13:16:00",
+    "status": "succeeded",
+    "method": "card **** 7310"
+  },
+  {
+    "charge_id": "ch_2010_1",
+    "order_id": "2010",
+    "customer_id": "c-2087",
+    "amount": 94.7,
+    "currency": "EUR",
+    "created_at": "2023-05-12T15:30:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_2018_1",
+    "order_id": "2018",
+    "customer_id": "c-1042",
+    "amount": 177.0,
+    "currency": "EUR",
+    "created_at": "2023-05-26T11:38:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_2030_1",
+    "order_id": "2030",
+    "customer_id": "c-1042",
+    "amount": 39.89,
+    "currency": "EUR",
+    "created_at": "2023-06-19T11:50:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_2040_1",
+    "order_id": "2040",
+    "customer_id": "c-1042",
+    "amount": 88.0,
+    "currency": "EUR",
+    "created_at": "2023-07-11T09:00:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_2059_1",
+    "order_id": "2059",
+    "customer_id": "c-2087",
+    "amount": 53.99,
+    "currency": "EUR",
+    "created_at": "2023-07-12T16:19:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_2098_1",
+    "order_id": "2098",
+    "customer_id": "c-3310",
+    "amount": 93.8,
+    "currency": "EUR",
+    "created_at": "2023-07-13T19:58:00",
+    "status": "succeeded",
+    "method": "card **** 7310"
+  },
+  {
+    "charge_id": "ch_2107_1",
+    "order_id": "2107",
+    "customer_id": "c-2087",
+    "amount": 90.0,
+    "currency": "EUR",
+    "created_at": "2023-08-24T16:07:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_2123_1",
+    "order_id": "2123",
+    "customer_id": "c-1042",
+    "amount": 64.0,
+    "currency": "EUR",
+    "created_at": "2023-08-27T20:23:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_2132_1",
+    "order_id": "2132",
+    "customer_id": "c-2087",
+    "amount": 155.9,
+    "currency": "EUR",
+    "created_at": "2023-09-17T17:32:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_2149_1",
+    "order_id": "2149",
+    "customer_id": "c-3310",
+    "amount": 407.0,
+    "currency": "EUR",
+    "created_at": "2023-10-02T10:49:00",
+    "status": "succeeded",
+    "method": "card **** 7310"
+  },
+  {
+    "charge_id": "ch_2166_1",
+    "order_id": "2166",
+    "customer_id": "c-2087",
+    "amount": 178.0,
+    "currency": "EUR",
+    "created_at": "2023-10-10T15:06:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_2186_1",
+    "order_id": "2186",
+    "customer_id": "c-1042",
+    "amount": 23.89,
+    "currency": "EUR",
+    "created_at": "2023-10-21T11:26:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_2201_1",
+    "order_id": "2201",
+    "customer_id": "c-1042",
+    "amount": 488.0,
+    "currency": "EUR",
+    "created_at": "2023-10-22T14:41:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_2225_1",
+    "order_id": "2225",
+    "customer_id": "c-2087",
+    "amount": 98.0,
+    "currency": "EUR",
+    "created_at": "2023-11-13T14:05:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_2233_1",
+    "order_id": "2233",
+    "customer_id": "c-2087",
+    "amount": 34.89,
+    "currency": "EUR",
+    "created_at": "2023-11-14T10:13:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_2249_1",
+    "order_id": "2249",
+    "customer_id": "c-2087",
+    "amount": 117.9,
+    "currency": "EUR",
+    "created_at": "2023-11-15T14:29:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_2262_1",
+    "order_id": "2262",
+    "customer_id": "c-2087",
+    "amount": 39.89,
+    "currency": "EUR",
+    "created_at": "2023-11-25T15:42:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_2277_1",
+    "order_id": "2277",
+    "customer_id": "c-2087",
+    "amount": 24.89,
+    "currency": "EUR",
+    "created_at": "2023-12-03T18:57:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_2293_1",
+    "order_id": "2293",
+    "customer_id": "c-2087",
+    "amount": 79.0,
+    "currency": "EUR",
+    "created_at": "2024-01-08T10:13:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_2313_1",
+    "order_id": "2313",
+    "customer_id": "c-1042",
+    "amount": 69.0,
+    "currency": "EUR",
+    "created_at": "2024-01-17T18:33:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_2329_1",
+    "order_id": "2329",
+    "customer_id": "c-1042",
+    "amount": 247.8,
+    "currency": "EUR",
+    "created_at": "2024-01-23T10:49:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_2343_1",
+    "order_id": "2343",
+    "customer_id": "c-1042",
+    "amount": 34.89,
+    "currency": "EUR",
+    "created_at": "2024-02-14T12:03:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_2356_1",
+    "order_id": "2356",
+    "customer_id": "c-1042",
+    "amount": 298.0,
+    "currency": "EUR",
+    "created_at": "2024-02-21T13:16:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_2368_1",
+    "order_id": "2368",
+    "customer_id": "c-1042",
+    "amount": 129.0,
+    "currency": "EUR",
+    "created_at": "2024-03-06T13:28:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_2380_1",
+    "order_id": "2380",
+    "customer_id": "c-3310",
+    "amount": 233.0,
+    "currency": "EUR",
+    "created_at": "2024-03-13T13:40:00",
+    "status": "succeeded",
+    "method": "card **** 7310"
+  },
+  {
+    "charge_id": "ch_2395_1",
+    "order_id": "2395",
+    "customer_id": "c-1042",
+    "amount": 46.89,
+    "currency": "EUR",
+    "created_at": "2024-03-14T16:55:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_2411_1",
+    "order_id": "2411",
+    "customer_id": "c-2087",
+    "amount": 162.9,
+    "currency": "EUR",
+    "created_at": "2024-03-16T20:11:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_2421_1",
+    "order_id": "2421",
+    "customer_id": "c-1042",
+    "amount": 57.4,
+    "currency": "EUR",
+    "created_at": "2024-04-09T18:21:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_2439_1",
+    "order_id": "2439",
+    "customer_id": "c-1042",
+    "amount": 69.0,
+    "currency": "EUR",
+    "created_at": "2024-05-19T12:39:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_2454_1",
+    "order_id": "2454",
+    "customer_id": "c-1042",
+    "amount": 128.9,
+    "currency": "EUR",
+    "created_at": "2024-05-28T15:54:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_2473_1",
+    "order_id": "2473",
+    "customer_id": "c-1042",
+    "amount": 74.0,
+    "currency": "EUR",
+    "created_at": "2024-07-01T10:13:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_2492_1",
+    "order_id": "2492",
+    "customer_id": "c-2087",
+    "amount": 39.89,
+    "currency": "EUR",
+    "created_at": "2024-07-25T17:32:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_2508_1",
+    "order_id": "2508",
+    "customer_id": "c-2087",
+    "amount": 79.0,
+    "currency": "EUR",
+    "created_at": "2024-08-04T09:48:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_2517_1",
+    "order_id": "2517",
+    "customer_id": "c-4471",
+    "amount": 177.0,
+    "currency": "EUR",
+    "created_at": "2024-08-08T18:57:00",
+    "status": "succeeded",
+    "method": "card **** 8471"
+  },
+  {
+    "charge_id": "ch_2525_1",
+    "order_id": "2525",
+    "customer_id": "c-1042",
+    "amount": 89.0,
+    "currency": "EUR",
+    "created_at": "2024-09-11T14:05:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_2538_1",
+    "order_id": "2538",
+    "customer_id": "c-3310",
+    "amount": 53.8,
+    "currency": "EUR",
+    "created_at": "2024-09-12T15:18:00",
+    "status": "succeeded",
+    "method": "card **** 7310"
+  },
+  {
+    "charge_id": "ch_2548_1",
+    "order_id": "2548",
+    "customer_id": "c-4471",
+    "amount": 59.9,
+    "currency": "EUR",
+    "created_at": "2024-10-03T13:28:00",
+    "status": "succeeded",
+    "method": "card **** 8471"
+  },
+  {
+    "charge_id": "ch_2562_1",
+    "order_id": "2562",
+    "customer_id": "c-1042",
+    "amount": 99.0,
+    "currency": "EUR",
+    "created_at": "2024-10-07T15:42:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_2597_1",
+    "order_id": "2597",
+    "customer_id": "c-2087",
+    "amount": 106.8,
+    "currency": "EUR",
+    "created_at": "2024-12-03T14:17:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_2606_1",
+    "order_id": "2606",
+    "customer_id": "c-1042",
+    "amount": 61.8,
+    "currency": "EUR",
+    "created_at": "2024-12-04T11:26:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_2620_1",
+    "order_id": "2620",
+    "customer_id": "c-3310",
+    "amount": 29.89,
+    "currency": "EUR",
+    "created_at": "2024-12-10T13:40:00",
+    "status": "succeeded",
+    "method": "card **** 7310"
+  },
+  {
+    "charge_id": "ch_2631_1",
+    "order_id": "2631",
+    "customer_id": "c-1042",
+    "amount": 58.9,
+    "currency": "EUR",
+    "created_at": "2024-12-28T12:51:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_2651_1",
+    "order_id": "2651",
+    "customer_id": "c-1042",
+    "amount": 189.0,
+    "currency": "EUR",
+    "created_at": "2025-01-05T20:11:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_2667_1",
+    "order_id": "2667",
+    "customer_id": "c-4471",
+    "amount": 14.89,
+    "currency": "EUR",
+    "created_at": "2025-01-15T12:27:00",
+    "status": "succeeded",
+    "method": "card **** 8471"
+  },
+  {
+    "charge_id": "ch_2687_1",
+    "order_id": "2687",
+    "customer_id": "c-2087",
+    "amount": 222.0,
+    "currency": "EUR",
+    "created_at": "2025-01-19T20:47:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_2706_1",
+    "order_id": "2706",
+    "customer_id": "c-2087",
+    "amount": 197.0,
+    "currency": "EUR",
+    "created_at": "2025-01-28T15:06:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_2719_1",
+    "order_id": "2719",
+    "customer_id": "c-2087",
+    "amount": 118.0,
+    "currency": "EUR",
+    "created_at": "2025-02-02T16:19:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_2738_1",
+    "order_id": "2738",
+    "customer_id": "c-3310",
+    "amount": 123.0,
+    "currency": "EUR",
+    "created_at": "2025-03-03T11:38:00",
+    "status": "succeeded",
+    "method": "card **** 7310"
+  },
+  {
+    "charge_id": "ch_2747_1",
+    "order_id": "2747",
+    "customer_id": "c-1042",
+    "amount": 25.99,
+    "currency": "EUR",
+    "created_at": "2025-03-04T20:47:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_2760_1",
+    "order_id": "2760",
+    "customer_id": "c-2087",
+    "amount": 190.0,
+    "currency": "EUR",
+    "created_at": "2025-03-19T09:00:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_2771_1",
+    "order_id": "2771",
+    "customer_id": "c-1042",
+    "amount": 116.9,
+    "currency": "EUR",
+    "created_at": "2025-03-25T20:11:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_2785_1",
+    "order_id": "2785",
+    "customer_id": "c-5502",
+    "amount": 63.9,
+    "currency": "EUR",
+    "created_at": "2025-03-27T10:25:00",
+    "status": "succeeded",
+    "method": "card **** 9502"
+  },
+  {
+    "charge_id": "ch_2804_1",
+    "order_id": "2804",
+    "customer_id": "c-1042",
+    "amount": 68.8,
+    "currency": "EUR",
+    "created_at": "2025-04-01T17:44:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_2812_1",
+    "order_id": "2812",
+    "customer_id": "c-4471",
+    "amount": 281.0,
+    "currency": "EUR",
+    "created_at": "2025-05-05T13:52:00",
+    "status": "succeeded",
+    "method": "card **** 8471"
+  },
+  {
+    "charge_id": "ch_2827_1",
+    "order_id": "2827",
+    "customer_id": "c-5502",
+    "amount": 129.0,
+    "currency": "EUR",
+    "created_at": "2025-05-05T16:07:00",
+    "status": "succeeded",
+    "method": "card **** 9502"
+  },
+  {
+    "charge_id": "ch_2835_1",
+    "order_id": "2835",
+    "customer_id": "c-1042",
+    "amount": 43.99,
+    "currency": "EUR",
+    "created_at": "2025-05-22T12:15:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_2847_1",
+    "order_id": "2847",
+    "customer_id": "c-2087",
+    "amount": 149.0,
+    "currency": "EUR",
+    "created_at": "2025-05-26T12:27:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_2863_1",
+    "order_id": "2863",
+    "customer_id": "c-2087",
+    "amount": 261.9,
+    "currency": "EUR",
+    "created_at": "2025-06-05T16:43:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_2878_1",
+    "order_id": "2878",
+    "customer_id": "c-1042",
+    "amount": 149.0,
+    "currency": "EUR",
+    "created_at": "2025-06-16T19:58:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_2893_1",
+    "order_id": "2893",
+    "customer_id": "c-1042",
+    "amount": 94.9,
+    "currency": "EUR",
+    "created_at": "2025-07-04T10:13:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_2912_1",
+    "order_id": "2912",
+    "customer_id": "c-1042",
+    "amount": 94.0,
+    "currency": "EUR",
+    "created_at": "2025-07-22T17:32:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_2932_1",
+    "order_id": "2932",
+    "customer_id": "c-4471",
+    "amount": 49.99,
+    "currency": "EUR",
+    "created_at": "2025-08-02T13:52:00",
+    "status": "succeeded",
+    "method": "card **** 8471"
+  },
+  {
+    "charge_id": "ch_2946_1",
+    "order_id": "2946",
+    "customer_id": "c-1042",
+    "amount": 172.0,
+    "currency": "EUR",
+    "created_at": "2025-08-17T15:06:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_2955_1",
+    "order_id": "2955",
+    "customer_id": "c-2087",
+    "amount": 258.9,
+    "currency": "EUR",
+    "created_at": "2025-08-21T12:15:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_2965_1",
+    "order_id": "2965",
+    "customer_id": "c-4471",
+    "amount": 36.99,
+    "currency": "EUR",
+    "created_at": "2025-08-25T10:25:00",
+    "status": "succeeded",
+    "method": "card **** 8471"
+  },
+  {
+    "charge_id": "ch_2985_1",
+    "order_id": "2985",
+    "customer_id": "c-3310",
+    "amount": 248.0,
+    "currency": "EUR",
+    "created_at": "2025-09-17T18:45:00",
+    "status": "succeeded",
+    "method": "card **** 7310"
+  },
+  {
+    "charge_id": "ch_2996_1",
+    "order_id": "2996",
+    "customer_id": "c-3310",
+    "amount": 149.0,
+    "currency": "EUR",
+    "created_at": "2025-09-26T17:56:00",
+    "status": "succeeded",
+    "method": "card **** 7310"
+  },
+  {
+    "charge_id": "ch_3006_1",
+    "order_id": "3006",
+    "customer_id": "c-1042",
+    "amount": 239.0,
+    "currency": "EUR",
+    "created_at": "2025-10-04T15:06:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_3020_1",
+    "order_id": "3020",
+    "customer_id": "c-2087",
+    "amount": 89.0,
+    "currency": "EUR",
+    "created_at": "2025-11-19T17:20:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_3036_1",
+    "order_id": "3036",
+    "customer_id": "c-2087",
+    "amount": 48.99,
+    "currency": "EUR",
+    "created_at": "2025-12-21T09:36:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_3047_1",
+    "order_id": "3047",
+    "customer_id": "c-1042",
+    "amount": 244.5,
+    "currency": "EUR",
+    "created_at": "2025-12-28T20:47:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_3058_1",
+    "order_id": "3058",
+    "customer_id": "c-1042",
+    "amount": 99.0,
+    "currency": "EUR",
+    "created_at": "2026-01-03T19:58:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_3067_1",
+    "order_id": "3067",
+    "customer_id": "c-1042",
+    "amount": 59.9,
+    "currency": "EUR",
+    "created_at": "2026-01-08T16:07:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_3084_1",
+    "order_id": "3084",
+    "customer_id": "c-3310",
+    "amount": 63.9,
+    "currency": "EUR",
+    "created_at": "2026-01-08T09:24:00",
+    "status": "succeeded",
+    "method": "card **** 7310"
+  },
+  {
+    "charge_id": "ch_3093_1",
+    "order_id": "3093",
+    "customer_id": "c-1042",
+    "amount": 95.0,
+    "currency": "EUR",
+    "created_at": "2026-01-14T18:33:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_3105_1",
+    "order_id": "3105",
+    "customer_id": "c-1042",
+    "amount": 54.0,
+    "currency": "EUR",
+    "created_at": "2026-01-25T18:45:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_3118_1",
+    "order_id": "3118",
+    "customer_id": "c-5502",
+    "amount": 59.9,
+    "currency": "EUR",
+    "created_at": "2026-01-29T19:58:00",
+    "status": "succeeded",
+    "method": "card **** 9502"
+  },
+  {
+    "charge_id": "ch_4417_1",
+    "order_id": "4417",
+    "customer_id": "c-1042",
+    "amount": 89.0,
+    "currency": "EUR",
+    "created_at": "2026-02-12T10:37:00",
+    "status": "succeeded",
+    "method": "card **** 5042"
+  },
+  {
+    "charge_id": "ch_5120_1",
+    "order_id": "5120",
+    "customer_id": "c-2087",
+    "amount": 64.0,
+    "currency": "EUR",
+    "created_at": "2026-03-02T11:04:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_5120_2",
+    "order_id": "5120",
+    "customer_id": "c-2087",
+    "amount": 64.0,
+    "currency": "EUR",
+    "created_at": "2026-03-02T11:05:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_5133_1",
+    "order_id": "5133",
+    "customer_id": "c-2087",
+    "amount": 53.99,
+    "currency": "EUR",
+    "created_at": "2026-03-09T18:33:00",
+    "status": "succeeded",
+    "method": "card **** 6087"
+  },
+  {
+    "charge_id": "ch_5140_1",
+    "order_id": "5140",
+    "customer_id": "c-3310",
+    "amount": 49.79,
+    "currency": "EUR",
+    "created_at": "2026-03-16T13:40:00",
+    "status": "succeeded",
+    "method": "card **** 7310"
+  },
+  {
+    "charge_id": "ch_5011_1",
+    "order_id": "5011",
+    "customer_id": "c-4471",
+    "amount": 69.0,
+    "currency": "EUR",
+    "created_at": "2026-02-24T16:31:00",
+    "status": "succeeded",
+    "method": "card **** 8471"
+  }
+]

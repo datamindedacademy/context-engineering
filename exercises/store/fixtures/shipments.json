@@ -1,0 +1,6751 @@
+[
+  {
+    "shipment_id": "SH-1008",
+    "order_id": "1008",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA007982352BE",
+    "promised_by": "2019-04-27",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2019-04-24T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2019-04-24T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2019-04-25T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2019-04-26T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-BS-160",
+        "component": "Bed sheet set, 160 x 200",
+        "scanned": true
+      },
+      {
+        "sku": "CL-RJ-110",
+        "component": "Rain jacket",
+        "scanned": true
+      },
+      {
+        "sku": "CL-TS-003",
+        "component": "Cotton T-shirts, pack of 3",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1028",
+    "order_id": "1028",
+    "carrier": "CityCourier",
+    "tracking_number": "CI008140732BE",
+    "promised_by": "2019-05-26",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2019-05-23T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2019-05-23T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2019-05-24T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2019-05-25T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2019-05-26T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-RJ-110",
+        "component": "Rain jacket",
+        "scanned": true
+      },
+      {
+        "sku": "CL-JN-032",
+        "component": "Straight-leg jeans",
+        "scanned": true
+      },
+      {
+        "sku": "HO-TW-004",
+        "component": "Bath towels, set of 4",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1037",
+    "order_id": "1037",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW008212003BE",
+    "promised_by": "2019-07-17",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2019-07-14T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2019-07-14T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2019-07-15T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-PL-002",
+        "component": "Plant pots, set of 2",
+        "scanned": true
+      },
+      {
+        "sku": "HO-PL-002",
+        "component": "Plant pots, set of 2",
+        "scanned": true
+      },
+      {
+        "sku": "HO-LM-012",
+        "component": "LED desk lamp",
+        "scanned": true
+      },
+      {
+        "sku": "HO-LM-012",
+        "component": "LED desk lamp",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1051",
+    "order_id": "1051",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA008322869BE",
+    "promised_by": "2019-09-08",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2019-09-05T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2019-09-05T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2019-09-06T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2019-09-07T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2019-09-08T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-LM-012",
+        "component": "LED desk lamp",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1076",
+    "order_id": "1076",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW008520844BE",
+    "promised_by": "2019-09-25",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2019-09-22T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2019-09-22T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2019-09-23T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2019-09-24T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-TS-003",
+        "component": "Cotton T-shirts, pack of 3",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1093",
+    "order_id": "1093",
+    "carrier": "CityCourier",
+    "tracking_number": "CI008655467BE",
+    "promised_by": "2019-09-26",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2019-09-23T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2019-09-23T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2019-09-24T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2019-09-25T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-VC-220",
+        "component": "Cordless vacuum cleaner",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1102",
+    "order_id": "1102",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW008726738BE",
+    "promised_by": "2019-09-28",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2019-09-25T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2019-09-25T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2019-09-26T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2019-09-27T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2019-09-28T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-JN-032",
+        "component": "Straight-leg jeans",
+        "scanned": true
+      },
+      {
+        "sku": "EL-MS-120",
+        "component": "Wireless mouse",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1111",
+    "order_id": "1111",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW008798009BE",
+    "promised_by": "2019-11-17",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2019-11-14T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2019-11-14T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2019-11-15T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-SW-M01",
+        "component": "Merino sweater",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1120",
+    "order_id": "1120",
+    "carrier": "CityCourier",
+    "tracking_number": "CI008869280BE",
+    "promised_by": "2019-12-12",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2019-12-09T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2019-12-09T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2019-12-10T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-SW-300",
+        "component": "Smartwatch",
+        "scanned": true
+      },
+      {
+        "sku": "CL-RJ-110",
+        "component": "Rain jacket",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1128",
+    "order_id": "1128",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW008932632BE",
+    "promised_by": "2020-01-12",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2020-01-09T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2020-01-09T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2020-01-10T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2020-01-11T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-SW-M01",
+        "component": "Merino sweater",
+        "scanned": true
+      },
+      {
+        "sku": "EL-EB-110",
+        "component": "Wireless earbuds",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1146",
+    "order_id": "1146",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA009075174BE",
+    "promised_by": "2020-01-14",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2020-01-11T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2020-01-11T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2020-01-12T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2020-01-13T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-TS-003",
+        "component": "Cotton T-shirts, pack of 3",
+        "scanned": true
+      },
+      {
+        "sku": "HO-PN-028",
+        "component": "Non-stick frying pan, 28 cm",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1155",
+    "order_id": "1155",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA009146445BE",
+    "promised_by": "2020-04-06",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2020-04-03T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2020-04-03T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2020-04-04T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2020-04-05T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2020-04-06T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-HD-001",
+        "component": "External SSD 1 TB",
+        "scanned": true
+      },
+      {
+        "sku": "CL-TS-003",
+        "component": "Cotton T-shirts, pack of 3",
+        "scanned": true
+      },
+      {
+        "sku": "HO-BL-049",
+        "component": "Countertop blender",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1165",
+    "order_id": "1165",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW009225635BE",
+    "promised_by": "2020-04-29",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2020-04-26T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2020-04-26T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2020-04-27T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2020-04-28T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2020-04-29T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-SN-042",
+        "component": "Running shoes",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1174",
+    "order_id": "1174",
+    "carrier": "CityCourier",
+    "tracking_number": "CI009296906BE",
+    "promised_by": "2020-05-05",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2020-05-02T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2020-05-02T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2020-05-03T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2020-05-04T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2020-05-05T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-WC-080",
+        "component": "Webcam 1080p",
+        "scanned": true
+      },
+      {
+        "sku": "EL-WC-080",
+        "component": "Webcam 1080p",
+        "scanned": true
+      },
+      {
+        "sku": "HO-BL-049",
+        "component": "Countertop blender",
+        "scanned": true
+      },
+      {
+        "sku": "EL-CB-005",
+        "component": "USB-C cable, 2 m",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1184",
+    "order_id": "1184",
+    "carrier": "CityCourier",
+    "tracking_number": "CI009376096BE",
+    "promised_by": "2020-05-20",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2020-05-17T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2020-05-17T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2020-05-18T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2020-05-19T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-SN-042",
+        "component": "Running shoes",
+        "scanned": true
+      },
+      {
+        "sku": "EL-KB-410",
+        "component": "Mechanical keyboard",
+        "scanned": true
+      },
+      {
+        "sku": "HO-BL-049",
+        "component": "Countertop blender",
+        "scanned": true
+      },
+      {
+        "sku": "HO-BL-049",
+        "component": "Countertop blender",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1193",
+    "order_id": "1193",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA009447367BE",
+    "promised_by": "2020-06-23",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2020-06-20T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2020-06-20T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2020-06-21T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2020-06-22T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2020-06-23T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-KT-030",
+        "component": "Electric kettle",
+        "scanned": true
+      },
+      {
+        "sku": "HO-KT-030",
+        "component": "Electric kettle",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1212",
+    "order_id": "1212",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW009597828BE",
+    "promised_by": "2020-08-02",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2020-07-30T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2020-07-30T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2020-07-31T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-KB-410",
+        "component": "Mechanical keyboard",
+        "scanned": true
+      },
+      {
+        "sku": "CL-RJ-110",
+        "component": "Rain jacket",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1221",
+    "order_id": "1221",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW009669099BE",
+    "promised_by": "2020-09-29",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2020-09-26T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2020-09-26T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2020-09-27T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2020-09-28T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2020-09-29T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-PB-020",
+        "component": "Power bank 20,000 mAh",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1240",
+    "order_id": "1240",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW009819560BE",
+    "promised_by": "2020-10-20",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2020-10-17T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2020-10-17T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2020-10-18T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2020-10-19T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2020-10-20T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-GL-002",
+        "component": "Leather gloves",
+        "scanned": true
+      },
+      {
+        "sku": "EL-SP-310",
+        "component": "Bluetooth speaker",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1255",
+    "order_id": "1255",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA009938345BE",
+    "promised_by": "2020-11-10",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2020-11-07T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2020-11-07T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2020-11-08T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-HD-001",
+        "component": "External SSD 1 TB",
+        "scanned": true
+      },
+      {
+        "sku": "EL-HD-001",
+        "component": "External SSD 1 TB",
+        "scanned": true
+      },
+      {
+        "sku": "EL-SP-310",
+        "component": "Bluetooth speaker",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1267",
+    "order_id": "1267",
+    "carrier": "CityCourier",
+    "tracking_number": "CI010033373BE",
+    "promised_by": "2020-11-23",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2020-11-20T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2020-11-20T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2020-11-21T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2020-11-22T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-JN-032",
+        "component": "Straight-leg jeans",
+        "scanned": true
+      },
+      {
+        "sku": "HO-PL-002",
+        "component": "Plant pots, set of 2",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1286",
+    "order_id": "1286",
+    "carrier": "CityCourier",
+    "tracking_number": "CI010183834BE",
+    "promised_by": "2021-02-20",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2021-02-17T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2021-02-17T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2021-02-18T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2021-02-19T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-TB-064",
+        "component": "Sonic electric toothbrush (charger included)",
+        "scanned": true
+      },
+      {
+        "sku": "HO-ST-006",
+        "component": "Food storage boxes, set of 6",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1300",
+    "order_id": "1300",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA010294700BE",
+    "promised_by": "2021-02-23",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2021-02-20T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2021-02-20T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2021-02-21T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-CB-005",
+        "component": "USB-C cable, 2 m",
+        "scanned": true
+      },
+      {
+        "sku": "EL-PB-020",
+        "component": "Power bank 20,000 mAh",
+        "scanned": true
+      },
+      {
+        "sku": "HO-LM-012",
+        "component": "LED desk lamp",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1319",
+    "order_id": "1319",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW010445161BE",
+    "promised_by": "2021-03-06",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2021-03-03T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2021-03-03T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2021-03-04T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2021-03-05T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2021-03-06T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-KB-410",
+        "component": "Mechanical keyboard",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1339",
+    "order_id": "1339",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA010603541BE",
+    "promised_by": "2021-03-08",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2021-03-05T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2021-03-05T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2021-03-06T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2021-03-07T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-ST-006",
+        "component": "Food storage boxes, set of 6",
+        "scanned": true
+      },
+      {
+        "sku": "EL-SW-300",
+        "component": "Smartwatch",
+        "scanned": true
+      },
+      {
+        "sku": "CL-SK-005",
+        "component": "Wool socks, pack of 5",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1347",
+    "order_id": "1347",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW010666893BE",
+    "promised_by": "2021-05-17",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2021-05-14T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2021-05-14T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2021-05-15T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2021-05-16T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-SK-005",
+        "component": "Wool socks, pack of 5",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1362",
+    "order_id": "1362",
+    "carrier": "CityCourier",
+    "tracking_number": "CI010785678BE",
+    "promised_by": "2021-05-23",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2021-05-20T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2021-05-20T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2021-05-21T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2021-05-22T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-EK-150",
+        "component": "E-reader",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1378",
+    "order_id": "1378",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA010912382BE",
+    "promised_by": "2021-06-13",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2021-06-10T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2021-06-10T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2021-06-11T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2021-06-12T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2021-06-13T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-HP-200",
+        "component": "Over-ear wireless headphones",
+        "scanned": true
+      },
+      {
+        "sku": "EL-EK-150",
+        "component": "E-reader",
+        "scanned": true
+      },
+      {
+        "sku": "EL-EK-150",
+        "component": "E-reader",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1388",
+    "order_id": "1388",
+    "carrier": "CityCourier",
+    "tracking_number": "CI010991572BE",
+    "promised_by": "2021-06-16",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2021-06-13T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2021-06-13T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2021-06-14T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2021-06-15T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-RJ-110",
+        "component": "Rain jacket",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1402",
+    "order_id": "1402",
+    "carrier": "CityCourier",
+    "tracking_number": "CI011102438BE",
+    "promised_by": "2021-06-28",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2021-06-25T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2021-06-25T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2021-06-26T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-KB-410",
+        "component": "Mechanical keyboard",
+        "scanned": true
+      },
+      {
+        "sku": "EL-KB-410",
+        "component": "Mechanical keyboard",
+        "scanned": true
+      },
+      {
+        "sku": "EL-EK-150",
+        "component": "E-reader",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1417",
+    "order_id": "1417",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW011221223BE",
+    "promised_by": "2021-09-03",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2021-08-31T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2021-08-31T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2021-09-01T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2021-09-02T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2021-09-03T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-LM-012",
+        "component": "LED desk lamp",
+        "scanned": true
+      },
+      {
+        "sku": "EL-SW-300",
+        "component": "Smartwatch",
+        "scanned": true
+      },
+      {
+        "sku": "EL-SW-300",
+        "component": "Smartwatch",
+        "scanned": true
+      },
+      {
+        "sku": "CL-GL-002",
+        "component": "Leather gloves",
+        "scanned": true
+      },
+      {
+        "sku": "CL-GL-002",
+        "component": "Leather gloves",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1428",
+    "order_id": "1428",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA011308332BE",
+    "promised_by": "2021-09-14",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2021-09-11T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2021-09-11T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2021-09-12T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-HP-200",
+        "component": "Over-ear wireless headphones",
+        "scanned": true
+      },
+      {
+        "sku": "EL-HP-200",
+        "component": "Over-ear wireless headphones",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1443",
+    "order_id": "1443",
+    "carrier": "CityCourier",
+    "tracking_number": "CI011427117BE",
+    "promised_by": "2021-10-22",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2021-10-19T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2021-10-19T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2021-10-20T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-SK-005",
+        "component": "Wool socks, pack of 5",
+        "scanned": true
+      },
+      {
+        "sku": "CL-SK-005",
+        "component": "Wool socks, pack of 5",
+        "scanned": true
+      },
+      {
+        "sku": "EL-WC-080",
+        "component": "Webcam 1080p",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1460",
+    "order_id": "1460",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA011561740BE",
+    "promised_by": "2021-11-25",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2021-11-22T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2021-11-22T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2021-11-23T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-TB-064",
+        "component": "Sonic electric toothbrush (charger included)",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1468",
+    "order_id": "1468",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW011625092BE",
+    "promised_by": "2021-11-27",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2021-11-24T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2021-11-24T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2021-11-25T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2021-11-26T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-VC-220",
+        "component": "Cordless vacuum cleaner",
+        "scanned": true
+      },
+      {
+        "sku": "EL-KB-410",
+        "component": "Mechanical keyboard",
+        "scanned": true
+      },
+      {
+        "sku": "EL-KB-410",
+        "component": "Mechanical keyboard",
+        "scanned": true
+      },
+      {
+        "sku": "CL-GL-002",
+        "component": "Leather gloves",
+        "scanned": true
+      },
+      {
+        "sku": "CL-GL-002",
+        "component": "Leather gloves",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1479",
+    "order_id": "1479",
+    "carrier": "CityCourier",
+    "tracking_number": "CI011712201BE",
+    "promised_by": "2021-12-06",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2021-12-03T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2021-12-03T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2021-12-04T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2021-12-05T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2021-12-06T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-HP-200",
+        "component": "Over-ear wireless headphones",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1488",
+    "order_id": "1488",
+    "carrier": "CityCourier",
+    "tracking_number": "CI011783472BE",
+    "promised_by": "2021-12-12",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2021-12-09T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2021-12-09T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2021-12-10T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2021-12-11T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2021-12-12T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-LM-012",
+        "component": "LED desk lamp",
+        "scanned": true
+      },
+      {
+        "sku": "HO-KT-030",
+        "component": "Electric kettle",
+        "scanned": true
+      },
+      {
+        "sku": "HO-KT-030",
+        "component": "Electric kettle",
+        "scanned": true
+      },
+      {
+        "sku": "HO-VC-220",
+        "component": "Cordless vacuum cleaner",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1504",
+    "order_id": "1504",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA011910176BE",
+    "promised_by": "2022-01-05",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2022-01-02T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2022-01-02T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2022-01-03T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-TS-003",
+        "component": "Cotton T-shirts, pack of 3",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1519",
+    "order_id": "1519",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA012028961BE",
+    "promised_by": "2022-01-06",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2022-01-03T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2022-01-03T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2022-01-04T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2022-01-05T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2022-01-06T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-SN-042",
+        "component": "Running shoes",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1539",
+    "order_id": "1539",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW012187341BE",
+    "promised_by": "2022-01-22",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2022-01-19T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2022-01-19T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2022-01-20T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-TB-064",
+        "component": "Sonic electric toothbrush (charger included)",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1553",
+    "order_id": "1553",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA012298207BE",
+    "promised_by": "2022-02-11",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2022-02-08T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2022-02-08T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2022-02-09T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2022-02-10T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-LM-012",
+        "component": "LED desk lamp",
+        "scanned": true
+      },
+      {
+        "sku": "EL-HD-001",
+        "component": "External SSD 1 TB",
+        "scanned": true
+      },
+      {
+        "sku": "HO-KT-030",
+        "component": "Electric kettle",
+        "scanned": true
+      },
+      {
+        "sku": "HO-KT-030",
+        "component": "Electric kettle",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1561",
+    "order_id": "1561",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA012361559BE",
+    "promised_by": "2022-03-03",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2022-02-28T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2022-02-28T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2022-03-01T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-LM-012",
+        "component": "LED desk lamp",
+        "scanned": true
+      },
+      {
+        "sku": "HO-LM-012",
+        "component": "LED desk lamp",
+        "scanned": true
+      },
+      {
+        "sku": "HO-VC-220",
+        "component": "Cordless vacuum cleaner",
+        "scanned": true
+      },
+      {
+        "sku": "EL-TB-064",
+        "component": "Sonic electric toothbrush (charger included)",
+        "scanned": true
+      },
+      {
+        "sku": "EL-TB-064",
+        "component": "Sonic electric toothbrush (charger included)",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1576",
+    "order_id": "1576",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW012480344BE",
+    "promised_by": "2022-03-11",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2022-03-08T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2022-03-08T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2022-03-09T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2022-03-10T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-SC-001",
+        "component": "Knitted scarf",
+        "scanned": true
+      },
+      {
+        "sku": "CL-SC-001",
+        "component": "Knitted scarf",
+        "scanned": true
+      },
+      {
+        "sku": "HO-PL-002",
+        "component": "Plant pots, set of 2",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1590",
+    "order_id": "1590",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA012591210BE",
+    "promised_by": "2022-03-16",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2022-03-13T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2022-03-13T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2022-03-14T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2022-03-15T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-EB-110",
+        "component": "Wireless earbuds",
+        "scanned": true
+      },
+      {
+        "sku": "EL-EB-110",
+        "component": "Wireless earbuds",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1602",
+    "order_id": "1602",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA012686238BE",
+    "promised_by": "2022-03-22",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2022-03-19T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2022-03-19T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2022-03-20T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2022-03-21T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2022-03-22T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-CF-090",
+        "component": "Drip coffee maker",
+        "scanned": true
+      },
+      {
+        "sku": "EL-EK-150",
+        "component": "E-reader",
+        "scanned": true
+      },
+      {
+        "sku": "HO-LM-012",
+        "component": "LED desk lamp",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1610",
+    "order_id": "1610",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW012749590BE",
+    "promised_by": "2022-03-25",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2022-03-22T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2022-03-22T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2022-03-23T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-PB-020",
+        "component": "Power bank 20,000 mAh",
+        "scanned": true
+      },
+      {
+        "sku": "EL-PB-020",
+        "component": "Power bank 20,000 mAh",
+        "scanned": true
+      },
+      {
+        "sku": "EL-KB-410",
+        "component": "Mechanical keyboard",
+        "scanned": true
+      },
+      {
+        "sku": "EL-KB-410",
+        "component": "Mechanical keyboard",
+        "scanned": true
+      },
+      {
+        "sku": "HO-TW-004",
+        "component": "Bath towels, set of 4",
+        "scanned": true
+      },
+      {
+        "sku": "HO-TW-004",
+        "component": "Bath towels, set of 4",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1626",
+    "order_id": "1626",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW012876294BE",
+    "promised_by": "2022-04-18",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2022-04-15T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2022-04-15T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2022-04-16T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-TS-003",
+        "component": "Cotton T-shirts, pack of 3",
+        "scanned": true
+      },
+      {
+        "sku": "CL-TS-003",
+        "component": "Cotton T-shirts, pack of 3",
+        "scanned": true
+      },
+      {
+        "sku": "EL-SP-310",
+        "component": "Bluetooth speaker",
+        "scanned": true
+      },
+      {
+        "sku": "EL-SP-310",
+        "component": "Bluetooth speaker",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1635",
+    "order_id": "1635",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA012947565BE",
+    "promised_by": "2022-04-19",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2022-04-16T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2022-04-16T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2022-04-17T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-MS-120",
+        "component": "Wireless mouse",
+        "scanned": true
+      },
+      {
+        "sku": "CL-JN-032",
+        "component": "Straight-leg jeans",
+        "scanned": true
+      },
+      {
+        "sku": "EL-SP-310",
+        "component": "Bluetooth speaker",
+        "scanned": true
+      },
+      {
+        "sku": "EL-SP-310",
+        "component": "Bluetooth speaker",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1645",
+    "order_id": "1645",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA013026755BE",
+    "promised_by": "2022-05-09",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2022-05-06T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2022-05-06T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2022-05-07T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2022-05-08T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-TB-064",
+        "component": "Sonic electric toothbrush (charger included)",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1664",
+    "order_id": "1664",
+    "carrier": "CityCourier",
+    "tracking_number": "CI013177216BE",
+    "promised_by": "2022-05-15",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2022-05-12T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2022-05-12T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2022-05-13T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2022-05-14T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-SW-M01",
+        "component": "Merino sweater",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1683",
+    "order_id": "1683",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW013327677BE",
+    "promised_by": "2022-06-03",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2022-05-31T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2022-05-31T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2022-06-01T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2022-06-02T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-EB-110",
+        "component": "Wireless earbuds",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1700",
+    "order_id": "1700",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW013462300BE",
+    "promised_by": "2022-07-13",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2022-07-10T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2022-07-10T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2022-07-11T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-PN-028",
+        "component": "Non-stick frying pan, 28 cm",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1720",
+    "order_id": "1720",
+    "carrier": "CityCourier",
+    "tracking_number": "CI013620680BE",
+    "promised_by": "2022-08-10",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2022-08-07T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2022-08-07T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2022-08-08T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2022-08-09T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2022-08-10T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-KB-410",
+        "component": "Mechanical keyboard",
+        "scanned": true
+      },
+      {
+        "sku": "CL-SN-042",
+        "component": "Running shoes",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1735",
+    "order_id": "1735",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA013739465BE",
+    "promised_by": "2022-08-20",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2022-08-17T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2022-08-17T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2022-08-18T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2022-08-19T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2022-08-20T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-MS-120",
+        "component": "Wireless mouse",
+        "scanned": true
+      },
+      {
+        "sku": "CL-GL-002",
+        "component": "Leather gloves",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1753",
+    "order_id": "1753",
+    "carrier": "CityCourier",
+    "tracking_number": "CI013882007BE",
+    "promised_by": "2022-09-04",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2022-09-01T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2022-09-01T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2022-09-02T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2022-09-03T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2022-09-04T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-BL-049",
+        "component": "Countertop blender",
+        "scanned": true
+      },
+      {
+        "sku": "EL-PB-020",
+        "component": "Power bank 20,000 mAh",
+        "scanned": true
+      },
+      {
+        "sku": "EL-HD-001",
+        "component": "External SSD 1 TB",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1762",
+    "order_id": "1762",
+    "carrier": "CityCourier",
+    "tracking_number": "CI013953278BE",
+    "promised_by": "2022-09-07",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2022-09-04T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2022-09-04T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2022-09-05T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2022-09-06T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2022-09-07T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-TW-004",
+        "component": "Bath towels, set of 4",
+        "scanned": true
+      },
+      {
+        "sku": "HO-TW-004",
+        "component": "Bath towels, set of 4",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1772",
+    "order_id": "1772",
+    "carrier": "CityCourier",
+    "tracking_number": "CI014032468BE",
+    "promised_by": "2022-11-13",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2022-11-10T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2022-11-10T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2022-11-11T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2022-11-12T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-PN-028",
+        "component": "Non-stick frying pan, 28 cm",
+        "scanned": true
+      },
+      {
+        "sku": "EL-EK-150",
+        "component": "E-reader",
+        "scanned": true
+      },
+      {
+        "sku": "EL-EK-150",
+        "component": "E-reader",
+        "scanned": true
+      },
+      {
+        "sku": "CL-RJ-110",
+        "component": "Rain jacket",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1782",
+    "order_id": "1782",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW014111658BE",
+    "promised_by": "2022-11-27",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2022-11-24T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2022-11-24T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2022-11-25T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-TB-064",
+        "component": "Sonic electric toothbrush (charger included)",
+        "scanned": true
+      },
+      {
+        "sku": "CL-RJ-110",
+        "component": "Rain jacket",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1794",
+    "order_id": "1794",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA014206686BE",
+    "promised_by": "2022-12-17",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2022-12-14T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2022-12-14T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2022-12-15T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2022-12-16T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2022-12-17T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-TS-003",
+        "component": "Cotton T-shirts, pack of 3",
+        "scanned": true
+      },
+      {
+        "sku": "EL-HP-200",
+        "component": "Over-ear wireless headphones",
+        "scanned": true
+      },
+      {
+        "sku": "CL-JN-032",
+        "component": "Straight-leg jeans",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1804",
+    "order_id": "1804",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW014285876BE",
+    "promised_by": "2023-01-01",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2022-12-29T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2022-12-29T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2022-12-30T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-BS-160",
+        "component": "Bed sheet set, 160 x 200",
+        "scanned": true
+      },
+      {
+        "sku": "HO-BS-160",
+        "component": "Bed sheet set, 160 x 200",
+        "scanned": true
+      },
+      {
+        "sku": "EL-KB-410",
+        "component": "Mechanical keyboard",
+        "scanned": true
+      },
+      {
+        "sku": "CL-SW-M01",
+        "component": "Merino sweater",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1822",
+    "order_id": "1822",
+    "carrier": "CityCourier",
+    "tracking_number": "CI014428418BE",
+    "promised_by": "2023-01-12",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-01-09T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-01-09T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-01-10T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2023-01-11T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-KB-410",
+        "component": "Mechanical keyboard",
+        "scanned": true
+      },
+      {
+        "sku": "EL-KB-410",
+        "component": "Mechanical keyboard",
+        "scanned": true
+      },
+      {
+        "sku": "HO-LM-012",
+        "component": "LED desk lamp",
+        "scanned": true
+      },
+      {
+        "sku": "CL-JN-032",
+        "component": "Straight-leg jeans",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1835",
+    "order_id": "1835",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW014531365BE",
+    "promised_by": "2023-02-06",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-02-03T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-02-03T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-02-04T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-ST-006",
+        "component": "Food storage boxes, set of 6",
+        "scanned": true
+      },
+      {
+        "sku": "HO-PN-028",
+        "component": "Non-stick frying pan, 28 cm",
+        "scanned": true
+      },
+      {
+        "sku": "CL-GL-002",
+        "component": "Leather gloves",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1848",
+    "order_id": "1848",
+    "carrier": "CityCourier",
+    "tracking_number": "CI014634312BE",
+    "promised_by": "2023-02-09",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-02-06T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-02-06T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-02-07T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-RJ-110",
+        "component": "Rain jacket",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1863",
+    "order_id": "1863",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA014753097BE",
+    "promised_by": "2023-02-20",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-02-17T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-02-17T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-02-18T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-SW-M01",
+        "component": "Merino sweater",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1871",
+    "order_id": "1871",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW014816449BE",
+    "promised_by": "2023-02-24",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-02-21T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-02-21T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-02-22T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-HP-200",
+        "component": "Over-ear wireless headphones",
+        "scanned": true
+      },
+      {
+        "sku": "EL-HP-200",
+        "component": "Over-ear wireless headphones",
+        "scanned": true
+      },
+      {
+        "sku": "CL-SK-005",
+        "component": "Wool socks, pack of 5",
+        "scanned": true
+      },
+      {
+        "sku": "EL-EK-150",
+        "component": "E-reader",
+        "scanned": true
+      },
+      {
+        "sku": "EL-EK-150",
+        "component": "E-reader",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1883",
+    "order_id": "1883",
+    "carrier": "CityCourier",
+    "tracking_number": "CI014911477BE",
+    "promised_by": "2023-02-28",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-02-25T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-02-25T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-02-26T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-HP-200",
+        "component": "Over-ear wireless headphones",
+        "scanned": true
+      },
+      {
+        "sku": "EL-HP-200",
+        "component": "Over-ear wireless headphones",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1893",
+    "order_id": "1893",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA014990667BE",
+    "promised_by": "2023-03-15",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-03-12T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-03-12T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-03-13T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-GL-002",
+        "component": "Leather gloves",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1906",
+    "order_id": "1906",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA015093614BE",
+    "promised_by": "2023-03-30",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-03-27T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-03-27T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-03-28T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2023-03-29T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2023-03-30T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-PB-020",
+        "component": "Power bank 20,000 mAh",
+        "scanned": true
+      },
+      {
+        "sku": "EL-EB-110",
+        "component": "Wireless earbuds",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1915",
+    "order_id": "1915",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA015164885BE",
+    "promised_by": "2023-04-01",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-03-29T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-03-29T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-03-30T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-BS-160",
+        "component": "Bed sheet set, 160 x 200",
+        "scanned": true
+      },
+      {
+        "sku": "HO-BS-160",
+        "component": "Bed sheet set, 160 x 200",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1932",
+    "order_id": "1932",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW015299508BE",
+    "promised_by": "2023-04-07",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-04-04T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-04-04T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-04-05T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2023-04-06T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2023-04-07T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-GL-002",
+        "component": "Leather gloves",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1947",
+    "order_id": "1947",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA015418293BE",
+    "promised_by": "2023-04-15",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-04-12T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-04-12T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-04-13T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2023-04-14T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-ST-006",
+        "component": "Food storage boxes, set of 6",
+        "scanned": true
+      },
+      {
+        "sku": "HO-ST-006",
+        "component": "Food storage boxes, set of 6",
+        "scanned": true
+      },
+      {
+        "sku": "EL-CB-005",
+        "component": "USB-C cable, 2 m",
+        "scanned": true
+      },
+      {
+        "sku": "HO-PN-028",
+        "component": "Non-stick frying pan, 28 cm",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1962",
+    "order_id": "1962",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA015537078BE",
+    "promised_by": "2023-04-17",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-04-14T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-04-14T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-04-15T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2023-04-16T14:00:00",
+        "location": "Brussels",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-PB-020",
+        "component": "Power bank 20,000 mAh",
+        "scanned": true
+      },
+      {
+        "sku": "EL-EB-110",
+        "component": "Wireless earbuds",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1971",
+    "order_id": "1971",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW015608349BE",
+    "promised_by": "2023-04-20",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-04-17T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-04-17T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-04-18T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2023-04-19T14:00:00",
+        "location": "Brussels",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-BL-049",
+        "component": "Countertop blender",
+        "scanned": true
+      },
+      {
+        "sku": "HO-BL-049",
+        "component": "Countertop blender",
+        "scanned": true
+      },
+      {
+        "sku": "EL-MS-120",
+        "component": "Wireless mouse",
+        "scanned": true
+      },
+      {
+        "sku": "HO-TW-004",
+        "component": "Bath towels, set of 4",
+        "scanned": true
+      },
+      {
+        "sku": "HO-TW-004",
+        "component": "Bath towels, set of 4",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1979",
+    "order_id": "1979",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA015671701BE",
+    "promised_by": "2023-04-28",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-04-25T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-04-25T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-04-26T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2023-04-27T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-VC-220",
+        "component": "Cordless vacuum cleaner",
+        "scanned": true
+      },
+      {
+        "sku": "EL-EK-150",
+        "component": "E-reader",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-1996",
+    "order_id": "1996",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW015806324BE",
+    "promised_by": "2023-04-30",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-04-27T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-04-27T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-04-28T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2023-04-29T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2023-04-30T14:00:00",
+        "location": "Brussels",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-PL-002",
+        "component": "Plant pots, set of 2",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2010",
+    "order_id": "2010",
+    "carrier": "CityCourier",
+    "tracking_number": "CI015917190BE",
+    "promised_by": "2023-05-16",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-05-13T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-05-13T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-05-14T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2023-05-15T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-KT-030",
+        "component": "Electric kettle",
+        "scanned": true
+      },
+      {
+        "sku": "HO-TW-004",
+        "component": "Bath towels, set of 4",
+        "scanned": true
+      },
+      {
+        "sku": "HO-TW-004",
+        "component": "Bath towels, set of 4",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2018",
+    "order_id": "2018",
+    "carrier": "CityCourier",
+    "tracking_number": "CI015980542BE",
+    "promised_by": "2023-05-30",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-05-27T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-05-27T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-05-28T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-SC-001",
+        "component": "Knitted scarf",
+        "scanned": true
+      },
+      {
+        "sku": "CL-SC-001",
+        "component": "Knitted scarf",
+        "scanned": true
+      },
+      {
+        "sku": "HO-BS-160",
+        "component": "Bed sheet set, 160 x 200",
+        "scanned": true
+      },
+      {
+        "sku": "CL-RJ-110",
+        "component": "Rain jacket",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2030",
+    "order_id": "2030",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA016075570BE",
+    "promised_by": "2023-06-23",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-06-20T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-06-20T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-06-21T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2023-06-22T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2023-06-23T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-KT-030",
+        "component": "Electric kettle",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2040",
+    "order_id": "2040",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA016154760BE",
+    "promised_by": "2023-07-15",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-07-12T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-07-12T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-07-13T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-LM-012",
+        "component": "LED desk lamp",
+        "scanned": true
+      },
+      {
+        "sku": "EL-WC-080",
+        "component": "Webcam 1080p",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2059",
+    "order_id": "2059",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW016305221BE",
+    "promised_by": "2023-07-16",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-07-13T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-07-13T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-07-14T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2023-07-15T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-BL-049",
+        "component": "Countertop blender",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2098",
+    "order_id": "2098",
+    "carrier": "CityCourier",
+    "tracking_number": "CI016614062BE",
+    "promised_by": "2023-07-17",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-07-14T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-07-14T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-07-15T14:00:00",
+        "location": "Brussels",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-SK-005",
+        "component": "Wool socks, pack of 5",
+        "scanned": true
+      },
+      {
+        "sku": "CL-SK-005",
+        "component": "Wool socks, pack of 5",
+        "scanned": true
+      },
+      {
+        "sku": "CL-JN-032",
+        "component": "Straight-leg jeans",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2107",
+    "order_id": "2107",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW016685333BE",
+    "promised_by": "2023-08-28",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-08-25T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-08-25T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-08-26T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2023-08-27T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-SP-310",
+        "component": "Bluetooth speaker",
+        "scanned": true
+      },
+      {
+        "sku": "EL-SP-310",
+        "component": "Bluetooth speaker",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2123",
+    "order_id": "2123",
+    "carrier": "CityCourier",
+    "tracking_number": "CI016812037BE",
+    "promised_by": "2023-08-31",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-08-28T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-08-28T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-08-29T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-PB-020",
+        "component": "Power bank 20,000 mAh",
+        "scanned": true
+      },
+      {
+        "sku": "EL-PB-020",
+        "component": "Power bank 20,000 mAh",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2132",
+    "order_id": "2132",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW016883308BE",
+    "promised_by": "2023-09-21",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-09-18T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-09-18T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-09-19T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-HD-001",
+        "component": "External SSD 1 TB",
+        "scanned": true
+      },
+      {
+        "sku": "EL-PB-020",
+        "component": "Power bank 20,000 mAh",
+        "scanned": true
+      },
+      {
+        "sku": "EL-MS-120",
+        "component": "Wireless mouse",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2149",
+    "order_id": "2149",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA017017931BE",
+    "promised_by": "2023-10-06",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-10-03T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-10-03T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-10-04T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2023-10-05T14:00:00",
+        "location": "Brussels",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-EK-150",
+        "component": "E-reader",
+        "scanned": true
+      },
+      {
+        "sku": "EL-EK-150",
+        "component": "E-reader",
+        "scanned": true
+      },
+      {
+        "sku": "EL-SW-300",
+        "component": "Smartwatch",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2166",
+    "order_id": "2166",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA017152554BE",
+    "promised_by": "2023-10-14",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-10-11T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-10-11T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-10-12T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2023-10-13T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-RJ-110",
+        "component": "Rain jacket",
+        "scanned": true
+      },
+      {
+        "sku": "CL-RJ-110",
+        "component": "Rain jacket",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2186",
+    "order_id": "2186",
+    "carrier": "CityCourier",
+    "tracking_number": "CI017310934BE",
+    "promised_by": "2023-10-25",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-10-22T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-10-22T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-10-23T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-ST-006",
+        "component": "Food storage boxes, set of 6",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2201",
+    "order_id": "2201",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA017429719BE",
+    "promised_by": "2023-10-26",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-10-23T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-10-23T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-10-24T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2023-10-25T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-SN-042",
+        "component": "Running shoes",
+        "scanned": true
+      },
+      {
+        "sku": "CL-SN-042",
+        "component": "Running shoes",
+        "scanned": true
+      },
+      {
+        "sku": "EL-SW-300",
+        "component": "Smartwatch",
+        "scanned": true
+      },
+      {
+        "sku": "EL-SW-300",
+        "component": "Smartwatch",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2225",
+    "order_id": "2225",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW017619775BE",
+    "promised_by": "2023-11-17",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-11-14T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-11-14T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-11-15T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2023-11-16T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-BS-160",
+        "component": "Bed sheet set, 160 x 200",
+        "scanned": true
+      },
+      {
+        "sku": "CL-JN-032",
+        "component": "Straight-leg jeans",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2233",
+    "order_id": "2233",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW017683127BE",
+    "promised_by": "2023-11-18",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-11-15T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-11-15T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-11-16T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2023-11-17T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-TW-004",
+        "component": "Bath towels, set of 4",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2249",
+    "order_id": "2249",
+    "carrier": "CityCourier",
+    "tracking_number": "CI017809831BE",
+    "promised_by": "2023-11-19",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-11-16T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-11-16T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-11-17T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2023-11-18T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-ST-006",
+        "component": "Food storage boxes, set of 6",
+        "scanned": true
+      },
+      {
+        "sku": "EL-HD-001",
+        "component": "External SSD 1 TB",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2262",
+    "order_id": "2262",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA017912778BE",
+    "promised_by": "2023-11-29",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-11-26T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-11-26T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-11-27T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2023-11-28T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-KT-030",
+        "component": "Electric kettle",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2277",
+    "order_id": "2277",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW018031563BE",
+    "promised_by": "2023-12-07",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2023-12-04T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2023-12-04T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2023-12-05T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2023-12-06T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-SK-005",
+        "component": "Wool socks, pack of 5",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2293",
+    "order_id": "2293",
+    "carrier": "CityCourier",
+    "tracking_number": "CI018158267BE",
+    "promised_by": "2024-01-12",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2024-01-09T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2024-01-09T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2024-01-10T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2024-01-11T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2024-01-12T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-KB-410",
+        "component": "Mechanical keyboard",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2313",
+    "order_id": "2313",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW018316647BE",
+    "promised_by": "2024-01-21",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2024-01-18T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2024-01-18T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2024-01-19T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-SW-M01",
+        "component": "Merino sweater",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2329",
+    "order_id": "2329",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA018443351BE",
+    "promised_by": "2024-01-27",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2024-01-24T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2024-01-24T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2024-01-25T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2024-01-26T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-MS-120",
+        "component": "Wireless mouse",
+        "scanned": true
+      },
+      {
+        "sku": "EL-MS-120",
+        "component": "Wireless mouse",
+        "scanned": true
+      },
+      {
+        "sku": "CL-SW-M01",
+        "component": "Merino sweater",
+        "scanned": true
+      },
+      {
+        "sku": "EL-EK-150",
+        "component": "E-reader",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2343",
+    "order_id": "2343",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA018554217BE",
+    "promised_by": "2024-02-18",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2024-02-15T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2024-02-15T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2024-02-16T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2024-02-17T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2024-02-18T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-TW-004",
+        "component": "Bath towels, set of 4",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2356",
+    "order_id": "2356",
+    "carrier": "CityCourier",
+    "tracking_number": "CI018657164BE",
+    "promised_by": "2024-02-25",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2024-02-22T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2024-02-22T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2024-02-23T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2024-02-24T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2024-02-25T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-SW-300",
+        "component": "Smartwatch",
+        "scanned": true
+      },
+      {
+        "sku": "EL-SW-300",
+        "component": "Smartwatch",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2368",
+    "order_id": "2368",
+    "carrier": "CityCourier",
+    "tracking_number": "CI018752192BE",
+    "promised_by": "2024-03-10",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2024-03-07T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2024-03-07T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2024-03-08T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2024-03-09T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-EK-150",
+        "component": "E-reader",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2380",
+    "order_id": "2380",
+    "carrier": "CityCourier",
+    "tracking_number": "CI018847220BE",
+    "promised_by": "2024-03-17",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2024-03-14T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2024-03-14T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2024-03-15T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2024-03-16T14:00:00",
+        "location": "Brussels",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-RJ-110",
+        "component": "Rain jacket",
+        "scanned": true
+      },
+      {
+        "sku": "CL-JN-032",
+        "component": "Straight-leg jeans",
+        "scanned": true
+      },
+      {
+        "sku": "EL-SP-310",
+        "component": "Bluetooth speaker",
+        "scanned": true
+      },
+      {
+        "sku": "EL-SP-310",
+        "component": "Bluetooth speaker",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2395",
+    "order_id": "2395",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA018966005BE",
+    "promised_by": "2024-03-18",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2024-03-15T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2024-03-15T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2024-03-16T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2024-03-17T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2024-03-18T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-CB-005",
+        "component": "USB-C cable, 2 m",
+        "scanned": true
+      },
+      {
+        "sku": "EL-PB-020",
+        "component": "Power bank 20,000 mAh",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2411",
+    "order_id": "2411",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW019092709BE",
+    "promised_by": "2024-03-20",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2024-03-17T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2024-03-17T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2024-03-18T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-CF-090",
+        "component": "Drip coffee maker",
+        "scanned": true
+      },
+      {
+        "sku": "EL-PB-020",
+        "component": "Power bank 20,000 mAh",
+        "scanned": true
+      },
+      {
+        "sku": "EL-PB-020",
+        "component": "Power bank 20,000 mAh",
+        "scanned": true
+      },
+      {
+        "sku": "CL-GL-002",
+        "component": "Leather gloves",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2421",
+    "order_id": "2421",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW019171899BE",
+    "promised_by": "2024-04-13",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2024-04-10T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2024-04-10T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2024-04-11T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2024-04-12T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-TW-004",
+        "component": "Bath towels, set of 4",
+        "scanned": true
+      },
+      {
+        "sku": "HO-PN-028",
+        "component": "Non-stick frying pan, 28 cm",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2439",
+    "order_id": "2439",
+    "carrier": "CityCourier",
+    "tracking_number": "CI019314441BE",
+    "promised_by": "2024-05-23",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2024-05-20T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2024-05-20T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2024-05-21T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-SC-001",
+        "component": "Knitted scarf",
+        "scanned": true
+      },
+      {
+        "sku": "CL-SC-001",
+        "component": "Knitted scarf",
+        "scanned": true
+      },
+      {
+        "sku": "CL-TS-003",
+        "component": "Cotton T-shirts, pack of 3",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2454",
+    "order_id": "2454",
+    "carrier": "CityCourier",
+    "tracking_number": "CI019433226BE",
+    "promised_by": "2024-06-01",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2024-05-29T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2024-05-29T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2024-05-30T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-TW-004",
+        "component": "Bath towels, set of 4",
+        "scanned": true
+      },
+      {
+        "sku": "EL-HD-001",
+        "component": "External SSD 1 TB",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2473",
+    "order_id": "2473",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA019583687BE",
+    "promised_by": "2024-07-05",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2024-07-02T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2024-07-02T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2024-07-03T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2024-07-04T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2024-07-05T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-WC-080",
+        "component": "Webcam 1080p",
+        "scanned": true
+      },
+      {
+        "sku": "CL-TS-003",
+        "component": "Cotton T-shirts, pack of 3",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2492",
+    "order_id": "2492",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW019734148BE",
+    "promised_by": "2024-07-29",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2024-07-26T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2024-07-26T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2024-07-27T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2024-07-28T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2024-07-29T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-KT-030",
+        "component": "Electric kettle",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2508",
+    "order_id": "2508",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW019860852BE",
+    "promised_by": "2024-08-08",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2024-08-05T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2024-08-05T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2024-08-06T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2024-08-07T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2024-08-08T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-KB-410",
+        "component": "Mechanical keyboard",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2517",
+    "order_id": "2517",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW019932123BE",
+    "promised_by": "2024-08-12",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2024-08-09T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2024-08-09T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2024-08-10T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2024-08-11T14:00:00",
+        "location": "Leuven",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-WC-080",
+        "component": "Webcam 1080p",
+        "scanned": true
+      },
+      {
+        "sku": "EL-WC-080",
+        "component": "Webcam 1080p",
+        "scanned": true
+      },
+      {
+        "sku": "EL-KB-410",
+        "component": "Mechanical keyboard",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2525",
+    "order_id": "2525",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW019995475BE",
+    "promised_by": "2024-09-15",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2024-09-12T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2024-09-12T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2024-09-13T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2024-09-14T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-RJ-110",
+        "component": "Rain jacket",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2538",
+    "order_id": "2538",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW020098422BE",
+    "promised_by": "2024-09-16",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2024-09-13T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2024-09-13T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2024-09-14T14:00:00",
+        "location": "Brussels",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-KT-030",
+        "component": "Electric kettle",
+        "scanned": true
+      },
+      {
+        "sku": "HO-ST-006",
+        "component": "Food storage boxes, set of 6",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2548",
+    "order_id": "2548",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA020177612BE",
+    "promised_by": "2024-10-07",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2024-10-04T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2024-10-04T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2024-10-05T14:00:00",
+        "location": "Leuven",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-CF-090",
+        "component": "Drip coffee maker",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2562",
+    "order_id": "2562",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA020288478BE",
+    "promised_by": "2024-10-11",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2024-10-08T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2024-10-08T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2024-10-09T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2024-10-10T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2024-10-11T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-HD-001",
+        "component": "External SSD 1 TB",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2597",
+    "order_id": "2597",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW020565643BE",
+    "promised_by": "2024-12-07",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2024-12-04T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2024-12-04T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2024-12-05T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2024-12-06T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2024-12-07T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-CB-005",
+        "component": "USB-C cable, 2 m",
+        "scanned": true
+      },
+      {
+        "sku": "HO-ST-006",
+        "component": "Food storage boxes, set of 6",
+        "scanned": true
+      },
+      {
+        "sku": "HO-LM-012",
+        "component": "LED desk lamp",
+        "scanned": true
+      },
+      {
+        "sku": "HO-LM-012",
+        "component": "LED desk lamp",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2606",
+    "order_id": "2606",
+    "carrier": "CityCourier",
+    "tracking_number": "CI020636914BE",
+    "promised_by": "2024-12-08",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2024-12-05T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2024-12-05T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2024-12-06T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2024-12-07T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2024-12-08T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-SC-001",
+        "component": "Knitted scarf",
+        "scanned": true
+      },
+      {
+        "sku": "CL-SK-005",
+        "component": "Wool socks, pack of 5",
+        "scanned": true
+      },
+      {
+        "sku": "CL-SK-005",
+        "component": "Wool socks, pack of 5",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2620",
+    "order_id": "2620",
+    "carrier": "CityCourier",
+    "tracking_number": "CI020747780BE",
+    "promised_by": "2024-12-14",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2024-12-11T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2024-12-11T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2024-12-12T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2024-12-13T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2024-12-14T14:00:00",
+        "location": "Brussels",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-MS-120",
+        "component": "Wireless mouse",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2631",
+    "order_id": "2631",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW020834889BE",
+    "promised_by": "2025-01-01",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2024-12-29T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2024-12-29T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2024-12-30T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-LM-012",
+        "component": "LED desk lamp",
+        "scanned": true
+      },
+      {
+        "sku": "CL-SK-005",
+        "component": "Wool socks, pack of 5",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2651",
+    "order_id": "2651",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW020993269BE",
+    "promised_by": "2025-01-09",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2025-01-06T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2025-01-06T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2025-01-07T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-01-08T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-VC-220",
+        "component": "Cordless vacuum cleaner",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2667",
+    "order_id": "2667",
+    "carrier": "CityCourier",
+    "tracking_number": "CI021119973BE",
+    "promised_by": "2025-01-19",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2025-01-16T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2025-01-16T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2025-01-17T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-01-18T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-01-19T14:00:00",
+        "location": "Leuven",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-CB-005",
+        "component": "USB-C cable, 2 m",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2687",
+    "order_id": "2687",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA021278353BE",
+    "promised_by": "2025-01-23",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2025-01-20T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2025-01-20T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2025-01-21T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-01-22T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-01-23T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-KB-410",
+        "component": "Mechanical keyboard",
+        "scanned": true
+      },
+      {
+        "sku": "EL-KB-410",
+        "component": "Mechanical keyboard",
+        "scanned": true
+      },
+      {
+        "sku": "EL-TB-064",
+        "component": "Sonic electric toothbrush (charger included)",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2706",
+    "order_id": "2706",
+    "carrier": "CityCourier",
+    "tracking_number": "CI021428814BE",
+    "promised_by": "2025-02-01",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2025-01-29T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2025-01-29T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2025-01-30T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-JN-032",
+        "component": "Straight-leg jeans",
+        "scanned": true
+      },
+      {
+        "sku": "CL-JN-032",
+        "component": "Straight-leg jeans",
+        "scanned": true
+      },
+      {
+        "sku": "EL-HP-200",
+        "component": "Over-ear wireless headphones",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2719",
+    "order_id": "2719",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW021531761BE",
+    "promised_by": "2025-02-06",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2025-02-03T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2025-02-03T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2025-02-04T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-02-05T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-PB-020",
+        "component": "Power bank 20,000 mAh",
+        "scanned": true
+      },
+      {
+        "sku": "EL-PB-020",
+        "component": "Power bank 20,000 mAh",
+        "scanned": true
+      },
+      {
+        "sku": "CL-JN-032",
+        "component": "Straight-leg jeans",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2738",
+    "order_id": "2738",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA021682222BE",
+    "promised_by": "2025-03-07",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2025-03-04T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2025-03-04T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2025-03-05T14:00:00",
+        "location": "Brussels",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-KB-410",
+        "component": "Mechanical keyboard",
+        "scanned": true
+      },
+      {
+        "sku": "HO-BS-160",
+        "component": "Bed sheet set, 160 x 200",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2747",
+    "order_id": "2747",
+    "carrier": "CityCourier",
+    "tracking_number": "CI021753493BE",
+    "promised_by": "2025-03-08",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2025-03-05T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2025-03-05T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2025-03-06T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-03-07T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-03-08T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-PL-002",
+        "component": "Plant pots, set of 2",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2760",
+    "order_id": "2760",
+    "carrier": "CityCourier",
+    "tracking_number": "CI021856440BE",
+    "promised_by": "2025-03-23",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2025-03-20T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2025-03-20T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2025-03-21T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-03-22T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-SN-042",
+        "component": "Running shoes",
+        "scanned": true
+      },
+      {
+        "sku": "CL-SN-042",
+        "component": "Running shoes",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2771",
+    "order_id": "2771",
+    "carrier": "CityCourier",
+    "tracking_number": "CI021943549BE",
+    "promised_by": "2025-03-29",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2025-03-26T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2025-03-26T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2025-03-27T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-SC-001",
+        "component": "Knitted scarf",
+        "scanned": true
+      },
+      {
+        "sku": "CL-SC-001",
+        "component": "Knitted scarf",
+        "scanned": true
+      },
+      {
+        "sku": "CL-JN-032",
+        "component": "Straight-leg jeans",
+        "scanned": true
+      },
+      {
+        "sku": "HO-ST-006",
+        "component": "Food storage boxes, set of 6",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2785",
+    "order_id": "2785",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW022054415BE",
+    "promised_by": "2025-03-31",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2025-03-28T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2025-03-28T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2025-03-29T14:00:00",
+        "location": "Mechelen",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-BS-160",
+        "component": "Bed sheet set, 160 x 200",
+        "scanned": true
+      },
+      {
+        "sku": "CL-SK-005",
+        "component": "Wool socks, pack of 5",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2804",
+    "order_id": "2804",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW022204876BE",
+    "promised_by": "2025-04-05",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2025-04-02T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2025-04-02T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2025-04-03T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-04-04T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-BL-049",
+        "component": "Countertop blender",
+        "scanned": true
+      },
+      {
+        "sku": "EL-CB-005",
+        "component": "USB-C cable, 2 m",
+        "scanned": true
+      },
+      {
+        "sku": "EL-CB-005",
+        "component": "USB-C cable, 2 m",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2812",
+    "order_id": "2812",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW022268228BE",
+    "promised_by": "2025-05-09",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2025-05-06T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2025-05-06T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2025-05-07T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-05-08T14:00:00",
+        "location": "Leuven",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-SW-M01",
+        "component": "Merino sweater",
+        "scanned": true
+      },
+      {
+        "sku": "CL-SW-M01",
+        "component": "Merino sweater",
+        "scanned": true
+      },
+      {
+        "sku": "CL-RJ-110",
+        "component": "Rain jacket",
+        "scanned": true
+      },
+      {
+        "sku": "CL-JN-032",
+        "component": "Straight-leg jeans",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2827",
+    "order_id": "2827",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW022387013BE",
+    "promised_by": "2025-05-09",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2025-05-06T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2025-05-06T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2025-05-07T14:00:00",
+        "location": "Mechelen",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-EK-150",
+        "component": "E-reader",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2835",
+    "order_id": "2835",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA022450365BE",
+    "promised_by": "2025-05-26",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2025-05-23T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2025-05-23T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2025-05-24T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-05-25T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-05-26T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-GL-002",
+        "component": "Leather gloves",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2847",
+    "order_id": "2847",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA022545393BE",
+    "promised_by": "2025-05-30",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2025-05-27T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2025-05-27T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2025-05-28T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-05-29T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-05-30T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-SW-300",
+        "component": "Smartwatch",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2863",
+    "order_id": "2863",
+    "carrier": "CityCourier",
+    "tracking_number": "CI022672097BE",
+    "promised_by": "2025-06-09",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2025-06-06T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2025-06-06T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2025-06-07T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-06-08T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-06-09T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-SW-M01",
+        "component": "Merino sweater",
+        "scanned": true
+      },
+      {
+        "sku": "CL-SW-M01",
+        "component": "Merino sweater",
+        "scanned": true
+      },
+      {
+        "sku": "EL-TB-064",
+        "component": "Sonic electric toothbrush (charger included)",
+        "scanned": true
+      },
+      {
+        "sku": "HO-CF-090",
+        "component": "Drip coffee maker",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2878",
+    "order_id": "2878",
+    "carrier": "CityCourier",
+    "tracking_number": "CI022790882BE",
+    "promised_by": "2025-06-20",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2025-06-17T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2025-06-17T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2025-06-18T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-SW-300",
+        "component": "Smartwatch",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2893",
+    "order_id": "2893",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA022909667BE",
+    "promised_by": "2025-07-08",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2025-07-05T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2025-07-05T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2025-07-06T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-07-07T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-07-08T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-PL-002",
+        "component": "Plant pots, set of 2",
+        "scanned": true
+      },
+      {
+        "sku": "CL-GL-002",
+        "component": "Leather gloves",
+        "scanned": true
+      },
+      {
+        "sku": "HO-KT-030",
+        "component": "Electric kettle",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2912",
+    "order_id": "2912",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA023060128BE",
+    "promised_by": "2025-07-26",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2025-07-23T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2025-07-23T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2025-07-24T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-BL-049",
+        "component": "Countertop blender",
+        "scanned": true
+      },
+      {
+        "sku": "EL-SP-310",
+        "component": "Bluetooth speaker",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2932",
+    "order_id": "2932",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW023218508BE",
+    "promised_by": "2025-08-06",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2025-08-03T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2025-08-03T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2025-08-04T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-08-05T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-08-06T14:00:00",
+        "location": "Leuven",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-SP-310",
+        "component": "Bluetooth speaker",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2946",
+    "order_id": "2946",
+    "carrier": "CityCourier",
+    "tracking_number": "CI023329374BE",
+    "promised_by": "2025-08-21",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2025-08-18T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2025-08-18T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2025-08-19T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-08-20T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-08-21T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-EB-110",
+        "component": "Wireless earbuds",
+        "scanned": true
+      },
+      {
+        "sku": "HO-BS-160",
+        "component": "Bed sheet set, 160 x 200",
+        "scanned": true
+      },
+      {
+        "sku": "CL-SW-M01",
+        "component": "Merino sweater",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2955",
+    "order_id": "2955",
+    "carrier": "CityCourier",
+    "tracking_number": "CI023400645BE",
+    "promised_by": "2025-08-25",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2025-08-22T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2025-08-22T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2025-08-23T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-08-24T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-SN-042",
+        "component": "Running shoes",
+        "scanned": true
+      },
+      {
+        "sku": "CL-SN-042",
+        "component": "Running shoes",
+        "scanned": true
+      },
+      {
+        "sku": "HO-BL-049",
+        "component": "Countertop blender",
+        "scanned": true
+      },
+      {
+        "sku": "CL-SK-005",
+        "component": "Wool socks, pack of 5",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2965",
+    "order_id": "2965",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW023479835BE",
+    "promised_by": "2025-08-29",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2025-08-26T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2025-08-26T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2025-08-27T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-08-28T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-08-29T14:00:00",
+        "location": "Leuven",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-PB-020",
+        "component": "Power bank 20,000 mAh",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2985",
+    "order_id": "2985",
+    "carrier": "CityCourier",
+    "tracking_number": "CI023638215BE",
+    "promised_by": "2025-09-21",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2025-09-18T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2025-09-18T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2025-09-19T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-09-20T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-09-21T14:00:00",
+        "location": "Brussels",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-EB-110",
+        "component": "Wireless earbuds",
+        "scanned": true
+      },
+      {
+        "sku": "HO-VC-220",
+        "component": "Cordless vacuum cleaner",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-2996",
+    "order_id": "2996",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW023725324BE",
+    "promised_by": "2025-09-30",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2025-09-27T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2025-09-27T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2025-09-28T14:00:00",
+        "location": "Brussels",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-SW-300",
+        "component": "Smartwatch",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-3006",
+    "order_id": "3006",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW023804514BE",
+    "promised_by": "2025-10-08",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2025-10-05T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2025-10-05T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2025-10-06T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-10-07T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-10-08T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-SN-042",
+        "component": "Running shoes",
+        "scanned": true
+      },
+      {
+        "sku": "CL-RJ-110",
+        "component": "Rain jacket",
+        "scanned": true
+      },
+      {
+        "sku": "HO-PN-028",
+        "component": "Non-stick frying pan, 28 cm",
+        "scanned": true
+      },
+      {
+        "sku": "HO-PN-028",
+        "component": "Non-stick frying pan, 28 cm",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-3020",
+    "order_id": "3020",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW023915380BE",
+    "promised_by": "2025-11-23",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2025-11-20T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2025-11-20T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2025-11-21T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-HP-200",
+        "component": "Over-ear wireless headphones",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-3036",
+    "order_id": "3036",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA024042084BE",
+    "promised_by": "2025-12-25",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2025-12-22T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2025-12-22T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2025-12-23T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-12-24T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2025-12-25T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-BS-160",
+        "component": "Bed sheet set, 160 x 200",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-3047",
+    "order_id": "3047",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW024129193BE",
+    "promised_by": "2026-01-01",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2025-12-29T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2025-12-29T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2025-12-30T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-BS-160",
+        "component": "Bed sheet set, 160 x 200",
+        "scanned": true
+      },
+      {
+        "sku": "HO-BS-160",
+        "component": "Bed sheet set, 160 x 200",
+        "scanned": true
+      },
+      {
+        "sku": "HO-PN-028",
+        "component": "Non-stick frying pan, 28 cm",
+        "scanned": true
+      },
+      {
+        "sku": "EL-EK-150",
+        "component": "E-reader",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-3058",
+    "order_id": "3058",
+    "carrier": "CityCourier",
+    "tracking_number": "CI024216302BE",
+    "promised_by": "2026-01-07",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2026-01-04T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2026-01-04T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2026-01-05T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2026-01-06T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-LM-012",
+        "component": "LED desk lamp",
+        "scanned": true
+      },
+      {
+        "sku": "HO-LM-012",
+        "component": "LED desk lamp",
+        "scanned": true
+      },
+      {
+        "sku": "HO-PL-002",
+        "component": "Plant pots, set of 2",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-3067",
+    "order_id": "3067",
+    "carrier": "CityCourier",
+    "tracking_number": "CI024287573BE",
+    "promised_by": "2026-01-12",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2026-01-09T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2026-01-09T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2026-01-10T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2026-01-11T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-CF-090",
+        "component": "Drip coffee maker",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-3084",
+    "order_id": "3084",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW024422196BE",
+    "promised_by": "2026-01-12",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2026-01-09T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2026-01-09T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2026-01-10T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2026-01-11T14:00:00",
+        "location": "Brussels",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-MS-120",
+        "component": "Wireless mouse",
+        "scanned": true
+      },
+      {
+        "sku": "CL-GL-002",
+        "component": "Leather gloves",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-3093",
+    "order_id": "3093",
+    "carrier": "CityCourier",
+    "tracking_number": "CI024493467BE",
+    "promised_by": "2026-01-18",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2026-01-15T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2026-01-15T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2026-01-16T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-SN-042",
+        "component": "Running shoes",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-3105",
+    "order_id": "3105",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA024588495BE",
+    "promised_by": "2026-01-29",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2026-01-26T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2026-01-26T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2026-01-27T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-JN-032",
+        "component": "Straight-leg jeans",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-3118",
+    "order_id": "3118",
+    "carrier": "CityCourier",
+    "tracking_number": "CI024691442BE",
+    "promised_by": "2026-02-02",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2026-01-30T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2026-01-30T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2026-01-31T14:00:00",
+        "location": "Mechelen",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-CF-090",
+        "component": "Drip coffee maker",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-4417",
+    "order_id": "4417",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA034978223BE",
+    "promised_by": "2026-03-04",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2026-03-01T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2026-03-01T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2026-03-02T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2026-03-03T14:00:00",
+        "location": "Ghent",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-HP-200",
+        "component": "Over-ear wireless headphones",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-5120",
+    "order_id": "5120",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW040545280BE",
+    "promised_by": "2026-03-06",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2026-03-03T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2026-03-03T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2026-03-04T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2026-03-05T14:00:00",
+        "location": "Antwerp",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "EL-TB-064",
+        "component": "toothbrush handle",
+        "scanned": true
+      },
+      {
+        "sku": "EL-TB-064",
+        "component": "brush head x2",
+        "scanned": true
+      },
+      {
+        "sku": "EL-TB-064",
+        "component": "charger",
+        "scanned": false
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-5133",
+    "order_id": "5133",
+    "carrier": "CityCourier",
+    "tracking_number": "CI040648227BE",
+    "promised_by": "2026-03-13",
+    "status": "delayed",
+    "events": [
+      {
+        "at": "2026-03-10T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2026-03-10T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2026-03-11T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2026-03-12T09:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "delayed"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-BL-049",
+        "component": "Countertop blender",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-5140",
+    "order_id": "5140",
+    "carrier": "ParcelNet",
+    "tracking_number": "PA040703660BE",
+    "promised_by": "2026-03-20",
+    "status": "in_transit",
+    "events": [
+      {
+        "at": "2026-03-17T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2026-03-17T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2026-03-18T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "HO-KT-030",
+        "component": "Electric kettle",
+        "scanned": true
+      },
+      {
+        "sku": "EL-CB-005",
+        "component": "USB-C cable, 2 m",
+        "scanned": true
+      }
+    ]
+  },
+  {
+    "shipment_id": "SH-5011",
+    "order_id": "5011",
+    "carrier": "SwiftPost",
+    "tracking_number": "SW039682109BE",
+    "promised_by": "2026-02-28",
+    "status": "delivered",
+    "events": [
+      {
+        "at": "2026-02-25T08:00:00",
+        "location": "Warehouse Ghent",
+        "status": "label_created"
+      },
+      {
+        "at": "2026-02-25T17:00:00",
+        "location": "Warehouse Ghent",
+        "status": "picked_up"
+      },
+      {
+        "at": "2026-02-26T06:00:00",
+        "location": "Sorting centre Mechelen",
+        "status": "in_transit"
+      },
+      {
+        "at": "2026-02-27T14:00:00",
+        "location": "Leuven",
+        "status": "delivered"
+      }
+    ],
+    "packing_scans": [
+      {
+        "sku": "CL-SW-M01",
+        "component": "Merino sweater",
+        "scanned": true
+      }
+    ]
+  }
+]

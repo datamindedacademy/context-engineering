@@ -1,0 +1,37 @@
+[
+  {
+    "customer_id": "c-1042",
+    "name": "Lena Vos",
+    "email": "lena.vos@example.com",
+    "city": "Ghent",
+    "since": "2019-04-02"
+  },
+  {
+    "customer_id": "c-2087",
+    "name": "Sam De Clercq",
+    "email": "sam.declercq@example.com",
+    "city": "Antwerp",
+    "since": "2021-09-15"
+  },
+  {
+    "customer_id": "c-3310",
+    "name": "Noor Haddad",
+    "email": "noor.haddad@example.com",
+    "city": "Brussels",
+    "since": "2023-01-20"
+  },
+  {
+    "customer_id": "c-4471",
+    "name": "Jonas Peeters",
+    "email": "jonas.peeters@example.com",
+    "city": "Leuven",
+    "since": "2024-06-11"
+  },
+  {
+    "customer_id": "c-5502",
+    "name": "Ines Martens",
+    "email": "ines.martens@example.com",
+    "city": "Mechelen",
+    "since": "2025-02-03"
+  }
+]

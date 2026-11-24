@@ -2,4 +2,12 @@
 name = "context-engineering"
 version = "0.1.0"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "agno==3.2.1",
+    "fastmcp>=4.0.0,<5",
+    "httpx>=0.28.1",
+    "mcp>=2",
+    "openai>=3.57.0",
+    "python-dotenv>=1.2.4",
+    "tiktoken>=0.14.0",
+]
