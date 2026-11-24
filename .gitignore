@@ -5,3 +5,6 @@ data/
 
 .env
 exercises/**/runs/
+
+# the search index of the RAG exercise, built on first use
+exercises/store/index/
