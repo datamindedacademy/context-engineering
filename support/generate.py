@@ -3,7 +3,7 @@
 The fixtures are committed, so every student sees the same store. Run this
 only when you change the store, then commit the new files:
 
-    cd exercises && uv run python -m store.generate
+    cd exercises && uv run python -m support.generate
 
 The tickets' facts come from slides/RUNNING-EXAMPLE.md. Keep the two in sync.
 """
@@ -13,7 +13,7 @@ import random
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-FIXTURES = Path(__file__).parent / "fixtures"
+DATA = Path(__file__).resolve().parent.parent / "exercises" / "data"
 TODAY = date(2026, 3, 18)
 FREE_SHIPPING_FROM = 50.00
 SHIPPING_FEE = 4.99
@@ -260,11 +260,11 @@ def build():
 
     orders.sort(key=lambda o: o["placed_at"])
     customers = [{k: v for k, v in c.items() if k != "history_orders"} for c in CUSTOMERS]
-    FIXTURES.mkdir(exist_ok=True)
+    DATA.mkdir(exist_ok=True)
     for name, rows in [("customers", customers), ("orders", orders), ("shipments", shipments),
                        ("charges", charges), ("tickets", TICKETS)]:
-        (FIXTURES / f"{name}.json").write_text(json.dumps(rows, indent=2, ensure_ascii=False) + "\n")
-    print(f"{len(orders)} orders, {len(shipments)} shipments, {len(charges)} charges -> {FIXTURES}")
+        (DATA / f"{name}.json").write_text(json.dumps(rows, indent=2, ensure_ascii=False) + "\n")
+    print(f"{len(orders)} orders, {len(shipments)} shipments, {len(charges)} charges -> {DATA}")
 
 
 if __name__ == "__main__":

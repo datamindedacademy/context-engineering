@@ -6,7 +6,7 @@ when a parcel arrived, where it is now, what was packed in it.
 
 Test it without an agent, in the MCP Inspector (from the exercises/ folder):
 
-    npx @modelcontextprotocol/inspector uv run python -m mcp_servers.shipping
+    npx @modelcontextprotocol/inspector uv run python 2-mcp/servers/shipping.py
 
 Then connect it to the agent, as you did with the orders server.
 """
@@ -14,7 +14,7 @@ Then connect it to the agent, as you did with the orders server.
 from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError  # noqa: F401  (for TODO 3)
 
-from store import Store, StoreError  # noqa: F401  (for TODO 3)
+from support.store import Store, StoreError  # noqa: F401  (for TODO 3)
 
 store = Store()
 mcp = MCPServer("shipping")
@@ -28,7 +28,7 @@ mcp = MCPServer("shipping")
 #       packing_scans: [{sku, component, scanned}, ...]
 #   It raises StoreError when the order doesn't exist or has no shipment yet.
 #
-# Print one to see it:  uv run python -c "from store import Store; print(Store().shipment('4417'))"
+# Print one to see it:  uv run python -c "from support.store import Store; print(Store().shipment('4417'))"
 
 
 # TODO 1: write a tool with @mcp.tool(). The model sees three things of it:

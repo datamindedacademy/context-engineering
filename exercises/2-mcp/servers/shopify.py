@@ -10,7 +10,7 @@ It answers with the same store data as the orders server. Endpoints the
 support agent has no use for answer with empty lists, and most writes are
 refused.
 
-    python -m mcp_servers.shopify
+    python 2-mcp/servers/shopify.py
 """
 
 import inspect
@@ -21,8 +21,8 @@ from typing import Annotated, Any, Callable
 from mcp.server import MCPServer
 from pydantic import Field
 
-from store import Store, StoreError
-from store.generate import CATALOG
+from support.store import Store, StoreError
+from support.generate import CATALOG
 
 store = Store()
 mcp = MCPServer("shopify", log_level="WARNING")

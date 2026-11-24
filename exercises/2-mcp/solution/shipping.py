@@ -1,6 +1,6 @@
 """MCP exercise, medium: the shipping server. One possible solution.
 
-Copy it over exercises/mcp_servers/shipping.py to use it.
+Copy it over exercises/2-mcp/servers/shipping.py to use it.
 """
 
 from datetime import datetime
@@ -8,7 +8,7 @@ from datetime import datetime
 from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
-from store import Store, StoreError
+from support.store import Store, StoreError
 
 store = Store()
 mcp = MCPServer("shipping")

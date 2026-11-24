@@ -1,6 +1,6 @@
 // Draw the context window of one turn. Used by the viewer page. Provided.
 //
-// A turn is a list of events (see lab/view/__init__.py): "start", "call" (one model call,
+// A turn is a list of events (see support/view/__init__.py): "start", "call" (one model call,
 // with its blocks), "note", "end". CV.model() groups the calls per agent and marks
 // what is new since the call before; CV.runPanel() returns the HTML of one run.
 //

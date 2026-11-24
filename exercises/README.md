@@ -9,14 +9,35 @@ context window.
 
 | Folder | What it is | Do you change it? |
 | --- | --- | --- |
-| `agent/` | The agent: the Agno agent (`agent.py`), its tools (`tools.py`) and its instructions (`instructions.md`). | Yes. This is your code. |
-| `store/` | The fake online store: customers, orders, shipments, charges, policies and past cases, and the actions the agent can take (refund, return label, replacement). Today is always 18 March 2026. | No. |
-| `mcp_servers/` | MCP servers for the store's systems: orders and a Shopify-like admin server (provided), and shipping (a skeleton you fill in). | Only `shipping.py`. |
-| `lab/` | The recorder and the viewer: every model call goes to `runs/`, and a page shows the context window of each one. | No. |
-| `runs/` | The traces, one JSON file per conversation, and the page over them, `view.html`. Created when you run the agent. | No. |
+| `agent/` | The agent, for all chapters: the Agno agent (`agent.py`), its tools (`tools.py`) and its instructions (`instructions.md`). | Yes. This is your code. |
+| `data/` | The store's data: customers, orders, shipments, charges, tickets, policies and past cases. Today is always 18 March 2026. | No. Read it. |
+| `1-rag/`, `2-mcp/`, `3-skills/`, `4-subagents/` | One folder per chapter, in course order: the exercises (`README.md`), the files you need for them and a `solution/`. | As the exercises say. |
+| `runs/` | The traces, one file per conversation, and the page over them, `view.html`. Created when you run the agent. | No. |
+
+You keep one agent for the whole course. Each chapter adds a capability to
+it, so at the end it has retrieval, MCP servers, skills and subagents.
+
+The code that runs the exercises (the store, the recorder, the viewer, the
+command line) is in `support/`, at the root of the repository. `uv sync`
+installs it. You do not need to read it.
 
 The line between your code and ours: if a piece of code changes what goes
-into the context window, it is in `agent/`.
+into the context window, it is in `agent/` or in a chapter folder.
+
+## Agno in one minute
+
+The agent is about 20 lines of [Agno](https://docs.agno.com) in `agent/agent.py`:
+
+| In the code | What it is |
+| --- | --- |
+| `Agent(...)` | Runs the loop: it calls the model, runs the tools the model asks for, appends their results, and calls the model again. |
+| `model=` | The model. `OpenAILike` talks to any provider that speaks the OpenAI chat format. |
+| `system_message=` | The instructions, from `instructions.md`. Agno adds nothing to them. |
+| `tools=` | What the model can call. `StoreTools` in `tools.py` is a `Toolkit`: a group of Python functions. |
+| `db=` | Where Agno keeps the conversation while the program runs. |
+
+Agno has more switches (history, memory, knowledge, skills). Each one adds to
+the context window. They are off until an exercise turns one on.
 
 ## Set up
 
@@ -49,8 +70,8 @@ uv run python -m agent --list
 uv run python -m agent broken-headphones
 ```
 
-That sends one ticket and prints the reply. To keep talking to the agent
-after its reply, add `--chat`; an empty line ends the conversation. To write
+That sends one ticket and prints the tool calls and the reply. To keep talking
+to the agent after its reply, add `--chat`; an empty line ends the conversation. To write
 the first message yourself, run `--chat` without a ticket.
 
 `--debug` prints every message Agno sends to the model, in the terminal.
@@ -61,7 +82,7 @@ messages of the conversation unless you turn on `add_history_to_context`.
 ## See what the model read
 
 Every conversation is recorded in `runs/`, one JSON file per conversation,
-with the exact request of every model call (see `lab/trace.py`). After each
+with the exact request of every model call (see `support/trace.py`). After each
 message the agent rebuilds one page over all of them: `runs/view.html`.
 Open it in a browser once, then reload it to see new runs.
 
@@ -69,7 +90,7 @@ You only need to rebuild it by hand after you delete traces or change the
 viewer. That also opens it:
 
 ```bash
-uv run python -m lab.view
+uv run python -m support.view
 ```
 
 - **Left: the conversation.** Pick one, newest first. Click a message to see
