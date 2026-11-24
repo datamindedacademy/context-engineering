@@ -6,6 +6,7 @@ Every agent in the course rework reads this. The repo's `outline.md` header adds
 
 This repo's layout differs from what the briefs name. Where a brief says `outline.md`, `pages/`, `slides.md`, `patterns.md`, `theme/components/` or `.claude/skills/academy-slides/`, use the paths below. There is no academy-slides skill in this repo; `patterns.md` is the component tour and the outline header is the voice guide.
 
+- Three chapters use this layout: `slides/introduction/`, `slides/skills/` and `slides/rag/`. Below, `introduction` stands for the chapter folder you work in. Render a Skills or RAG range with `CHAPTER=skills` or `CHAPTER=rag` in front of the render command. Other chapters (Subagents, MCP, Recap) belong to another owner: never edit them.
 - `slides/introduction/outline.md` is the source of truth: a header (the story, section shape, voice, build rule, names, shared pictures), then one `## N. Working name` block per slide with Section, Title, Beat, Narrative, Visual, Linked content and TODO.
 - One page per slide: `slides/introduction/pages/NN-slug.md` with `outline: N` in its frontmatter. `slides/introduction/slides.md` lists the pages with `src:`. Frontmatter as the examples in `patterns.md` show: `layout: default`, `outline: N`, `label:` set to the outline's Section (this theme reads `label`, not `tag`), `clicks: N`.
 - A block's Narrative equals its page's speaker notes, with the `[click]` paragraphs joined by single spaces. Check from the repo root with `python3 -I .claude/skills/course-rework/scripts/check_sync.py slides/introduction`. It also prints `In sync` for a page that has no notes yet, so check your own pages have them.
@@ -43,6 +44,7 @@ This repo's layout differs from what the briefs name. Where a brief says `outlin
 
 - **Never invent a number, date, quote or fact.** A researched fact carries its source URL in Linked content and in the notes. An unconfirmed one gets a `[verify]` TODO in its outline block. A fact only the speaker knows (contracts, what the team built, their own measurements) gets a `[speaker: …]` placeholder in the notes and a `[verify]` TODO.
 - **No product, vendor or organisation names on slides**, except those the outline header allows (an open protocol, for example). Use generic labels: chat client, model provider, vector database, API gateway.
+- **Citations** (this deck, user decision 2026-11-17): a slide with a sourced fact carries one citation line, bottom left, small grey print: `<p class="sm-src">Authors or organisation, short title, year</p>`. Real source names are allowed in that line only. No line where there is no source, and no generic labels that look like a citation ("one production agent, 2025").
 - **Images are real or drawn.** A real screenshot of a published source (an incident write-up, an advisory, a vendor post) goes through the evidence-card component, shows names as published, has a generic label under it and its URL in the notes. Everything else is drawn in the house style. No stock photos, no AI-generated images, no emoji. Memes and reaction GIFs only when the speaker picks them.
 
 ## Working alongside other agents

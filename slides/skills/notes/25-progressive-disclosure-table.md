@@ -1,0 +1,9 @@
+~1.5 min. The model provider's own table of the three levels of a skill, from the engineering article that introduced skills. The provider calls this loading in levels "progressive disclosure": the runbook's spine always, the page when the ticket needs it, the appendix only for the step that needs it.
+
+Level 1, the metadata from the front matter, that is the name and the description: always loaded, about 100 tokens per skill. Level 2, the body of SKILL.md: loaded when the skill triggers, under 5k tokens. The table counts the body in tokens; the provider's guide on writing skills gives the same limit as under 500 lines. Level 3 and more, the files bundled with the skill (text files, scripts, data): loaded as needed, "unlimited". The table does not explain its asterisk. The article's text says the context a skill can bundle is "effectively unbounded": it waits on disk, and none of it is in the window until a step reads it. Source: https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills
+
+The provider's docs give the same levels in a table of their own, with "None until accessed" for level 3, and add that scripts run outside the window and "only their output enters context" (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview).
+
+For the support agent, in the exercise: the name and description of the broken-item skill are level 1, about 140 tokens for the list with this one skill; the broken-item body is level 2, about 300 tokens; refund_facts.py is level 3, and only its output, about 90 tokens, enters the window. This is load it just in time, three times over.
+
+Where it fits: after "A skill enters the window in three levels", as the published source of its numbers, or in its place for a room that wants the provider's figure.

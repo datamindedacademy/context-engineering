@@ -465,3 +465,51 @@ Pattern 12, the anchor at a section transition: the map of pattern 4 returns, sa
 -->
 
 <IxMap grey :lit="[$clicks >= 1 ? 'out' : 'in']" />
+
+---
+layout: default
+label: "Patterns"
+clicks: 2
+---
+
+# The trip planner
+
+<!--
+Pattern 13, the running example (slides/RUNNING-EXAMPLE.md). Three pieces, copied as they are wherever the trip planner appears, in every chapter.
+The "what if" pill: a dashed grey pill at the top right of the drawing (x 784 to 868, y 0 to 24). Once per chapter, on the first slide where the trip planner appears; never on evidence or a general lesson. In an HTML slide use `<span class="ix-pill">what if</span>`.
+The trip request card: the head glyph "traveller" and a pale tag (ix-tag with the ix-bar, as in pattern 1) holding the trip request word for word in serif, over two lines. On a callback it turns grey (ix-done on an inner group). Mario's chapters show the same text as `<p class="sm-ask">`.
+The itinerary card: a white card (ix-card) with the cap "ITINERARY", the rows "flights", "hotel", "day 1" to "day 4" and, under a rule, "total cost". An empty row is a short dashed grey line. A filled row is a short navy line (a cost bar, no amounts unless the outline gives them). The row that is new at this click is violet; a wrong row is coral, and coral stays the one danger colour of its chapter. The card returns on later slides with the same geometry; only the rows change. Where a slide needs it smaller, scale the whole card uniformly (`<g transform="translate(x y) scale(s)">`), never change its width or row pitch. Two variants in use on the Introduction's first slides: the agent glyph between the trip request card and the itinerary card (slide 1), and a dashed violet frame around the model and the harness with the cap "TRIP PLANNER" (slide 2).
+
+[click] The itinerary, empty: what must come back.
+
+[click] Filled rows in navy; the row that is new now in violet.
+-->
+
+<svg class="dg" viewBox="0 0 868 380">
+  <g class="ix-pill"><rect x="784" y="0" width="84" height="24" rx="12"/><text x="826" y="16" text-anchor="middle">WHAT IF</text></g>
+  <IxGlyph kind="head" :x="44" :y="110" :s="1.8" />
+  <text x="44" y="154" text-anchor="middle" class="dg-note">traveller</text>
+  <g :class="{ 'ix-done': $clicks > 0 }">
+    <rect x="90" y="76" width="390" height="84" rx="8" class="ix-tag"/><rect x="90" y="76" width="4" height="84" class="ix-bar"/>
+    <text x="112" y="110" class="dg-serif" style="font-size:20px">Plan a 4-day trip to Lisbon in May</text>
+    <text x="112" y="140" class="dg-serif" style="font-size:20px">for two people, for at most 1,500 euro.</text>
+  </g>
+  <g v-click="1">
+    <rect x="550" y="40" width="280" height="300" rx="10" class="ix-card"/>
+    <text x="572" y="70" :class="$clicks === 1 ? 'dg-cap dg-violet' : 'dg-cap'">ITINERARY</text>
+    <g>
+      <text x="572" y="106">flights</text><text x="572" y="138">hotel</text><text x="572" y="170">day 1</text>
+      <text x="572" y="202">day 2</text><text x="572" y="234">day 3</text><text x="572" y="266">day 4</text>
+      <text x="572" y="320">total cost</text>
+    </g>
+    <path d="M572 290 H808" class="dg-line g"/>
+    <g class="dg-line g dash" v-if="$clicks < 2">
+      <path d="M664 102 H790"/><path d="M664 134 H790"/><path d="M664 166 H790"/><path d="M664 198 H790"/>
+      <path d="M664 230 H790"/><path d="M664 262 H790"/><path d="M664 316 H790"/>
+    </g>
+  </g>
+  <g v-click="2">
+    <g class="dg-line"><path d="M664 102 H724"/><path d="M664 134 H754"/><path d="M664 166 H696"/><path d="M664 198 H688"/><path d="M664 230 H704"/><path d="M664 262 H684"/></g>
+    <text x="664" y="320" class="dg-b dg-violet">within 1,500 euro</text>
+  </g>
+</svg>
