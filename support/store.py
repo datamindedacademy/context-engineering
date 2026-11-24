@@ -90,8 +90,11 @@ class Store:
 
     # --- payments ---------------------------------------------------------
 
-    def charges_of(self, customer_id: str = None, order_id: str = None) -> list[dict]:
-        rows = self.charges
+    def charges_of(self, customer_id: str = None, order_id: str = None,
+                   authorizations: bool = False) -> list[dict]:
+        """The charges, oldest first. With authorizations=True, also the card authorisations,
+        which take no money (the raw payment records)."""
+        rows = self.charges if authorizations else [c for c in self.charges if c["type"] == "charge"]
         if customer_id:
             rows = [c for c in rows if c["customer_id"] == customer_id]
         if order_id:
@@ -130,6 +133,10 @@ class Store:
 
     def send_replacement(self, order_id: str, sku: str, what: str) -> dict:
         order = self.order(order_id)
+        if any(a["action"] == "replacement" and a["order_id"] == order["order_id"] and a["sku"] == sku
+               for a in self.actions):
+            raise StoreError(f"Refused: a replacement for {sku} on order {order['order_id']} "
+                             "was already sent on this ticket.")
         action = {"action": "replacement", "order_id": order["order_id"], "sku": sku, "what": what}
         self.actions.append(action)
         return {"status": "sent", **action}

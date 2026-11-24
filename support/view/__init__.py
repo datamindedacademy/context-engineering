@@ -41,12 +41,19 @@ def conversation(path: Path, texts: dict) -> dict | None:
     for e in events:
         if e["type"] == "turn":
             turns[e["turn"]] = {"message": e["message"], "reply": None, "status": "running", "actions": [],
-                                "events": [{"type": "start", **start}]}
+                                "events": [{"type": "start", **start}], "t": e.get("t"), "findings": set()}
         elif e.get("turn") in turns:
             t = turns[e["turn"]]
             if e["type"] == "call":
-                blocks = blocks_of(e["request"]["messages"], e["request"]["tools"])
+                sub = e["agent"] != "main"
+                blocks = blocks_of(e["request"]["messages"], e["request"]["tools"],
+                                   first_user="brief" if sub else "ticket")
+                reply = (e["response"].get("content") or "").strip()
+                if sub and reply and not e["response"].get("tool_calls"):
+                    t["findings"].add(reply)  # a subagent's last reply: what its tool returns
                 for b in blocks:
+                    if not sub and b["kind"] == "tool_result" and b["text"].strip() in t["findings"]:
+                        b["kind"] = "finding"
                     ref = hashlib.sha1(b["text"].encode()).hexdigest()[:12]
                     texts[ref] = b.pop("text")
                     b["text_ref"] = ref
@@ -57,8 +64,11 @@ def conversation(path: Path, texts: dict) -> dict | None:
             elif e["type"] == "note":
                 t["events"].append(e)
             elif e["type"] == "end":
+                seconds = round(e["t"] - t["t"], 1) if e.get("t") and t.get("t") else None
                 t.update(reply=e["reply"], status=e.get("status", "ok"), actions=e.get("actions", []))
-                t["events"].append(e)
+                t["events"].append({**e, "seconds": seconds})
+    for t in turns.values():
+        del t["t"], t["findings"]
     first = next(iter(turns.values()), {"message": ""})
     return {"id": start["conversation"], "started_at": start.get("started_at", ""),
             "ticket_id": start.get("ticket_id"), "model": start.get("model", ""),

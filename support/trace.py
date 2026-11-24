@@ -15,6 +15,9 @@ per line:
 | end   | the agent's reply to that message, and the actions it took          |
 | note  | anything else worth seeing: an error, a refused request             |
 
+A subagent's model calls go in the same file, under its own name (its lane):
+call record(subagent) after you build it. See record() below.
+
 The viewer turns these files into a page: uv run python -m support.view
 """
 
@@ -27,6 +30,21 @@ import httpx
 
 RUNS = Path(__file__).resolve().parent.parent / "exercises" / "runs"
 
+_current: "Trace | None" = None  # the conversation being recorded in this process
+
+
+def record(agent, lane: str | None = None):
+    """Record a subagent's model calls in the current conversation, in a lane of its own.
+
+    Call it on the subagent before you run it. The lane is the agent's name unless you
+    give one; a second subagent with the same name in the same message gets "name 2".
+    Without a conversation (an agent run outside `python -m agent`) it does nothing.
+    Returns the agent.
+    """
+    if _current is not None:
+        _current.subagent(agent, lane or agent.name or "subagent")
+    return agent
+
 
 class Trace:
     """One conversation with the agent. Attach it to an agent to record its model calls."""
@@ -38,6 +56,9 @@ class Trace:
         self.path = runs_dir / f"{self.id}.jsonl"
         self.turn_n = 0
         self._calls: dict[str, int] = {}  # model calls per agent, in this turn
+        self._lanes: set[str] = set()  # the subagents' lanes in this turn
+        global _current
+        _current = self
         self._write({"type": "start", "conversation": self.id,
                      "started_at": datetime.now().isoformat(timespec="seconds"), **(meta or {})})
 
@@ -52,6 +73,7 @@ class Trace:
         """A new message to the agent."""
         self.turn_n += 1
         self._calls = {}
+        self._lanes = set()
         self._write({"type": "turn", "turn": self.turn_n, "message": message})
 
     def end(self, reply: str, status: str = "ok", actions: list[dict] | None = None):
@@ -71,6 +93,19 @@ class Trace:
         agent.model.http_client = self.http_client(lane)
         agent.pre_hooks = [*(agent.pre_hooks or []), self._on_start]
         agent.post_hooks = [*(agent.post_hooks or []), self._on_end]
+        return agent
+
+    def subagent(self, agent, lane: str):
+        """Record a subagent's model calls under its own lane, in the current turn.
+
+        Unlike attach(), it adds no hooks: a subagent's run is part of the main agent's turn.
+        """
+        name, k = lane, 1
+        while name in self._lanes or name == "main":
+            k += 1
+            name = f"{lane} {k}"
+        self._lanes.add(name)
+        agent.model.http_client = self.http_client(name)
         return agent
 
     def _on_start(self, run_input):

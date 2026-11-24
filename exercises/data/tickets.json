@@ -14,6 +14,13 @@
     "text": "Order 5120 came without the charger, 5133 is late, and I was charged twice."
   },
   {
+    "ticket_id": "cancel-the-blender",
+    "customer_id": "c-2087",
+    "sent_at": "2026-03-18T09:15:00",
+    "chapter": "Subagents",
+    "text": "Me again. You charged me twice for the toothbrush, which came without its charger. And the blender (5133) still isn't here: cancel it and give me my money back."
+  },
+  {
     "ticket_id": "where-is-my-kettle",
     "customer_id": "c-3310",
     "sent_at": "2026-03-18T12:30:00",
