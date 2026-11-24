@@ -17,6 +17,7 @@ import sys
 from agent.agent import build_agent
 from lab.trace import Trace
 from lab.view import build_page
+from lab.window import context_window
 from store import Store
 
 
@@ -88,7 +89,8 @@ def main():
     agent = build_agent(store)
     agent.debug_mode = a.debug
     trace = Trace(a.ticket or "chat", meta={"ticket_id": a.ticket, "customer_id": user_id,
-                                            "model": agent.model.id})
+                                            "model": agent.model.id,
+                                            "context_window": context_window(agent.model.id, agent.model.base_url)})
     trace.attach(agent)
     if first:
         print(f"you> {first}")

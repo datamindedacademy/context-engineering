@@ -62,6 +62,7 @@ def conversation(path: Path, texts: dict) -> dict | None:
     first = next(iter(turns.values()), {"message": ""})
     return {"id": start["conversation"], "started_at": start.get("started_at", ""),
             "ticket_id": start.get("ticket_id"), "model": start.get("model", ""),
+            "context_window": start.get("context_window"),
             "title": start.get("ticket_id") or first["message"][:60], "turns": list(turns.values())}
 
 
