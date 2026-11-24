@@ -5,7 +5,7 @@ with short results.
 
 An agent starts it as a process and talks to it over stdin/stdout:
 
-    python -m mcp_servers.orders
+    python 2-mcp/servers/orders.py
 
 Run by hand it waits for messages and prints nothing: stop it with Ctrl+C.
 """
@@ -15,7 +15,7 @@ from datetime import datetime
 from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
-from store import Store, StoreError
+from support.store import Store, StoreError
 
 store = Store()
 mcp = MCPServer("orders", log_level="WARNING")

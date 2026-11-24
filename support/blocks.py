@@ -15,8 +15,15 @@ from the messages and the tool definitions the model received:
 
 import hashlib
 import json
+from functools import cache
 
-from lab.tokens import count
+import tiktoken
+
+
+@cache
+def count(text: str) -> int:
+    """Tokens in OpenAI's o200k encoding, for every model: an estimate, good to compare blocks."""
+    return len(tiktoken.get_encoding("o200k_base").encode(text, disallowed_special=()))
 
 
 def _block(kind: str, label: str, text: str, source: str) -> dict:

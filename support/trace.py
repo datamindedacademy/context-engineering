@@ -15,7 +15,7 @@ per line:
 | end   | the agent's reply to that message, and the actions it took          |
 | note  | anything else worth seeing: an error, a refused request             |
 
-The viewer turns these files into a page: uv run python -m lab.view
+The viewer turns these files into a page: uv run python -m support.view
 """
 
 import json
@@ -25,7 +25,7 @@ from pathlib import Path
 
 import httpx
 
-RUNS = Path(__file__).resolve().parent.parent / "runs"
+RUNS = Path(__file__).resolve().parent.parent / "exercises" / "runs"
 
 
 class Trace:
@@ -64,9 +64,24 @@ class Trace:
     # --- recording the model calls ------------------------------------------------
 
     def attach(self, agent, lane: str = "main"):
-        """Record every model call of this Agno agent, under its own name (lane) in the viewer."""
+        """Record every model call of this Agno agent, under its own name (lane) in the viewer.
+
+        Agno hooks mark where each message starts and ends.
+        """
         agent.model.http_client = self.http_client(lane)
+        agent.pre_hooks = [*(agent.pre_hooks or []), self._on_start]
+        agent.post_hooks = [*(agent.post_hooks or []), self._on_end]
         return agent
+
+    def _on_start(self, run_input):
+        self.turn(run_input.input_content_string())
+
+    def _on_end(self, run_output):
+        from support.store import store
+        from support.view import build_page
+
+        self.end(str(run_output.content or ""), actions=store.actions)
+        build_page()  # so a reload of runs/view.html shows this message already
 
     def http_client(self, lane: str = "main") -> httpx.AsyncClient:
         """An HTTP client that writes each chat request and its response to the trace."""

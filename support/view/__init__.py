@@ -1,12 +1,12 @@
 """Build the viewer: one static HTML page over every trace in runs/. Provided.
 
-    uv run python -m lab.view
+    uv run python -m support.view
 
 writes runs/view.html. Open it in a browser; it needs no server. The agent
 rebuilds it after every conversation, so reload the page to see new ones.
 
 For each model call the page draws the context window, cut into blocks by
-lab/blocks.py with a token count each. The same text often sits in many
+support/blocks.py with a token count each. The same text often sits in many
 calls (the instructions, the tool definitions), so the page stores each
 text once.
 """
@@ -15,8 +15,8 @@ import hashlib
 import json
 from pathlib import Path
 
-from lab.blocks import blocks_of
-from lab.trace import RUNS
+from support.blocks import blocks_of
+from support.trace import RUNS
 
 HERE = Path(__file__).resolve().parent
 

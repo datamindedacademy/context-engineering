@@ -21,9 +21,9 @@ only in the shipping system.
 
 | Path | What it is | Yours? |
 | --- | --- | --- |
-| `mcp_servers/orders.py` | The orders server: 2 tools, short results | no |
-| `mcp_servers/shopify.py` | A Shopify-like admin server: 46 tools, one per API endpoint | no |
-| `mcp_servers/shipping.py` | A skeleton for the shipping server, with TODOs | yes |
+| `2-mcp/servers/orders.py` | The orders server: 2 tools, short results | no |
+| `2-mcp/servers/shopify.py` | A Shopify-like admin server: 46 tools, one per API endpoint | no |
+| `2-mcp/servers/shipping.py` | A skeleton for the shipping server, with TODOs | yes |
 | `agent/agent.py` | The agent. You connect the servers here | yes |
 
 Each server is a separate process. Agno starts it and talks to it over
@@ -43,13 +43,13 @@ Two things to know:
 
 ### 1. Swap the function tool for the orders server
 
-Today the agent reads orders with a plain Python function, `read_orders` in
+Today the agent reads orders with a Python function, `read_orders` in
 `agent/tools.py`. Replace it with the orders server:
 
 ```python
 from agno.tools.mcp import MCPTools
 
-tools=[MCPTools(command="python -m mcp_servers.orders")],
+tools=[MCPTools(command="python 2-mcp/servers/orders.py")],
 ```
 
 Run `broken-headphones` and open the page.
@@ -70,7 +70,7 @@ Run `broken-headphones` and open the page.
 Add a second server next to the orders server:
 
 ```python
-MCPTools(command="python -m mcp_servers.shopify"),
+MCPTools(command="python 2-mcp/servers/shopify.py"),
 ```
 
 Run the same ticket again.
@@ -96,7 +96,7 @@ You write one, with the official MCP Python SDK.
 
 ### 1. Write the tool
 
-Open `mcp_servers/shipping.py` and do the three TODOs:
+Open `2-mcp/servers/shipping.py` and do the three TODOs:
 
 1. A tool, with `@mcp.tool()`. Its name, its inputs and its docstring are
    all the model sees.
@@ -112,7 +112,7 @@ The Inspector is a page where you call a server's tools by hand, without an
 agent:
 
 ```bash
-npx @modelcontextprotocol/inspector uv run python -m mcp_servers.shipping
+npx @modelcontextprotocol/inspector uv run python 2-mcp/servers/shipping.py
 ```
 
 - **Tools → List Tools**: is this the definition you meant to write?
@@ -207,7 +207,7 @@ the app or the user? What changes compared with a tool?
 
 ## Notes for trainers (not for students)
 
-**Solutions** are in `solutions/mcp/`: `agent.py` (orders and shipping
+**Solutions** are in `solutions/2-mcp/`, at the root of the repository: `agent.py` (orders and shipping
 connected, Shopify commented out) and `shipping.py` (the medium level).
 No solutions for the advanced options yet.
 

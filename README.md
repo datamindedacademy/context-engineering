@@ -51,8 +51,9 @@ After the course you can:
 | Folder | Content |
 | ------ | ------- |
 | [`slides/`](slides/) | The Slidev deck. One file per chapter. See [`slides/README.md`](slides/README.md). |
-| [`exercises/`](exercises/) | Exercise starting points. |
-| [`solutions/`](solutions/) | Reference solutions. |
+| [`exercises/`](exercises/) | The agent you build, the store's data, and one numbered folder per chapter with its exercises. |
+| [`solutions/`](solutions/) | Reference solutions, one folder per chapter. |
+| [`support/`](support/) | The code that runs the exercises. Installed by `uv sync`. |
 
 ## Getting started in GitHub Codespaces
 

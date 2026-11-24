@@ -9,7 +9,7 @@ The store has four systems, as on the slides:
 
 Plus the documents the support team writes: policies and past cases.
 
-Each run of the agent gets a fresh Store, so actions (refunds, labels) never
+The data is in exercises/data/. Each run of the agent gets a fresh Store, so actions (refunds, labels) never
 leak from one run into the next. Every action is recorded in `store.actions`,
 and the run's trace keeps them, so you can check what the agent did.
 
@@ -21,7 +21,7 @@ from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
-FIXTURES = Path(__file__).parent / "fixtures"
+DATA = Path(__file__).resolve().parent.parent / "exercises" / "data"
 TODAY = date(2026, 3, 18)
 REFUND_LIMIT_PER_TICKET = 100.00
 
@@ -38,7 +38,7 @@ class Document:
 
 
 def _load(name: str):
-    return json.loads((FIXTURES / f"{name}.json").read_text())
+    return json.loads((DATA / f"{name}.json").read_text())
 
 
 def _read_document(path: Path) -> Document:
@@ -49,7 +49,7 @@ def _read_document(path: Path) -> Document:
         for line in head.splitlines():
             key, _, value = line.partition(":")
             meta[key.strip()] = value.strip().strip('"')
-    return Document(path=str(path.relative_to(FIXTURES)), meta=meta, text=raw.strip())
+    return Document(path=str(path.relative_to(DATA)), meta=meta, text=raw.strip())
 
 
 class Store:
@@ -137,7 +137,10 @@ class Store:
     # --- documents ----------------------------------------------------------
 
     def policies(self) -> list[Document]:
-        return [_read_document(p) for p in sorted((FIXTURES / "policies").glob("*.md"))]
+        return [_read_document(p) for p in sorted((DATA / "policies").glob("*.md"))]
 
     def past_cases(self) -> list[Document]:
-        return [_read_document(p) for p in sorted((FIXTURES / "past_cases").glob("*.md"))]
+        return [_read_document(p) for p in sorted((DATA / "past_cases").glob("*.md"))]
+
+
+store = Store()  # the store of this process: one conversation, one store
