@@ -71,6 +71,8 @@ const CV = (() => {
     }
     for (const s of out) {
       s.tokens = sum(s.parts);
+      s.colour = s.parts.some(p => p.isNew) && !s.group ? "new" : s.group === "instructions" ? "instr" : s.group ? "tools"
+        : s.parts[0].kind === "ticket" || s.parts[0].kind === "user" ? "ticket" : "ctx";
       s.isNew = s.parts.some(p => p.isNew);
       if (s.group) {
         s.kind = s.group;

@@ -1,12 +1,12 @@
-/* One meaning per colour:
-     navy       = fixed: instructions and tool list, the same at every call
-     periwinkle = this ticket: the ticket, tool calls, tool results
-     violet     = new at this call; also everything you can click
-     coral      = something went wrong */
+/* The colours of the context bar, one per kind of content:
+     navy  = instructions      blue  = tool list      teal = the ticket
+     grey  = earlier tool calls and results           purple = new at this call
+   Violet marks everything you can click. Coral: something went wrong. */
 :root {
   --ink: #0f0d26; --muted: #4a4763; --line: #c9c7da; --hair: #e3e2ee;
   --page: #f4f4fa; --panel: #ffffff; --track: #e9e8f3; --hover: #f1eefe;
-  --fixed: #1d1a55; --ticket: #8f9ae0; --violet: #5a3df0; --violet-soft: #ebe7ff;
+  --violet: #5a3df0; --violet-soft: #ebe7ff;
+  --c-instr: #1d1a55; --c-tools: #3b6fd6; --c-ticket: #1f9d8a; --c-ctx: #a3a8cf; --c-new: #9a2fe0;
   --coral: #b93a24; --coral-soft: #fff0ec;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -24,10 +24,10 @@ code { font: 0.92em var(--mono); }
 .sw { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 6px; }
 .lbl { display: block; font-size: 13px; font-weight: 650; color: var(--muted); }
 .chev { width: 14px; height: 14px; flex: none; fill: none; stroke: var(--violet); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.15s; }
-.f-fixed { background: var(--fixed); } .f-ticket { background: var(--ticket); } .f-new { background: var(--violet); }
+.k-instr { background: var(--c-instr); } .k-tools { background: var(--c-tools); } .k-ticket { background: var(--c-ticket); } .k-ctx { background: var(--c-ctx); } .k-new { background: var(--c-new); }
 
 /* --- the top: which run, its facts, the ticket, its model calls --------------- */
-.top { background: var(--panel); border-bottom: 1px solid var(--line); padding: 16px 0 20px; }
+.top { background: var(--panel); border-bottom: 1px solid var(--line); padding: 16px 0 18px; }
 .runs { position: relative; }
 .runs > summary { display: inline-flex; align-items: center; gap: 12px; max-width: 100%; padding: 8px 12px; list-style: none; cursor: pointer;
   border: 1.5px solid var(--violet); border-radius: 8px; background: var(--panel); }
@@ -48,60 +48,61 @@ code { font: 0.92em var(--mono); }
 .facts div { min-width: 0; }
 .facts dd { margin: 0; font-weight: 550; overflow-wrap: anywhere; }
 .facts dt { font-size: 13px; font-weight: 650; color: var(--muted); }
-.message { margin: 16px 0 0; }
-.message p { margin: 0; font-size: 17px; white-space: pre-wrap; overflow-wrap: anywhere; }
-.strip-head { margin: 16px 0 6px; }
-.strip { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
-.strip .lane { align-self: center; font-size: 14px; font-weight: 650; min-width: 72px; }
-.call { display: flex; flex-direction: column; gap: 4px; flex: 1 1 132px; max-width: 190px; padding: 8px 10px 9px; text-align: left;
-  background: var(--panel); border: 1.5px solid #8a86b3; border-radius: 8px; cursor: pointer; box-shadow: 0 1px 2px rgba(15, 13, 38, 0.08); }
-.call:hover { border-color: var(--violet); background: var(--hover); }
-.call b { font-size: 15px; font-weight: 650; }
-.call .bar-v { height: 36px; display: flex; flex-direction: column-reverse; background: var(--track); border-radius: 3px; overflow: hidden; }
-.call .bar-v i { display: block; flex: none; }
-.call .read { font-size: 14px; }
-.call .then { font-size: 13.5px; color: var(--muted); overflow-wrap: break-word; }
-.call .then code { color: var(--ink); }
-.call[aria-current="true"] { border: 2.5px solid var(--violet); padding: 7px 9px 8px; background: var(--violet-soft); box-shadow: none; }
-.call[aria-current="true"] b { color: var(--violet); }
-.note { margin: 8px 0 0; font-size: 15px; color: var(--coral); background: var(--coral-soft); border-radius: 6px; padding: 6px 10px; overflow-wrap: anywhere; }
 
-/* --- the selected call ---------------------------------------------------------- */
-.view { padding-top: 24px; padding-bottom: 56px; }
-.sum h1 { font-size: 21px; font-weight: 650; margin: 0; }
-.sum .split { margin: 6px 0 0; font-size: 15px; display: flex; flex-wrap: wrap; gap: 4px 20px; }
-.real { margin: 14px 0 24px; }
+/* --- the trace: every operation of the run, top to bottom in time ------------- */
+.view { padding-top: 22px; padding-bottom: 56px; }
+.say { margin: 0 0 12px; }
+.say p { margin: 0; font-size: 17px; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 75ch; }
+.say.bad p { color: var(--coral); }
+.note { margin: 8px 0; font-size: 15px; color: var(--coral); background: var(--coral-soft); border-radius: 6px; padding: 6px 10px; overflow-wrap: anywhere; }
+.ops { display: flex; flex-direction: column; gap: 8px; margin: 0 0 18px; }
+summary { list-style: none; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+details[open] > summary > .chev { transform: rotate(90deg); }
+
+/* a model call: the main operation */
+.op { background: var(--panel); border: 1.5px solid #8a86b3; border-radius: 10px; box-shadow: 0 1px 2px rgba(15, 13, 38, 0.08); }
+.op > summary { display: grid; grid-template-columns: 14px 150px minmax(60px, 1fr) auto; gap: 14px; align-items: center; padding: 11px 14px; border-radius: 9px; }
+.op > summary:hover { background: var(--hover); }
+.op > summary b { font-weight: 650; }
+.op > summary .lane { font-weight: 400; color: var(--muted); }
+.op > summary .read { font-size: 15px; white-space: nowrap; }
+.op[open] { border-color: var(--violet); }
+.mini { height: 14px; display: flex; border-radius: 3px; overflow: hidden; background: var(--track); }
+.mini i, .ctxbar i { display: block; height: 100%; flex: none; }
+@media (max-width: 600px) { .op > summary { grid-template-columns: 14px minmax(0, 1fr) auto; } .op > summary .mini { display: none; } }
+
+/* what the model read at that call */
+.read-panel { border-top: 1px solid var(--hair); padding: 14px 14px 8px 42px; }
 .real .track { height: 10px; border: 1px solid #8a86b3; border-radius: 5px; background: var(--panel); overflow: hidden; }
-.real .track i { display: block; height: 100%; min-width: 3px; background: var(--violet); }
-.real p { margin: 6px 0 0; font-size: 14.5px; }
-.real p b { font-weight: 650; }
-
-.cap { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; text-align: center; }
-.window { background: var(--panel); border: 2px solid var(--ink); border-radius: 10px; padding: 6px; display: flex; flex-direction: column; gap: 2px; }
-.row > button { display: grid; grid-template-columns: 14px minmax(0, 1fr) 160px 60px 34px; gap: 12px; align-items: center; width: 100%; min-height: 44px;
-  padding: 6px 10px; border: 0; background: none; text-align: left; cursor: pointer; border-radius: 6px; }
-.row > button:hover { background: var(--hover); }
-.row > button:hover .name { color: var(--violet); }
-.row .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.row .share { height: 10px; background: var(--track); border-radius: 2px; overflow: hidden; }
-.row .share i { display: block; height: 100%; min-width: 2px; }
-.row .tok { text-align: right; font-size: 15px; }
-.row .tag { font-size: 13px; font-weight: 700; color: var(--violet); }
-.row.new .name { color: var(--violet); font-weight: 650; }
-.row.open > button { background: var(--hover); }
-.row.open .chev { transform: rotate(90deg); }
-.then-row { margin-top: 10px; background: var(--panel); border: 1.5px solid #8a86b3; border-radius: 10px; padding: 0 6px; }
-.then-row > button { grid-template-columns: 14px minmax(0, 1fr); }
-@media (max-width: 600px) { .row > button { grid-template-columns: 14px minmax(0, 1fr) 56px 34px; } .row .share { display: none; } }
-.body { padding: 10px 12px 14px 36px; }
-.body .prose { font: 15px/1.6 var(--sans); max-width: 75ch; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
-.body pre { font: 14px/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+.real .track i { display: block; height: 100%; min-width: 3px; background: var(--ink); }
+.cap2 { margin: 0 0 5px; font-size: 14.5px; }
+.cap2 b { font-weight: 650; }
+.ctxbar { height: 26px; display: flex; gap: 1px; border-radius: 5px; overflow: hidden; margin-bottom: 8px; }
+.ctxbar i { min-width: 2px; }
+.real { margin-bottom: 14px; }
+.item > summary { display: grid; grid-template-columns: 14px 12px minmax(0, 1fr) auto 34px; gap: 10px; align-items: center; min-height: 38px; padding: 4px 8px; border-radius: 6px; }
+.item > summary:hover { background: var(--hover); color: var(--violet); }
+.item .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item .tok { font-size: 15px; text-align: right; }
+.item .tag { font-size: 13px; font-weight: 700; color: var(--c-new); }
+.item .sw { margin: 0; width: 12px; height: 12px; }
+.body { padding: 6px 8px 14px 44px; }
+.prose { font: 15px/1.6 var(--sans); max-width: 75ch; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+pre { font: 14px/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
 .parts details + details { border-top: 1px solid var(--hair); }
-.parts summary { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; cursor: pointer; font-size: 15px; color: var(--violet); }
+.parts summary { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 15px; color: var(--violet); }
 .parts summary:hover { text-decoration: underline; }
 .parts summary .tok { color: var(--muted); }
-.parts details.new summary { font-weight: 650; }
 .parts details > :not(summary) { padding-bottom: 12px; }
-.gone { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+.gone { margin: 6px 8px 8px; color: var(--muted); font-size: 14px; }
+
+/* what the model did after it read: a tool call with its result, nested under the model call */
+.did { margin: 0 0 0 28px; padding: 0 0 0 14px; border-left: 2px solid var(--line); }
+.tool { border-radius: 8px; }
+.tool > summary { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 40px; padding: 4px 10px; border-radius: 8px; }
+.tool > summary:hover { background: var(--violet-soft); color: var(--violet); }
+.tool .tok { font-size: 15px; color: var(--muted); white-space: nowrap; }
+.tool .body { padding: 4px 10px 12px 34px; display: grid; gap: 10px; }
 .empty { color: var(--muted); padding: 64px 24px; text-align: center; }
 .empty code { background: var(--track); padding: 3px 8px; border-radius: 4px; }

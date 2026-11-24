@@ -18,7 +18,7 @@
     <div id="run"></div>
   </div>
 </header>
-<main class="wrap view" id="view" aria-live="polite"></main>
+<main class="wrap view" id="view"></main>
 <div class="empty" id="empty" hidden>No conversations yet. Run the agent, then reload this page:<br><br>
   <code>uv run python -m agent broken-headphones</code></div>
 
@@ -32,12 +32,15 @@ for (const c of DATA.conversations)
 
 const $ = id => document.getElementById(id);
 const { esc, fmt } = CV;
-const state = { conv: null, line: null, call: 0, open: -1 };   // open: a slab index, "wrote", or -1 for none: every row starts closed
+const state = { conv: null, line: null };
+const lazy = new Map();   // the body of a row is built when the row is first opened
 const short = text => String(text || "").replace(/^Ticket from /, "").replace(/\s+/g, " ").slice(0, 70);
 const label = s => `${esc(s.kind)}${s.detail ? (s.group ? ` · ${esc(s.detail)}` : ` · <code>${esc(s.detail)}</code>`) : ""}`;
-const tone = s => s.isNew ? "new" : s.sys ? "fixed" : "ticket";
 const pct = (a, b) => { const p = a / b * 100; return (p < 10 ? p.toFixed(1) : Math.round(p)) + "%"; };
-const wroteName = c => c.wrote.tools ? c.wrote.tools.map(t => t.name).join(", ") : "reply";
+const CHEV = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
+const CHEV_DOWN = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>';
+const when = c => { const d = new Date(c.started_at); return isNaN(d) ? c.started_at : d.toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); };
+const pretty = a => { try { return JSON.stringify(JSON.parse(a), null, 2); } catch { return a; } };
 
 // Prose reads best as prose. Monospace only for what is code: JSON, and tool calls.
 function text(t, code) {
@@ -46,120 +49,107 @@ function text(t, code) {
   if (/^[\[{]/.test(s)) { try { JSON.parse(s); json = true; } catch {} }
   return code || json ? `<pre>${esc(s)}</pre>` : `<p class="prose">${esc(s)}</p>`;
 }
+// A row that opens. Its body is built on the first click, so a long run stays light.
+function fold(cls, summary, body, key) {
+  lazy.set(key, body);
+  return `<details class="${cls}" data-k="${key}"><summary>${CHEV}${summary}</summary></details>`;
+}
 
-// The selection lives in the address (#conversation/call), so a reload keeps it.
+// The selection lives in the address (#conversation), so a reload keeps it.
 function readHash() {
-  const [id, n] = decodeURIComponent(location.hash.slice(1)).split("/");
+  const id = decodeURIComponent(location.hash.slice(1)).split("/")[0];
   state.conv = DATA.conversations.find(c => c.id === id) || DATA.conversations[0] || null;
   state.line = state.conv ? CV.timeline(state.conv) : null;
-  const count = state.line ? state.line.calls.length : 0;
-  state.call = Math.min(Math.max(1, +n || count), count) - 1;
-  state.open = -1;
 }
-function go(i) {
-  if (i < 0 || i >= state.line.calls.length || i === state.call) return;
-  state.call = i; state.open = -1;
-  history.replaceState(null, "", `#${encodeURIComponent(state.conv.id)}/${i + 1}`);
-  render();
-}
-
-const CHEV = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
-const CHEV_DOWN = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>';
-const when = c => { const d = new Date(c.started_at); return isNaN(d) ? c.started_at : d.toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); };
 
 function render() {
   $("view").hidden = !state.conv; $("empty").hidden = !!state.conv; $("runs").hidden = !state.conv;
+  lazy.clear();
   if (!state.conv) { $("run").innerHTML = ""; return; }
+  const line = state.line, size = state.conv.context_window;
   // The run picker: the run on the page, and behind a click every recorded run.
   $("run-now").innerHTML = `<span>Run</span><b>${esc(short(state.conv.title))}</b><span>${esc(when(state.conv))}</span>${CHEV_DOWN}`;
   $("run-list").innerHTML = DATA.conversations.map(c => {
-    const l = c === state.conv ? state.line : CV.timeline(c);
+    const l = c === state.conv ? line : CV.timeline(c);
     return `<li><button data-conv="${esc(c.id)}" aria-current="${c === state.conv}"><b>${esc(short(c.title))}</b>
-      <span>${esc(when(c))}</span><span class="num">${l.calls.length} call${l.calls.length === 1 ? "" : "s"} · ${fmt(l.read)} tokens</span></button></li>`;
+      <span>${esc(when(c))}</span><span class="num">${l.calls.length} model call${l.calls.length === 1 ? "" : "s"} · ${fmt(l.read)} tokens</span></button></li>`;
   }).join("");
-  renderRun(); renderCall();
-}
-
-// The top: the facts of the run, then per message what the customer wrote and one button per model call.
-// The bar in a button is the window at that call, on one scale for the whole run.
-function renderRun() {
-  const line = state.line, max = Math.max(1, line.peak), size = state.conv.context_window;
-  const button = c => {
-    const h = v => (v / max * 100).toFixed(2) + "%";
-    const then = c.wrote.tools ? `then called <code>${esc(wroteName(c)).replace(/_/g, "_<wbr>")}</code>` : "then wrote the reply";
-    return `<button class="call" data-call="${c.index}" aria-current="${c.index === state.call}">
-      <b>Call ${c.n}</b>
-      <span class="bar-v" aria-hidden="true"><i class="f-fixed" style="height:${h(c.system)}"></i><i class="f-ticket" style="height:${h(c.total - c.system - c.fresh)}"></i><i class="f-new" style="height:${h(c.fresh)}"></i></span>
-      <span class="read num">read ${fmt(c.total)} tokens</span><span class="then">${then}</span></button>`;
-  };
-  let html = `<dl class="facts">
+  $("run").innerHTML = `<dl class="facts">
     <div><dt>Model</dt><dd>${esc(state.conv.model || "unknown")}</dd></div>
     <div><dt>Its context window</dt><dd class="num">${size ? fmt(size) + " tokens" : "unknown"}</dd></div>
     <div><dt>Model calls</dt><dd class="num">${line.calls.length}</dd></div>
     <div><dt>Read over the run</dt><dd class="num">${fmt(line.read)} tokens</dd></div></dl>`;
-  state.conv.turns.forEach((t, ti) => {
-    const steps = line.steps.filter(s => s.turn === ti);
-    html += `<div class="message"><span class="lbl">${ti === 0 && state.conv.ticket_id ? "Ticket" : "Message"}</span><p>${esc(t.message.replace(/^Ticket from [^\n]*\n\n/, ""))}</p></div>`;
-    const calls = steps.filter(s => s.type === "call").map(s => s.call);
-    if (calls.length) html += `<span class="lbl strip-head">Model calls: pick one</span>`;
-    for (const lane of [...new Set(calls.map(c => c.lane))])
-      html += `<div class="strip">${line.lanes.length > 1 ? `<span class="lane">${esc(lane)}</span>` : ""}${calls.filter(c => c.lane === lane).map(button).join("")}</div>`;
-    for (const s of steps) if (s.type === "note" || (s.type === "reply" && s.bad)) html += `<p class="note">${esc(s.text)}</p>`;
-  });
-  $("run").innerHTML = html;
+  renderTrace();
 }
 
-function renderCall() {
-  const call = state.line.calls[state.call], count = state.line.calls.length;
-  if (!call) { $("view").innerHTML = `<p class="gone">No model calls in this conversation.</p>`; return; }
-  const slabs = CV.slabs(call);
-  const size = state.conv.context_window, ticket = call.total - call.system - call.fresh;
-  let html = `<div class="sum"><h1 class="num">Call ${call.n} of ${count}${state.line.lanes.length > 1 ? ` · ${esc(call.lane)}` : ""} · ${fmt(call.total)} tokens</h1>
-    <p class="split num"><span><i class="sw f-fixed"></i>${fmt(call.system)} fixed</span><span><i class="sw f-ticket"></i>${fmt(ticket)} this ticket</span>${call.fresh ? `<span><i class="sw f-new"></i>+${fmt(call.fresh)} new</span>` : ""}</p></div>`;
+// One coloured bar of what the model read. `of`: the tokens that make the bar full.
+const bar = (cls, slabs, of) => `<span class="${cls}" aria-hidden="true">${slabs.map(s =>
+  `<i class="k-${s.colour}" style="width:${(s.tokens / of * 100).toFixed(3)}%" title="${esc(s.kind)}: ${fmt(s.tokens)} tokens"></i>`).join("")}</span>`;
+
+// What the model read at one call: the real window, the context bar, and each part behind a click.
+function readPanel(call, slabs, key) {
+  const size = state.conv.context_window;
+  let html = `<div class="read-panel">`;
   html += size
-    ? `<div class="real"><div class="track"><i style="width:${(call.total / size * 100).toFixed(3)}%"></i></div><p class="num"><b>${pct(call.total, size)}</b> of the model's ${fmt(size)}-token window</p></div>`
-    : `<div class="real"><p>The size of the model's window is unknown.</p></div>`;
-
-  html += `<p class="cap">Context window</p><div class="window">`;
-  for (let i = slabs.length - 1; i >= 0; i--) {
-    const s = slabs[i], open = state.open === i;
-    let body = "";
-    if (open) body = s.group
-      ? `<div class="body parts">${s.parts.map(p => `<details class="${p.isNew ? "new" : ""}"${s.parts.length === 1 ? " open" : ""}>
-          <summary><span>${esc(p.label)}</span><span class="tok num">${fmt(p.tokens)}</span></summary>${text(p.text)}</details>`).join("")}</div>`
+    ? `<div class="real"><p class="cap2 num">Real size: <b>${pct(call.total, size)}</b> of the model's ${fmt(size)}-token window</p><div class="track"><i style="width:${(call.total / size * 100).toFixed(3)}%"></i></div></div>`
+    : `<div class="real"><p class="cap2">The size of the model's window is unknown.</p></div>`;
+  html += `<p class="cap2 num">In the context: <b>${fmt(call.total)} tokens</b></p>${bar("ctxbar", slabs, call.total)}`;
+  slabs.forEach((s, i) => {
+    const body = () => s.group
+      ? `<div class="body parts">${s.parts.map(p => `<details${s.parts.length === 1 ? " open" : ""}><summary><span>${esc(p.label)}</span><span class="tok num">${fmt(p.tokens)}</span></summary>${text(p.text)}</details>`).join("")}</div>`
       : `<div class="body">${text(s.parts[0].text, s.kind === "tool call")}</div>`;
-    html += `<div class="row${s.isNew ? " new" : ""}${open ? " open" : ""}"><button data-open="${i}" aria-expanded="${open}">${CHEV}
-      <span class="name">${label(s)}</span><span class="share" aria-hidden="true"><i class="f-${tone(s)}" style="width:${(s.tokens / call.total * 100).toFixed(2)}%"></i></span>
-      <span class="tok num">${fmt(s.tokens)}</span><span class="tag">${s.isNew ? "new" : ""}</span></button>${body}</div>`;
-  }
-  html += `</div>`;
+    html += fold("item", `<i class="sw k-${s.colour}"></i><span class="name">${label(s)}</span><span class="tok num">${fmt(s.tokens)}</span><span class="tag">${s.isNew ? "new" : ""}</span>`, body, `${key}-${i}`);
+  });
   if (call.dropped.length) html += `<p class="gone">left the window: ${call.dropped.map(b => { const n = CV.nameOf(b); return esc(n.detail ? `${n.kind} · ${n.detail}` : n.kind); }).join(", ")}</p>`;
+  return html + `</div>`;
+}
 
-  const w = call.wrote, wOpen = state.open === "wrote";
-  let wrote = w.reply;
-  if (w.tools) wrote = w.tools.map(t => { let a = t.args; try { a = JSON.stringify(JSON.parse(t.args), null, 2); } catch {} return `${t.name}(${a})`; }).join("\n\n");
-  html += `<div class="row then-row${wOpen ? " open" : ""}"><button data-open="wrote" aria-expanded="${wOpen}">${CHEV}<span class="name">Then the model ${w.tools ? `called <code>${esc(wroteName(call))}</code>` : "wrote the reply"}</span></button>
-    ${wOpen ? `<div class="body">${text(wrote, !!w.tools)}</div>` : ""}</div>`;
+// The trace: per message, what the customer wrote, every model call with what the model did after it, and the reply.
+function renderTrace() {
+  const line = state.line, max = Math.max(1, line.peak);
+  let html = "";
+  state.conv.turns.forEach((t, ti) => {
+    const steps = line.steps.filter(s => s.turn === ti);
+    html += `<div class="say"><span class="lbl">${ti === 0 && state.conv.ticket_id ? "Ticket" : "Message"}</span><p>${esc(t.message.replace(/^Ticket from [^\n]*\n\n/, ""))}</p></div><div class="ops">`;
+    for (const s of steps) {
+      if (s.type === "note") { html += `<p class="note">${esc(s.text)}</p>`; continue; }
+      if (s.type !== "call") continue;
+      const c = s.call, slabs = CV.slabs(c), key = `c${c.index}`;
+      lazy.set(key, () => readPanel(c, slabs, key));
+      // the results of this call's tools are the new tool results of the next call of the same agent
+      const next = line.calls.find(x => x.index > c.index && x.lane === c.lane && x.turn === c.turn);
+      const results = next ? next.blocks.filter(b => b.isNew && b.kind === "tool_result") : [];
+      let did = "";
+      (c.wrote.tools || []).forEach((tool, k) => {
+        const r = results[k];
+        const body = () => `<div class="body"><div><span class="lbl">The model wrote</span><pre>${esc(`${tool.name}(${pretty(tool.args)})`)}</pre></div>
+          ${r ? `<div><span class="lbl">The tool returned</span>${text(r.text)}</div>` : ""}</div>`;
+        did += fold("tool", `<span>called <code>${esc(tool.name)}</code></span><span class="tok num">${r ? `returned ${fmt(r.tokens)} tokens` : ""}</span>`, body, `${key}-t${k}`);
+      });
+      html += `<div><details class="op" data-k="${key}"><summary>${CHEV}<b>Model call ${c.n}${line.lanes.length > 1 ? ` <span class="lane">${esc(c.lane)}</span>` : ""}</b>
+        ${bar("mini", slabs, max)}<span class="read num">read ${fmt(c.total)} tokens</span></summary></details>${did ? `<div class="did">${did}</div>` : ""}</div>`;
+    }
+    const reply = steps.find(s => s.type === "reply");
+    html += `</div><div class="say${reply.bad ? " bad" : ""}"><span class="lbl">Reply</span><p>${esc(reply.text)}</p></div>`;
+  });
   $("view").innerHTML = html;
 }
 
+// Build the body of a row at its first opening.
+document.addEventListener("toggle", e => {
+  const d = e.target;
+  if (!d.open || !d.dataset?.k || d.dataset.done) return;
+  d.dataset.done = "1";
+  d.insertAdjacentHTML("beforeend", lazy.get(d.dataset.k)());
+}, true);
 $("run-list").addEventListener("click", e => { const b = e.target.closest("[data-conv]"); if (b) { $("runs").open = false; location.hash = encodeURIComponent(b.dataset.conv); } });
 document.addEventListener("click", e => { if (!e.target.closest("#runs")) $("runs").open = false; });
 document.addEventListener("keydown", e => { if (e.key === "Escape") $("runs").open = false; });
-$("run").addEventListener("click", e => { const b = e.target.closest(".call"); if (b) go(+b.dataset.call); });
-$("view").addEventListener("click", e => {
-  const b = e.target.closest("[data-open]"); if (!b) return;
-  const k = b.dataset.open === "wrote" ? "wrote" : +b.dataset.open;
-  state.open = state.open === k ? -1 : k; renderCall();
-});
-document.addEventListener("keydown", e => {
-  if (!state.line || e.target.closest("select, summary") || e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.key === "ArrowRight") { e.preventDefault(); go(state.call + 1); }
-  if (e.key === "ArrowLeft") { e.preventDefault(); go(state.call - 1); }
-});
 window.addEventListener("hashchange", () => { readHash(); render(); });
 
 readHash(); render();
+// Open the first model call, so the page shows one context window from the start.
+const first = document.querySelector("details.op"); if (first) first.open = true;
 </script>
 </body>
 </html>
