@@ -18,6 +18,14 @@ Two changes in `agent/agent.py`, from the `exercises/` folder:
    of the MCP chapter. It reads the store's raw records, the way their APIs
    return them, and it can act: `refund` and `send_replacement`.
 
+And the models, in `.env`: the main agent plans and combines on a strong
+model, and the subagents (from EX 1 on) read on a small one.
+
+```
+MODEL=anthropic/claude-sonnet-5.5
+SUBAGENT_MODEL=anthropic/claude-haiku-5.5
+```
+
 <details><summary>Stuck?</summary>
 
 ```python
@@ -112,8 +120,10 @@ Run `three-issues` and open the page.
 
 ### EX 2. Define each check once
 
-The investigator gets every read tool, and reads more than it needs. Define
-three subagents instead, each with its own prompt, tools and model:
+In EX 1, every investigator read all of Sam's orders (`read_orders`), even
+the one that only needed the shipment: it had the tool, and its prompt says
+to read the raw records itself. Define three subagents instead, each with its
+own prompt, only the tools it needs, and its own model:
 
 | Subagent | Prompt in `4-subagents/agents/` | Tools |
 | --- | --- | --- |
@@ -129,13 +139,9 @@ three subagents instead, each with its own prompt, tools and model:
    docstring says what it checks, when to use it and what comes back, and
    what the brief must hold: `parcel_check` reads the order too, and
    `read_orders` needs the customer id.
-3. Give the subagents their own model. In `.env`, the main agent plans and
-   combines on a strong model, and the subagents read on a small one:
-
-   ```
-   MODEL=anthropic/claude-sonnet-5.5
-   SUBAGENT_MODEL=anthropic/claude-haiku-5.5
-   ```
+3. Give the subagents their own model: the investigator of EX 1 ran on
+   `MODEL`, the checks run on `SUBAGENT_MODEL`, the small one you set in
+   EX 0.
 
 <details><summary>Stuck?</summary>
 

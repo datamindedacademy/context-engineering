@@ -87,3 +87,8 @@ Measured on OpenRouter, Sonnet 5.5 main + Haiku 5.5 subagents unless said otherw
   tool design more than subagents. EX 5 adds `plan` to the one agent only if the student did EX 3.5.
 - **The store refuses a SKU that is not in the order.** A Haiku main agent sent `send_replacement(5133,
   sku="noop")` right after a refused refund, and the store accepted it.
+- **Models set in EX 0.** EX 0 ran on the Haiku of `.env.example`, so a Haiku habit showed up there (an
+  empty `refund(5133, 0, "placeholder")` for the issue that needed no action; in one earlier run a
+  4.99 "placeholder" refund went through), and its numbers were not comparable with EX 5 on Sonnet. EX 0
+  now sets `MODEL` (Sonnet) and `SUBAGENT_MODEL` (Haiku); EX 1's investigator runs on `MODEL`, EX 2
+  moves the checks to `SUBAGENT_MODEL`. EX 0 on Sonnet, measured once: 29k fullest window, 60k read, 14 s.
