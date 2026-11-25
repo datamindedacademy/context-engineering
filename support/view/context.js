@@ -8,7 +8,7 @@
 
 const CV = (() => {
   const KIND_NAMES = {
-    instructions: "instructions", tool_definition: "tool definition", ticket: "ticket", user: "message",
+    instructions: "instructions", tool_definition: "tool definition", ticket: "ticket", brief: "brief", user: "message",
     assistant: "model turn", tool_result: "tool result", case_notes: "case notes", retrieved: "retrieved",
     skill: "skill", finding: "finding",
   };
@@ -84,11 +84,14 @@ const CV = (() => {
     if (opts.title) html += `<h2>${esc(opts.title)}</h2>`;
     html += `<div class="stats">
         <div class="stat" title="The most tokens in the window at one model call."><b>${fmt(m.peak)}</b><span>tokens in the fullest window</span></div>
-        <div class="stat" title="The model rereads the whole window at every call: the sum over all calls."><b>${fmt(m.read)}</b><span>tokens read over the run</span></div>
+        <div class="stat" title="The model rereads the whole window at every call: the sum over all calls, of every agent."><b>${fmt(m.read)}</b><span>tokens read over the run</span></div>
+        ${m.end?.seconds != null ? `<div class="stat" title="From the message to the reply."><b>${m.end.seconds}</b><span>seconds</span></div>` : ""}
       </div>`;
 
     for (const l of m.lanes) {
-      html += `<div class="lane">${m.lanes.length > 1 ? `<div class="lane-name">${esc(l.name)}</div>` : ""}<div class="strip">`;
+      const lpeak = Math.max(0, ...l.calls.map(c => c.total)), lread = l.calls.reduce((s, c) => s + c.total, 0);
+      const lstats = `${l.calls.length} call${l.calls.length === 1 ? "" : "s"} · fullest window ${fmt(lpeak)} · read ${fmt(lread)} tokens`;
+      html += `<div class="lane">${m.lanes.length > 1 ? `<div class="lane-name"><b>${esc(l.name)}</b>${lstats}</div>` : ""}<div class="strip">`;
       for (const c of l.calls) {
         const isSel = call && l.name === lane.name && c.n === call.n;
         html += `<div class="col${isSel ? " sel" : ""}" data-lane="${esc(l.name)}" data-n="${c.n}" title="model call ${c.n}: ${fmt(c.total)} tokens">

@@ -245,7 +245,7 @@ put in the window) and prompts (templates the user picks).
 4. `MCPTools` only passes tools to the model. To get a resource into the
    window, read it yourself (with your client from B, or a short
    `ClientSession`) and add it to the instructions as a `## ` section. Find
-   it on the page: it is a new instructions block.
+   it on the page: the instructions block is now bigger.
 
 **Discuss:** who decides that this policy goes into the window: the model,
 the app or the user? What changes compared with a tool?

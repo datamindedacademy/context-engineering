@@ -5,9 +5,10 @@ from the messages and the tool definitions the model received:
 
 | block kind      | comes from                                         |
 | --------------- | -------------------------------------------------- |
-| instructions    | the system message, one block per `## ` section    |
+| instructions    | the system message, as one block                   |
 | tool_definition | each tool in the `tools` list                      |
 | ticket          | the first user message                             |
+| brief           | the first user message of a subagent               |
 | user            | any later user message                             |
 | assistant       | what the model wrote, and the tool calls it asked  |
 | tool_result     | a tool message, labelled with the tool's name      |
@@ -32,21 +33,6 @@ def _block(kind: str, label: str, text: str, source: str) -> dict:
             "source": source}
 
 
-def _split_sections(text: str) -> list[tuple[str, str]]:
-    """Cut instructions at `## ` headings, so each section is its own block."""
-    sections, title, lines = [], "instructions", []
-    for line in text.splitlines():
-        if line.startswith("## "):
-            if "".join(lines).strip():
-                sections.append((title, "\n".join(lines).strip()))
-            title, lines = line[3:].strip(), [line]
-        else:
-            lines.append(line)
-    if "".join(lines).strip():
-        sections.append((title, "\n".join(lines).strip()))
-    return sections or [("instructions", text)]
-
-
 def _content_text(content) -> str:
     if content is None:
         return ""
@@ -56,8 +42,11 @@ def _content_text(content) -> str:
     return "\n".join(p.get("text", "") for p in content if isinstance(p, dict))
 
 
-def blocks_of(messages: list[dict], tools: list[dict] | None) -> list[dict]:
-    """Cut one request into blocks, in the order the model reads them."""
+def blocks_of(messages: list[dict], tools: list[dict] | None, first_user: str = "ticket") -> list[dict]:
+    """Cut one request into blocks, in the order the model reads them.
+
+    first_user is the kind of the first user message: "ticket", or "brief" for a subagent.
+    """
     fixed, rest = [], []
     tool_names = {}  # tool_call_id -> tool name
     seen_user = False
@@ -65,9 +54,9 @@ def blocks_of(messages: list[dict], tools: list[dict] | None) -> list[dict]:
         role, text = m.get("role"), _content_text(m.get("content"))
         src = f"messages[{i}]"
         if role == "system":
-            fixed += [_block("instructions", t, s, src) for t, s in _split_sections(text)]
+            fixed.append(_block("instructions", "instructions", text, src))
         elif role == "user":
-            kind = "user" if seen_user else "ticket"
+            kind = "user" if seen_user else first_user
             seen_user = True
             rest.append(_block(kind, kind, text, src))
         elif role == "assistant":

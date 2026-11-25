@@ -138,17 +138,22 @@ def make_shipment(order, carrier, shipped: date, days_in_transit, delivered=True
     }
 
 
-def make_charge(order, when: str, n: int):
-    return {
-        "charge_id": f"ch_{order['order_id']}_{n}",
-        "order_id": order["order_id"],
-        "customer_id": order["customer_id"],
-        "amount": order["total"],
-        "currency": "EUR",
-        "created_at": when,
-        "status": "succeeded",
-        "method": "card **** " + str(4000 + int(order["customer_id"][2:]))[-4:],
-    }
+def make_payment(order, when: str, n: int):
+    """A card payment: the authorisation, then the charge a minute later.
+
+    Only the charge takes money. A careless check counts the authorisation as
+    a second charge (Subagents chapter).
+    """
+    card = "card **** " + str(4000 + int(order["customer_id"][2:]))[-4:]
+    authorized = (datetime.fromisoformat(when) - timedelta(minutes=1)).isoformat()
+    common = {"order_id": order["order_id"], "customer_id": order["customer_id"],
+              "amount": order["total"], "currency": "EUR"}
+    return [
+        {"charge_id": f"au_{order['order_id']}_{n}", "type": "authorization", **common,
+         "created_at": authorized, "status": "captured", "method": card},
+        {"charge_id": f"ch_{order['order_id']}_{n}", "type": "charge", **common,
+         "created_at": when, "status": "succeeded", "method": card},
+    ]
 
 
 def history(rng: random.Random, end: date):
@@ -175,7 +180,7 @@ def history(rng: random.Random, end: date):
         if status != "cancelled":
             shipments.append(make_shipment(order, rng.choice(CARRIERS), placed + timedelta(days=1),
                                            rng.randint(1, 3)))
-            charges.append(make_charge(order, order["placed_at"], 1))
+            charges += make_payment(order, order["placed_at"], 1)
     assert oid < 4417, "history ids run into the running example"
     return orders, shipments, charges
 
@@ -191,7 +196,7 @@ def running_example():
                        notes="Backordered at checkout: ships when back in stock.")
     s4417 = make_shipment(o4417, "ParcelNet", date(2026, 3, 1), 2)
     orders.append(o4417); shipments.append(s4417)
-    charges.append(make_charge(o4417, o4417["placed_at"], 1))
+    charges += make_payment(o4417, o4417["placed_at"], 1)
 
     # Subagents chapter. 5120: toothbrush, 64 euro, arrived without the charger,
     # charged twice. 5133: blender, 49 euro plus 4.99 shipping, late.
@@ -203,8 +208,8 @@ def running_example():
         {"sku": "EL-TB-064", "component": "charger", "scanned": False},
     ]
     orders.append(o5120); shipments.append(s5120)
-    charges.append(make_charge(o5120, at(date(2026, 3, 2), 11, 4), 1))
-    charges.append(make_charge(o5120, at(date(2026, 3, 2), 11, 5), 2))  # the duplicate
+    charges += make_payment(o5120, at(date(2026, 3, 2), 11, 4), 1)
+    charges += make_payment(o5120, at(date(2026, 3, 2), 11, 5), 2)  # the duplicate
 
     o5133 = make_order(5133, sam, date(2026, 3, 9), [("HO-BL-049", 1)], "shipped")
     s5133 = make_shipment(o5133, "CityCourier", date(2026, 3, 10), 0, delivered=False, events=[
@@ -214,7 +219,7 @@ def running_example():
         {"at": at(date(2026, 3, 12), 9), "location": "Sorting centre Mechelen", "status": "delayed"},
     ])
     orders.append(o5133); shipments.append(s5133)
-    charges.append(make_charge(o5133, o5133["placed_at"], 1))
+    charges += make_payment(o5133, o5133["placed_at"], 1)
 
     # Two simple tickets for warm-ups: a parcel on its way, and a return.
     o5140 = make_order(5140, noor, date(2026, 3, 16), [("HO-KT-030", 1), ("EL-CB-005", 1)], "shipped")
@@ -224,12 +229,12 @@ def running_example():
         {"at": at(date(2026, 3, 18), 6), "location": "Sorting centre Mechelen", "status": "in_transit"},
     ])
     orders.append(o5140); shipments.append(s5140)
-    charges.append(make_charge(o5140, o5140["placed_at"], 1))
+    charges += make_payment(o5140, o5140["placed_at"], 1)
 
     o5011 = make_order(5011, jonas, date(2026, 2, 24), [("CL-SW-M01", 1)], "delivered")
     s5011 = make_shipment(o5011, "SwiftPost", date(2026, 2, 25), 2)
     orders.append(o5011); shipments.append(s5011)
-    charges.append(make_charge(o5011, o5011["placed_at"], 1))
+    charges += make_payment(o5011, o5011["placed_at"], 1)
 
     # RAG and Skills chapters. 5150: a vacuum cleaner of 189 euro that arrived
     # broken. Above 150 euro it must come back, and above 100 euro a team lead
@@ -255,6 +260,10 @@ TICKETS = [
     {"ticket_id": "three-issues", "customer_id": "c-2087", "sent_at": "2026-03-18T08:47:00",
      "chapter": "Subagents",
      "text": "Order 5120 came without the charger, 5133 is late, and I was charged twice."},
+    {"ticket_id": "cancel-the-blender", "customer_id": "c-2087", "sent_at": "2026-03-18T09:15:00",
+     "chapter": "Subagents",
+     "text": "Me again. You charged me twice for the toothbrush, which came without its charger. "
+             "And the blender (5133) still isn't here: cancel it and give me my money back."},
     {"ticket_id": "where-is-my-kettle", "customer_id": "c-3310", "sent_at": "2026-03-18T12:30:00",
      "chapter": "Warm-up",
      "text": "Hi, I ordered a kettle two days ago. When will it arrive?"},

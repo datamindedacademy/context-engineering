@@ -4,6 +4,7 @@
   --k-instructions: #e8e8f0; --s-instructions: #080635;
   --k-tool_definition: #dde3f3; --s-tool_definition: #3a4a8c;
   --k-ticket: #e3f4ef; --s-ticket: #1f7a5c;
+  --k-brief: #d9f0f4; --s-brief: #1d6f80;
   --k-user: #eef7f3; --s-user: #3f8f73;
   --k-assistant: #efeef4; --s-assistant: #5f5b78;
   --k-tool_result: #fff1d6; --s-tool_result: #b7791f;
@@ -20,6 +21,7 @@
     --k-instructions: #2b2a40; --s-instructions: #c9c6e0;
     --k-tool_definition: #26304f; --s-tool_definition: #9fb0e8;
     --k-ticket: #1d3a31; --s-ticket: #6fd0ab;
+    --k-brief: #1b3740; --s-brief: #74c8d8;
     --k-user: #1f342d; --s-user: #8fd3b9;
     --k-assistant: #2a2935; --s-assistant: #b4b1c8;
     --k-tool_result: #3d3020; --s-tool_result: #f0b860;
@@ -49,7 +51,8 @@ button.on { background: var(--violet); color: #fff; border-color: var(--violet);
 .stat b { font-size: 18px; display: block; font-variant-numeric: tabular-nums; }
 .stat span { color: var(--muted); font-size: 12px; }
 .lane { margin-top: 12px; }
-.lane-name { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.lane-name { font-size: 12px; color: var(--muted); }
+.lane-name b { text-transform: uppercase; letter-spacing: .04em; font-weight: 600; margin-right: 6px; }
 .strip { display: flex; gap: 10px; overflow-x: auto; padding: 6px 2px 4px; align-items: flex-end; }
 .col { display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; flex: none; }
 .col .tot { font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
