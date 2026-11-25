@@ -52,8 +52,9 @@ def read_document(path: Path) -> Document:
             key, _, value = line.partition(":")
             meta[key.strip()] = value.strip().strip('"')
     text = raw.strip()
-    if "ticket" in meta:  # a past case: the customer's message is part of the case
-        text = f"Ticket: {meta['ticket']}\n\n{text}"
+    if "ticket" in meta:  # a past case: the customer's message, the date and the order are part of the case
+        text = (f"Ticket: {meta['ticket']}\nClosed: {meta.get('closed', 'unknown')}, "
+                f"order {meta.get('order', 'unknown')}\n\n{text}")
     name = path.relative_to(DATA) if path.is_relative_to(DATA) else Path(path.parent.name) / path.name
     return Document(path=str(name), meta=meta, text=text)
 

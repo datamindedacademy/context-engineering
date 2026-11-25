@@ -9,9 +9,9 @@ context window.
 
 | Folder | What it is | Do you change it? |
 | --- | --- | --- |
-| `agent/` | The agent, for all chapters: the Agno agent (`agent.py`), its tools (`tools.py`), its instructions (`instructions.md`) and its search over the store's documents (`knowledge.py`). | Yes. This is your code. |
+| `agent/` | The agent, for all chapters: the Agno agent (`agent.py`), its tools (`tools.py`) and its instructions (`instructions.md`). | Read it. The RAG and Skills chapters do not change it; the MCP chapter says what to change. |
 | `data/` | The store's data: customers, orders, shipments, charges, tickets, policies and past cases. Today is always 18 March 2026. | No. Read it. |
-| `1-rag/`, `2-mcp/`, `3-skills/`, `4-subagents/` | One folder per chapter, in course order: the exercises (`README.md`), and the files you need for them. | As the exercises say. |
+| `1-rag/`, `2-mcp/`, `3-skills/`, `4-subagents/` | One folder per chapter, in course order: the exercises (`README.md`) and the files you write or fill in for them. A chapter connects its work to the agent in its own file (`1-rag/rag_agent.py`, `3-skills/skills_agent.py`). | Yes. This is where you work. |
 | `runs/` | The traces, one file per conversation, and the page over them, `view.html`. Created when you run the agent. | No. |
 | `index/` | The search indexes over the policies and the past cases. Created at the first search, on your machine. | No. |
 
@@ -23,7 +23,8 @@ command line) is in `support/`, at the root of the repository. `uv sync`
 installs it. You do not need to read it.
 
 The line between your code and ours: if a piece of code changes what goes
-into the context window, it is in `agent/` or in a chapter folder.
+into the context window, it is in `agent/` or in a chapter folder. You write
+yours in the chapter folders.
 
 ## Agno in one minute
 
@@ -33,8 +34,9 @@ The agent is about 20 lines of [Agno](https://docs.agno.com) in `agent/agent.py`
 | --- | --- |
 | `Agent(...)` | Runs the loop: it calls the model, runs the tools the model asks for, appends their results, and calls the model again. |
 | `model=` | The model. `OpenAILike` talks to any provider that speaks the OpenAI chat format. |
-| `system_message=` | The instructions, from `instructions.md`. Agno adds nothing to them. |
+| `system_message=` | The instructions, from `instructions.md`, then the text that a chapter adds. Agno adds nothing to them. |
 | `tools=` | What the model can call. `StoreTools` in `tools.py` is a `Toolkit`: a group of Python functions. |
+| `knowledge=`, `skills=` | An index that Agno searches itself, and the agent's skills. Both are empty until the RAG and the Skills chapter. |
 | `db=` | Where Agno keeps the conversation while the program runs. |
 
 Agno has more switches (history, memory, knowledge, skills). Each one adds to

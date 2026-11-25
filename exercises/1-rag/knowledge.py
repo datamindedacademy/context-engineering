@@ -1,5 +1,7 @@
 """The store's documents as Agno Knowledge: three indexes on your machine. Yours to tune.
 
+Run it from the exercises/ folder. The agent imports it by name: `from knowledge import documents`.
+
     documents    the policies and the past cases together
     policies     the policies only
     past_cases   the past cases only
@@ -7,10 +9,10 @@
 The four components of a RAG are four lines in this file: chunking,
 embedding, the search method and refining.
 
-    uv run python -m agent.knowledge                              build the indexes again
-    uv run python -m agent.knowledge "return a sweater"           try a search, without the agent
-    uv run python -m agent.knowledge "return a sweater" policies  the same, in one index
-    uv run python -m agent.knowledge --add FILE                   add one past case
+    uv run python 1-rag/knowledge.py                              build the indexes again
+    uv run python 1-rag/knowledge.py "return a sweater"           try a search, without the agent
+    uv run python 1-rag/knowledge.py "return a sweater" policies  the same, in one index (or past_cases)
+    uv run python 1-rag/knowledge.py --add FILE                   add one past case
 
 Build the indexes again after you change the chunking or the embedding.
 """
@@ -47,9 +49,9 @@ def index(table: str) -> Knowledge:
             embedder=embedder,
             # 3. The search method: vector (by meaning), keyword (exact words) or hybrid (both).
             search_type=SearchType.vector,
-            # 4. Refining: a reranker reorders the passages after the search (agno.knowledge.reranker).
-            reranker=None,
         ),
+        # 4. Refining: a reranker reorders the passages after the search (agno.knowledge.reranker).
+        reranker=None,
     )
 
 
@@ -83,19 +85,25 @@ def build():
           f"{past_cases.vector_db.get_count()} of past cases.")
 
 
-if documents.vector_db.get_count() == 0:  # the first time
+INDEXES = {"documents": documents, "policies": policies, "past_cases": past_cases}
+
+built_now = any(k.vector_db.get_count() == 0 for k in INDEXES.values())
+if built_now:  # the first time
     build()
 
 if __name__ == "__main__":
     args = sys.argv[1:]
     if args[:1] == ["--add"]:
         document = read_document(Path(args[1]))
-        document.path = f"past_cases/{Path(args[1]).name}"  # in the index it looks like any other past case
+        # In the index it is named like any other past case: the date it was closed and its order.
+        document.path = f"past_cases/{document.meta['closed']}-broken-item-{document.meta['order']}.md"
         add(document, documents, past_cases)
-        print(f"Added {args[1]}.")
+        print(f"Added {args[1]} as {document.path}.")
     elif args:
-        knowledge = {"policies": policies, "past_cases": past_cases}.get(args[-1], documents)
-        for passage in knowledge.search(args[0], max_results=5):
-            print(f"--- {passage.meta_data}\n{passage.content}\n")
-    else:
+        query, name = args[0], args[1] if len(args) > 1 else "documents"
+        if name not in INDEXES:
+            sys.exit(f"No index {name!r}. Choose one of: {', '.join(INDEXES)}.")
+        for place, passage in enumerate(INDEXES[name].search(query, max_results=5), start=1):
+            print(f"--- {place}. {passage.meta_data}\n{passage.content}\n")
+    elif not built_now:
         build()

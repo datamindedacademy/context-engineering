@@ -20,6 +20,10 @@ has them, keep them: the skill tells the agent in which order to use them.
 
 Run everything from the `exercises/` folder.
 
+You work in the `3-skills/` folder only. You connect your work to the agent
+in `3-skills/skills_agent.py`: it has two names, `instructions` and
+`skills`, and the agent reads them. You do not edit the files in `agent/`.
+
 ### EX 0. Setup
 
 Run the agent as it is today on the ticket, three times:
@@ -43,19 +47,20 @@ Then `uv run python -m support.view` to analyze your sessions.
 
 ### EX 1. Put all five procedures in the instructions
 
-The obvious fix: tell the agent how the team works. In `agent/agent.py`,
-read the five files of `3-skills/procedures/` and add them to the system
-message.
+The obvious fix: tell the agent how the team works. In
+`3-skills/skills_agent.py`, read the five files of `3-skills/procedures/`
+and put them in `instructions`. The agent adds that text to the end of its
+instructions.
 
 <details><summary>Stuck?</summary>
 
-```python
-procedures = "".join(
-    "\n\n" + page.read_text() for page in sorted(Path("3-skills/procedures").glob("*.md")))
-```
+In `3-skills/skills_agent.py`, replace the line `instructions = ""` by:
 
 ```python
-system_message=(Path(__file__).parent / "instructions.md").read_text() + procedures,
+from pathlib import Path
+
+folder = Path(__file__).parent / "procedures"
+instructions = "".join("\n\n" + page.read_text() for page in sorted(folder.glob("*.md")))
 ```
 </details>
 
@@ -65,11 +70,11 @@ Run `broken-headphones`, then `where-is-my-kettle`.
 
 - The instructions before the ticket arrives: five new blocks. How many
   tokens together?
-- `where-is-my-kettle` needs none of the five. What did it read anyway, at
-  every call?
+- `where-is-my-kettle` needs at most one of the five. What did it read
+  anyway, at every call?
 - The team has five procedures today. What does this cost with fifty?
 
-Take the procedures out again.
+Take the procedures out again: put `instructions = ""` back.
 
 ---
 
@@ -80,39 +85,41 @@ about it: the description. It reads the rest only when it loads the skill.
 
 ### EX 2. Write the skill and connect it
 
-Make `agent/skills/broken-item/SKILL.md`. It starts with the front matter,
-then the procedure:
+Open `3-skills/skills/broken-item/SKILL.md`: a skeleton of the skill. Its body
+is the team's procedure for a broken item (from
+`3-skills/procedures/broken-item.md`). At the top, between the `---` lines,
+are its name and its description:
 
 ```markdown
 ---
 name: broken-item
-description: ...
+description: TODO ...
 ---
-
-(the steps of 3-skills/procedures/broken-item.md)
 ```
 
-The name is the name of the folder. The description is the only part the
-model sees before it decides: say what the skill does **and when to use
-it**.
+The name is the name of the folder. Write the **description**: it is the
+only part the model sees before it decides. Say what the skill does **and
+when to use it**, in one or two sentences, with no colon in the text.
 
-Then connect the skills in `agent/agent.py`, with Agno's `Skills` and
-`LocalSkills` (`from agno.skills import LocalSkills, Skills`). Two things
-must reach the agent: the list of skills, in the system message
-(`skills.get_system_prompt_snippet()`), and the tools that load a skill
-(the `skills` argument of `Agent`).
+Then connect the skills in `3-skills/skills_agent.py`, with Agno's `Skills`
+and `LocalSkills` (`from agno.skills import LocalSkills, Skills`). Two
+things must reach the agent: the tools that load a skill (the `skills`
+name) and the list of skills, which goes in the instructions
+(`skills.get_system_prompt_snippet()`).
 
 <details><summary>Stuck?</summary>
 
+`3-skills/skills_agent.py` is then:
+
 ```python
+from pathlib import Path
+
 from agno.skills import LocalSkills, Skills
 
-skills = Skills(loaders=[LocalSkills("agent/skills")])
-```
+# Every folder in 3-skills/skills/ with a SKILL.md is a skill.
+skills = Skills(loaders=[LocalSkills(str(Path(__file__).parent / "skills"))])
 
-```python
-system_message=(Path(__file__).parent / "instructions.md").read_text() + "\n" + skills.get_system_prompt_snippet(),
-skills=skills,
+instructions = "\n" + skills.get_system_prompt_snippet()
 ```
 </details>
 
@@ -161,52 +168,64 @@ nothing.
 ### EX 4. A script for the exact work
 
 The procedure counts days and adds amounts. A model does both badly some of
-the time. A script does both right every time, and its code never enters
-the window: only what it prints does.
+the time. A script does both right every time. When the agent runs the
+script without reading it first, the code never enters the window: only
+what it prints does.
 
 The script also gets the facts itself. The delivery date is in the shipping
 system, and the agent has no tool for it unless you did the MCP chapter.
 
-1. Write `agent/skills/broken-item/scripts/refund_facts.py`. It takes an
-   order number and prints the delivery date, the days since delivery, the
-   item price, the shipping fee paid and the refund amount.
-   `support.store.store` gives you `order()`, `shipment()` and `today`. The
-   first line of the file must be `#!/usr/bin/env python3`: Agno runs the
-   file as a program.
-2. Try it by hand:
+1. Copy the skeleton of the script into your skill:
 
    ```bash
-   uv run python agent/skills/broken-item/scripts/refund_facts.py 4417
+   mkdir -p 3-skills/skills/broken-item/scripts
+   cp 3-skills/refund_facts.py 3-skills/skills/broken-item/scripts/
+   ```
+
+2. Open it and do its three TODOs: it takes an order number and prints the
+   delivery date, the days since delivery, the item price, the shipping fee
+   paid and the refund amount. Try it by hand:
+
+   ```bash
+   uv run python 3-skills/skills/broken-item/scripts/refund_facts.py 4417
    ```
 
 3. Change the procedure in `SKILL.md`: which steps does the script replace?
    Tell the agent when to run it, with which argument, and what it prints.
+   Name the script and its argument ("run the script `refund_facts.py` with
+   the order number"), not a tool: the skill then also works in other apps.
+
+Agno's tool `get_skill_script` reads a script by default, and runs it only
+when the model sets `execute` to true. The model passes the order number in
+`args`. Check on the page which of the two happened.
 
 <details><summary>Stuck?</summary>
 
+The three TODOs, in place of the two `print` lines:
+
 ```python
-#!/usr/bin/env python3
-import sys
-from datetime import datetime
-
-from support.store import store
-
-order = store.order(sys.argv[1])
-shipment = store.shipment(order["order_id"])
 delivered = next(e for e in shipment["events"] if e["status"] == "delivered")
 day = datetime.fromisoformat(delivered["at"]).date()
 
+for item in order["items"]:
+    print(f"item: {item['quantity']} x {item['name']}, {item['unit_price']:.2f} euro each")
 print(f"delivered: {day:%d %B %Y}")
 print(f"days since delivery: {(store.today - day).days}")
-print(f"refund amount: {order['total']:.2f} euro")
+print(f"shipping fee paid: {order['shipping_fee']:.2f} euro")
+print(f"refund amount (items and shipping fee): {order['total']:.2f} euro")
 ```
+
+In `SKILL.md`, replace steps 2 and 3 by one step: "Run the script
+`refund_facts.py` with the order number. It prints the delivery date, the
+days since delivery, the item price and the refund amount. Use its numbers:
+do not count days or add amounts yourself."
 </details>
 
 Run `broken-headphones`. Find the call to `get_skill_script` and its result
 on the page.
 
-**Look for:** how many tokens is the output? How many tokens would the
-script's code be?
+**Look for:** did the agent run the script, or read it? How many tokens is
+the output? How many tokens would the script's code be?
 
 **Done when**, for `broken-headphones`, the reply says the customer gets 89
 euro back and can keep the headphones, and the days and the amount come
@@ -223,7 +242,7 @@ and an item delivered more than 30 days ago goes to the warranty. Every
 ticket that loads the skill reads those words today.
 
 1. Move each rare case to its own file in
-   `agent/skills/broken-item/references/`, for example
+   `3-skills/skills/broken-item/references/`, for example
    `item-must-come-back.md`. Write there what to do and what the reply says.
 2. In `SKILL.md`, keep one line per case: when it applies, and which
    reference to read.
@@ -248,7 +267,7 @@ looks for skills in `.opencode/skills/`. Copy yours there, from
 
 ```bash
 mkdir -p .opencode/skills
-cp -r agent/skills/broken-item .opencode/skills/
+cp -r 3-skills/skills/broken-item .opencode/skills/
 opencode
 ```
 

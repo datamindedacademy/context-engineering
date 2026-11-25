@@ -1,15 +1,18 @@
 # Skills: notes for trainers
 
-**Solutions** in this folder: `agent.py` (the bare agent with skills) and
+**Solutions** in this folder: `skills_agent.py` (what the chapter connects to
+the agent; it replaces `exercises/3-skills/skills_agent.py`) and
 `skills/broken-item/` with its script and its two references (up to EX 5).
+The skeletons the learners start from are `exercises/3-skills/skills/broken-item/SKILL.md`
+(the procedure, with the description as a TODO) and `exercises/3-skills/refund_facts.py`.
 No solutions for EX 6 and the advanced options.
 
 **Independent of the other chapters.** The solution runs on the bare agent.
 The script reads the delivery date from the store itself, and the limits
 are in the skill. With the RAG search or the MCP servers connected, the
 skill's line "if you can search the policies, check the limits there" makes
-the agent use them. In that case keep the tools of those chapters and add
-only the lines on skills to `agent.py`.
+the agent use them. The chapters do not get in each other's way: each one
+connects its work in its own file.
 
 **Sizes** (measured, no model involved):
 
@@ -63,4 +66,5 @@ must run it with the project's Python (`uv run python ...`).
   Not tested on Windows.
 - A skill's script runs with the learner's own access, with no sandbox.
 - With a full `system_message`, Agno does not add the skill list itself.
-  That is why EX 2 adds `skills.get_system_prompt_snippet()` by hand.
+  That is why EX 2 puts `skills.get_system_prompt_snippet()` in `instructions`
+by hand.

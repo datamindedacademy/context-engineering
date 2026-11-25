@@ -26,6 +26,9 @@ from agno.models.openai.like import OpenAILike
 from agno.tools.mcp import MCPTools
 from dotenv import load_dotenv
 
+import rag_agent as rag  # exercises/1-rag/rag_agent.py
+import skills_agent as skills  # exercises/3-skills/skills_agent.py
+
 load_dotenv()  # the model settings, from exercises/.env
 
 agent = Agent(
@@ -37,7 +40,7 @@ agent = Agent(
         api_key=os.getenv("MODEL_API_KEY"),
     ),
     # The whole system message: Agno adds nothing to it.
-    system_message=(Path(__file__).parent / "instructions.md").read_text(),
+    system_message=(Path(__file__).parent / "instructions.md").read_text() + rag.instructions + skills.instructions,
     tools=[
         # Agno starts each server as a process, from the exercises/ folder,
         # and asks it for its tools (tools/list) at the start of every run.
@@ -45,7 +48,10 @@ agent = Agent(
         MCPTools(command="python 2-mcp/servers/shipping.py"),
         # EX 2: the big vendor server. Watch the window fill.
         # MCPTools(command="python 2-mcp/servers/shop_admin.py"),
+        *rag.tools,  # what the RAG chapter connected
     ],
+    knowledge=rag.knowledge,  # an index that Agno searches itself; None until the RAG chapter
+    skills=skills.skills,  # None until the Skills chapter
     db=InMemoryDb(),  # keeps the conversation while the program runs; adds nothing to the context
     tool_call_limit=10,  # stops a run that keeps calling tools; raise it if you need more
     telemetry=False,
