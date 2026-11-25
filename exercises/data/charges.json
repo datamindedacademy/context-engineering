@@ -3476,7 +3476,19 @@
     "method": "card **** 8471"
   },
   {
+    "charge_id": "au_5150_1",
+    "type": "authorization",
+    "order_id": "5150",
+    "customer_id": "c-5502",
+    "amount": 189.0,
+    "currency": "EUR",
+    "created_at": "2026-03-10T11:49:00",
+    "status": "captured",
+    "method": "card **** 9502"
+  },
+  {
     "charge_id": "ch_5150_1",
+    "type": "charge",
     "order_id": "5150",
     "customer_id": "c-5502",
     "amount": 189.0,
@@ -3486,7 +3498,19 @@
     "method": "card **** 9502"
   },
   {
+    "charge_id": "au_5144_1",
+    "type": "authorization",
+    "order_id": "5144",
+    "customer_id": "c-5502",
+    "amount": 59.0,
+    "currency": "EUR",
+    "created_at": "2026-03-06T17:43:00",
+    "status": "captured",
+    "method": "card **** 9502"
+  },
+  {
     "charge_id": "ch_5144_1",
+    "type": "charge",
     "order_id": "5144",
     "customer_id": "c-5502",
     "amount": 59.0,

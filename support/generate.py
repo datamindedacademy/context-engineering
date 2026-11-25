@@ -243,12 +243,12 @@ def running_example():
     o5150 = make_order(5150, ines, date(2026, 3, 10), [("HO-VC-220", 1)], "delivered")
     s5150 = make_shipment(o5150, "ParcelNet", date(2026, 3, 11), 2)
     orders.append(o5150); shipments.append(s5150)
-    charges.append(make_charge(o5150, o5150["placed_at"], 1))
+    charges += make_payment(o5150, o5150["placed_at"], 1)
 
     o5144 = make_order(5144, ines, date(2026, 3, 6), [("EL-EB-110", 1)], "delivered")
     s5144 = make_shipment(o5144, "SwiftPost", date(2026, 3, 7), 2)
     orders.append(o5144); shipments.append(s5144)
-    charges.append(make_charge(o5144, o5144["placed_at"], 1))
+    charges += make_payment(o5144, o5144["placed_at"], 1)
 
     return orders, shipments, charges
 
