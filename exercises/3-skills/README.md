@@ -14,22 +14,20 @@ step. The team's five procedures are in `3-skills/procedures/`.
 You write one skill and make it grow: the procedure, a better description,
 a script, references.
 
-These exercises work with the agent of any chapter. You do not need the
-search of the RAG chapter or the servers of the MCP chapter. If your agent
-has them, keep them: the skill tells the agent in which order to use them.
-
 Run everything from the `exercises/` folder.
 
-You work in the `3-skills/` folder only. You connect your work to the agent
-in `3-skills/skills_agent.py`: it has two names, `instructions` and
-`skills`, and the agent reads them. You do not edit the files in `agent/`.
+This chapter has its own agent, in the `3-skills/` folder: `agent.py`, its
+tools in `tools.py` and its instructions in `instructions.md`. It can read
+the customer's orders, and nothing else: it has no search and no servers.
+You write your skill in the same folder, and you connect it to the agent in
+`3-skills/agent.py`. Nothing you change here changes another chapter.
 
 ### EX 0. Setup
 
 Run the agent as it is today on the ticket, three times:
 
 ```bash
-uv run python -m agent broken-headphones
+uv run python 3-skills/agent.py broken-headphones
 ```
 
 Then `uv run python -m support.view` to analyze your sessions.
@@ -47,20 +45,23 @@ Then `uv run python -m support.view` to analyze your sessions.
 
 ### EX 1. Put all five procedures in the instructions
 
-The obvious fix: tell the agent how the team works. In
-`3-skills/skills_agent.py`, read the five files of `3-skills/procedures/`
-and put them in `instructions`. The agent adds that text to the end of its
-instructions.
+The obvious fix: tell the agent how the team works. In `3-skills/agent.py`,
+read the five files of `3-skills/procedures/` and add them to the system
+message.
 
 <details><summary>Stuck?</summary>
 
-In `3-skills/skills_agent.py`, replace the line `instructions = ""` by:
+In `3-skills/agent.py`, put this above the line `agent = Agent(`:
 
 ```python
-from pathlib import Path
+folder = Path(__file__).parent.parent / "3-skills" / "procedures"
+procedures = "".join("\n\n" + page.read_text() for page in sorted(folder.glob("*.md")))
+```
 
-folder = Path(__file__).parent / "procedures"
-instructions = "".join("\n\n" + page.read_text() for page in sorted(folder.glob("*.md")))
+Then replace the line that starts with `system_message=` by:
+
+```python
+system_message=(Path(__file__).parent / "instructions.md").read_text() + procedures,
 ```
 </details>
 
@@ -68,13 +69,14 @@ Run `broken-headphones`, then `where-is-my-kettle`.
 
 **Look for:**
 
-- The instructions before the ticket arrives: five new blocks. How many
-  tokens together?
+- The instructions block. How many tokens is it now, and how many was it in
+  EX 0?
 - `where-is-my-kettle` needs at most one of the five. What did it read
   anyway, at every call?
 - The team has five procedures today. What does this cost with fifty?
 
-Take the procedures out again: put `instructions = ""` back.
+Take the procedures out again: delete what you added, and put the
+`system_message=` line back as it was.
 
 ---
 
@@ -101,25 +103,31 @@ The name is the name of the folder. Write the **description**: it is the
 only part the model sees before it decides. Say what the skill does **and
 when to use it**, in one or two sentences, with no colon in the text.
 
-Then connect the skills in `3-skills/skills_agent.py`, with Agno's `Skills`
-and `LocalSkills` (`from agno.skills import LocalSkills, Skills`). Two
-things must reach the agent: the tools that load a skill (the `skills`
-name) and the list of skills, which goes in the instructions
-(`skills.get_system_prompt_snippet()`).
+Then connect the skills in `3-skills/agent.py`, with Agno's `Skills` and
+`LocalSkills` (`from agno.skills import LocalSkills, Skills`). Two things
+must reach the agent:
+
+1. The tools that load a skill: the `skills` argument of `Agent`.
+2. The list of skills, in the system message:
+   `skills.get_system_prompt_snippet()`. Without it, the model has the
+   tools but does not know which skills exist.
 
 <details><summary>Stuck?</summary>
 
-`3-skills/skills_agent.py` is then:
+In `3-skills/agent.py`, put this above the line `agent = Agent(`:
 
 ```python
-from pathlib import Path
-
 from agno.skills import LocalSkills, Skills
 
-# Every folder in 3-skills/skills/ with a SKILL.md is a skill.
-skills = Skills(loaders=[LocalSkills(str(Path(__file__).parent / "skills"))])
+skills = Skills(loaders=[LocalSkills(str(Path(__file__).parent.parent / "3-skills" / "skills"))])
+```
 
-instructions = "\n" + skills.get_system_prompt_snippet()
+Then replace the line that starts with `system_message=` by these two
+lines:
+
+```python
+system_message=(Path(__file__).parent / "instructions.md").read_text() + "\n" + skills.get_system_prompt_snippet(),
+skills=skills,
 ```
 </details>
 
@@ -127,9 +135,9 @@ Run `broken-headphones`.
 
 **Look for:**
 
-- The instructions. Agno added blocks about skills. Find your description.
-  How many tokens is the list, and how much of it is yours? This is what
-  every call pays.
+- The instructions block. How many tokens more than in EX 0? Open it: Agno
+  added text about skills at the end. Find your description. How much of
+  the new text is yours? This is what every call pays.
 - The tool definitions. Agno added three tools. What does each one load?
 - The call to `get_skill_instructions`. The procedure is its tool result:
   how many tokens, and in which calls is it in the window?
@@ -173,7 +181,7 @@ script without reading it first, the code never enters the window: only
 what it prints does.
 
 The script also gets the facts itself. The delivery date is in the shipping
-system, and the agent has no tool for it unless you did the MCP chapter.
+system, and the agent of this chapter has no tool for it.
 
 1. Copy the skeleton of the script into your skill:
 

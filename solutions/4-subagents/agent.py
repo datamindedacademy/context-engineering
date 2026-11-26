@@ -1,6 +1,6 @@
 """Subagents exercise: the main agent with three subagents. One possible solution.
 
-Copy it over exercises/agent/agent.py, and subagents.py next to it; copy
+Copy it over exercises/4-subagents/agent.py, and subagents.py next to it; copy
 payment-check.md over exercises/4-subagents/agents/payment-check.md. Changed
 from the start of the chapter: the main agent keeps list_orders and the tools
 that act (refund, send a part); all other reading goes to the subagents in
@@ -23,8 +23,9 @@ from agno.db.in_memory import InMemoryDb
 from agno.models.openai.like import OpenAILike
 from dotenv import load_dotenv
 
-from agent.subagents import item_check, parcel_check, payment_check
-from agent.tools import BackOffice
+from subagents import item_check, parcel_check, payment_check  # subagents.py, next to this file
+from support.cli import main
+from tools import BackOffice  # tools.py, next to this file
 
 load_dotenv()  # the model settings, from exercises/.env
 
@@ -53,7 +54,7 @@ agent = Agent(
         api_key=os.getenv("MODEL_API_KEY"),
     ),
     # The chapter's instructions: the agent can act now, and the store rules.
-    system_message=(Path(__file__).parent.parent / "4-subagents" / "instructions.md").read_text(),
+    system_message=(Path(__file__).parent / "instructions.md").read_text(),
     tools=[BackOffice(), plan] if os.getenv("SUBAGENTS") == "off" else [
         BackOffice(include_tools=["list_orders", "refund", "send_replacement"]),
         payment_check,
@@ -65,3 +66,6 @@ agent = Agent(
     tool_call_limit=10,
     telemetry=False,
 )
+
+if __name__ == "__main__":
+    main(agent)  # the command line: a ticket, --list, --chat, --debug

@@ -1,9 +1,12 @@
-"""Run the agent from the terminal. Provided.
+"""Run an agent from the terminal. Provided.
 
-    uv run python -m agent --list                    the store's tickets
-    uv run python -m agent broken-headphones         one ticket, one reply
-    uv run python -m agent broken-headphones --chat  then keep writing to the agent
-    uv run python -m agent --chat                    write the first message yourself
+Every chapter has its own agent, and its agent.py ends with main(agent).
+From the exercises/ folder:
+
+    uv run python 1-rag/agent.py --list                 the store's tickets
+    uv run python 1-rag/agent.py sweater-return         one ticket, one reply
+    uv run python 1-rag/agent.py sweater-return --chat  then keep writing to the agent
+    uv run python 1-rag/agent.py --chat                 write the first message yourself
 
 Agno prints the conversation (aprint_response, acli_app). Every conversation
 is recorded in runs/ (see support/trace.py), and the page runs/view.html is
@@ -38,8 +41,9 @@ async def converse(agent, first: str | None, chat: bool, **ids):
             await server.close()
 
 
-def main():
-    p = argparse.ArgumentParser(prog="python -m agent")
+def main(agent):
+    """The command line of one agent: call it at the end of the chapter's agent.py."""
+    p = argparse.ArgumentParser(prog=f"python {sys.argv[0]}")
     p.add_argument("ticket", nargs="?", help="a ticket id (see --list)")
     p.add_argument("--list", action="store_true", help="list the store's tickets")
     p.add_argument("--chat", action="store_true", help="keep the conversation going: an empty line ends it")
@@ -52,8 +56,6 @@ def main():
         return
     if a.ticket and a.ticket not in store.tickets:
         sys.exit(f"No ticket {a.ticket!r}. Run with --list to see them.")
-
-    from agent.agent import agent  # loads exercises/.env
 
     if missing := [v for v in ("MODEL", "MODEL_BASE_URL", "MODEL_API_KEY") if not os.getenv(v)]:
         sys.exit(f"{', '.join(missing)} not set. Copy exercises/.env.example to exercises/.env "

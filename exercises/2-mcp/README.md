@@ -5,12 +5,18 @@ The main support ticket for these exercises is `broken-headphones`:
 
 > My headphones from order 4417 arrived broken. I'd like my money back.
 
+Run everything from the `exercises/` folder.
+
+This chapter has its own agent, in the `2-mcp/` folder: `agent.py`, its
+tools in `tools.py` and its instructions in `instructions.md`. The servers
+are in `2-mcp/servers/`. Nothing you change here changes another chapter.
+
 ### EX 0. Setup
 
-Run the agent as it is today on the ticket, from the `exercises/` folder:
+Run the agent as it is today on the ticket:
 
 ```bash
-uv run python -m agent broken-headphones
+uv run python 2-mcp/agent.py broken-headphones
 ```
 
 Then `uv run python -m support.view` to analyze your session
@@ -29,13 +35,13 @@ only in the shipping system which our agent does not have access to yet.
 ### EX 1. Swap the function tool for the orders server
 
 Today the agent reads orders with a Python function, `read_orders` in
-`agent/tools.py`. An MCP server we built for you offers the same data:
+`2-mcp/tools.py`. An MCP server we built for you offers the same data:
 `2-mcp/servers/orders.py`. Open it: two functions marked
 `@mcp.tool()`, and `mcp.run()` at the bottom. A server is a separate program:
 the agent starts it with `python 2-mcp/servers/orders.py` and
 talks to it over stdin/stdout.
 
-Now give the agent the server instead of the function. In `agent/agent.py`,
+Now give the agent the server instead of the function. In `2-mcp/agent.py`,
 replace `StoreTools()` with Agno's `MCPTools`
 (`from agno.tools.mcp import MCPTools`), which takes the command that starts
 the server.

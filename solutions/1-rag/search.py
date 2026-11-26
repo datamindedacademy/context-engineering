@@ -1,7 +1,10 @@
 """RAG exercise: the search tools. One possible solution, up to advanced A.
 
-Copy it over exercises/1-rag/search.py, and rag_agent.py over
-exercises/1-rag/rag_agent.py, to use it.
+Copy it over exercises/1-rag/search.py to use it (and instructions.md over
+exercises/1-rag/instructions.md), and give the agent both tools in
+1-rag/agent.py: `from search import search_past_cases, search_policies` and
+`tools=[StoreTools(), search_policies, search_past_cases]`. Take `knowledge=`
+out of the agent: these tools replace the search tool that Agno adds.
 
 Three decisions are in this file, and each one is about the context window:
 

@@ -84,7 +84,7 @@ function render() {
     $("thread").innerHTML = "";
     $("meta").textContent = "";
     $("context").innerHTML = `<div class="hint">No conversations yet. Run the agent, then reload this page:<br><br>
-      <code>uv run python -m agent broken-headphones</code></div>`;
+      <code>uv run python 2-mcp/agent.py broken-headphones</code></div>`;
     return;
   }
   const c = state.conv;

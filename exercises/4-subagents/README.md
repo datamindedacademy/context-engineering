@@ -7,18 +7,22 @@ The main support ticket for these exercises is `three-issues`:
 Three issues, three investigations. The customer, Sam (`c-2087`), has 47
 orders and 94 payment records.
 
-### EX 0. Setup
+Run everything from the `exercises/` folder.
 
-Two changes in `agent/agent.py`, from the `exercises/` folder:
+This chapter has its own agent, in the `4-subagents/` folder. Nothing you
+change here changes another chapter. Open `4-subagents/agent.py` and read
+what the agent starts with:
 
-1. The instructions: `4-subagents/instructions.md`. The agent can now refund
+1. The instructions: `4-subagents/instructions.md`. The agent can refund
    and send a part, and it knows the store's rules, with the limit of
    100 euro of refunds per ticket.
-2. The tools: `BackOffice()` from `agent/tools.py`, in place of the servers
-   of the MCP chapter. It reads the store's raw records, the way their APIs
-   return them, and it can act: `refund` and `send_replacement`.
+2. The tools: `BackOffice()` from `4-subagents/tools.py`. It reads the
+   store's raw records, the way their APIs return them, and it can act:
+   `refund` and `send_replacement`.
 
-And the models, in `.env`: the main agent plans and combines on a strong
+### EX 0. Setup
+
+Set the models, in `.env`: the main agent plans and combines on a strong
 model, and the subagents (from EX 1 on) read on a small one.
 
 ```
@@ -26,20 +30,10 @@ MODEL=anthropic/claude-sonnet-5.5
 SUBAGENT_MODEL=anthropic/claude-haiku-5.5
 ```
 
-<details><summary>Stuck?</summary>
-
-```python
-from agent.tools import BackOffice
-...
-    system_message=Path("4-subagents/instructions.md").read_text(),
-    tools=[BackOffice()],
-```
-</details>
-
 Run the ticket:
 
 ```bash
-uv run python -m agent three-issues
+uv run python 4-subagents/agent.py three-issues
 ```
 
 **Look for:** how many tokens the tool results take, and how often the model
@@ -54,7 +48,7 @@ read over the run and the seconds: you need them in EX 5.
 ### EX 1. A subagent is a tool call
 
 The slide "Under the hood, a subagent is a tool call" in Agno. Create
-`agent/subagents.py` with one tool for the main agent,
+`4-subagents/subagents.py` with one tool for the main agent,
 `async def investigate(brief: str) -> str`. Inside it:
 
 1. Build a new `Agent`: the system message `4-subagents/agents/investigator.md`,
@@ -65,7 +59,7 @@ The slide "Under the hood, a subagent is a tool call" in Agno. Create
 3. `run = await subagent.arun(brief)`, and return `run.content`.
 
 Its docstring is what the main agent reads to decide when to call it. Then,
-in `agent.py`, the main agent keeps only `list_orders`, `refund` and
+in `agent.py` (`from subagents import investigate`), the main agent keeps only `list_orders`, `refund` and
 `send_replacement`, plus `investigate`: all the reading goes out.
 
 <details><summary>Stuck?</summary>
@@ -77,8 +71,10 @@ from pathlib import Path
 from agno.agent import Agent
 from agno.models.openai.like import OpenAILike
 
-from agent.tools import BackOffice
 from support.trace import record
+from tools import BackOffice  # 4-subagents/tools.py
+
+PROMPTS = Path(__file__).parent / "agents"  # 4-subagents/agents/
 
 
 async def investigate(brief: str) -> str:
@@ -92,7 +88,7 @@ async def investigate(brief: str) -> str:
         name="investigate",
         model=OpenAILike(id=os.getenv("MODEL"), base_url=os.getenv("MODEL_BASE_URL"),
                          api_key=os.getenv("MODEL_API_KEY")),
-        system_message=Path("4-subagents/agents/investigator.md").read_text(),
+        system_message=(PROMPTS / "investigator.md").read_text(),
         tools=[BackOffice(include_tools=["read_orders", "read_shipment", "find_charges"])],
         telemetry=False,
     )
@@ -152,7 +148,7 @@ async def run_subagent(name: str, prompt: str, tools: list[str], brief: str) -> 
         model=OpenAILike(id=os.getenv("SUBAGENT_MODEL") or os.getenv("MODEL"),
                          base_url=os.getenv("MODEL_BASE_URL"), api_key=os.getenv("MODEL_API_KEY"),
                          max_tokens=2000),  # a finding is short: stop a subagent that rambles
-        system_message=(Path("4-subagents/agents") / prompt).read_text(),
+        system_message=(PROMPTS / prompt).read_text(),
         tools=[BackOffice(include_tools=tools)],
         tool_call_limit=5,
         telemetry=False,
@@ -195,7 +191,7 @@ The same customer writes again: `cancel-the-blender`. This time Sam wants
 5133 cancelled, with the money back.
 
 ```bash
-uv run python -m agent cancel-the-blender
+uv run python 4-subagents/agent.py cancel-the-blender
 ```
 
 **Look for:** the payment finding proposes a refund of 64 euro, the parcel
@@ -275,7 +271,7 @@ As on the slide "Compare with one agent on the same tickets". Add a switch to
 did EX 3.5).
 
 ```bash
-SUBAGENTS=off uv run python -m agent three-issues
+SUBAGENTS=off uv run python 4-subagents/agent.py three-issues
 ```
 
 Run `three-issues`, `broken-headphones` and `where-is-my-kettle`, with and

@@ -2,24 +2,17 @@
 
 **Solutions** in this folder: `search.py` (two search tools as plain functions,
 up to advanced A; it replaces the skeleton `exercises/1-rag/search.py`) and
-`rag_agent.py` (what the chapter connects to the agent; it replaces
-`exercises/1-rag/rag_agent.py`). No solutions for advanced B, C and D. The notebook has its
-answer folded inside.
+`instructions.md` (for `exercises/1-rag/instructions.md`). No solutions for
+advanced B, C and D. The notebook has its answer folded inside.
 
-**Learners do not edit `agent/`.** `agent/agent.py` reads `instructions`,
-`knowledge` and `tools` from `1-rag/rag_agent.py` (and `instructions` and
-`skills` from `3-skills/skills_agent.py`). Both files start empty, so the
-agent starts bare.
+**Learners connect their work in `1-rag/agent.py`.** The chapter has its own
+agent (`agent.py`, `tools.py`, `instructions.md`); the import and the
+`tools=` or `knowledge=` line go in `agent.py`.
 
-**MCP EX 1 and the search.** MCP EX 1 replaces `StoreTools()` in
-`agent/agent.py` with the orders server. The line there is
-`tools=[StoreTools(), *rag.tools]`: a learner who did RAG first keeps the
-search by keeping `*rag.tools` in the list.
-
-**Chapter files are imported by name.** `support/__init__.py` puts every
-chapter folder (`exercises/1-rag`, ...) on the import path, so `agent.py`
-can write `import rag_agent`, `rag_agent.py` can write `from search import
-search_policies`, and `search.py` can write `from knowledge import policies`.
+**Chapter files are imported by name.** The learner runs
+`python 1-rag/agent.py`, so Python puts `1-rag/` on the import path:
+`agent.py` can write `from search import search_policies` and `search.py`
+can write `from knowledge import policies`.
 
 **What the search does** (measured, no model involved, chunking by heading):
 
