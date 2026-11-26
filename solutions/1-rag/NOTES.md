@@ -5,14 +5,15 @@ up to advanced A; it replaces the skeleton `exercises/1-rag/search.py`) and
 `instructions.md` (for `exercises/1-rag/instructions.md`). No solutions for
 advanced B, C and D. The notebook has its answer folded inside.
 
-**Learners connect their work in `1-rag/agent.py`.** The chapter has its own
-agent (`agent.py`, `tools.py`, `instructions.md`); the import and the
-`tools=` or `knowledge=` line go in `agent.py`.
+**Learners connect their work in `1-rag/agent.py`.** The imports are ready
+there, and TODO marks show where each exercise goes. `exercises/1-rag/hints.md`
+holds the solution of each exercise.
 
-**Chapter files are imported by name.** The learner runs
-`python 1-rag/agent.py`, so Python puts `1-rag/` on the import path:
-`agent.py` can write `from search import search_policies` and `search.py`
-can write `from knowledge import policies`.
+**`knowledge.py` is short.** It holds the chunking, the embedding model and
+the vector database (`table(name)`), and one TODO: the `Knowledge` over the
+table `documents`. The housekeeping (filling the three tables, the command
+line) is in `support/index.py`. `search.py` builds its own `Knowledge` over
+the table `policies`.
 
 **What the search does** (measured, no model involved, chunking by heading):
 
@@ -30,10 +31,20 @@ tokens. The solution keeps 5 policy passages per search (with 3, the current
 returns page is often cut: it ranks 5 to 8 for queries about a size). Its
 results are 400 to 600 tokens each.
 
-**Not tested with a model.** The notebook, the indexes and the solution
-tools are tested, and the agent runs with them against a mock model. No run
-with a real model was made: check each "Done when" with the course model
-before the first session, and adjust the token limit of EX 5.
+**Measured with `anthropic/claude-haiku-5.5`, 26 November 2026**, on
+`sweater-return`, three runs per line:
+
+| Exercise | What happened |
+| --- | --- |
+| The bare agent | Does not know the rule, and says so. |
+| EX 2, every document | Right (one run). About 31,000 tokens in the instructions. |
+| EX 3, Agno's search | The model writes a query about the rule, not the ticket. Right in 2 of 3. One run said 14 days. Some runs search up to five times. |
+| EX 4, the plain tool over the policies | Right in 3 of 3: the model reads `"status": "archived"` in the JSON. About 1,500 tokens per result. |
+| EX 5, the solution's tool | Right in 3 of 3, two or three searches of about 460 tokens each. In 2 of 3 the reply adds that it must check the delivery date: the agent has no shipment tool in this chapter. |
+
+So the old page breaks EX 3 only some of the time, and EX 5 is about the
+cost and the form of the result more than about a wrong answer. The
+"Expect" parts of the README say so.
 
 **Known gaps:**
 
@@ -49,7 +60,7 @@ before the first session, and adjust the token limit of EX 5.
   The notebook downloads the embedding model before that.
 - Agno applies a metadata filter (`filters=`) after the search in LanceDB,
   so a filtered search can return fewer passages than asked, or none. That
-  is why `1-rag/knowledge.py` has one index per kind of document.
+  is why there is one table per kind of document.
 - Agno's `MarkdownChunking` needs the `unstructured` package (44 packages).
   `support/chunking.py` has a small chunker by heading in its place.
 - The index build prints warning lines from LanceDB. They do no harm.

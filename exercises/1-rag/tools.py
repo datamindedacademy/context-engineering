@@ -1,14 +1,4 @@
-"""The agent's tools. Yours to change.
-
-In Agno a tool is a Python function. Agno turns its name, its type hints and
-its docstring into the tool definition that the model reads at every call.
-So the docstring is context: write it for the model.
-
-What the function returns is the tool result. It enters the context too.
-
-A Toolkit is Agno's way to group tools: add a method, then add it to the
-list in __init__.
-"""
+"""The agent's tools. The docstring of a tool is what the model reads about it."""
 
 import json
 

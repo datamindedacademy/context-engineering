@@ -497,6 +497,11 @@ def build():
     ids = [o["order_id"] for o in orders]
     assert len(ids) == len(set(ids)), "duplicate order ids"
 
+    # Skills chapter: Ines (the vacuum cleaner, the earbuds) had a broken item before.
+    earlier = next(o for o in orders if o["order_id"] == "3118")
+    assert earlier["customer_id"] == "c-5502"
+    earlier["notes"] = "Arrived broken. Refunded in full on 9 February 2026."
+
     orders.sort(key=lambda o: o["placed_at"])
     customers = [{k: v for k, v in c.items() if k != "history_orders"} for c in CUSTOMERS]
     DATA.mkdir(exist_ok=True)

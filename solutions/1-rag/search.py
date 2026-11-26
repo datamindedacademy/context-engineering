@@ -1,24 +1,13 @@
-"""RAG exercise: the search tools. One possible solution, up to advanced A.
+"""RAG: one possible solution, up to advanced A. Copy it over exercises/1-rag/search.py, and add search_past_cases to tools= in agent.py."""
 
-Copy it over exercises/1-rag/search.py to use it (and instructions.md over
-exercises/1-rag/instructions.md), and give the agent both tools in
-1-rag/agent.py: `from search import search_past_cases, search_policies` and
-`tools=[StoreTools(), search_policies, search_past_cases]`. Take `knowledge=`
-out of the agent: these tools replace the search tool that Agno adds.
+import sys
 
-Three decisions are in this file, and each one is about the context window:
+from agno.knowledge.knowledge import Knowledge
 
-- Two tools, one per kind of document. A policy says what the store allows
-  today. A past case shows what the team did on one day. In one list the
-  past cases push the policies out, because they look like the ticket.
-- The descriptions tell the model how to write the query. A query that looks
-  like the passage finds the passage; the customer's own words find other
-  customers' words.
-- The results are short: a few passages, each with its source and its date,
-  and no archived page. The model can only judge a passage's age if it sees it.
-"""
+from knowledge import table
 
-from knowledge import past_cases, policies
+policies = Knowledge(vector_db=table("policies"))
+past_cases = Knowledge(vector_db=table("past_cases"))
 
 
 def search_policies(query: str) -> str:
@@ -61,3 +50,7 @@ def search_past_cases(query: str) -> str:
     """
     cases = sorted(past_cases.search(query, max_results=3), key=lambda p: p.meta_data["closed"], reverse=True)
     return "\n\n".join(f"[{p.meta_data['source']}, closed {p.meta_data['closed']}]\n{p.content}" for p in cases)
+
+
+if __name__ == "__main__":
+    print(search_policies(sys.argv[1]))

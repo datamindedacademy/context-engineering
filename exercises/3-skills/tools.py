@@ -1,14 +1,4 @@
-"""The agent's tools. Yours to change.
-
-In Agno a tool is a Python function. Agno turns its name, its type hints and
-its docstring into the tool definition that the model reads at every call.
-So the docstring is context: write it for the model.
-
-What the function returns is the tool result. It enters the context too.
-
-A Toolkit is Agno's way to group tools: add a method, then add it to the
-list in __init__.
-"""
+"""The agent's tools. The docstring of a tool is what the model reads about it."""
 
 import json
 
@@ -19,7 +9,7 @@ from support.store import store
 
 class StoreTools(Toolkit):
     def __init__(self):
-        super().__init__(name="store", tools=[self.read_orders])
+        super().__init__(name="store", tools=[self.read_orders, self.read_shipment])
 
     def read_orders(self, customer_id: str) -> str:
         """Read the orders of a customer.
@@ -28,3 +18,11 @@ class StoreTools(Toolkit):
             customer_id: The customer's id, for example c-1042.
         """
         return json.dumps(store.orders_of(customer_id), indent=2)
+
+    def read_shipment(self, order_id: str) -> str:
+        """Read the shipment of an order: the carrier, the promised date and the tracking events.
+
+        Args:
+            order_id: The order number, for example 4417.
+        """
+        return json.dumps(store.shipment(order_id), indent=2)
