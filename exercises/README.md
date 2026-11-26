@@ -24,8 +24,9 @@ you can do the chapters in any order, or skip one.
 | `tools.py` | The agent's tools. |
 | `instructions.md` | The agent's instructions: its system message. |
 
-In `1-rag/`, `2-mcp/` and `3-skills/` the agent starts the same: it can read
-the customer's orders, and nothing else. In `4-subagents/` it starts with the
+In `1-rag/` and `2-mcp/` the agent starts the same: it can read the
+customer's orders, and nothing else. In `3-skills/` it also reads the
+shipment of an order. In `4-subagents/` it starts with the
 store's back office: it reads orders, shipments and payments, and it can
 refund and send a part.
 

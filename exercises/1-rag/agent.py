@@ -1,20 +1,4 @@
-"""The support agent of the RAG chapter, built with Agno. Yours to change.
-
-    uv run python 1-rag/agent.py sweater-return     (from the exercises/ folder)
-
-Every chapter has its own agent, in its own folder: this file, the tools in
-tools.py and the instructions in instructions.md. What you change here
-changes no other chapter.
-
-A bare Agno agent: we give it the full system message ourselves and turn
-every automatic context feature off, so the model reads only what we put
-there. Agno runs the loop: it calls the model, runs the tools the model
-asks for, appends their results, and calls the model again.
-
-Agno has many switches that add to the context (history, memory, knowledge,
-the date, ...). Each one you turn on shows up in the window. Try one, run a
-ticket, and find what it added in the viewer.
-"""
+"""The support agent of the RAG chapter. Run it from exercises/: uv run python 1-rag/agent.py sweater-return"""
 
 import os
 from pathlib import Path
@@ -24,26 +8,34 @@ from agno.db.in_memory import InMemoryDb
 from agno.models.openai.like import OpenAILike
 from dotenv import load_dotenv
 
+from knowledge import documents  # noqa: F401  (EX 3)
+from search import search_policies  # noqa: F401  (EX 4)
 from support.cli import main
-from tools import StoreTools  # tools.py, next to this file
+from support.store import store  # noqa: F401  (EX 2)
+from tools import StoreTools
 
-load_dotenv()  # the model settings, from exercises/.env
+load_dotenv()
+
+instructions = (Path(__file__).parent / "instructions.md").read_text()
+
+# TODO (EX 2): every policy and every past case, as one text.
+#   store.policies() and store.past_cases() are lists. Each document has .path and .text.
+all_documents = ""
 
 agent = Agent(
     name="Support agent",
-    # Any provider that speaks the OpenAI chat format.
     model=OpenAILike(
         id=os.getenv("MODEL"),
         base_url=os.getenv("MODEL_BASE_URL"),
         api_key=os.getenv("MODEL_API_KEY"),
     ),
-    # The whole system message: Agno adds nothing to it.
-    system_message=(Path(__file__).parent / "instructions.md").read_text(),
-    tools=[StoreTools()],
-    db=InMemoryDb(),  # keeps the conversation while the program runs; adds nothing to the context
-    tool_call_limit=10,  # stops a run that keeps calling tools; raise it if you need more
+    system_message=instructions,  # EX 2: add all_documents
+    # TODO (EX 3): give the agent `documents`, with the `knowledge` argument.
+    tools=[StoreTools()],  # EX 4: add search_policies
+    db=InMemoryDb(),
+    tool_call_limit=10,
     telemetry=False,
 )
 
 if __name__ == "__main__":
-    main(agent)  # the command line: a ticket, --list, --chat, --debug
+    main(agent)

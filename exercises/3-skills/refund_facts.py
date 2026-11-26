@@ -1,39 +1,24 @@
 #!/usr/bin/env python3
-"""The facts and the sums for a broken item. Yours to write (Skills exercises, EX 4).
-
-    uv run python 3-skills/skills/broken-item/scripts/refund_facts.py 4417
-
-The model is bad at counting days and adding amounts, and good at deciding
-what they mean. This script prints the numbers; the skill decides what to do.
-
-The first line of this file matters: the agent runs the file as a program.
-"""
+"""Prints the facts for a refund. The agent reads only what this script prints."""
 
 import sys
-from datetime import datetime  # noqa: F401  (for TODO 1)
+from datetime import datetime
 
 from support.store import store
 
-order = store.order(sys.argv[1])
+order = store.order(sys.argv[1])  # the order number is the first argument
 shipment = store.shipment(order["order_id"])
+delivery = next(event for event in shipment["events"] if event["status"] == "delivered")
 
-# What the store gives you:
-#
-#   order["items"]         [{"name", "quantity", "unit_price", ...}, ...]
-#   order["shipping_fee"]  what the customer paid for shipping
-#   order["total"]         the items and the shipping fee together
-#   shipment["events"]     [{"at": "2026-03-03T14:00:00", "status": "delivered", ...}, ...]
-#   store.today            today's date (18 March 2026)
-#
-# Print them to see them:
-print(order)
-print(shipment)
+# The facts, ready to print.
+order_id = order["order_id"]
+items = order["items"]  # each one has "name", "quantity", "unit_price"
+ordered = datetime.fromisoformat(order["placed_at"]).date()
+delivered = datetime.fromisoformat(delivery["at"]).date()
+days_since_delivery = (store.today - delivered).days
+shipping_fee = order["shipping_fee"]
+refund_amount = order["total"]  # the items and the shipping fee together
 
-# TODO 1: find the day the parcel was delivered: the event with the status "delivered".
-#   datetime.fromisoformat(event["at"]).date() turns its "at" into a date.
-#
-# TODO 2: print the delivery date and the days since delivery, one fact per line.
-#
-# TODO 3: print each item with its price, the shipping fee paid, and the refund amount.
-#
-# Then delete the two print lines above: the agent needs the facts, not the whole records.
+print(f"delivered: {delivered:%d %B %Y}")  # an example
+
+# TODO (EX 5): print the other facts that the procedure needs, one per line.

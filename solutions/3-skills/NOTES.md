@@ -1,66 +1,68 @@
 # Skills: notes for trainers
 
-**Solutions** in this folder: `agent.py` (the bare agent with skills) and
-`skills/broken-item/` with its script and its two references (up to EX 5).
-The skeletons the learners start from are `exercises/3-skills/skills/broken-item/SKILL.md`
-(the procedure, with the description as a TODO) and `exercises/3-skills/refund_facts.py`.
-No solutions for EX 6 and the advanced options.
+**Solutions** in this folder: `agent.py` (the agent with skills) and
+`skills/refund/` with its two references and its script (up to EX 5). The
+learners start from `exercises/3-skills/skills/refund/SKILL.md` (the
+procedure, with a bad description on purpose) and
+`exercises/3-skills/refund_facts.py`. `exercises/3-skills/hints.md` holds
+the solution of each exercise. No solutions for the advanced options.
 
-**Independent of the other chapters.** The chapter has its own agent
-(`exercises/3-skills/agent.py`), and the solution runs on it. The script
-reads the delivery date from the store itself, and the limits are in the
-skill.
+**The skill is general.** It is the team's refund procedure. The references
+add to it: one for an item of 150 euro or more, one for a customer who had
+a broken item before (order 3118 of Ines Martens has that note; she sent
+`cracked-vacuum` and `silent-earbud`).
+
+**The agent reads shipments.** `tools.py` has `read_orders` and
+`read_shipment`, so every exercise can reach the right resolution before
+the script exists. The script (EX 5) then replaces two large tool results
+with a few lines.
+
+**Measured with `anthropic/claude-haiku-5.5`, 26 November 2026**, three runs
+per line unless stated:
+
+| Exercise | What happened |
+| --- | --- |
+| EX 1, five procedures in the instructions | The replies were right and in the team's form in 16 of 16 runs, also with lines added to make the procedures disagree. The model takes the procedure that fits. So EX 1 shows the cost, not a wrong answer. |
+| EX 2 and 3, the bad description ("Use it when the customer writes the word refund or asks for money back.") | `broken-headphones` loaded the skill 3 of 3. `silent-earbud` 1 of 3 (wanted: 3). `sweater-return` 3 of 3 (wanted: 0). `where-is-my-kettle` 0 of 3. |
+| EX 3, the solution's description | `broken-headphones` and `silent-earbud` 3 of 3. `where-is-my-kettle` 0 of 3. `sweater-return` loaded it in 1 or 2 of 3: the model loads it to be sure. |
+| EX 4 and 5, the whole solution | `cracked-vacuum` loaded both references 3 of 3, with the right reply. `silent-earbud` loaded `earlier-broken-item.md` 3 of 3. `broken-headphones` ran the script 3 of 3 and replied right, but opened a reference to check in about half of the runs (5 of 8), also with a line that says to read a reference only when a step sends you to it. |
+
+A plain description such as "The refund procedure. Use it when a customer
+asks for a refund." loads for `silent-earbud` every time: the model is
+generous. That is why the skeleton's description names words to match.
 
 **Sizes** (measured, no model involved):
 
 | What | Tokens |
 | --- | --- |
-| The five procedures in the instructions | about 1,030 |
+| The five procedures in the instructions | about 1,000 |
 | Agno's text about skills in the instructions, without any skill | about 300 |
-| One skill in the list (the solution's description) | about 140 |
 | Agno's three skill tools (definitions) | about 500 |
 | The solution's skill body, as a tool result | about 450 |
 | The script's output | about 120 |
-| One reference | about 150 |
 
 Agno's fixed part (about 800 tokens) is close to the five procedures. With
-one skill, the skill does not win on tokens for a ticket that needs no
-procedure. It wins as the number of procedures grows: each new skill adds
-one description. Say this in the debrief; it is the honest answer to "when
-does the skill win?".
+one skill, the skill does not win on tokens. It wins as the number of
+procedures grows. Say this in the debrief.
 
-**The facts of the tickets** (from `refund_facts.py` of the solution):
+**The facts of the tickets** (from the solution's `refund_facts.py`):
 
 | Ticket | Order | Delivered | Days | Refund amount | Right resolution |
 | --- | --- | --- | --- | --- | --- |
 | `broken-headphones` | 4417 | 3 March | 15 | 89.00 | refund 89 euro, keep the item |
-| `silent-earbud` | 5144 | 9 March | 9 | 59.00 | refund 59 euro, keep the item |
-| `cracked-vacuum` | 5150 | 13 March | 5 | 189.00 | photo, return label, no refund, team lead |
-
-**Not tested with a model.** The skill, the script, the references and the
-solution agent are tested against a mock model that calls the three skill
-tools in order. No run with a real model was made: check every "Done when"
-with the course model before the first session. Two things to watch:
-whether a small model loads the skill at all, and whether `silent-earbud`
-fails with a plain description (EX 3 needs it to).
-
-**EX 6 is not tested.** It follows the opencode documentation
-(`opencode.ai/docs/skills`): skills in `.opencode/skills/<id>/SKILL.md`,
-found from the current folder upward, loaded with the `skill` tool, with
-`scripts/` and `references/` next to `SKILL.md`. Run it once in the
-codespace before the session. The script imports `support`, so opencode
-must run it with the project's Python (`uv run python ...`).
+| `silent-earbud` | 5144 | 9 March | 9 | 59.00 | refund 59 euro, keep the item, voucher |
+| `cracked-vacuum` | 5150 | 13 March | 5 | 189.00 | photo, return label, no refund yet, voucher |
 
 **Known gaps:**
 
+- The Skills slides still tell the story of a `broken-item` skill.
+- Advanced C (opencode) is not tested. It follows `opencode.ai/docs/skills`.
 - The agent cannot act in this chapter: no refund tool, no return label.
-  The instructions say a colleague carries out what the reply says. The old
-  draft had an actions server; it is not ported.
+  The instructions say a colleague carries out what the reply says.
 - The instructions already hold the rule for broken items ("Store rules").
   The skill repeats "30 days". This is on purpose a debrief question.
-- Agno runs a script through its first line (`#!/usr/bin/env python3`) and
-  makes the file executable. Under `uv run` that is the project's Python.
-  Not tested on Windows.
+- Agno runs a script through its first line (`#!/usr/bin/env python3`).
+  Under `uv run` that is the project's Python. Not tested on Windows.
 - A skill's script runs with the learner's own access, with no sandbox.
 - With a full `system_message`, Agno does not add the skill list itself.
   That is why EX 2 adds `skills.get_system_prompt_snippet()` by hand.
