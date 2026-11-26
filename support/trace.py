@@ -38,7 +38,7 @@ def record(agent, lane: str | None = None):
 
     Call it on the subagent before you run it. The lane is the agent's name unless you
     give one; a second subagent with the same name in the same message gets "name 2".
-    Without a conversation (an agent run outside `python -m agent`) it does nothing.
+    Without a conversation (an agent run outside its chapter's `agent.py`) it does nothing.
     Returns the agent.
     """
     if _current is not None:

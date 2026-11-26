@@ -1,6 +1,6 @@
 """Subagents exercise: three defined subagents. One possible solution.
 
-Copy it to exercises/agent/subagents.py, with agent.py next to it.
+Copy it to exercises/4-subagents/subagents.py, with agent.py next to it.
 
 Each subagent is a tool of the main agent. Behind the tool, a new Agno agent
 starts with an empty context: its own system message (a prompt file in
@@ -14,10 +14,10 @@ from pathlib import Path
 from agno.agent import Agent
 from agno.models.openai.like import OpenAILike
 
-from agent.tools import BackOffice
 from support.trace import record
+from tools import BackOffice  # tools.py, next to this file
 
-PROMPTS = Path(__file__).resolve().parent.parent / "4-subagents" / "agents"
+PROMPTS = Path(__file__).resolve().parent / "agents"
 
 
 async def run_subagent(name: str, prompt: str, tools: list[str], brief: str) -> str:

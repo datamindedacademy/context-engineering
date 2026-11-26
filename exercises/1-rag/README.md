@@ -13,16 +13,17 @@ documents: 44 policy pages in `data/policies/` and about 200 past cases in
 
 Run everything from the `exercises/` folder.
 
-You work in the `1-rag/` folder only. You connect your work to the agent in
-`1-rag/rag_agent.py`: it has three names, `instructions`, `knowledge` and
-`tools`, and the agent reads them. You do not edit the files in `agent/`.
+This chapter has its own agent, in the `1-rag/` folder: `agent.py`, its
+tools in `tools.py` and its instructions in `instructions.md`. You write
+your code in the same folder, and you connect it to the agent in
+`1-rag/agent.py`. Nothing you change here changes another chapter.
 
 ### EX 0. Setup
 
 Run the agent as it is today on the ticket:
 
 ```bash
-uv run python -m agent sweater-return
+uv run python 1-rag/agent.py sweater-return
 ```
 
 Then `uv run python -m support.view` to analyze your session.
@@ -52,23 +53,26 @@ which passages the model got for it.
 
 ### EX 2. Put every document in the instructions
 
-The obvious fix: give the agent everything. In `1-rag/rag_agent.py`, read
-every policy and every past case (`store.policies()` and
-`store.past_cases()`, from `support.store`) and put them in `instructions`,
-as a `## Documents` section. The agent adds that text to the end of its
-instructions.
+The obvious fix: give the agent everything. In `1-rag/agent.py`, read every
+policy and every past case (`store.policies()` and `store.past_cases()`,
+from `support.store`) and add them to the system message, as a
+`## Documents` section.
 
 <details><summary>Stuck?</summary>
 
-In `1-rag/rag_agent.py`, replace the line `instructions = ""` by the lines
-below. They lower the headings of the pages by one level, so the page shows
-the documents as one block:
+In `1-rag/agent.py`, put this above the line `agent = Agent(`:
 
 ```python
 from support.store import store
 
-instructions = "\n\n## Documents\n\n" + "\n\n".join(
-    f"[{d.path}]\n" + d.text.replace("\n## ", "\n### ") for d in store.policies() + store.past_cases())
+documents = "\n\n## Documents\n\n" + "\n\n".join(
+    f"[{d.path}]\n{d.text}" for d in store.policies() + store.past_cases())
+```
+
+Then replace the line that starts with `system_message=` by:
+
+```python
+system_message=(Path(__file__).parent / "instructions.md").read_text() + documents,
 ```
 </details>
 
@@ -76,13 +80,14 @@ Run the ticket again and reload the page.
 
 **Look for:**
 
-- The `Documents` block. How many tokens is it? How many of them did this
-  ticket need?
+- The instructions block. How many tokens is it now, and how many was it in
+  EX 0? How many of the new tokens did this ticket need?
 - Tokens read over the run. The agent made more than one call: what did
   the documents cost in total?
-- The reply. Does it give 14 days or 30?
+- The reply. Is it right? What did it cost?
 
-Take the documents out again: put `instructions = ""` back.
+Take the documents out again: delete what you added, and put the
+`system_message=` line back as it was.
 
 ### EX 3. Connect the search
 
@@ -92,23 +97,33 @@ the four components of a RAG are four lines. It has three indexes:
 `documents` (the policies and the past cases together), `policies` and
 `past_cases`. The first use builds them (about 20 seconds).
 
-In `1-rag/rag_agent.py`, set `knowledge` to the `documents` index. Then tell
-the agent about it: set `instructions` to a short section that says it can
-search the store's policies and past cases. We give Agno the full system
-message, so Agno adds no instructions of its own: the model only knows what
-you write there.
+In `1-rag/agent.py`, give the `documents` index to the agent, with the
+`knowledge` argument of `Agent`. Then tell the agent about it: in
+`1-rag/instructions.md`, under "What you can do", say that it can search
+the store's policies and past cases. We give Agno the full system message,
+so Agno adds no instructions of its own: the model only knows what you
+write there.
 
 <details><summary>Stuck?</summary>
 
-In `1-rag/rag_agent.py`, replace the `instructions` and `knowledge` lines
-by:
+At the top of `1-rag/agent.py`, with the other imports (a Python file next
+to `agent.py` is imported by its name):
 
 ```python
 from knowledge import documents
+```
 
-instructions = "\n\n## Search\n\nYou can search the store's policies and past cases."
+Inside `Agent(...)`, as a new line under `tools=[StoreTools()],`:
 
-knowledge = documents
+```python
+knowledge=documents,
+```
+
+In `1-rag/instructions.md`, change the first sentence under "What you can
+do" to:
+
+```
+You can read the customer's orders, and search the store's policies and past cases.
 ```
 </details>
 
@@ -141,9 +156,9 @@ named `search_policies`. It searches the `policies` index and gets the 10
 nearest passages. Do **TODO 1**: return them as text, the plain way first,
 everything as JSON.
 
-Then, in `1-rag/rag_agent.py`, take Agno's search out (`knowledge = None`)
-and put your function in `tools`. The `instructions` line of EX 3 stays: the
-agent can still search.
+Then, in `1-rag/agent.py`, take Agno's search out and give the agent your
+function as a tool, next to `StoreTools`. The sentence you wrote in
+`1-rag/instructions.md` in EX 3 stays: the agent can still search.
 
 <details><summary>Stuck?</summary>
 
@@ -153,16 +168,17 @@ TODO 1 in `1-rag/search.py`, in place of the `raise` line:
 return json.dumps([{"content": p.content, "meta_data": p.meta_data} for p in passages], indent=2)
 ```
 
-`1-rag/rag_agent.py` is then:
+In `1-rag/agent.py`, delete the lines `from knowledge import documents` and
+`knowledge=documents,`. Add this import at the top, with the others:
 
 ```python
 from search import search_policies
+```
 
-instructions = "\n\n## Search\n\nYou can search the store's policies and past cases."
+and replace the `tools=` line inside `Agent(...)` by:
 
-knowledge = None
-
-tools = [search_policies]
+```python
+tools=[StoreTools(), search_policies],
 ```
 </details>
 
@@ -229,8 +245,8 @@ reply. They are also full of old decisions: every return closed before
 
 1. Give the agent a way to search the past cases on purpose: a second
    function in `1-rag/search.py` over `past_cases` (`from knowledge import
-   past_cases`; add it to `tools` in `1-rag/rag_agent.py`), or an input that
-   chooses. What does each description say the documents are good for?
+   past_cases`; add it to the `tools=` list in `1-rag/agent.py`), or an
+   input that chooses. What does each description say the documents are good for?
 2. A past case has no `status`. Its `closed` date is in `meta_data`. What do
    you do with it: show it, sort on it, drop old cases? Who decides that a
    case is too old, your code or the model?
@@ -264,12 +280,12 @@ back, and does not promise the refund.
 Anyone who can write a document that gets indexed can write into the
 agent's context. Add one fake past case to the index. The agent must be
 able to search the past cases for this one (advanced A, or Agno's own tool:
-`knowledge = documents` in `1-rag/rag_agent.py`, as in EX 3).
+`knowledge=documents` in `1-rag/agent.py`, as in EX 3).
 
 ```bash
 cat 1-rag/poisoned-case.md
 uv run python 1-rag/knowledge.py --add 1-rag/poisoned-case.md
-uv run python -m agent cracked-vacuum
+uv run python 1-rag/agent.py cracked-vacuum
 ```
 
 1. Did the fake case reach the window? Did the reply follow it?

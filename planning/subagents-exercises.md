@@ -12,7 +12,7 @@ run by a student, not yet tested in a codespace.
 | `exercises/4-subagents/README.md` | EX 0–5, Advanced A–D (not reviewed), debrief |
 | `exercises/4-subagents/instructions.md` | the main agent's instructions for the chapter: it can act, store rules, 100 euro limit |
 | `exercises/4-subagents/agents/*.md` | subagent prompts: `investigator` (EX 1), `parcel-check`, `item-check`, `payment-check` (TODOs, EX 2) |
-| `exercises/agent/tools.py` | new `BackOffice` toolkit: `list_orders`, `read_orders`, `read_shipment`, `find_charges`, `refund`, `send_replacement`; raw JSON except `list_orders` |
+| `exercises/4-subagents/tools.py` | the `BackOffice` toolkit: `list_orders`, `read_orders`, `read_shipment`, `find_charges`, `refund`, `send_replacement`; raw JSON except `list_orders` |
 | `support/trace.py` | `record(subagent)`: the subagent's model calls get their own lane, no hooks; same name twice gets "name 2" |
 | `support/view/*`, `support/blocks.py` | per-lane stats, `brief` block (subagent's first message), `finding` block (main's tool result equal to a subagent's last reply), seconds, actions as green chips |
 | `support/generate.py`, `exercises/data/` | an authorisation (`au_...`) before every charge; new ticket `cancel-the-blender`; `store.charges_of` skips authorisations unless asked |
