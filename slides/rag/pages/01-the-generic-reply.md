@@ -15,6 +15,9 @@ diagram:
   reply:
     cap: REPLY
     lines: ["“Most stores take clothing back", "within 14 days. Please check", "the store's return policy.”"]
+  training:
+    slab: training
+    note: nothing of this store
   store:
     cap: THIS STORE
     rule: 30 days, tags attached
@@ -23,6 +26,6 @@ diagram:
     caseSrc: "past case: a return accepted in January"
 ---
 
-# The agent answers from stores in general
+# The model knows only its training, not this store
 
 <RagGenericReply />

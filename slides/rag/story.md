@@ -63,6 +63,14 @@ Three proposals and a judge (`.rework/rag-rework/restructure/`): 14 slides. The 
 - No customer name on any slide. Every window shows only the blocks its point needs.
 - "Three questions decide": no change.
 
+### Slide action points (27 November 2026, user decisions)
+
+- The Extras leave the chapter for an extras file at the end of the deck; the Extras divider is deleted. Their pages and notes are in `extras/`.
+- The flowchart "Three questions decide if you need an index" moves to `extras/` too; the other slides of Part 3 stay.
+- The testing approach is said only in the Introduction and at the end of the deck: "Test the search on your own closed tickets" is deleted.
+- A Source line stays only where the slide shows the source's own numbers, quote or screenshot: removed on slide 3, kept on "One test: two thirds fewer failed retrievals".
+- The flow is now 21 slides with 3 dividers, about 33 minutes.
+
 ## The story
 
 

@@ -3,7 +3,7 @@ layout: default
 outline: 21
 label: 'When to use RAG, or not'
 class: sm
-clicks: 3
+clicks: 4
 notes: rag/notes/21-back-to-the-ticket.md
 diagram:
   ticket: ["“The merino sweater I bought", "last month is too small.", "Can I send it back?”"]
@@ -11,13 +11,16 @@ diagram:
   window:
     cap: CONTEXT WINDOW
     base: [instructions, tool list, ticket]
-    call: tool call
-    query: a query about returns
+    calls:
+      - { q: "“return window for clothing”", tool: search_policies }
+      - { q: "“sweater too small, return”", tool: search_past_cases }
+    results:
+      - { label: "returns · Jan 2026: 30 days", sub: and 4 more policy pages }
+      - { label: "3 cases of 2024 and 2025", sub: "the old rule: 14 days" }
     reply: reply
-  passages:
-    - "returns: 30 days, with tags"
-    - "labels: free, by email"
-    - "past case: return accepted"
+  notes:
+    - [the query names the rule, no archived page, a source and a date on each]
+    - [past cases kept the old rule, the policy wins, the reply keeps their form]
   reply:
     cap: REPLY
     lines: ["“You can send it back", "within 30 days of delivery,", "with the tags still attached.", "A colleague will email you", "a free return label.”"]

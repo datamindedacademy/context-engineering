@@ -21,11 +21,9 @@ diagram:
     - "labels: free, by email"
     - "past case: return accepted"
   name: RETRIEVAL-AUGMENTED GENERATION
-  line: a search brings in the passages, the model answers from them
+  line: the model answers from your own documents
 ---
 
 # One search brings in what the ticket needs
 
 <RagOneSearch />
-
-<p class="sm-src" v-click="3">Source: Lewis et al., <a href="https://arxiv.org/abs/2005.11401">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a>, May 2020</p>

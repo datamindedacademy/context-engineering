@@ -81,6 +81,13 @@ The room is short on time: no bloat, few words per slide.
 - Second follow-up, same day: no label under the ticket quote. The ticket asks "I want a refund for the broken headphones I bought last month." and the reply, added last, says "These headphones were already refunded in December 2022.", a fact from a look-alike entry, so the error shows at first sight. `[verify]` the fixtures have no refunded 2022 order yet.
 - Implementer's choices (`[added]`, to confirm): the divider for the example block (not a title on the support agent slide); no divider before the two practices, the shared title start "For every move:" links them instead; the measure slide's rows "the task you fixed, task 2 to 5"; the Instructions slide's title and three chips.
 
+### Action points, second feedback round (27 November 2026, user decisions via `slides/ACTION-POINTS.md`)
+
+- Link the example to Part 3 (decided form): keep the slide order; after "Every order goes in, the reply comes last", one new slide shows the support agent's full window with the four moves on it and names the chapter that repairs each part (RAG, MCP, Skills, Subagents). This lifts the rule "no chapter names on the slides" for that one slide. The example divider and the notes' bridges read as Part 3 applied.
+- The Part 1 divider leaves the flow, as part of reducing the opening slides; the part name stays the label of its slides. The Part 2, Part 3 and example dividers stay.
+- The testing approach is stated in the Introduction once ("For every move: measure the change") and at the end of the deck; What to remember does not repeat it.
+- Implementer's choices (`[added]`, to confirm): the slide title "Each later chapter repairs one part of this window"; the example divider's title "Context engineering on the support agent". After the review of the same day: slide 15 agrees with the deck's final recap (slots passages, procedure, findings; the recap's moves per technology), MCP joins the tool list and the order history, Subagents is work that reads many records, the tags name the moves in words (no small diagrams); slides 1 to 4 carry the label "Part 1 of 3 · What the agent sees"; on the four moves slide the loaded slab stays in the window from write on.
+
 ## The story
 
 **Question.** What does the model read at each step, and how do you keep only what that step needs?

@@ -13,16 +13,16 @@ diagram:
     instr: instructions
     sub: with one line per skill
     ticket: ticket
-  descs: [broken-item, double-charge, late-parcel, missing-item, return]
+  descs: [refund, double-charge, late-parcel, missing-item, return]
   match:
-    - broken-item
+    - refund
     - 'its description matches:'
-    - '“arrived broken, damaged or defective”'
-  call: load_skill(broken-item)
-  proc: [broken-item procedure, steps and reply form]
+    - '“asks for money back”'
+  call: get_skill_instructions
+  proc: [refund procedure, steps and reply form]
   enters: [the procedure enters, only for this ticket]
   name: AGENT SKILLS
-  history: Created by Anthropic in 2025. Now an open standard that OpenAI, Microsoft and Google support.
+  line: Each procedure waits on disk until a ticket needs it.
 ---
 
 # A skill loads only the procedure a ticket needs

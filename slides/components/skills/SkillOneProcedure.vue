@@ -1,6 +1,6 @@
-<!-- Skills, "One procedure per ticket". The ticket and the agent on the left (SkillTicket); the window (SkillWindow, same frame as "The instructions grow"): the instructions block now holds one short line per skill instead of five procedures; one procedure enters for this ticket, as tall as a procedure row on "The instructions grow". The method's name and the history line under the drawing.
-  State 01: the ticket, the agent and the window: the instructions block with one line per skill, the ticket. Clicks: 1 the broken-item line turns violet (its description matches the ticket), with its note, 2 the tool call and the procedure drop in, with their note, 3 the caption: the method's name and the history line.
-  diagram: ticket: [3 lines], agent, window { cap, instr, sub, ticket }, descs: [five skill names, the matching one first], match: [2 or 3 lines], call, proc: [label, sub], enters: [2 lines], name, history. -->
+<!-- Skills, "One procedure per ticket". The ticket and the agent on the left (SkillTicket); the window (SkillWindow, same frame as "The instructions grow"): the instructions block now holds one short line per skill instead of five procedures; one procedure enters for this ticket, as tall as a procedure row on "The instructions grow". The method's name and one line under the drawing (the history has a slide of its own since 27 November 2026).
+  State 01: the ticket, the agent and the window: the instructions block with one line per skill, the ticket. Clicks: 1 the matching line turns violet (its description matches the ticket), with its note, 2 the tool call and the procedure drop in, with their note, 3 the caption: the method's name and its line.
+  diagram: ticket: [3 lines], agent, window { cap, instr, sub, ticket }, descs: [five skill names, the matching one first], match: [2 or 3 lines], call, proc: [label, sub], enters: [2 lines], name, line. -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDg } from '../../composables/useDg'
@@ -39,7 +39,7 @@ const more = computed(() => [
 
     <div v-click="3" style="display: flex; align-items: baseline; gap: 14px; margin-top: 2px">
       <span class="ix-cap">{{ t.name }}</span>
-      <span style="font-size: 15px; color: #8a88a3">{{ t.history }}</span>
+      <span style="font-size: 15px; color: #8a88a3">{{ t.line }}</span>
     </div>
   </div>
 </template>

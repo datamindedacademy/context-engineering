@@ -1,4 +1,4 @@
-<!-- Skills, "Only what it can't know". Two SKILL.md bodies side by side, as in Mario's "Design tools around tasks": on the left a first draft full of general advice the model already knows, on the right lines of the real broken-item body: the team's steps and its reply form.
+<!-- Skills, "Only what it can't know". Two SKILL.md bodies side by side, as in Mario's "Design tools around tasks": on the left a first draft full of general advice the model already knows, on the right lines of the real refund body: the team's steps and its reply form.
   State 01: the left body (navy text). Clicks: 1 its general lines struck out and grey, with its verdict, 2 the right body box with its step lines (violet; the box has its full height already), with their caption, 3 the reply lines under the steps (violet; the steps navy again), with their caption. Headings (lines that start with #) stay navy. Captions turn grey once the next click passes.
   diagram: draft: { cap, lines (headings, lines that start with #, are never struck), main, note }, body: { cap, steps: [lines], reply: [lines], sign, caps: [{ main, note }] (two: steps, reply) }. -->
 <script setup lang="ts">

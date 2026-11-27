@@ -3,25 +3,20 @@ layout: default
 outline: 19
 label: 'When to use a skill, or not'
 class: sm
-clicks: 4
+clicks: 3
 notes: skills/notes/19-back-to-the-ticket.md
 diagram:
   tickets:
-    - lines: ["“My headphones arrived", "broken. I'd like my", "money back.”"]
-    - lines: ["“I opened the earbuds I ordered this", "month and the left one makes no", "sound at all. What can you do?”"]
+    - lines: ["“My headphones arrived broken.", "I'd like my money back.”"]
+    - lines: ["“… the left one makes", "no sound at all.”"]
   rows:
     - cap: SKILL
       mono: true
-      cells: [broken-item, broken-item]
-      notes: ['', no “broken” in the ticket]
-    - cap: FACTS
-      cells: ['2 weeks after delivery', 'about 1 week after delivery']
+      cells: [refund, refund]
     - cap: RESOLUTION
-      cells: ['refund about 90 euro, keep the item', 'refund about 60 euro, keep the item']
+      cells: ['refund about 90 euro, keep them', 'refund about 60 euro, keep them']
     - cap: REPLY
-      cells:
-        - [Sorry, Refunded in full, Keep them, Money within a week]
-        - [Sorry, Refunded in full, Keep them, Money within a week]
+      span: 'Four sentences in the team’s order, signed “The support team”'
 ---
 
 # Back to the ticket: both follow the procedure

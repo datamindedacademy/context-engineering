@@ -1,6 +1,6 @@
 <!-- RAG, "Embedding". The index as one embedding model places it: every chunk a point, close in meaning is close together; the pipeline small in the corner, embedding lit. A drawing, not measured positions.
-  State 01: the map (a pale panel with its cap) with four groups of grey points and their names; the returns rule sits at the edge of the returns group, the size guide at the edge of the sizes group (navy points). Clicks: 1 the query lands as a violet point between them, nearer the size guide; two violet lines join it to both, which get their labels (with their ranks); 2 the size guide's point and label turn coral (the near miss), and the note on the right says what the model decided (violet at its click, navy after); 3 the rule, as a tag with a violet bar, under the note.
-  diagram: cap, groups: [{ name }] (four: payments, late parcels, returns, sizes and care), query, answer, miss, note: [2 lines], rule: [lines]. -->
+  State 01: the map (a pale panel with its cap) with four groups of grey points and their names; the returns rule sits at the edge of the returns group, the size guide at the edge of the sizes group (navy points). Clicks: 1 the query lands as a violet point between them, nearer the size guide; two violet lines join it to both, which get their labels (with their ranks); a small grey point nearer still is the first result (old, a grey label: the archived returns page, said on "Refining"); 2 the size guide's point and label turn coral (the near miss), and the note on the right says what the model decided (violet at its click, navy after); 3 the rule, as a tag with a violet bar, under the note.
+  diagram: cap, groups: [{ name }] (four: payments, late parcels, returns, sizes and care), query, answer, miss, first (the small label of the first result, optional), note: [2 lines], rule: [lines]. -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDg } from '../../composables/useDg'
@@ -16,6 +16,8 @@ const GROUPS = [
 const Q = [376, 176]
 const CUR = [340, 128]
 const ARC = [380, 206]
+// the first result: the archived returns page, a little nearer the query than the size guide
+const OLD = [398, 158]
 </script>
 
 <template>
@@ -37,6 +39,10 @@ const ARC = [380, 206]
     <g v-click="1">
       <DgArrow :d="`M${Q[0]} ${Q[1]} L${CUR[0]} ${CUR[1]}`" tone="violet" :head="false" :width="1.5" />
       <DgArrow :d="`M${Q[0]} ${Q[1]} L${ARC[0]} ${ARC[1]}`" tone="violet" :head="false" :width="1.5" />
+      <g v-if="t.first">
+        <circle :cx="OLD[0]" :cy="OLD[1]" r="4" style="fill:#8a88a3" />
+        <text :x="OLD[0] + 10" :y="OLD[1] + 4" class="dg-note" style="font-size:13px">{{ t.first }}</text>
+      </g>
       <circle :cx="Q[0]" :cy="Q[1]" r="7" style="fill:#543edc" />
       <text :x="Q[0] - 14" :y="Q[1] + 5" text-anchor="end" class="dg-b" style="font-size:15px; fill:#543edc">{{ t.query }}</text>
       <text :x="CUR[0] - 12" :y="CUR[1] + 5" text-anchor="end" class="dg-b" style="font-size:14px; fill:#080635">{{ t.answer }}</text>

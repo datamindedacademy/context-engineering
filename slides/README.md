@@ -23,15 +23,21 @@ The deck uses [Slidev imports](https://sli.dev/features/importing-slides). Each 
 
 | File | Chapter | Day | Owner |
 | --- | --- | --- | --- |
-| `slides.md` | Deck settings, cover, overview, and chapter order | | Shared |
-| `parts/01-introduction.md` (chapter divider) and `introduction/` (one page per slide in `pages/`, described in `outline.md`) | Introduction | 1 | Ege |
-| `parts/06-rag.md` | RAG | 1 | Ege |
+| `slides.md` | Deck settings, cover, and chapter order | | Shared |
+| `frame/` (one page per slide in `pages/`, described in `outline.md`) | The slides around the chapters: your trainers, workshop setup, Agno, conclusions | 1, 2 | Shared |
+| `parts/01-introduction.md` (course overview and chapter divider) and `introduction/` (one page per slide in `pages/`, described in `outline.md`) | Introduction | 1 | Ege |
+| `parts/07-workshop-setup.md` (imports the workshop setup and Agno slides from `frame/`) | Workshop setup | 1 | Shared |
+| `parts/06-rag.md` (chapter divider) and `rag/` (one page per slide in `pages/`, described in `outline.md`) | RAG | 1 | Ege |
 | `parts/05-mcp.md` | MCP | 1 | Mario |
-| `parts/04-recap.md` | Recap of day 1 | 2 | TBD |
-| `parts/02-skills.md` | Skills | 2 | Ege |
+| `parts/04-recap.md` (imports the "What to remember" slides of day 1: Introduction, RAG, MCP) | Recap of day 1 | 2 | Ege and Mario |
+| `parts/02-skills.md` (chapter divider) and `skills/` (one page per slide in `pages/`, described in `outline.md`) | Skills | 2 | Ege |
 | `parts/03-subagents.md` | Subagents | 2 | Mario |
+| `parts/08-conclusions.md` (imports the two conclusion slides from `frame/`) | Conclusions | 2 | Shared |
+| `parts/09-extras.md` (imports the extras of the chapters) | Extras, at the end of the deck | | Shared |
 
-The Introduction keeps its outline and its slides in sync: after a change, run `python3 -I .claude/skills/course-rework/scripts/check_sync.py slides/introduction` from the repository root. `introduction/parked/` holds slides that left the Introduction and belong to the MCP and Subagents chapters. The `course-rework` skill in `.claude/skills/` is the method used for the rework.
+Slides that left a chapter's flow are in `<chapter>/extras/` and are imported by `parts/09-extras.md`.
+
+The Introduction, RAG and Skills keep their outline and their slides in sync: after a change, run `python3 -I .claude/skills/course-rework/scripts/check_sync.py slides/<chapter>` from the repository root, with `<chapter>` one of `introduction`, `rag` or `skills`. The check does not cover `frame/` and the `extras/` folders, which have no `slides.md`. The `course-rework` skill in `.claude/skills/` is the method used for the rework. `COMPONENTS.md` lists the drawing components in `components/`.
 
 Rules for parallel work:
 

@@ -1,3 +1,0 @@
-Part 3 of 3, about 9 min: what belongs in the window, and how to keep the rest out. First the goal: the right context at the right time. Then the four moves that shape the window, in one picture that the rest of the course comes back to. Then two practices that hold for every move: do in code what needs no model, and measure each change.
-
-Bridge: Part 2 ended on worse answers from a fuller window. Start with what we want instead.

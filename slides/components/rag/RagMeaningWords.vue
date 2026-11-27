@@ -15,8 +15,9 @@ const split = (l: string) => {
 
 <template>
   <svg class="dg" viewBox="0 0 868 300">
-    <DgTag :x="30" :y="118" :w="230" :h="60" :lines="t.query" serif :size="21" :bold="false" bar="navy" />
-    <text x="46" y="204" class="dg-note">{{ t.queryNote }}</text>
+    <!-- the query: the same height and line as the passage, wide enough for the quote -->
+    <DgTag :x="18" :y="108" :w="272" :h="80" :lines="t.query" serif :size="21" :bold="false" bar="navy" />
+    <text x="34" y="214" class="dg-note">{{ t.queryNote }}</text>
 
     <!-- the passage: a tag drawn by hand so that the word that carries the meaning (passageHit) can turn bold at click 2 -->
     <rect x="566" y="108" width="284" height="80" rx="5" class="ix-tag" />
@@ -27,14 +28,14 @@ const split = (l: string) => {
     <text x="582" y="214" class="dg-note">{{ t.passageNote }}</text>
 
     <DgStep :at="1" after="done">
-      <DgArrow d="M268 124 C 330 76, 440 70, 500 96" tone="grey" dash :head="false" />
+      <DgArrow d="M298 124 C 350 76, 440 70, 500 96" tone="grey" dash :head="false" />
       <path d="M508 98 l14 14 M522 98 l-14 14" class="dg-line g" />
       <text x="400" y="26" text-anchor="middle" class="dg-cap" :class="{ 'dg-violet': now(1) }">{{ t.words.cap }}</text>
       <text x="400" y="50" text-anchor="middle" class="dg-note">{{ t.words.note }}</text>
     </DgStep>
 
     <DgStep :at="2">
-      <DgArrow d="M268 172 C 330 232, 480 232, 556 176" :tone="now(2) ? 'violet' : 'navy'" />
+      <DgArrow d="M298 172 C 350 232, 480 232, 556 176" :tone="now(2) ? 'violet' : 'navy'" />
       <text x="410" y="252" text-anchor="middle" class="dg-cap" :class="{ 'dg-violet': now(2) }">{{ t.meaning.cap }}</text>
       <text x="410" y="276" text-anchor="middle" class="dg-note">{{ t.meaning.note }}</text>
     </DgStep>

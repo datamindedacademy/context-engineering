@@ -13,8 +13,8 @@ diagram:
     instr: instructions
     sub: with five procedures
     ticket: ticket
-  procs: [broken item, double charge, late parcel, missing item, return]
-  needed: [broken item, the one this ticket needs]
+  procs: [refund, double charge, late parcel, missing item, return]
+  needed: [refund, the one this ticket needs]
   others: [the other four, read on every turn anyway]
 ---
 

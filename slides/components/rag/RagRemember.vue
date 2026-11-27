@@ -1,6 +1,6 @@
 <!-- RAG, "What to remember about RAG". Four takeaways in four columns, in the form of the Subagents and MCP chapters (and IntroRemember), each with one small drawing from the chapter.
-  State 01: column 1 (the documents outside, three passages in a small window). Clicks: 1 to 3 one column each (2 the near miss: the size guide ranked 1, the right one, ranked lower, moved up; 3 the three questions: three diamonds, the third way in violet; 4 the test on closed tickets: three rows, two ticks and a cross). The frame, the words and the violet parts of a drawing are violet only in the current column; done columns turn navy. The near miss and the cross stay coral.
-  diagram: cols: [[lines], [lines], [lines], [lines]] (two or three lines each), miss: [2 short labels: the near miss, the answer], ranks: [their two ranks] (optional, 1 and 2). -->
+  State 01: column 1 (the documents outside, three passages in a small window). Clicks: 1 to 3 one column each (2 the near miss: the size guide ranked above the right one, which moved up; 3 the old page: the archived page struck through and grey, the current page under it violet ("Refining"); 4 the ways in: three small tags, prompt and plain search grey, the index violet ("When to use RAG, or not")). The frame, the words and the violet parts of a drawing are violet only in the current column; done columns turn navy. The near miss stays coral. Since 27 November 2026 no column names the test or draws the three questions flowchart (both left the flow).
+  diagram: cols: [[lines], [lines], [lines], [lines]] (two or three lines each), miss: [2 short labels: the near miss, the answer], ranks: [their two ranks] (optional, 1 and 2), old: [2 short labels: the archived page, the current one], ways: [3 short labels, the index last]. -->
 <script setup lang="ts">
 import { useDg } from '../../composables/useDg'
 const { t, now } = useDg()
@@ -38,24 +38,19 @@ const V = '#543edc', N = '#080635'
         <DgArrow :d="`M${cx(1) + 68} 127 C ${cx(1) + 94} 120, ${cx(1) + 94} 62, ${cx(1) + 70} 56`" :tone="now(1) ? 'violet' : 'navy'" />
       </DgStep>
 
-      <!-- 3: three questions; the third way in is the index -->
+      <!-- 3: the old page struck out by a filter; the current page stays -->
       <DgStep :at="2">
-        <template v-for="k in 3" :key="k">
-          <polygon :points="`${cx(2) - 120 + k * 60},62 ${cx(2) - 100 + k * 60},82 ${cx(2) - 120 + k * 60},102 ${cx(2) - 140 + k * 60},82`" style="fill:#fff; stroke:#080635; stroke-width:1.5" />
-          <DgArrow :d="`M${cx(2) - 120 + k * 60} 104 V124`" tone="grey" />
-          <rect :x="cx(2) - 138 + k * 60" y="128" width="36" height="22" rx="4" :style="{ fill: k === 3 ? (now(2) ? '#ece9fc' : '#e8e8f0') : '#efeef4', stroke: k === 3 ? (now(2) ? V : N) : 'none', strokeWidth: 1.5 }" />
-          <DgArrow v-if="k < 3" :d="`M${cx(2) - 98 + k * 60} 82 H${cx(2) - 82 + k * 60}`" tone="grey" />
-        </template>
+        <DgSlab :x="cx(2) - 64" :y="66" :w="128" :h="30" :rx="5" tone="paper" muted :label="t.old?.[0]" :size="14" />
+        <path :d="`M${cx(2) - 56} 81 H${cx(2) + 56}`" class="dg-line" style="stroke:#c2412a; stroke-width:1.5" />
+        <DgSlab :x="cx(2) - 64" :y="112" :w="128" :h="30" :rx="5" :tone="now(2) ? 'violet' : 'navy'" :label="t.old?.[1]" :size="14" />
       </DgStep>
 
-      <!-- 4: closed tickets as a test: two ticks and a cross -->
+      <!-- 4: three ways in; the index is the last -->
       <DgStep :at="3">
-        <template v-for="(ok, r) in [true, true, false]" :key="r">
-          <rect :x="cx(3) - 76" :y="62 + r * 34" width="96" height="20" rx="4" class="ix-tag" />
-          <rect :x="cx(3) - 76" :y="62 + r * 34" width="4" height="20" class="ix-bar" :style="now(3) ? undefined : { fill: N }" />
-          <path v-if="ok" :d="`M${cx(3) + 36} ${72 + r * 34} l6 6 l11 -13`" class="dg-line" :class="{ v: now(3) }" style="stroke-width:3" />
-          <path v-else :d="`M${cx(3) + 37} ${66 + r * 34} l12 12 M${cx(3) + 49} ${66 + r * 34} l-12 12`" class="dg-line" style="stroke:#c2412a; stroke-width:3" />
-        </template>
+        <g v-for="(w, k) in t.ways" :key="k">
+          <rect :x="cx(3) - 64" :y="58 + k * 36" width="128" height="26" rx="5" :style="k === 2 ? { fill: now(3) ? '#ece9fc' : '#e8e8f0', stroke: now(3) ? V : N, strokeWidth: 1.5 } : { fill: '#efeef4', stroke: 'none' }" />
+          <text :x="cx(3)" :y="76 + k * 36" text-anchor="middle" :style="{ fontSize: '14px', fontWeight: k === 2 ? 700 : 400, fill: k === 2 ? (now(3) ? V : N) : '#8a88a3' }">{{ w }}</text>
+        </g>
       </DgStep>
     </g>
   </svg>

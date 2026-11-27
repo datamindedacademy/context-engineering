@@ -1,5 +1,5 @@
 <!-- Skills, "The instructions grow". The ticket and the agent on the left (SkillTicket); the window (SkillWindow) with the ticket and the instructions, drawn as one block that holds the five procedures. The ticket needs one; the other four are read on every turn anyway.
-  State 01: the ticket, the agent and the window: the instructions block with its five procedure rows, the ticket. Clicks: 1 the broken-item row turns violet, with its note, 2 a bracket beside the other four rows, with its note (read on every turn anyway).
+  State 01: the ticket, the agent and the window: the instructions block with its five procedure rows, the ticket. Clicks: 1 the row of the procedure this ticket needs (the first) turns violet, with its note, 2 a bracket beside the other four rows, with its note (read on every turn anyway).
   diagram: ticket: [3 lines], agent, window { cap, instr, sub, ticket }, procs: [five names, the one this ticket needs first], needed: [2 lines], others: [2 lines]. -->
 <script setup lang="ts">
 import { computed } from 'vue'

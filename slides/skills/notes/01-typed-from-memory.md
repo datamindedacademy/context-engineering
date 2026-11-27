@@ -8,6 +8,6 @@
 
 The comparison for this chapter: a runbook on the shelf. The team has one way to handle a broken item. If it lives only in people's heads, every shift does it differently.
 
-The two typed requests are made up for the slide; the exercise asks the room to imagine colleagues who type the procedure from memory. [verify] with the course model before the session that each typed request leads to the resolution shown. Values from the exercise fixtures: order 4417, 89 euro, delivered 3 March 2026; today in the example is 18 March 2026 (`policies/broken-on-arrival.md`).
+The two typed requests are made up for the slide; the exercise asks the room to imagine colleagues who type the procedure from memory. [verify] with the course model before the session that each typed request leads to the resolution shown. Values from the exercise fixtures: order 4417, 89 euro, delivered 3 March 2026; today in the example is 18 March 2026 (`exercises/data/policies/broken-on-arrival.md`). In the exercise of this chapter the agent only reads orders and shipments, and a colleague carries out what its reply says; the slides keep the agent as the MCP chapter left it.
 
 Bridge: so write the procedure down once, where the agent always sees it: in the instructions.
