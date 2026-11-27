@@ -1,6 +1,6 @@
-<!-- Skills, "What and when". The silent-earbud ticket on top (serif quote, the customer under it); under it two descriptions side by side, as in Mario's "Design tools around tasks": a vague one on the left (its box as tall as the real one's, so the room sees how little it says), the real one of the broken-item skill on the right, with brackets that mark what it does and when to use it. The words the ticket and the description share turn violet at the last click.
+<!-- Skills, "What and when". The silent-earbud ticket on top (serif quote); under it two descriptions side by side, as in Mario's "Design tools around tasks": a vague one on the left (its box as tall as the real one's, so the room sees how little it says), the real one of the broken-item skill on the right, with brackets that mark what it does and when to use it. The words the ticket and the description share turn violet at the last click.
   State 01: the ticket. Clicks: 1 the vague description and its verdict (grey once the next click passes), 2 the real description with the brackets WHAT and WHEN, 3 the shared words (hit) violet in the ticket and the description, and the verdict under the real one.
-  diagram: ticket: [lines], customer, hit (the words the ticket and the good description share), vague: { cap, lines, main, note }, good: { cap, what: [lines], when: [lines], marks: [WHAT, WHEN], main, note }. -->
+  diagram: ticket: [lines], hit (the words the ticket and the good description share), vague: { cap, lines, main, note }, good: { cap, what: [lines], when: [lines], marks: [WHAT, WHEN], main, note }. -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDg } from '../../composables/useDg'
@@ -29,7 +29,6 @@ const lit = computed(() => clicks.value >= 3)
     <text v-for="(l, i) in t.ticket" :key="i" x="434" :y="26 + i * 26" text-anchor="middle" class="dg-serif" style="font-size:21px">
       <tspan>{{ parts(l)[0] }}</tspan><tspan :class="{ 'dg-violet': lit }">{{ parts(l)[1] }}</tspan><tspan>{{ parts(l)[2] }}</tspan>
     </text>
-    <text x="434" :y="26 + t.ticket.length * 26 + 2" text-anchor="middle" class="dg-note">{{ t.customer }}</text>
 
     <DgStep v-slot="{ now }" :at="1" after="done">
       <text x="0" :y="CAP" class="dg-cap" :class="{ 'dg-violet': now }">{{ t.vague.cap }}</text>

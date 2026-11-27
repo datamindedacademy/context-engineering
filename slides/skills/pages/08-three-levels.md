@@ -11,7 +11,9 @@ diagram:
     folder: skill-name/
   window:
     cap: CONTEXT WINDOW
-    base: [instructions, tool list, ticket]
+    instr: instructions
+    sub: with one line per skill
+    ticket: ticket
   levels:
     - disk: name + description
       slab: description

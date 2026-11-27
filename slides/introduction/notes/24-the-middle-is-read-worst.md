@@ -10,4 +10,4 @@ Think of the support agent's window: the instructions at the start, the reply wr
 
 Two caveats. These are models from 2023, and a later study found the effect strongest when the input fills up to about half of the window: "Beyond that, the primacy bias weakens, while recency bias remains relatively stable." https://arxiv.org/abs/2508.07479 And it shows up in long conversations too: in one study, documents from the middle turns were cited least, which the authors call "loss-in-middle-turns". https://arxiv.org/abs/2505.06120
 
-Bridge: stands on its own. In the flow it fits after the reply comes last, as one more reason the order history hurts.
+Bridge: stands on its own. In the flow it fits after the example's problem slide (every order goes in, the reply comes last), as one more reason the order history hurts.

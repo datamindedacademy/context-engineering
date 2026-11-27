@@ -7,11 +7,12 @@ clicks: 3
 notes: skills/notes/03-one-procedure-per-ticket.md
 diagram:
   ticket: ["“My headphones arrived", "broken. I'd like my", "money back.”"]
-  customer: Lena Vos
   agent: support agent
   window:
     cap: CONTEXT WINDOW
-    base: [instructions, tool list, ticket]
+    instr: instructions
+    sub: with one line per skill
+    ticket: ticket
   descs: [broken-item, double-charge, late-parcel, missing-item, return]
   match:
     - broken-item
@@ -22,7 +23,6 @@ diagram:
   enters: [the procedure enters, only for this ticket]
   name: AGENT SKILLS
   history: Created by Anthropic in 2025. Now an open standard that OpenAI, Microsoft and Google support.
-  move: Load it just in time
 ---
 
 # A skill loads only the procedure a ticket needs

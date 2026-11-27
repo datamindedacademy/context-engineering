@@ -1,4 +1,4 @@
-~1.5 min. The window as we left it, grey: the broken-item skill is loaded for Lena's ticket.
+~1.5 min. The window as we left it, grey: the broken-item skill is loaded for the headphones ticket.
 
 [click] Step 2 of the skill says: run the script refund_facts.py with the order number, and "use its numbers: do not count days or add amounts yourself". The agent calls the script, and the harness runs it outside the window. The script's code never enters the window. The provider's docs: Claude "runs them through bash and receives only the output (the script code itself never enters context)" (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview).
 

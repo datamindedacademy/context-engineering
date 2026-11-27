@@ -63,6 +63,24 @@ Three proposals and a judge (`.rework/intro-rework/restructure/`): 15 slides (24
 - New slide after "Back to the ticket" (presenter, 24 November 2026: "a word of advice on evaluation and the importance of it, to emphasize and refer to the future course on agent evaluation: changes that you do to alleviate the context engineering need to be validated"). Title "One ticket is not proof: measure the change": one repaired ticket is not proof; run the same set of your own tickets before and after each change to the context, and compare (the reply right or wrong, and the tokens it cost). The picture: five tickets of the exercise, a tick or a cross per run, the right replies counted as ticks; the marks are an illustration. One line points to the agent evaluation course by its role; its name is a `[speaker: ...]` marker. "What to remember" stays exactly as it is. This replaces the decision of 23 November 2026 that the test is spoken on "What to remember" only. The slides after it move one number up (What to remember 18, Extras 19 to 25).
 - Part 3, second pass (presenter, 24 November 2026: "I still do not understand what happens after [the four moves slide] onwards. I don't see a proper flow there."). Diagnosis: the diagram named four moves, then one slide showed load and one showed write, shrink came in passing and isolate not at all, and the case notes had no motive. New Part 3: the right context at the right time; do in code what needs no model; four moves shape the window, now the heart of the part: one slide shows all four moves on the support agent's ticket, one per click (load it just in time: the orders tool returns one order; write it outside: the facts go to the case notes; shrink what is there: the old turns are cleared, the window holds the notes, not the turns; isolate it: a side task in its own window, only its result comes back); back to the ticket, with all four applied; one ticket is not proof: measure the change. Then What to remember, unchanged. "One order, not the history" and "The case notes" leave the flow and become Extras (18 and 19), with notes that stand alone. The diagram gets the whole slide, larger words, and the window changes with each move (DgFourMoves, new slide form; the small form is unchanged). "Do in code" leads into the first move in its Bridge. Not decided by the presenter (`[added]`, to confirm): the side task for isolate reads the whole order history in its own window and brings back one line (the customer bought the same headphones before; true in the fixtures), since the fixtures hold no thread and no photo. Part 3 is about 12 min; the deck about 30 min.
 
+### Feedback round 2 (24 November 2026, user decisions)
+
+The room is short on time: no bloat, few words per slide.
+
+- New order. Part 1, What the agent sees: the limits of a model; Instructions (new); a tool; the whole window is reread. Part 2, Why more context makes answers worse: quality drops as the window fills. Part 3, Context engineering: the right context at the right time; four moves shape the window; then two practices that hold for every move, titled "For every move: do in code what needs no model" and "For every move: measure the change". Then the example block behind its own divider, "Before we move on: an example": the support agent; the whole order history; the reply comes last; back to the ticket. Then What to remember, and the Extras.
+- Concepts first, example after: everything before the example block uses general labels (user message, tool, data, notes, task); no store, ticket or order words. The example terms appear in the example block, What to remember and the Extras.
+- New slide "Instructions tell the model its job", right before the tool: the instructions are made of the system prompt (role, rules, tone and format) and files such as AGENTS.md (correction, same day: AGENTS.md is a row inside the one instructions block, not a separate slab); AGENTS.md files in the home folder, the repo and a subfolder add to them; read at every turn. It replaces the AGENTS.md extra.
+- The tool slide ends on the model's reply to the user, after the tool result.
+- The whole window slide: three context windows side by side, turn 1, turn 2, turn 3, each fuller than the last, all reread.
+- The right context slide: everything available against what this step needs, no tool-specific labels.
+- The four moves slide: no third line per move, general labels.
+- Back to the ticket shows the moves used on the ticket (load it just in time, write it outside, shrink what is there) with the small diagram, since the four moves slide no longer shows the ticket. The side task (isolate it) left the example.
+- No customer name on the slides.
+- Every context window shows only the blocks the slide's point needs.
+- Follow-up, same day (presenter: the example slides are introductory, "what is the agent, and what is the problem? Then we go to RAG and see some solutions swiftly"): "The tool returns every order" and "The reply comes last" merge into one slide, "Every order goes in, the reply comes last". "Back to the ticket" leaves the flow and becomes the first Extra, without the four moves diagram; no example slide shows that diagram. The example block is the divider, the support agent and the problem slide; its Bridge leads to What to remember, whose Bridge hands over to RAG. What to remember lights all four moves.
+- Second follow-up, same day: no label under the ticket quote. The ticket asks "I want a refund for the broken headphones I bought last month." and the reply, added last, says "These headphones were already refunded in December 2022.", a fact from a look-alike entry, so the error shows at first sight. `[verify]` the fixtures have no refunded 2022 order yet.
+- Implementer's choices (`[added]`, to confirm): the divider for the example block (not a title on the support agent slide); no divider before the two practices, the shared title start "For every move:" links them instead; the measure slide's rows "the task you fixed, task 2 to 5"; the Instructions slide's title and three chips.
+
 ## The story
 
 **Question.** What does the model read at each step, and how do you keep only what that step needs?
@@ -75,13 +93,14 @@ From: they give the agent a tool that returns all the data and trust the big win
 
 | Part | Question | GOAL | TRADE-OFF | Slides | Minutes |
 | --- | --- | --- | --- | --- | --- |
-| 1 What the agent sees | What does the model have to work with at each step? | Know what is in the window at each step. | Tools let the model act, look up and compute, and everything stays in the window for every later turn. `[added]` | 1 to 6 | 11 |
-| 2 Why more context makes answers worse | It all fits, so why not give the model everything? | Answers that stay right for the whole ticket. | Each piece you add may help one step, and it is one more thing to mix up at every later step. | 7 to 9 | 5 |
-| 3 Context engineering: the rule and the four moves together | What belongs in the window, and how do you keep the rest out? | The right context at the right time. | Too little and the model guesses; too much and it gets lost. `[added]` What you keep out must be easy to bring back. | 10 to 15 | 12 |
+| 1 What the agent sees | What does the model have to work with at each step? | Know what is in the window at each step. | Tools let the model act, look up and compute, and everything stays in the window for every later turn. `[added]` | 1 to 5 | 7 |
+| 2 Why more context makes answers worse | It all fits, so why not give the model everything? | Answers that stay right for the whole task. | Each piece you add may help one step, and it is one more thing to mix up at every later step. | 6 to 7 | 3 |
+| 3 Context engineering: the rule, the four moves, two practices for every move | What belongs in the window, and how do you keep the rest out? | The right context at the right time. | Too little and the model guesses; too much and it gets lost. `[added]` What you keep out must be easy to bring back. | 8 to 12 | 9 |
+| An example | What is the agent, and what is its problem? | See the problem on one ticket. | | 13 to 15 | 4 |
 | What to remember | What do you take away? | | | 16 | 2 |
 | Extras | Good slides outside the flow, for the presenter to integrate later. | | | 17 to 25 | |
 
-Each Part opens with a divider ("Introduction · Part N of 3"), and the Extras open with one. The dividers are cards in `outline.md`: 1, 7, 10 and 17. The slide ranges above count them.
+Each Part opens with a divider ("Introduction · Part N of 3"); the example block and the Extras open with one too. The dividers are cards in `outline.md`: 1, 6, 8, 13 and 17. The slide ranges above count them.
 
 ## The cards
 

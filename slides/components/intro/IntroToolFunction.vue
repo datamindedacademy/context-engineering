@@ -1,6 +1,6 @@
 <!-- Introduction, "A tool does what the model can't". A tool as a box: the function the harness runs, what it adds (act, look up, compute), a name and a description; the description sits in the window, the result enters it.
-  State 01: the window with the instructions and the ticket (the tool list slot stays empty), and the tool box with its function. Clicks: 1 what the function adds, three chips inside it (the answers to the three limits), 2 the name and description (a tag in the tool) and the tool list slab they become in the window, 3 the tool call the model writes and the arrow to the function, 4 the tool result back into the window.
-  diagram: window { cap, base: [instructions, tool list, ticket, tool call, tool result] }, tool, fn, fnNote, does: [3 chips], tag, desc, call, result. -->
+  State 01: the window with the instructions and the user message (the tool list slot stays empty), and the tool box with its function. Clicks: 1 what the function adds, three chips inside it (the answers to the three limits), 2 the name and description (a tag in the tool) and the tool list slab they become in the window, 3 the tool call the model writes and the arrow to the function, 4 the tool result back into the window, 5 the model's reply to the user drops in on top (violet), so the sequence ends on the answer.
+  diagram: window { cap, base: [instructions, tool list, user message, tool call, tool result, reply to the user] }, tool, fn, fnNote, does: [3 chips], tag, desc, call, result. -->
 <script setup lang="ts">
 import { useDg } from '../../composables/useDg'
 const { t, now } = useDg()
@@ -14,6 +14,7 @@ const { t, now } = useDg()
       { label: t.window.base[2], h: 22 },
       { label: t.window.base[3], h: 22, size: 14, at: 3 },
       { label: t.window.base[4], h: 56, at: 4 },
+      { label: t.window.base[5], h: 26, at: 5 },
     ]" />
 
     <text x="520" y="92" class="dg-cap">{{ t.tool }}</text>

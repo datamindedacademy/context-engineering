@@ -7,7 +7,6 @@ clicks: 3
 notes: rag/notes/01-the-generic-reply.md
 diagram:
   ticket: ["“The merino sweater I bought", "last month is too small.", "Can I send it back?”"]
-  customer: Jonas Peeters
   agent: support agent
   window:
     cap: CONTEXT WINDOW

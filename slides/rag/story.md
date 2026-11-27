@@ -52,6 +52,17 @@ Three proposals and a judge (`.rework/rag-rework/restructure/`): 14 slides. The 
 - Numbers (coordinator, 24 November 2026): no order, customer or case ids on slides (one exact identifier stays on the plain search slide, which is about exact matching); round the numbers that stay and say "about" (45 policy pages, about 90th, about 190 euro, 3 in 4); a relative form over a raw count; keep a number only when the point needs it; published numbers with a Source line stay exact. Exact values stay in the notes and the cards.
 - Extras: the rewrite slide no longer shows the archived page or the old refused case (measured: the ticket finds another customer's sweater case; the rewritten query finds the returns policy first).
 
+### Feedback round 2 (24 November 2026, user decisions)
+
+- The room is short on time: no bloat, few words per slide.
+- The four moves diagram and its "load it just in time" label leave slide 3 (a callback the presenter finds bloat); the notes may name the move in a few words.
+- Slide 4 "What RAG gives you and what it depends on": each item is one plain statement that continues its column heading, "What it provides: …" and "What to keep in mind: …" (for example "You are limited by how accurate the search is").
+- The near miss slide is removed. The motivation for Part 2 (a first RAG is easy; its results are not always the right passage) is one spoken sentence in the Bridge of "Index once, search every time"; the near miss is defined in the Embedding notes. Part 1 has four slides after its divider; the chapter has 27 slides and 4 dividers, Extras 24 to 31.
+- Chunking and Embedding each get one short line that methods differ and the choice changes the results, naming no method; the notes say the exercise notebook shows the methods.
+- Fewer failed retrievals: the improvement reads as growth. Three bars of the reductions the source states (35%, 49%, 67%), its failure rates under them; nothing derived.
+- No customer name on any slide. Every window shows only the blocks its point needs.
+- "Three questions decide": no change.
+
 ## The story
 
 
@@ -66,12 +77,12 @@ From: when an agent must answer from their own documents, they paste the documen
 | Part | Question | GOAL | TRADE-OFF | Slides | Minutes |
 | --- | --- | --- | --- | --- | --- |
 | The problem | Why does the support agent get this ticket wrong, and why not paste the documents in? | The reply follows this store's policies and the way the team handled such cases before. | The answer is in the policies and the past cases, but they change, grow with every ticket and bury the answer when pasted in whole. | 1 to 4 | 7 |
-| How RAG works | What happens between the query and the passages? | Know what the search tool does inside, so you know where it can fail. | A search by meaning finds what the words miss, and finds what is close but wrong. | 5 to 10 | 9 |
-| Designing a good RAG | Which components of a RAG can you tune, so the search returns the passage that answers and not a near miss? | The right passage is among the few that reach the window. | Each component you tune adds work at indexing time or at search time. | 11 to 17 | 12 |
-| When to use RAG, or not | When is an index the right way to bring documents in, and when are the prompt or a plain search better? | Each set of documents reaches the window the cheapest way that still finds the answer. | An index finds by meaning at any size, but you must build it, keep it current and guard who writes to it. | 18 to 23 | 10 |
-| What to remember | What do you take away? | | | 24 | 1.5 |
-| Extras | Good slides outside the flow, for the presenter to integrate later. | | | 25 to 32 | |
+| How RAG works | What happens between the query and the passages? | Know what the search tool does inside, so you know where it can fail. | A search by meaning finds what the words miss, and finds what is close but wrong. | 5 to 9 | 7 |
+| Designing a good RAG | Which components of a RAG can you tune, so the search returns the passage that answers and not a near miss? | The right passage is among the few that reach the window. | Each component you tune adds work at indexing time or at search time. | 10 to 16 | 12 |
+| When to use RAG, or not | When is an index the right way to bring documents in, and when are the prompt or a plain search better? | Each set of documents reaches the window the cheapest way that still finds the answer. | An index finds by meaning at any size, but you must build it, keep it current and guard who writes to it. | 17 to 22 | 10 |
+| What to remember | What do you take away? | | | 23 | 1.5 |
+| Extras | Good slides outside the flow, for the presenter to integrate later. | | | 24 to 31 | |
 
-Each Part opens with a divider ("RAG · Part N of 3"), and an Extras divider precedes the Extras. Each divider is a page with a card of Type "Section divider" (no beat, no headline). No slide shows GOAL and TRADE-OFF (decision of 23 November). Since feedback round 1 the dividers are 5, 11, 18 and 25.
+Each Part opens with a divider ("RAG · Part N of 3"), and an Extras divider precedes the Extras. Each divider is a page with a card of Type "Section divider" (no beat, no headline). No slide shows GOAL and TRADE-OFF (decision of 23 November). Since feedback round 2 the dividers are 5, 10, 17 and 24.
 
 The cards: `outline.md`, one card per slide and per divider. Story changes are logged here and made on the cards.

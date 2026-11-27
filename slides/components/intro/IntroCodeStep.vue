@@ -1,6 +1,6 @@
-<!-- Introduction, "Do in code what needs no model". One step with one right answer, done twice: by the model (the rows and the work in the window, as tokens) and by code (the rows stay outside, only the output enters the window).
-  State 01: the step, as a tag at the top, and two windows with the instructions, the tool list and the ticket, one per lane. Clicks: 1 the model does it (its caption): the rows and the sorted rows drop into the left window, with a bracket, 2 code does it (its caption): the rows go into code outside the right window, only the output drops in, with its note, 3 the same result every time (a note under the code).
-  diagram: step: [cap, text], window { cap, base: [instructions, tool list, ticket] }, rows, sorted, tokens: [2 lines], model, code, codeLane, output, outputNote: [2 lines], same: [2 lines]. -->
+<!-- Introduction, "For every move: do in code what needs no model". One step with one right answer, done twice: by the model (the rows and the work in the window, as tokens) and by code (the rows stay outside, only the output enters the window).
+  State 01: the step, as a tag at the top, and two windows with the instructions, the tool list and the user message, one per lane. Clicks: 1 the model does it (its caption): the rows and the sorted rows drop into the left window, with a bracket, 2 code does it (its caption): the rows go into code outside the right window, only the output drops in, with its note, 3 the same result every time (a note under the code).
+  diagram: step: [cap, text], window { cap, base: [instructions, tool list, user message] }, rows, sorted, tokens: [2 lines], model, code, codeLane, output, outputNote: [2 lines], same: [2 lines]. -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDg } from '../../composables/useDg'

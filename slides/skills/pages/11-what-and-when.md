@@ -9,7 +9,6 @@ diagram:
   ticket:
     - '“I opened the earbuds I ordered this month and the left one'
     - 'makes no sound at all. What can you do?”'
-  customer: Ines Martens
   hit: no sound
   vague:
     cap: VAGUE

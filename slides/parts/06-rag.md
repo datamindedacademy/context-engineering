@@ -9,12 +9,12 @@ title: "RAG"
 # RAG
 
 <!--
-Owner: Ege. About 40 min of slides; the exercise follows.
+Owner: Ege. About 38 min of slides; the exercise follows.
 
 The flow, the same for every chapter:
-1. The problem (~7 min): the support agent gets a ticket that needs a policy and a past case, and answers from stores in general, not from this store. Pasting every policy and past case in buries the one passage that answers; the policies change and the past cases grow with every ticket. One search brings in only the passages the ticket needs: retrieval-augmented generation, with its source line (the RAG paper, 2020) and the small four moves diagram, load it just in time lit. What it provides and what to keep in mind: a small window, but the search decides what the agent knows.
-2. How RAG works (~9 min): the classic idea, retrieve first, then generate. In an agent, the retrieval sits behind a tool: the model writes a query and sees only the passages. A search by meaning finds the passage even when the words differ. Documents are indexed once in chunks; each search returns the closest few. A first RAG is easy to build; the closest chunk is not always the answer (the size guide comes before the returns rule).
-3. Designing a good RAG (~12 min): four components decide what comes back, and you tune each one for your use case: chunking, embedding, the search method, refining. Each slide: why it matters, how it works, what you tune; the pipeline comes back small on each. On one provider's test, these components cut failed retrievals by two thirds.
+1. The problem (~7 min): the support agent gets a ticket that needs a policy and a past case, and answers from stores in general, not from this store. Pasting every policy and past case in buries the one passage that answers; the policies change and the past cases grow with every ticket. One search brings in only the passages the ticket needs: retrieval-augmented generation, with its source line (the RAG paper, 2020). What RAG gives you and what it depends on: a small window with sources, but you are limited by how accurate the search is.
+2. How RAG works (~7 min): the classic idea, retrieve first, then generate. In an agent, the retrieval sits behind a tool: the model writes a query and sees only the passages. A search by meaning finds the passage even when the words differ. Documents are indexed once in chunks; each search returns the closest few. A first RAG is easy to build, but its results are not always the right passage.
+3. Designing a good RAG (~12 min): four components decide what comes back, and you tune each one for your use case: chunking, embedding, the search method, refining. Each slide: why it matters, how it works, what you tune; the pipeline comes back small on each. The embedding slide shows the near miss: the size guide comes before the returns rule. On one provider's test, these components cut failed retrievals by two thirds.
 4. When to use RAG, or not (~10 min): a small, stable set of documents goes straight into the prompt; exact names and fields need a plain search. Three questions decide if a set of documents needs an index. Then back to the ticket, and the test on your own closed tickets.
 5. What to remember (~1.5 min): one summary slide, four takeaways.
 

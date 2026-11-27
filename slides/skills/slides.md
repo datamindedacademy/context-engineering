@@ -63,37 +63,41 @@ src: ./pages/16-a-skill-may-not-load.md
 ---
 
 ---
-src: ./pages/17-four-questions.md
+src: ./pages/17-server-or-skill.md
 ---
 
 ---
-src: ./pages/18-back-to-the-ticket.md
+src: ./pages/18-four-questions.md
 ---
 
 ---
-src: ./pages/19-test-with-another-agent.md
+src: ./pages/19-back-to-the-ticket.md
 ---
 
 ---
-src: ./pages/20-what-to-remember-about-skills.md
+src: ./pages/20-test-with-another-agent.md
 ---
 
 ---
-src: ./pages/21-extras-divider.md
+src: ./pages/21-what-to-remember-about-skills.md
 ---
 
 ---
-src: ./pages/22-why-skills.md
+src: ./pages/22-extras-divider.md
 ---
 
 ---
-src: ./pages/23-where-skills-come-from.md
+src: ./pages/23-why-skills.md
 ---
 
 ---
-src: ./pages/24-deterministic-where-you-can.md
+src: ./pages/24-where-skills-come-from.md
 ---
 
 ---
-src: ./pages/25-progressive-disclosure-table.md
+src: ./pages/25-deterministic-where-you-can.md
+---
+
+---
+src: ./pages/26-progressive-disclosure-table.md
 ---

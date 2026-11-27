@@ -8,7 +8,9 @@ notes: skills/notes/09-a-script-runs-outside-the-window.md
 diagram:
   window:
     cap: CONTEXT WINDOW
-    base: [instructions, tool list, ticket]
+    instr: instructions
+    sub: with one line per skill
+    ticket: ticket
   desc: description
   body: SKILL.md body
   call: run refund_facts.py

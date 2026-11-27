@@ -1,6 +1,6 @@
 <!-- Skills, "Typed from memory". The same headphones ticket, typed in by two colleagues from memory, side by side; under each typed request, the resolution and the reply it led to. The table form of "Back to the ticket" (SkillBothTickets): row caps on the left, two columns, the divider grows with the rows.
-  State 01: the ticket (quoted, serif) and the customer. Clicks: 1 the two typed requests (colleague A and B, monospace in white cards), 2 the two resolutions, 3 the two replies (serif, in reply cards). The row of the current click is violet; earlier rows stay navy (the picture builds up).
-  diagram: ticket (one line), customer, cols: [two column heads], typed: { cap, cells: [[lines], [lines]] }, resolution: { cap, cells: [{ main, note }] (two) }, reply: { cap, cells: [[lines], [lines]] }. -->
+  State 01: the ticket (quoted, serif). Clicks: 1 the two typed requests (colleague A and B, monospace in white cards), 2 the two resolutions, 3 the two replies (serif, in reply cards). The row of the current click is violet; earlier rows stay navy (the picture builds up).
+  diagram: ticket (one line), cols: [two column heads], typed: { cap, cells: [[lines], [lines]] }, resolution: { cap, cells: [{ main, note }] (two) }, reply: { cap, cells: [[lines], [lines]] }. -->
 <script setup lang="ts">
 import { useDg } from '../../composables/useDg'
 const { t } = useDg()
@@ -17,7 +17,6 @@ const MONO = { fontFamily: 'ui-monospace, Menlo, monospace', fontSize: '14px' }
   <svg class="dg" viewBox="0 0 868 350">
     <text x="0" y="30" class="dg-cap">TICKET</text>
     <text :x="COL[0]" y="30" class="dg-serif" style="font-size:20px">{{ t.ticket }}</text>
-    <text :x="COL[0]" y="54" class="dg-note">{{ t.customer }}</text>
     <path d="M0 72 H868" class="dg-line g" style="stroke-width:1" />
 
     <DgStep v-slot="{ now: n }" :at="1" :cap="t.typed.cap" :cx="0" :cy="TYPED.y + 36">

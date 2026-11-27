@@ -12,4 +12,4 @@ A model provider's write-up on retrieval describes the same steps: split the doc
 
 The consultant again: the assistant files every page once, on a shelf by what it is about, so pages on the same subject stand side by side. When you ask, the assistant goes to the shelf for your question and brings the few pages nearest to it.
 
-Bridge: that is the whole pipeline. Building a first one is easy.
+Bridge: a first RAG like this is easy to build, but its results are not always the right passage, and making them right is what Part 2 is about.

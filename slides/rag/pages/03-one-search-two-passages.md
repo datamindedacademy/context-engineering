@@ -7,7 +7,6 @@ clicks: 3
 notes: rag/notes/03-one-search-two-passages.md
 diagram:
   ticket: ["“The merino sweater I bought", "last month is too small.", "Can I send it back?”"]
-  customer: Jonas Peeters
   agent: support agent
   window:
     cap: CONTEXT WINDOW
@@ -23,7 +22,6 @@ diagram:
     - "past case: return accepted"
   name: RETRIEVAL-AUGMENTED GENERATION
   line: a search brings in the passages, the model answers from them
-  move: load it just in time
 ---
 
 # One search brings in what the ticket needs

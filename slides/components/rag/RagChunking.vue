@@ -1,6 +1,6 @@
 <!-- RAG, "Chunking". Why chunk, where to cut, and the context each chunk needs, in three bands; the pipeline small in the corner, chunking lit.
-  State 01: band 1, left: a whole page (a page with lines) and its one point, with its note. Clicks: 1 band 1, right: the same page as chunks, one point per chunk (violet at its click, navy after), with its note; 2 band 2, first row: the clothing rule cut every 200 characters (two chunks side by side, a coral cut between them, a coral note); band 1 dims; 3 band 2, second row: the rule cut at the heading, one chunk that holds it whole (violet at its click, navy after), with its note; 4 band 2 dims, band 3: a chunk alone (its open question in grey italics where the context would be) and the same chunk with its document's context in front (violet).
-  diagram: page { cap, note: [2 lines] }, chunks { cap, note: [2 lines] }, bySize { cap, chunks: [2 lines], note }, byHeading { cap, chunk, note }, alone { cap, note, lines: [2 lines] }, context { cap, lines: [2 lines] }. -->
+  State 01: band 1, left: a whole page (a page with lines) and its one point, with its note. Clicks: 1 band 1, right: the same page as chunks, one point per chunk (violet at its click, navy after), with its note; 2 band 2, first row: the clothing rule cut every 200 characters (two chunks side by side, a coral cut between them, a coral note); band 1 dims; 3 band 2, second row: the rule cut at the heading, one chunk that holds it whole (violet at its click, navy after), with its note, and a grey line at the top of the notes column that chunking methods differ; 4 band 2 dims, band 3: a chunk alone (its open question in grey italics where the context would be) and the same chunk with its document's context in front (violet).
+  diagram: page { cap, note: [2 lines] }, methods (one grey line, optional), chunks { cap, note: [2 lines] }, bySize { cap, chunks: [2 lines], note }, byHeading { cap, chunk, note }, alone { cap, note, lines: [2 lines] }, context { cap, lines: [2 lines] }. -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDg } from '../../composables/useDg'
@@ -53,6 +53,7 @@ const PAGE_LINES = [0, 1, 2, 3, 4]
       <text x="0" y="198" class="dg-cap" :class="{ 'dg-violet': now(3) }">{{ t.byHeading.cap }}</text>
       <DgSlab :x="0" :y="208" :w="554" :h="32" :tone="now(3) ? 'violet' : 'ink'" anchor="start" :label="t.byHeading.chunk" />
       <text x="572" y="230" class="dg-b" :style="{ fontSize: '16px', fill: now(3) ? '#543edc' : '#080635' }">{{ t.byHeading.note }}</text>
+      <text v-if="t.methods" x="572" y="126" class="dg-note">{{ t.methods }}</text>
     </g>
 
     <!-- band 3 · a chunk alone, and with its document's context -->

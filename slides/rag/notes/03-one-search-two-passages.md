@@ -6,6 +6,6 @@
 
 [click] This is retrieval-augmented generation, RAG: a search retrieves the passages, they augment the window, and the model generates the reply from them. A little history: the name comes from a research paper of 2020 by Lewis and others, at Facebook AI Research, University College London and New York University. It joined a language model with a search over Wikipedia. Today an agent calls the search as a tool, as here. The source line at the bottom is that paper. https://arxiv.org/abs/2005.11401
 
-In the small diagram, the four moves from the introduction: this is "load it just in time", lit on the left. A tool that brings in only what the step needs, at the step that needs it. The consultant again: instead of the whole archive, the assistant fetches the two pages of the rule binder and the one closed file that answer the question, each marked with where it came from.
+In the words of the introduction, this is "load it just in time". The consultant again: instead of the whole archive, the assistant fetches the two pages of the rule binder and the one closed file that answer the question, each marked with where it came from.
 
 Bridge: that sounds free. It isn't.

@@ -8,7 +8,9 @@ notes: skills/notes/15-always-needed-stays-put.md
 diagram:
   window:
     cap: CONTEXT WINDOW
-    base: [instructions, tool list, ticket]
+    instr: instructions
+    sub: with one line per skill
+    ticket: ticket
   descs: [broken-item, double-charge, late-parcel, missing-item, return]
   every:
     cap: EVERY TICKET NEEDS

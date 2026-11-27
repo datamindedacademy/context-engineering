@@ -30,7 +30,7 @@ Set once for the whole course; every chapter's storyboard starts from it (course
 - The course rule and main message, carried by every chapter: the right context at the right time; remove fluff and keep only what is necessary.
 - The second message, in every technology chapter: test the method on your own tickets. It closes Part 3 (When to use it or not) as the easiest test of the chapter's method (Subagents: one agent against subagents on the same tickets; MCP: test the tools on real tickets). Depth comes in later courses.
 - Move names, the same in every chapter and in the notes: load it just in time, write it outside, shrink what is there, isolate it. "Load it just in time" is a tool or search that brings in only what the step needs; "shrink what is there" cuts what is already in the window. Other names (write, select, compress, isolate) are not used, also not in the notes.
-- The four moves come back in every chapter. The four moves diagram is the shared component built for the Introduction, `components/dg/DgFourMoves.vue` (user, 24 November 2026): each technology chapter shows it small, with its own move lit, on the slide that shows its method, and names the move in that slide's notes.
+- The four moves come back in every chapter. The four moves diagram is the shared component built for the Introduction, `components/dg/DgFourMoves.vue` (user, 24 November 2026): the Introduction shows it once, on its four moves slide. Since feedback round 2 (user, 24 November 2026) the RAG and Skills chapters do not show the small diagram or a move label on a slide: they name the move in the notes of the slide that shows the method.
 - Do in code what needs no model: a principle of the Introduction; technology chapters name it where it applies (Skills: scripts) and do not explain it again.
 
 ## The narrative pattern of a technology chapter
@@ -57,7 +57,7 @@ All four technology chapters follow it: RAG, MCP, Skills, Subagents. The referen
 
 The Introduction does not follow the technology pattern. It is introductory: principle, then example.
 
-- It opens with the support agent and its first ticket, and teaches what the model reads at each step, why more in the window makes answers worse, the course rule, do in code what needs no model, and the four moves by name.
+- It teaches, with general labels, what the model reads at each step (the instructions, the tools, the whole window every turn), why more in the window makes answers worse, the course rule and the four moves by name, then two practices for every move (do in code what needs no model, measure the change). The support agent and its first ticket come last, as one example block (feedback round 2, 24 November 2026).
 - It sets up the objects that the technology chapters reuse, and draws them the way they come back: the context window as a vertical frame that fills from the floor up; the slabs for instructions, tool list and ticket; the reply written at the end of a full window; quality dropping as the window fills; the orders tool; the case notes.
 - Every technology chapter links back to it where its problem or its method meets one of these objects. The Introduction may say that later chapters drill each move down; it does not give each chapter one move on a slide.
 - The support agent gets its own short slide before the first example (user, 24 November 2026).

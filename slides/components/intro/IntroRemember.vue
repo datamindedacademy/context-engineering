@@ -1,5 +1,5 @@
 <!-- Introduction, "What to remember about context engineering". Four takeaways in four columns, in the form of the Subagents and MCP chapters, each with one small drawing from the chapter.
-  State 01: column 1 (the model rereads its whole window). Clicks: 1 to 3 one column each (2 more to read, worse answers: the falling line; 3 keep only what the step needs: the small four moves diagram (DgFourMoves), load it just in time and write it outside lit; 4 do in code what needs no model: code, and only its output in the window). The frame, the words and the violet parts of the drawing are violet only in the current column; done columns turn navy.
+  State 01: column 1 (the model rereads its whole window). Clicks: 1 to 3 one column each (2 more to read, worse answers: the falling line; 3 keep only what the step needs: the small four moves diagram (DgFourMoves), all four moves lit (violet in the current column, then navy); 4 do in code what needs no model: code, and only its output in the window). The frame, the words and the violet parts of the drawing are violet only in the current column; done columns turn navy.
   diagram: cols: [[lines], [lines], [lines], [lines]] (two or three lines each), code. -->
 <script setup lang="ts">
 import { useDg } from '../../composables/useDg'
@@ -33,9 +33,9 @@ const line = (x0: number) => 'M' + SCORES.map((v, i) => `${x0 - 60 + i * 120 / 7
       <DgArrow :d="line(cx(1))" :tone="now(1) ? 'violet' : 'navy'" :head="false" :width="3" />
     </DgStep>
 
-    <!-- 3: keep only what the step needs: the four moves (DgFourMoves, small), with the two this chapter showed lit -->
+    <!-- 3: keep only what the step needs: the four moves (DgFourMoves, small), all four lit (no repair in this chapter) -->
     <DgStep :at="2">
-      <DgFourMoves small :x="cx(2) - 80" :y="58" :s="0.36" :lit="['load', 'write']" :quiet="!now(2)" :caption="false" />
+      <DgFourMoves small :x="cx(2) - 80" :y="58" :s="0.36" :lit="['load', 'write', 'shrink', 'isolate']" :quiet="!now(2)" :caption="false" />
     </DgStep>
 
     <!-- 4: do in code what needs no model -->

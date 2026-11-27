@@ -1,6 +1,6 @@
 <!-- Skills, "Back to the ticket". The headphones ticket and the silent earbud ticket side by side, and the same steps of the broken-item skill for both, one row per step: the skill that loads, the facts from the script, the resolution, the reply in the team's form (a reply card with its four points).
-  State 01: the two tickets (quoted, serif) with their customers. Clicks: 1 to 4 one row each (SKILL, FACTS, RESOLUTION, REPLY); the row of the current click is violet, earlier rows stay navy (the picture builds up). The divider between the columns grows with the rows.
-  diagram: tickets: [{ lines: [3 lines], customer }] (two), rows: [{ cap, mono?, cells: [two], notes?: [two] }] (four; the last row's cells are lists of four short lines, drawn as reply cards). -->
+  State 01: the two tickets (quoted, serif). Clicks: 1 to 4 one row each (SKILL, FACTS, RESOLUTION, REPLY); the row of the current click is violet, earlier rows stay navy (the picture builds up). The divider between the columns grows with the rows.
+  diagram: tickets: [{ lines: [3 lines] }] (two), rows: [{ cap, mono?, cells: [two], notes?: [two] }] (four; the last row's cells are lists of four short lines, drawn as reply cards). -->
 <script setup lang="ts">
 import { useDg } from '../../composables/useDg'
 const { t } = useDg()
@@ -18,7 +18,6 @@ const MONO = { fontFamily: 'ui-monospace, Menlo, monospace' }
   <svg class="dg" viewBox="0 0 868 330">
     <g v-for="(tk, k) in t.tickets" :key="k">
       <text v-for="(l, j) in tk.lines" :key="j" :x="COL[k]" :y="22 + j * 24" class="dg-serif" style="font-size:18px">{{ l }}</text>
-      <text :x="COL[k]" y="96" class="dg-note">{{ tk.customer }}</text>
     </g>
     <path d="M510 0 V116" class="dg-line g" style="stroke-width:1" />
     <path d="M0 116 H868" class="dg-line g" style="stroke-width:1" />

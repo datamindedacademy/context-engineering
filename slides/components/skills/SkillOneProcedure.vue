@@ -1,42 +1,37 @@
-<!-- Skills, "One procedure per ticket". The ticket and the agent on the left (SkillTicket); the window (SkillWindow, same frame as "The instructions grow") holds five short skill descriptions instead of five procedures; one procedure enters for this ticket, as tall as on "The instructions grow". The method's name and the history line under the drawing.
-  State 01: the ticket, the agent and the window with the five descriptions. Clicks: 1 the broken-item description turns violet (its description matches the ticket), with its note, 2 the tool call and the procedure drop in, with their note, 3 the caption: the method's name and the history line, and the small four moves diagram (DgFourMoves) right of the window, load it just in time lit.
-  diagram: ticket: [3 lines], customer, agent, window { cap, base: [instructions, tool list, ticket] }, descs: [five skill names], match: [2 or 3 lines], call, proc: [label, sub], enters: [2 lines], name, history, move: the move's name under the small diagram. -->
+<!-- Skills, "One procedure per ticket". The ticket and the agent on the left (SkillTicket); the window (SkillWindow, same frame as "The instructions grow"): the instructions block now holds one short line per skill instead of five procedures; one procedure enters for this ticket, as tall as a procedure row on "The instructions grow". The method's name and the history line under the drawing.
+  State 01: the ticket, the agent and the window: the instructions block with one line per skill, the ticket. Clicks: 1 the broken-item line turns violet (its description matches the ticket), with its note, 2 the tool call and the procedure drop in, with their note, 3 the caption: the method's name and the history line.
+  diagram: ticket: [3 lines], agent, window { cap, instr, sub, ticket }, descs: [five skill names, the matching one first], match: [2 or 3 lines], call, proc: [label, sub], enters: [2 lines], name, history. -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDg } from '../../composables/useDg'
 const { t } = useDg()
-const descs = computed(() => (t.value.descs ?? []).map((l: string, i: number) => (i === 0 ? { label: l, hi: 1 } : l)))
+const rows = computed(() => (t.value.descs ?? []).map((l: string, i: number) => (i === 0 ? { label: l, hi: 1 } : l)))
 const more = computed(() => [
   { label: t.value.call, h: 22, size: 13, mono: true, at: 2 },
-  { h: 32, at: 2 },
+  { h: 34, at: 2 },
 ])
-// the procedure slab: after the instructions, the descriptions, the tool list, the ticket and the call
-const PROC = computed(() => 4 + (t.value.descs ?? []).length)
 </script>
 
 <template>
   <div>
     <svg class="dg" viewBox="0 0 868 330">
-      <SkillTicket :lines="t.ticket" :customer="t.customer" :agent="t.agent" />
+      <SkillTicket :lines="t.ticket" :agent="t.agent" />
 
-      <SkillWindow :h="290" :desc-h="18" :cap="t.window.cap" :base="t.window.base" :descs="descs" :more="more">
+      <SkillWindow :h="290" :row-h="20" mono :cap="t.window.cap" :instr="t.window.instr" :sub="t.window.sub" :ticket="t.window.ticket" :rows="rows" :more="more">
         <template #slab="{ i, box }">
-          <g v-if="i === PROC">
-            <text :x="box.x + box.w / 2" :y="box.y + 14" text-anchor="middle" style="font-size:15px">{{ t.proc[0] }}</text>
-            <text :x="box.x + box.w / 2" :y="box.y + 27" text-anchor="middle" style="font-size:13px; font-weight:400">{{ t.proc[1] }}</text>
+          <g v-if="i === 3">
+            <text :x="box.x + box.w / 2" :y="box.y + 15" text-anchor="middle" style="font-size:15px">{{ t.proc[0] }}</text>
+            <text :x="box.x + box.w / 2" :y="box.y + 29" text-anchor="middle" style="font-size:13px; font-weight:400">{{ t.proc[1] }}</text>
           </g>
         </template>
-        <template #default="{ s, ix }">
+        <template #default="{ s, rows: r }">
           <DgStep v-slot="{ now }" :at="1">
-            <text x="580" :y="s[ix.descs[0]].y + 4" class="dg-b" :class="{ 'dg-violet': now }" style="font-size:17px">{{ t.match[0] }}</text>
-            <text v-for="(l, j) in t.match.slice(1)" :key="j" x="580" :y="s[ix.descs[0]].y + 26 + j * 20" class="dg-note">{{ l }}</text>
+            <text x="572" :y="r[0].y + 4" class="dg-b" :class="{ 'dg-violet': now }" style="font-size:17px">{{ t.match[0] }}</text>
+            <text v-for="(l, j) in t.match.slice(1)" :key="j" x="572" :y="r[0].y + 26 + j * 20" class="dg-note">{{ l }}</text>
           </DgStep>
           <DgStep v-slot="{ now }" :at="2">
-            <text x="580" :y="s[ix.more + 1].y + 12" class="dg-b" :class="{ 'dg-violet': now }" style="font-size:17px">{{ t.enters[0] }}</text>
-            <text x="580" :y="s[ix.more + 1].y + 34" class="dg-note">{{ t.enters[1] }}</text>
-          </DgStep>
-          <DgStep :at="3">
-            <DgFourMoves small :x="600" :y="118" :s="0.28" lit="load" :names="[t.move, '', '', '']" />
+            <text x="572" :y="s[3].y + 12" class="dg-b" :class="{ 'dg-violet': now }" style="font-size:17px">{{ t.enters[0] }}</text>
+            <text x="572" :y="s[3].y + 34" class="dg-note">{{ t.enters[1] }}</text>
           </DgStep>
         </template>
       </SkillWindow>

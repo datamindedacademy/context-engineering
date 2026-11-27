@@ -7,7 +7,6 @@ clicks: 3
 notes: skills/notes/01-typed-from-memory.md
 diagram:
   ticket: "“My headphones arrived broken. I'd like my money back.”"
-  customer: Lena Vos
   cols: [Colleague A types, Colleague B types]
   typed:
     cap: TYPED IN

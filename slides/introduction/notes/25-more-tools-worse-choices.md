@@ -10,4 +10,4 @@ Look-alikes again: tools with similar names are the tool list's version of the l
 
 The consultant again: a desk drawer with fifty stamps that look almost the same. The more stamps, the more often the wrong one lands on the letter.
 
-Bridge: stands on its own. In the flow it fits after a tool is a function, as the cost of a long tool list.
+Bridge: stands on its own. In the flow it fits after a tool does what the model can't, as the cost of a long tool list.

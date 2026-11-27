@@ -1,4 +1,4 @@
-~2 min. Part 2 was about what goes inside a skill. One step before that: does this know-how belong in a skill at all? The window as we know it: the instructions at the bottom, one line per skill, the tool list and the ticket.
+~2 min. Part 2 was about what goes inside a skill. One step before that: does this know-how belong in a skill at all? The window as we know it: the instructions, with one line per skill in them, and the ticket.
 
 [click] Some know-how every ticket needs. In the exercise, the instructions hold the job in five steps (read the ticket, find the facts, search the policy, act, write the reply), that the reply is short and plain, and today's date. That stays in the instructions. The model reads it on every turn, and every ticket uses it. In a skill, it would be read only when that skill loads: a ticket that loads no skill would go without it, and every skill would have to repeat it.
 

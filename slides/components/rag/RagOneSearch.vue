@@ -1,5 +1,5 @@
-<!-- RAG, "One search, two passages". The same ticket (RagTicket, grey) and window; one search over the policies and past cases brings in only the passages this ticket needs, each with its source. The method's shape, with its name in a caption, as in the Subagents chapter (CONTEXT ISOLATION). State 01: the ticket column, the window (instructions, tool list, ticket) and the documents on the right (a frame of grey doc glyphs). Clicks: 1 the tool call drops in and an arrow takes the query to the documents, 2 three documents turn violet and their passages drop into the window, one line each, the source first (an arrow back), 3 the caption under the drawing (the method's name and what it does) and the small four moves diagram (DgFourMoves) between the window and the documents, load it just in time lit, its name under it. The page carries the Source line of the 2020 paper.
-  diagram: ticket: [3 lines], customer, agent, window { cap, base: [instructions, tool list, ticket], call, query }, docs, search, back: [2 lines], passages: [3 lines, each 'source: what it says'], name, line, move. -->
+<!-- RAG, "One search, two passages". The same ticket (RagTicket, grey) and window; one search over the policies and past cases brings in only the passages this ticket needs, each with its source. The method's shape, with its name in a caption, as in the Subagents chapter (CONTEXT ISOLATION). State 01: the ticket column, the window (instructions, tool list, ticket) and the documents on the right (a frame of grey doc glyphs). Clicks: 1 the tool call drops in and an arrow takes the query to the documents, 2 three documents turn violet and their passages drop into the window, one line each, the source first (an arrow back), 3 the caption under the drawing (the method's name and what it does). The page carries the Source line of the 2020 paper.
+  diagram: ticket: [3 lines], customer, agent, window { cap, base: [instructions, tool list, ticket], call, query }, docs, search, back: [2 lines], passages: [3 lines, each 'source: what it says'], name, line. -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDg } from '../../composables/useDg'
@@ -39,9 +39,6 @@ const FOUND = ['0-1', '2-3', '3-0']
         :tone="FOUND.includes(`${r}-${c}`) && (now(2) || past(2)) ? 'violet' : 'grey'" />
     </template>
 
-    <DgStep :at="3">
-      <DgFourMoves small :x="560" :y="204" :s="0.24" lit="load" :names="[t.move, '', '', '']" />
-    </DgStep>
   </svg>
   <div v-click="3" style="margin-top: 6px">
     <div style="display: flex; align-items: baseline; gap: 14px">

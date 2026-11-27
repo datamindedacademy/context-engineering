@@ -1,4 +1,4 @@
-~2 min. Back to the window, with generic labels. On the left, a skill on disk: its name and description, the body of SKILL.md, and its references and scripts. In the middle, the window as a ticket arrives: the instructions, the skill's description, the tool list and the ticket.
+~2 min. Back to the window, with generic labels. On the left, a skill on disk: its name and description, the body of SKILL.md, and its references and scripts. In the middle, the window as a ticket arrives: the instructions, with the skill's one line in them, and the ticket.
 
 [click] Level 1, always: the name and the description of every skill sit in the window from the start, one line per skill. The provider's docs: "until a Skill is triggered, only its name and description occupy context." They put it at about 100 tokens per skill. In the exercise, the list with one skill is about 140 tokens. So this one line decides if the rest is ever read. That is the cost we named in the trade, and Part 2 starts there.
 

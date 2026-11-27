@@ -2,7 +2,7 @@
 
 [click] Move it to a file in references, and leave one line in the body that says when to read it. This is the partner-items.md we saw in the folder at the start of Part 1. The body gets shorter. The creators' guide: SKILL.md "serves as an overview that points Claude to detailed materials as needed" (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices).
 
-[click] Three broken-item tickets from the exercise data: Lena's headphones, Ines's earbuds, and the vacuum cleaner with a cracked dust container, also from Ines. Each loads the skill and reads the body. None is an item sold by a partner, so none opens the reference. It stays on disk and costs nothing: reference files "don't consume context tokens until actually read".
+[click] Three broken-item tickets from the exercise data: the headphones, the earbuds, and the vacuum cleaner with a cracked dust container. Each loads the skill and reads the body. None is an item sold by a partner, so none opens the reference. It stays on disk and costs nothing: reference files "don't consume context tokens until actually read".
 
 [click] Only the rare ticket, an item sold by a partner, follows the line to the reference and reads it. This is the third level, from when we saw a skill enter the window, and it is load it just in time once more, inside the skill.
 

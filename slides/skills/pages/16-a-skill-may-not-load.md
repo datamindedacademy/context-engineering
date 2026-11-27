@@ -7,11 +7,12 @@ clicks: 3
 notes: skills/notes/16-a-skill-may-not-load.md
 diagram:
   ticket: ["“The vacuum cleaner", "arrived with a cracked", "dust container.", "I want a refund.”"]
-  customer: Ines Martens
   agent: support agent
   window:
     cap: CONTEXT WINDOW
-    base: [instructions, tool list, ticket]
+    instr: instructions
+    sub: with one line per skill
+    ticket: ticket
   descs: [broken-item, double-charge, late-parcel, missing-item, return]
   skill:
     cap: NOT LOADED THIS TIME

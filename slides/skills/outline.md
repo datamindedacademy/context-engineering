@@ -21,13 +21,15 @@ The chapter follows the narrative pattern of the course brief (`slides/COURSE-BR
 | The problem | Why does the agent handle the same kind of ticket a different way each time? | Every ticket of one kind gets the team's steps and reply form, and nobody types them. | Typed into each request, the procedure changes; in the instructions, every turn reads all of them. | 1 to 4 | 8 |
 | How skills work | What is a skill on disk, and what enters the window when? | The procedure waits on disk, and enters the window only when a task needs it. | Only the description is in the window up front, so that one line decides if the rest is read. | 5 to 9 | 7 |
 | Designing a good skill | How do you write a skill that loads on the right tickets and holds only what the model needs? | It loads when it should, and its body is short. | Each line you add is read on every load; each line you leave out, the model must guess. | 10 to 13 | 6 |
-| When to use a skill, or not | When is a skill the right place for know-how, and when are the instructions, a tool or a script? | Each piece of know-how sits where it is read when it is needed and still holds. | A skill is cheap because it loads only on a match, and for the same reason it may not load. | 14 to 19 | 11 |
-| What to remember | What do you take away? | | | 20 | 2 |
-| Extras | Good slides outside the flow. | | | 21 to 25 | |
+| When to use a skill, or not | When is a skill the right place for know-how, and when are the instructions, a tool or a script? | Each piece of know-how sits where it is read when it is needed and still holds. | A skill is cheap because it loads only on a match, and for the same reason it may not load. | 14 to 20 | 13 |
+| What to remember | What do you take away? | | | 21 | 2 |
+| Extras | Good slides outside the flow. | | | 22 to 26 | |
 
 - No goal slide and no remember slide per part. "What to remember about skills" holds the takeaways: four columns, one small drawing each from the chapter, one per click, no example.
 - No separate why or history slide in the flow. The history is one line on "One procedure per ticket". The Extras keep "Why skills" and "Where skills come from".
-- The four moves diagram (`DgFourMoves`, the Introduction's) shows small on "One procedure per ticket", with load it just in time lit (course brief, 24 November 2026). The notes name the move where a slide shows it: "write it outside" (the procedure on disk) and "load it just in time" (the skill loads on a match). Isolate stays with Subagents.
+- No slide shows the four moves diagram (`DgFourMoves`) (user, 24 November 2026: the callback is bloat). The notes may name the move in a few words: "write it outside" (the procedure on disk) and "load it just in time" (the skill loads on a match). Isolate stays with Subagents.
+- Context windows (user, 24 November 2026): a window shows only the blocks the slide's point needs, each with a label a first-time viewer understands. The chapter's window (`SkillWindow`) holds the instructions as one block that visibly contains its rows (the five procedures, or one line per skill), then the ticket, then what the slide adds. No tool list.
+- No customer names on the slides (user, 24 November 2026). Notes name the customer only on the first slide, for the exercise data.
 - Scripts come up in "A script runs outside the window" and in the repair. "Deterministic where you can" sits in the Extras. Do in code what needs no model: name it, do not explain it again.
 - Evaluation comes up once, on "Build a skill with one agent, test it with another" (on your own tickets). Deeper evaluation is for a later course.
 
@@ -38,7 +40,7 @@ The chapter follows the narrative pattern of the course brief (`slides/COURSE-BR
 - Say "front matter" for the fields at the top of SKILL.md. Tell the standard's fields from one tool's extra fields.
 - Everyday comparison: a runbook on the shelf, spoken in the notes, never drawn. The provider's "onboarding guide for a new hire" is not used.
 - Notes follow the course brief: the minutes first ("~2 min."), `[click]` where the speaker clicks, the point of the slide, and a last line "Bridge:" to the next slide. Notes never say slide numbers.
-- No link to MCP on the slides: skills and MCP solve different problems. No hand-off to Subagents on the slides. The notes may link back to the Introduction. The last note ends with a Bridge to the exercise or to Subagents.
+- One link to MCP on the slides: "A skill with a CLI can replace an MCP server" compares the two ways to reach a service (user, 24 November 2026). Elsewhere no link to MCP on the slides: skills and MCP solve different problems. No hand-off to Subagents on the slides. The notes may link back to the Introduction. The last note ends with a Bridge to the exercise or to Subagents.
 - Questions in the notes are for the speaker to answer.
 
 ## Running example
@@ -57,6 +59,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 
 - Allowed on slides: Anthropic and Agent Skills on the history line of "One procedure per ticket", and in the Extras "Why skills" and "Where skills come from". A screenshot shows names as published.
 - Allowed on slides: `SKILL.md`, the front matter fields `name` and `description`, and the folder parts (references, scripts). Generic labels elsewhere: model provider, coding agent, harness.
+- Allowed on slides: MCP (an open protocol, which the room knows from the MCP chapter), CLI and API, on "A skill with a CLI can replace an MCP server" only.
 - Adoption wording (`research/B.md`): "Anthropic, OpenAI, Microsoft and Google document support", never "every provider".
 - Citation line only on a slide with a picture from a source or a specific value or measure. Source names appear there and in the notes.
 - The creators' numbers (about 100 tokens per skill, a body under 500 lines) go in the notes only.
@@ -75,7 +78,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Section**: The problem
 - **Beat**: what can go wrong
 - **Headline**: Moved into the instructions, every procedure is read on every turn.
-- **Visual**: contrast: all five procedures in the instructions, read on every turn; this ticket needs one.
+- **Visual**: contrast: the window holds the ticket and the instructions, one block that visibly contains the five procedures; the one this ticket needs is marked, the other four are marked as read on every turn anyway. No tool list, no customer name.
 - **Open**: `[verify]` the measured sizes in the notes (five procedures about 1,000 tokens, broken item about 340), measured on the exercise files; no source on this card.
 
 ## 3. One procedure per ticket
@@ -83,16 +86,16 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Section**: The problem
 - **Beat**: solved
 - **Headline**: A skill loads each procedure only for the ticket that needs it.
-- **Visual**: mechanism: five short descriptions in the window; one procedure enters for this ticket. Caption AGENT SKILLS, one history line (Anthropic, 2025; now an open standard the major providers support). The small four moves diagram (`DgFourMoves`) with load it just in time lit, at the last click (course brief).
+- **Visual**: mechanism: the same window; the instructions block now holds one line per skill instead of five procedures; one procedure enters for this ticket. Caption AGENT SKILLS, one history line (Anthropic, 2025; now an open standard the major providers support). No four moves diagram (user, 24 November 2026).
 - **Sources**: Introducing Agent Skills (Anthropic, 2025): https://claude.com/blog/skills; Agent Skills open standard: https://agentskills.io; verified in `research/B.md` (G1).
 - **Open**: the history is one line on this slide, with the names (user, 23 November 2026): created by Anthropic in 2025, now an open standard that the other model providers support. The article's cropped screenshot stays in the Extras slide "Why skills". `[verify]` the wording of the adoption: `research/B.md` confirms "Anthropic, OpenAI, Microsoft and Google document support" and warns against "every provider".
 
 ## 4. What you get, what you pay
-- **Title**: The team's steps, but the description decides
+- **Title**: The team's steps load if the description matches
 - **Section**: The problem
 - **Beat**: goal
 - **Headline**: Skills buy the team's steps, and cost a description that must match.
-- **Visual**: contrast: WHAT IT PROVIDES and WHAT TO KEEP IN MIND (the wording of the RAG chapter), in Mario's form: three items per column, a few words each, at most one short sub line.
+- **Visual**: contrast: WHAT IT PROVIDES and WHAT TO KEEP IN MIND (the wording of the RAG chapter), in Mario's form: three items per column. Each item is a plain statement that continues its heading ("What to keep in mind: you are limited by how well the description matches the ticket"), no sub lines (user, 24 November 2026).
 - **Sources**: the refund limit in the notes (100 euro per ticket without approval): `exercises/store/fixtures/policies/payments.md` (branch `origin/exercises/rag-skills`).
 - **Open**: `[added]` the three costs, each paid back in Part 2 or Part 3.
 
@@ -189,14 +192,23 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Sources**: Extend Claude with skills (Anthropic): https://code.claude.com/docs/en/skills; Agent Skills overview, security considerations (Anthropic): https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview; verified in `research/CD.md` (G4). The refund limit (100 euro per ticket): `exercises/store/fixtures/policies/payments.md`; the refusal of the refund tool: `exercises/store/__init__.py` and `exercises/mcp_servers/actions.py`; the ticket `cracked-vacuum` (order 5150, 189 euro): `tickets.json`, `orders.json` (all on branch `origin/exercises/rag-skills`).
 - **Open**: `[added]` the must-hold rule is the refund limit of `policies/payments` (step 6 of the skill), shown on `cracked-vacuum` as a what if: the skill does not load. `[verify]` no model run; the refusal text is the store's own message.
 
-## 17. Four questions
+## 17. MCP server or skill
+- **Title**: A skill with a CLI can replace an MCP server
+- **Section**: When to use a skill, or not
+- **Beat**: under the hood
+- **Headline**: A skill that tells the agent which CLI commands or API calls to run reaches the same service as an MCP server, without the server and its tool definitions; a server still wins without a shell or when each user signs in.
+- **Visual**: contrast: one service (the returns system), reached two ways: MCP server and skill + CLI or API. Four rows, two per click: in the window (all tool definitions / one line per skill), to set up (a server to run and connect / a SKILL.md and the CLI), works in (any client, also a chat app / agents with a shell), signs in as (each user / the keys on the machine). The winning side of each row bold. Takeaway: a shell and one set of keys, a skill with a CLI is enough.
+- **Sources**: `research/E-server-or-skill.md`. Code execution with MCP (Anthropic Engineering, 2025): https://www.anthropic.com/engineering/code-execution-with-mcp ("Most MCP clients load all tool definitions upfront directly into context"); How to add skills support to your agent (Agent Skills): https://agentskills.io/client-implementation/adding-skills-support ("Each skill adds roughly 50-100 tokens to the catalog"); Agent Skills overview (Anthropic): https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview (skills run with filesystem and bash; on the API "No network access: Skills cannot make external API calls"); MCP specification 2025-06-18, Authorization: https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization (OAuth 2.1 for HTTP transports; STDIO takes credentials from the environment); MCP specification 2025-06-18, Tools: https://modelcontextprotocol.io/specification/2025-06-18/server/tools (structured results, output schema); Claude Skills are awesome, maybe a bigger deal than MCP (Simon Willison, 2025): https://simonwillison.net/2025/Oct/16/claude-skills/ (skills depend on a filesystem; models know `--help`); What if you don't need MCP at all? (Mario Zechner, 2025): https://mariozechner.at/posts/2025-11-02-what-if-you-dont-need-mcp/; Skills explained (Anthropic, 2026): https://claude.com/blog/skills-explained ("MCP for connectivity, Skills for procedural knowledge"). All checked 24 November 2026. No citation line: the slide shows no number.
+- **Open**: `[added]` new slide (user, 24 November 2026). The MCP chapter's "A CLI reaches the same system through a shell" and "Three questions decide if a tool needs a server" already compare a server with a CLI; this slide adds the skill's side, and the notes call back to them. The returns CLI is the MCP chapter's choice for the returns system (a what if in the exercises). Structured results and trust stay in the notes.
+
+## 18. Four questions
 - **Title**: Four questions decide if it belongs in a skill
 - **Section**: When to use a skill, or not
 - **Beat**: solved
 - **Headline**: Four questions decide if know-how belongs in a skill.
 - **Visual**: words: four questions as a small decision flow, in Mario's form.
 
-## 18. Back to the ticket
+## 19. Back to the ticket
 - **Title**: Back to the ticket: both follow the procedure
 - **Section**: When to use a skill, or not
 - **Beat**: solved
@@ -205,7 +217,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Sources**: the values of `broken-headphones` (order 4417, delivered 3 March, 15 days, refund 89 euro) and `silent-earbud` (order 5144, delivered 9 March, 9 days, refund 59 euro): the fixtures and the trainer notes of `exercises/skills_exercises.md`; the limits: `policies/broken-on-arrival.md`, `policies/payments.md` (branch `origin/exercises/rag-skills`).
 - **Open**: the script is `refund_facts.py` of the solution skill. `[verify]` with the course model that the solution agent reaches both resolutions, and the same steps and form on three runs of each (the notes say so); the replies on the slide show the team's form, not a recorded run.
 
-## 19. Test with another agent
+## 20. Test with another agent
 - **Title**: Build a skill with one agent, test it with another
 - **Section**: When to use a skill, or not
 - **Beat**: solved
@@ -214,7 +226,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Sources**: Skill authoring best practices (Anthropic): https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices ("Work with one instance of Claude ('Claude A') to create a Skill that is used by other instances ('Claude B')"; "Give Claude B (with the Skill loaded) actual tasks, not test scenarios"); verified in `research/CD.md` (G3). Agent Skills, Best practices for skill creators: https://agentskills.io/skill-creation/best-practices ("Complete a real task in conversation with an agent, providing context, corrections, and preferences along the way. Then extract the reusable pattern into a skill."; "Run the skill against real tasks"), checked 24 November 2026. No citation line: the slide shows no quote or number.
 - **Open**: `[speaker: name the later course on evaluation]`. The ticket is `cracked-vacuum`, as in advanced exercise C; the guessed step (must the item come back?) is a what if, `[verify]` with the course model.
 
-## 20. What to remember about skills
+## 21. What to remember about skills
 - **Title**: What to remember about skills
 - **Section**: What to remember
 - **Beat**: remember
@@ -222,12 +234,12 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Visual**: anchor: four takeaways, each with a small drawing from the chapter.
 - **Open**: `[added]` the takeaway order follows Mario's Subagents slide. The last Bridge names the medium exercise of `exercises/skills_exercises.md` (broken-headphones and the kettle ticket), then Subagents in the notes only.
 
-## 21. Extras divider
+## 22. Extras divider
 - **Title**: Extras
 - **Section**: Extras
 - **Type**: Section divider
 
-## 22. Why skills
+## 23. Why skills
 - **Title**: Agents needed a portable way to carry expertise
 - **Section**: Extras
 - **Beat**: under the hood
@@ -235,7 +247,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Visual**: evidence: the provider's 2025 article, its sentence on portable expertise underlined (`/images/skills/05-why-skills.png`).
 - **Sources**: Equipping agents for the real world with Agent Skills (Anthropic Engineering, 2025): https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills; verified in `research/B.md` (G1, and section 4 for the screenshot).
 
-## 23. Where skills come from
+## 24. Where skills come from
 - **Title**: One provider's skills became an open standard
 - **Section**: Extras
 - **Beat**: under the hood
@@ -243,7 +255,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Visual**: contrast: one provider's launch, then the open standard, then the four providers that document it.
 - **Sources**: Introducing Agent Skills (Anthropic, 2025): https://claude.com/blog/skills; https://agentskills.io; https://agentskills.io/specification (two required fields); provider docs https://learn.chatgpt.com/docs/build-skills, https://code.visualstudio.com/docs/copilot/customization/agent-skills, https://geminicli.com/docs/cli/skills/; verified in `research/B.md` (G1, G2).
 
-## 24. Deterministic where you can
+## 25. Deterministic where you can
 - **Title**: A script gives the same count every run
 - **Section**: Extras
 - **Beat**: under the hood
@@ -252,7 +264,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Sources**: Equipping agents for the real world with Agent Skills (Anthropic Engineering, 2025): https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills; verified in `research/B.md` (G4: "because code is deterministic"). Skill authoring best practices (Anthropic): https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices, "Prefer scripts for deterministic operations" and the low-freedom bullets, checked 23 November 2026. Values: order 4417 (placed 12 February 2026), delivered 3 March, today 18 March, from the fixtures; the policy `broken-on-arrival` counts 30 days from delivery.
 - **Open**: `[verify]` with the course model that a run in words can count from the order date. Until then the notes call the wrong run an illustration, not a measured result.
 
-## 25. Progressive disclosure table
+## 26. Progressive disclosure table
 - **Title**: The provider's numbers for each level
 - **Section**: Extras
 - **Beat**: under the hood
