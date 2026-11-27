@@ -9,4 +9,4 @@ notes: introduction/notes/12-an-example.md
 
 <p class="section-index">Introduction · An example</p>
 
-# Context engineering on the support agent
+# Context engineering on an example agent

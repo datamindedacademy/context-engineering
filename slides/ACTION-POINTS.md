@@ -156,8 +156,9 @@ Skills
 - Skills · "Back to the ticket: both follow the procedure" · Updated · one shared reply line; rows fill the slide · Review
 - Skills · "Exercise: the refund procedure as a skill" · Updated · one-line title (was "Exercise: give the agent the refund procedure as a skill"); the viewer command · Review
 
-Open decision
-- The main rule has three forms: cover "the right information, at the right time, in the right amount"; Introduction "The right context at the right time"; final recap "keep only what the step needs". Choose one.
+Decided
+- Main rule: two forms stay. "The right information, at the right time, in the right amount" (cover, final recap) and "The right context at the right time" (Introduction).
+- Introduction · example divider · Updated · title "Context engineering on an example agent" (it must say that the agent is an example) · Presenter decision
 
 ## General
 

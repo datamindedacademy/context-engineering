@@ -147,7 +147,7 @@ The store's customer support agent, as `slides/RUNNING-EXAMPLE.md` describes it.
 - **Open**: `[speaker: name of the agent evaluation course]` in the notes. `[verify]` the ticks and crosses are an illustration: replace them with a real run of the exercise if one exists. `[added]` the task that was right and breaks (task 3).
 
 ## 12. Example divider
-- **Title**: Context engineering on the support agent
+- **Title**: Context engineering on an example agent
 - **Section**: An example
 - **Type**: Section divider
 

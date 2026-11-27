@@ -193,3 +193,4 @@
 ## AGENTS.md (was 21, removed)
 - 2026-11-23, intro rework 2, section X fixes: four clicks instead of three; the turns drop in at click 2, the file and its note "read again at every turn" turn violet alone at click 3; the load arrow turns grey after its click. Notes: where the file's text sits against the harness's instructions; the last rule named load it just in time. Why: visual [must] (two violet foci at one click), Feynman review.
 - 2026-11-24, feedback round 2: removed from the Extras; its idea and source moved to the new Instructions slide (3). Why: feedback B.
+- 2026-11-27, presenter decision: the example divider is titled "Context engineering on an example agent" (it must say that the agent is an example).
