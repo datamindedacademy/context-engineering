@@ -7,6 +7,7 @@ clicks: 0
 notes: frame/notes/03-agno.md
 diagram:
   cols: [In this course, In Agno]
+  logo: /images/frame/agno-logo.svg
   rows:
     - { term: instructions, agno: '<code>system_message=</code>', s: 'Agno adds nothing to it' }
     - { term: tool, agno: 'a function, or a <code>Toolkit</code>', s: 'its docstring is the description' }

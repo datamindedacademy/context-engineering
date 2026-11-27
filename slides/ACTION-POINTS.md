@@ -160,6 +160,11 @@ Decided
 - Main rule: two forms stay. "The right information, at the right time, in the right amount" (cover, final recap) and "The right context at the right time" (Introduction).
 - Introduction · example divider · Updated · title "Context engineering on an example agent" (it must say that the agent is an example) · Presenter decision
 
+### 2026-11-27 · After the first look
+
+- Frame · "Workshop setup" divider · Added · a divider slide opens the block between the Introduction and RAG · Presenter request
+- Frame · "The exercises build the support agent with Agno" · Updated · the Agno logo at the right of the "In Agno" column head (official file, from the Agno repository README) · Presenter request
+
 ## General
 
 - [x] Add a trainer slide for Ege and Mario: one picture and some facts for each. Use placeholders for the pictures.

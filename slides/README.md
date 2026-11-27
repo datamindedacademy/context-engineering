@@ -26,7 +26,7 @@ The deck uses [Slidev imports](https://sli.dev/features/importing-slides). Each 
 | `slides.md` | Deck settings, cover, and chapter order | | Shared |
 | `frame/` (one page per slide in `pages/`, described in `outline.md`) | The slides around the chapters: your trainers, workshop setup, Agno, conclusions | 1, 2 | Shared |
 | `parts/01-introduction.md` (course overview and chapter divider) and `introduction/` (one page per slide in `pages/`, described in `outline.md`) | Introduction | 1 | Ege |
-| `parts/07-workshop-setup.md` (imports the workshop setup and Agno slides from `frame/`) | Workshop setup | 1 | Shared |
+| `parts/07-workshop-setup.md` (its divider, then the workshop setup and Agno slides imported from `frame/`) | Workshop setup | 1 | Shared |
 | `parts/06-rag.md` (chapter divider) and `rag/` (one page per slide in `pages/`, described in `outline.md`) | RAG | 1 | Ege |
 | `parts/05-mcp.md` | MCP | 1 | Mario |
 | `parts/04-recap.md` (imports the "What to remember" slides of day 1: Introduction, RAG, MCP) | Recap of day 1 | 2 | Ege and Mario |
