@@ -13,10 +13,10 @@ diagram:
     - { name: returns }
     - { name: sizes and care }
   query: can I return a sweater that is too small
-  answer: "returns · 7th"
-  miss: "size guide · 1st"
-  note: [An embedding places by topic., Sweater and size pull to sizes.]
-  rule: [Choose the model for your language, "and your words, and test it."]
+  answer: "returns · 8th"
+  miss: "size guide · 2nd"
+  first: "old page · 1st"
+  rule: ["Same texts, another model:", "another similarity."]
 ---
 
 # Embedding: the model decides what is close

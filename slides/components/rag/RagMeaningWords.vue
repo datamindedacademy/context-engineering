@@ -1,5 +1,5 @@
-<!-- RAG, "Meaning, not words". One query on the left, one passage on the right, two ways between them. State 01: the query (a tag, the customer's words) and the passage (a tag, the policy's words, with its source). Clicks: 1 the search by exact words: a dashed grey path over the top that stops short of the passage, with its cap and note (no word in common), 2 the search by meaning: a violet arrow under it that reaches the passage, with its cap and note under it (the same order as the top); the passage turns violet and its word that carries the meaning (passageHit) bold.
-  diagram: query: [lines], queryNote, passage: [lines], passageHit (optional), passageNote, words { cap, note }, meaning { cap, note }. -->
+<!-- RAG, "Meaning, not words". One query on the left, one passage on the right, two ways between them. State 01: the query (a tag, the customer's words) and the passage (a tag, the policy's words). Clicks: 1 the search by exact words: a dashed grey path over the top that stops short of the passage (a cross), with its cap, 2 the search by meaning: a violet arrow under it that reaches the passage, with its cap under it; the passage turns violet and its word that carries the meaning (passageHit) bold. Since the polish of 29 November 2026 the tags and arcs are larger (the query 24px serif, the passage 20px) and the drawing is centred between the title and the footer.
+  diagram: query: [lines], passage: [lines], passageHit (optional), words (cap), meaning (cap). The source of the passage and why each search finds it or not are in the notes. -->
 <script setup lang="ts">
 import { useDg } from '../../composables/useDg'
 import { computed } from 'vue'
@@ -14,29 +14,26 @@ const split = (l: string) => {
 </script>
 
 <template>
-  <svg class="dg" viewBox="0 0 868 300">
-    <DgTag :x="30" :y="118" :w="230" :h="60" :lines="t.query" serif :size="21" :bold="false" bar="navy" />
-    <text x="46" y="204" class="dg-note">{{ t.queryNote }}</text>
+  <svg class="dg" viewBox="0 0 868 290" style="margin-top: 64px">
+    <!-- the query: the same height and line as the passage, wide enough for the quote -->
+    <DgTag :x="0" :y="90" :w="300" :h="100" :lines="t.query" serif :size="24" :bold="false" bar="navy" />
 
     <!-- the passage: a tag drawn by hand so that the word that carries the meaning (passageHit) can turn bold at click 2 -->
-    <rect x="566" y="108" width="284" height="80" rx="5" class="ix-tag" />
-    <rect x="566" y="108" width="4" height="80" class="ix-bar" :style="on2 ? undefined : { fill: '#080635' }" />
-    <text v-for="(l, i) in t.passage" :key="i" x="582" :y="141 + i * 26" :style="{ fontSize: '17px', fill: on2 ? '#543edc' : '#080635', transition: 'fill 0.4s' }">
+    <rect x="548" y="90" width="320" height="100" rx="5" class="ix-tag" />
+    <rect x="548" y="90" width="4" height="100" class="ix-bar" :style="on2 ? undefined : { fill: '#080635' }" />
+    <text v-for="(l, i) in t.passage" :key="i" x="566" :y="133 + i * 28" :style="{ fontSize: '20px', fill: on2 ? '#543edc' : '#080635', transition: 'fill 0.4s' }">
       <tspan v-for="(part, j) in split(l)" :key="j" :font-weight="j % 2 === 1 && on2 ? 700 : undefined">{{ part }}</tspan>
     </text>
-    <text x="582" y="214" class="dg-note">{{ t.passageNote }}</text>
 
     <DgStep :at="1" after="done">
-      <DgArrow d="M268 124 C 330 76, 440 70, 500 96" tone="grey" dash :head="false" />
-      <path d="M508 98 l14 14 M522 98 l-14 14" class="dg-line g" />
-      <text x="400" y="26" text-anchor="middle" class="dg-cap" :class="{ 'dg-violet': now(1) }">{{ t.words.cap }}</text>
-      <text x="400" y="50" text-anchor="middle" class="dg-note">{{ t.words.note }}</text>
+      <DgArrow d="M308 108 C 370 44, 460 36, 512 64" tone="grey" dash :head="false" />
+      <path d="M520 66 l14 14 M534 66 l-14 14" class="dg-line g" />
+      <text x="420" y="20" text-anchor="middle" class="dg-cap" :class="{ 'dg-violet': now(1) }">{{ t.words }}</text>
     </DgStep>
 
     <DgStep :at="2">
-      <DgArrow d="M268 172 C 330 232, 480 232, 556 176" :tone="now(2) ? 'violet' : 'navy'" />
-      <text x="410" y="252" text-anchor="middle" class="dg-cap" :class="{ 'dg-violet': now(2) }">{{ t.meaning.cap }}</text>
-      <text x="410" y="276" text-anchor="middle" class="dg-note">{{ t.meaning.note }}</text>
+      <DgArrow d="M308 172 C 370 250, 470 250, 538 180" :tone="now(2) ? 'violet' : 'navy'" />
+      <text x="424" y="280" text-anchor="middle" class="dg-cap" :class="{ 'dg-violet': now(2) }">{{ t.meaning }}</text>
     </DgStep>
   </svg>
 </template>

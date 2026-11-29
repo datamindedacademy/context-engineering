@@ -1,38 +1,40 @@
-<!-- Skills, "Back to the ticket". The headphones ticket and the silent earbud ticket side by side, and the same steps of the broken-item skill for both, one row per step: the skill that loads, the facts from the script, the resolution, the reply in the team's form (a reply card with its four points).
-  State 01: the two tickets (quoted, serif) with their customers. Clicks: 1 to 4 one row each (SKILL, FACTS, RESOLUTION, REPLY); the row of the current click is violet, earlier rows stay navy (the picture builds up). The divider between the columns grows with the rows.
-  diagram: tickets: [{ lines: [3 lines], customer }] (two), rows: [{ cap, mono?, cells: [two], notes?: [two] }] (four; the last row's cells are lists of four short lines, drawn as reply cards). -->
+<!-- Skills, "Back to the ticket: both follow the procedure". The title as one picture, the mirror of "Typed from memory": the two tickets on the left (serif quotes) run into one skill in the middle (a card with the doc glyph and its name, monospace) and come out as their own resolution on the right, level with their ticket; a dashed arrow from the skill down to the reply line: the reply form comes from the same procedure. Redesigned 30 November 2026 from the approved draft.
+  State 01: the two tickets. Clicks: 1 the arrows into the skill and the skill card (violet at this click); 2 the arrows out and the two resolutions (bold, violet at this click); 3 the dashed arrow and the reply line (serif, violet at this click). Earlier parts turn navy.
+  diagram: tickets: [{ lines }] (two), skill { cap, name }, resolution: [two lines], reply. -->
 <script setup lang="ts">
 import { useDg } from '../../composables/useDg'
 const { t } = useDg()
-// the two ticket columns: left edge of the quote and the cells
-const COL = [150, 530]
-// baseline of each text row; the last row (the reply) is a card from CARD.y
-const ROW = [140, 178, 216]
-const CARD = { y: 234, w: 250, h: 90, lh: 19 }
-// bottom of each row, for the divider between the columns and the rule under the row
-const BOT = [156, 194, 232, 326]
+// the two lanes (middle of each ticket), the skill card in the middle
+const LY = [70, 214], MID = 142
+const K = { x: 360, y: MID - 44, w: 120, h: 88 }
 const MONO = { fontFamily: 'ui-monospace, Menlo, monospace' }
 </script>
 
 <template>
-  <svg class="dg" viewBox="0 0 868 330">
+  <svg class="dg" viewBox="0 0 868 340" style="margin-top: 34px">
     <g v-for="(tk, k) in t.tickets" :key="k">
-      <text v-for="(l, j) in tk.lines" :key="j" :x="COL[k]" :y="22 + j * 24" class="dg-serif" style="font-size:18px">{{ l }}</text>
-      <text :x="COL[k]" y="96" class="dg-note">{{ tk.customer }}</text>
+      <text v-for="(l, j) in tk.lines" :key="j" x="0" :y="LY[k] - 6 + j * 28" class="dg-serif" style="font-size:20px">{{ l }}</text>
     </g>
-    <path d="M510 0 V116" class="dg-line g" style="stroke-width:1" />
-    <path d="M0 116 H868" class="dg-line g" style="stroke-width:1" />
 
-    <DgStep v-for="(r, i) in t.rows" :key="i" v-slot="{ now: n }" :at="i + 1" :cap="r.cap" :cx="0" :cy="ROW[i] ?? CARD.y + 22">
-      <path :d="`M510 ${i === 0 ? 116 : BOT[i - 1]} V${BOT[i]}`" class="dg-line g" style="stroke-width:1" />
-      <template v-for="(c, k) in r.cells" :key="k">
-        <DgTag v-if="Array.isArray(c)" :x="COL[k]" :y="CARD.y" :w="CARD.w" :h="CARD.h" :lines="c" :size="15" :lh="CARD.lh" :bold="false" :hi="n" :bar="n ? 'violet' : 'navy'" />
-        <template v-else>
-          <text :x="COL[k]" :y="ROW[i]" class="dg-b" :class="{ 'dg-violet': n }" :style="{ fontSize: '16px', ...(r.mono ? MONO : {}) }">{{ c }}</text>
-          <text v-if="r.notes && r.notes[k]" :x="COL[k] + 130" :y="ROW[i]" class="dg-note">{{ r.notes[k] }}</text>
-        </template>
-      </template>
-      <path v-if="i < t.rows.length - 1" :d="`M0 ${BOT[i]} H868`" style="stroke:#e4e3ec; stroke-width:1" />
+    <!-- 1 · both tickets load the same skill -->
+    <DgStep v-slot="{ now: n }" :at="1">
+      <DgArrow v-for="k in [0, 1]" :key="k" :d="`M296 ${LY[k]} C 330 ${LY[k]}, 326 ${MID}, ${K.x - 8} ${MID}`" :tone="n ? 'violet' : 'navy'" />
+      <text :x="K.x + K.w / 2" :y="K.y - 12" text-anchor="middle" class="dg-cap" :class="{ 'dg-violet': n }">{{ t.skill.cap }}</text>
+      <rect :x="K.x" :y="K.y" :width="K.w" :height="K.h" rx="10" class="ix-card" :style="n ? { stroke: '#543edc', strokeWidth: 2 } : undefined" />
+      <IxGlyph kind="doc" :x="K.x + K.w / 2" :y="K.y + 32" :s="1.2" :tone="n ? 'violet' : 'navy'" />
+      <text :x="K.x + K.w / 2" :y="K.y + 72" text-anchor="middle" class="dg-b" :class="{ 'dg-violet': n }" :style="{ ...MONO, fontSize: '18px' }">{{ t.skill.name }}</text>
+    </DgStep>
+
+    <!-- 2 · each ticket gets its own resolution, by the same steps -->
+    <DgStep v-slot="{ now: n }" :at="2">
+      <DgArrow v-for="k in [0, 1]" :key="k" :d="`M${K.x + K.w + 6} ${MID} C 516 ${MID}, 512 ${LY[k]}, 538 ${LY[k]}`" :tone="n ? 'violet' : 'navy'" />
+      <text v-for="(r, k) in t.resolution" :key="'r' + k" x="548" :y="LY[k] + 7" class="dg-b" :class="{ 'dg-violet': n }" style="font-size:18px">{{ r }}</text>
+    </DgStep>
+
+    <!-- 3 · the reply form comes from the same procedure -->
+    <DgStep v-slot="{ now: n }" :at="3">
+      <DgArrow :d="`M${K.x + K.w / 2} ${K.y + K.h + 6} V280`" :tone="n ? 'violet' : 'navy'" dash />
+      <text x="434" y="316" text-anchor="middle" class="dg-serif" :style="{ fontSize: '22px', fill: n ? '#543edc' : '#080635' }">{{ t.reply }}</text>
     </DgStep>
   </svg>
 </template>

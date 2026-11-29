@@ -80,6 +80,16 @@ Each card got its Visual line (see `outline.md`). The anchor is the four moves o
 - Slide 19: the message is "build a skill with one agent, test it with another". One agent helps you write the skill from how you handled real tickets; a second, fresh agent with only the skill gets a ticket; where it guesses, the skill is unclear; fix and run again. "On your own tickets" stays. The working name is now "Test with another agent".
 - Slide 3 shows the small four moves diagram with load it just in time lit (course brief).
 
+### Feedback round 2 (24 November 2026, user decisions)
+
+- The room is data engineers, short on time: no bloat, few words per slide. The chapter comes on day 2, after MCP.
+- Slide 2: a first-time viewer could not read the window. Redrawn: the instructions as one block that visibly holds the five procedures; the one this ticket needs marked; the other four marked as read on every turn anyway; only the blocks the point needs.
+- Slide 3: the small four moves diagram and its label are bloat; removed from every slide of the chapter. Notes may name the move in a few words. (This replaces the line above.)
+- Slide 4: every item a plain statement that continues its heading ("What to keep in mind: you are limited by how well the description matches the ticket"); the title in the same direct style; the headings stay (shared with RAG).
+- New slide in Part 3, before "Four questions": an MCP server against a skill that tells the agent to call a CLI or an API. A skill with a CLI or an API reaches the same service; without a shell or with per-user sign-in, a server still wins. MCP, CLI and API may be named on that slide.
+- No customer names on the slides.
+- Context windows: only the blocks the slide's point needs, each with a label a first-time viewer understands. The chapter's windows drop the tool list and draw the instructions as a block that holds its rows.
+
 ## The story
 
 **Question.** How does the agent handle every ticket the support team's way, without reading every procedure on every turn?
@@ -95,9 +105,9 @@ Each card got its Visual line (see `outline.md`). The anchor is the four moves o
 | The problem | Why does the agent handle the same kind of ticket a different way each time? | Every ticket of one kind gets the team's steps and reply form, and nobody types them. | Typed into each request, the procedure changes; in the instructions, every turn reads all of them. | 1 to 4 | 8 |
 | How skills work | What is a skill on disk, and what enters the window when? | The procedure waits on disk, and enters the window only when a task needs it. | Only the description is in the window up front, so that one line decides if the rest is read. | 5 to 9 | 7 |
 | Designing a good skill | How do you write a skill that loads on the right tickets and holds only what the model needs? | It loads when it should, and its body is short. | Each line you add is read on every load; each line you leave out, the model must guess. | 10 to 13 | 6 |
-| When to use a skill, or not | When is a skill the right place for know-how, and when are the instructions, a tool or a script? | Each piece of know-how sits where it is read when it is needed and still holds. | A skill is cheap because it loads only on a match, and for the same reason it may not load. | 14 to 19 | 11 |
-| What to remember | What do you take away? | | | 20 | 2 |
-| Extras | Good slides outside the flow. | | | 21 to 25 | |
+| When to use a skill, or not | When is a skill the right place for know-how, and when are the instructions, a tool or a script? | Each piece of know-how sits where it is read when it is needed and still holds. | A skill is cheap because it loads only on a match, and for the same reason it may not load. | 14 to 20 | 13 |
+| What to remember | What do you take away? | | | 21 | 2 |
+| Extras | Good slides outside the flow. | | | 22 to 26 | |
 
 ## The cards
 

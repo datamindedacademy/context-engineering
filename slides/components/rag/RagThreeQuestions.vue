@@ -1,5 +1,5 @@
 <!-- RAG, "Three questions decide". Mario's decision flow (MCP, "Three questions decide if a tool needs a server"): a set of documents, three questions left to right; a yes goes down to the way in, a no goes right to the next question.
-  State 01: the start pill, question 1, its yes and its way in (the prompt), with its example. Clicks: 1 question 2 and its way in, 2 question 3 and its way in (the index), 3 the no of question 3 and the way in on the right, 4 the line under the drawing (HTML, sm-say). The way in of the current click is violet, navy after.
+  State 01: the start pill, question 1, its yes and its way in (the instructions; since 30 November 2026 the first question asks if the text is general, for every ticket), with its example. Clicks: 1 question 2 and its way in, 2 question 3 and its way in (the index), 3 the no of question 3 and the way in on the right, 4 the line under the drawing (HTML, sm-say). The way in of the current click is violet, navy after.
   diagram: start, yes, no, questions: [{ q: [2 lines], way, eg }] (three), last { way: [2 lines], note: [2 lines] }, say. -->
 <script setup lang="ts">
 import { useDg } from '../../composables/useDg'

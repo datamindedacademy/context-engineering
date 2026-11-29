@@ -1,12 +1,10 @@
-<!-- Skills, "What to remember about skills". Mario's form (Subagents and MCP, "What to remember about ..."): four columns in frames, one takeaway each with a small drawing from the chapter: the folder ("A skill is a folder"), the window with the short list and one procedure loaded ("One procedure per ticket"), the front matter of SKILL.md ("The front matter", Part 2), the four questions with a skill at the end ("Four questions").
+<!-- Skills, "What to remember about skills". Mario's form (Subagents and MCP, "What to remember about ..."): four columns in frames, one takeaway each with a small drawing from the chapter: the folder ("A skill is a folder"), the window with the short list and one procedure loaded ("One procedure per ticket"), the front matter of SKILL.md ("The front matter", Part 2), three places for know-how (the instructions at the floor of the window, a skill on disk with a dashed arrow in, a code box: "What all tickets need stays in the instructions", "A must-hold step can't depend on a skill").
   State 01: the first column. Clicks: 1 to 3 one more column each. The current column's frame and words are violet.
   diagram: cols: [[3 lines]] (four takeaways), folder: [the folder name, then its three parts]. -->
 <script setup lang="ts">
 import { useDg } from '../../composables/useDg'
 const { t } = useDg()
 const X0 = (i: number) => 4 + i * 218
-// centre of diamond k (1 to 4) in the fourth column
-const FX = (k: number) => 760 + (k - 2.5) * 44
 const MONO = { fontFamily: 'ui-monospace, Menlo, monospace' }
 </script>
 
@@ -49,14 +47,15 @@ const MONO = { fontFamily: 'ui-monospace, Menlo, monospace' }
         <rect x="484" y="156" width="72" height="6" rx="3" style="fill:#d9d6e8" />
       </g>
 
-      <!-- 4: the four questions; the last yes ends in a skill (centred in the frame, cx 760) -->
+      <!-- 4: three places for know-how: the instructions at the floor of the window (all tickets), a skill on disk that loads on a match (some tickets), code beside it (what must hold) -->
       <g v-else>
-        <g v-for="k in 4" :key="k">
-          <polygon :points="`${FX(k)},72 ${FX(k) + 16},89 ${FX(k)},106 ${FX(k) - 16},89`" style="fill:#fff; stroke:#080635; stroke-width:1.5" />
-          <DgArrow v-if="k < 4" :d="`M${FX(k) + 17} 89 H${FX(k) + 27}`" tone="grey" :width="1.5" />
-          <DgArrow :d="`M${FX(k)} 106 V124`" :tone="k === 4 ? 'violet' : 'grey'" :width="1.5" />
-          <DgSlab :x="FX(k) - 13" :y="126" :w="26" :h="17" :rx="3" :tone="k === 4 ? 'violet' : 'navy'" />
-        </g>
+        <rect x="684" y="38" width="70" height="146" rx="8" class="dg-window" />
+        <g class="dg-slab"><rect x="692" y="160" width="54" height="16" rx="2" /></g>
+        <g class="dg-slab-s"><rect x="692" y="144" width="54" height="11" rx="2" /></g>
+        <g class="dg-slab-v"><rect x="692" y="112" width="54" height="26" rx="3" /></g>
+        <IxGlyph kind="doc" :x="806" :y="72" :s="1.1" tone="violet" />
+        <DgArrow d="M790 86 C 776 104, 770 120, 752 124" tone="violet" dash />
+        <DgSlab :x="784" :y="142" :w="46" :h="32" :rx="5" tone="navy" label="{ }" :size="15" bold />
       </g>
     </DgStep>
   </svg>
