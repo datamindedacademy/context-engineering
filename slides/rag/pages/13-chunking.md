@@ -17,6 +17,6 @@ diagram:
     options: [the chunk, its document]
 ---
 
-# Chunking: one idea per chunk
+# Chunking: each chunk holds one idea
 
 <RagChunking />

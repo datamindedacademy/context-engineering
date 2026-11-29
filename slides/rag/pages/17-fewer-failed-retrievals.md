@@ -14,7 +14,7 @@ diagram:
     - { label: + reranking, value: 67 }
 ---
 
-# One test: two thirds fewer failed retrievals
+# Combining these methods improves retrieval
 
 <RagFailedRetrievals />
 

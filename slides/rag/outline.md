@@ -39,7 +39,7 @@ The form of Mario's chapters (course brief, Speaker notes): each slide's notes o
 - History is context: years, not exact dates, a few lines inside a slide of the problem, never a slide of its own.
 - One everyday comparison per idea, spoken in the notes, carried to the slides that build on it; a slide draws it only when the presenters ask.
 - The notes may link back to the Introduction where the problem or the method meets one of its objects. No links between chapters on the slides.
-- The move is named in a few words in the notes of the slide that shows it, with the course's move names only (load it just in time, write it outside, shrink what is there, isolate it). No slide of this chapter shows the four moves diagram (`DgFourMoves`) or the move's name (user, feedback round 2, 24 November 2026: the callback is bloat).
+- The method is named in a few words in the notes of the slide that shows it, with the course's method names only (load it just in time, write it outside, shrink what is there, isolate it). No slide of this chapter shows the four methods diagram (`DgFourMoves`) or the method's name (user, feedback round 2, 24 November 2026: the callback is bloat).
 - The testing approach is said only in the Introduction and at the end of the deck (slide action points, 27 November 2026): the slide that tested the search on closed tickets left the chapter. What to remember no longer names the test (27 November 2026).
 
 ## The running example
@@ -66,7 +66,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - Citation line (user, 24 November 2026, whole deck): only for a published source (a paper, an article, a vendor page) behind a number, a chart or a quote on the slide, in the form of Mario's chapters: `<p class="sm-src">Source: Author, <a href="URL">Title</a>, Month Year</p>` (the year alone when the month is unknown). No line for the course exercise or the fixtures. Sourced numbers that are not the point of a slide stay in the notes.
 
 ## 1. The generic reply
-- **Title**: The model knows only its training, not this store
+- **Title**: An LLM only knows about its training data
 - **Section**: The problem
 - **Beat**: what can go wrong
 - **Headline**: The model knows only its training, so the agent answers the ticket from stores in general, not from this store.
@@ -75,7 +75,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Open**: the generic reply on the slide is illustrative: `[speaker: the reply the course model gives, from the exercise run]`; in the trainers' runs the bare agent said it did not know the rule. Opening from the Introduction's limit and the frame "RAG lets the model use your own data": slide action points, 27 November 2026.
 
 ## 2. Paste it all in
-- **Title**: Pasting it all in buries the answer
+- **Title**: With every document in the window, the answer is hard to find
 - **Section**: The problem
 - **Beat**: what can go wrong
 - **Headline**: Pasting every policy and past case in buries the one passage that answers.
@@ -84,11 +84,11 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Open**: Numbers on the slide (user, 24 November 2026): no order, customer or case ids; rounded values with "about"; exact values in the notes and Sources. The slide says about 31,000 tokens, the viewer's count in EX 2.
 
 ## 3. One search, two passages
-- **Title**: One search brings in what the ticket needs
+- **Title**: RAG: the agent searches your documents
 - **Section**: The problem
 - **Beat**: solved
 - **Headline**: One search brings in only the passages this ticket needs.
-- **Visual**: mechanism: one search; two policy passages and one past case enter the window, each with its source; the tool call is one line and the arrow back says "3 passages" only (simplification, 29 November 2026). Caption RETRIEVAL-AUGMENTED GENERATION, with the line "the model answers from your own documents" (the frame of the opening, one line); no Source line (the drawing is ours; the 2020 paper is in the notes, slide action points, 27 November 2026). No four moves diagram (feedback round 2).
+- **Visual**: mechanism: one search; two policy passages and one past case enter the window, each with its source; the tool call is one line and the arrow back says "3 passages" only (simplification, 29 November 2026). Caption RETRIEVAL-AUGMENTED GENERATION, with the line "the model answers from your own documents" (the frame of the opening, one line); no Source line (the drawing is ours; the 2020 paper is in the notes, slide action points, 27 November 2026). No four methods diagram (feedback round 2).
 - **Sources**: Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, May 2020: https://arxiv.org/abs/2005.11401
 - **Open**: passages from the exercise data: `policies/returns.md`, `policies/return-labels.md`, `past_cases/2026-01-18-return-2050.md`. The slide shows no query text: the exercise query "return window for clothing" (policies only, archived dropped) returns `size-guide.md`, `returns.md`, `holiday-returns.md` (`solutions/1-rag/NOTES.md`), not these three; the past case comes from the second tool (advanced A).
 
@@ -106,7 +106,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Section**: How RAG works
 
 ## 6. Retrieve, then generate
-- **Title**: Retrieve first, then generate
+- **Title**: RAG retrieves first, then generates the answer
 - **Section**: How RAG works
 - **Beat**: under the hood
 - **Headline**: Classic RAG: a retriever finds the passages that match the question, and the model answers from them.
@@ -115,7 +115,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Open**: `[added]` (user, 24 November 2026: one slide on the classic idea before the tool).
 
 ## 7. Just a tool
-- **Title**: To the model, RAG is just a tool
+- **Title**: For an agent, RAG is a search tool
 - **Section**: How RAG works
 - **Beat**: under the hood
 - **Headline**: In an agent, retrieval sits behind a tool: the model writes the query and sees only the passages.
@@ -124,7 +124,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Open**: `[verify]` the dates of the two Anthropic posts.
 
 ## 8. Meaning, not words
-- **Title**: Search by meaning finds other words
+- **Title**: Search by meaning also matches different words
 - **Section**: How RAG works
 - **Beat**: under the hood
 - **Headline**: A search by meaning finds the passage even when the words differ.
@@ -140,7 +140,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Open**: `[added]` (slide action points, 27 November 2026: one embeddings slide before "Index once, search every time", with "vector", "similarity" and the notebook's word pairs).
 
 ## 10. Index once, search every time
-- **Title**: Index once, search every time
+- **Title**: Documents are indexed once, then searched on every question
 - **Section**: How RAG works
 - **Beat**: under the hood
 - **Headline**: Documents are indexed once in chunks; each search returns the closest few.
@@ -153,7 +153,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Section**: Designing a good RAG
 
 ## 12. The components you can tune
-- **Title**: Four components decide what comes back
+- **Title**: You can tune four components of RAG
 - **Section**: Designing a good RAG
 - **Beat**: goal
 - **Headline**: A RAG has a few essential components; tune each one for your use case.
@@ -161,7 +161,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Open**: one picture of the pipeline that comes back small on the next four slides; not every knob, only these four (user, 23 November 2026). General names (user, 24 November 2026): "search method", not "hybrid search"; "refining" for everything done to the results after the search: a filter on a field and reranking.
 
 ## 13. Chunking
-- **Title**: Chunking: one idea per chunk
+- **Title**: Chunking: each chunk holds one idea
 - **Section**: Designing a good RAG
 - **Beat**: solved
 - **Headline**: Chunking: a chunk carries one idea, so its vector lands closer to the question than the whole page's; where to cut and what the search returns are choices, with no single right one.
@@ -170,7 +170,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Open**: the slide no longer shows the 200-character cut or the context line (presenter, 29 November 2026: no method is better than another). The notebook's step 1 shows three chunking methods (checked 27 November 2026). Returning the whole document is named as a choice; the exercise returns the chunk.
 
 ## 14. Embedding
-- **Title**: Embedding: the model decides what is close
+- **Title**: Embedding: the model changes the results
 - **Section**: Designing a good RAG
 - **Beat**: solved
 - **Headline**: Embedding: the embedding model decides what counts as close in meaning.
@@ -179,7 +179,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Open**: `[added]` (user: embeddings as a component); `[verify]` a primary source for choosing an embedding model by language and domain (the notes say it as advice, with no source); `[speaker: the language of your customers' tickets]`. The map is a drawing, not measured positions. The notes no longer say the notebook compares embedding models (it does not; 27 November 2026).
 
 ## 15. Search method
-- **Title**: Search method: combine meaning and words
+- **Title**: Search method: combine meaning and keywords
 - **Section**: Designing a good RAG
 - **Beat**: solved
 - **Headline**: Search method: search by meaning, search by exact words, or both at once: hybrid search.
@@ -188,7 +188,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Open**: `[verify]` rerun the lists with the final exercise index; the exercise searches by meaning (`SearchType.vector`) and advanced D switches to `SearchType.hybrid`; the BM25 and the merge on the slide were written for the slide.
 
 ## 16. Refining
-- **Title**: Refining: search wide, keep the best few
+- **Title**: Refining: retrieve many chunks, keep the best
 - **Section**: Designing a good RAG
 - **Beat**: solved
 - **Headline**: Refining: improve the results after the search: drop what a field rules out, rerank a wide list and keep only the best few passages.
@@ -197,7 +197,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Open**: `[verify]` the presenter reruns it with the reranker the course will use; the exercise has the filter and no reranker. The old page as a failure and the filter on a field: exercise review, 27 November 2026. Refining also covers cutting a passage down (Extras).
 
 ## 17. Fewer failed retrievals
-- **Title**: One test: two thirds fewer failed retrievals
+- **Title**: Combining these methods improves retrieval
 - **Section**: Designing a good RAG
 - **Beat**: solved
 - **Headline**: On one provider's test, these components cut failed retrievals by two thirds.
@@ -210,7 +210,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Section**: When to use RAG, or not
 
 ## 19. The instructions instead
-- **Title**: Instructions hold the job, a search the domain
+- **Title**: The instructions hold the job, the index holds domain knowledge
 - **Section**: When to use RAG, or not
 - **Beat**: goal
 - **Headline**: General instructions go in the instructions; domain knowledge sits behind a search.
@@ -219,7 +219,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Open**: The slide and What to remember say "instructions", not "prompt" (review, 27 November 2026).
 
 ## 20. A plain search instead
-- **Title**: Exact names need a plain search
+- **Title**: For exact names and numbers, use a plain search
 - **Section**: When to use RAG, or not
 - **Beat**: goal
 - **Headline**: Exact names and fields need a plain search, not an index.
@@ -228,7 +228,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Open**: `[speaker: your team's practice: a SQL filter on metadata, then the semantic search]`; `[verify]` rerun the measurement before the course. Numbers on the slide (user, 24 November 2026): no order, customer or case ids; rounded values with "about"; exact values in the notes and Sources. This slide keeps one exact identifier (order 2050), since it is about exact matching; the rank 57 shows as "about 60th".
 
 ## 21. Back to the ticket
-- **Title**: Back to the ticket: the rule and the case
+- **Title**: The agent now answers from the current policy
 - **Section**: When to use RAG, or not
 - **Beat**: solved
 - **Headline**: Back to the ticket: with both search tools repaired, the agent takes the rule from the policy and the form of the reply from past cases.

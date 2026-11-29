@@ -13,6 +13,6 @@ diagram:
   meaning: SEARCH BY MEANING
 ---
 
-# Search by meaning finds other words
+# Search by meaning also matches different words
 
 <RagMeaningWords />

@@ -26,6 +26,6 @@ diagram:
   ask: 'Ask of every line: does every ticket need it?'
 ---
 
-# What all tickets need stays in the instructions
+# Keep in the instructions what every ticket needs
 
 <SkillEveryTicket />

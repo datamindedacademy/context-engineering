@@ -22,6 +22,6 @@ diagram:
   back: only the output comes back
 ---
 
-# Only the script's output enters the window
+# Only the output of a script enters the window
 
 <SkillScript />

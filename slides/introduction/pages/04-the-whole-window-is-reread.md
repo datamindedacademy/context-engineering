@@ -14,6 +14,6 @@ diagram:
   line: Every turn, the model reads the whole window again.
 ---
 
-# The whole window is reread every turn
+# The model rereads the whole window every turn
 
 <IntroWholeWindow />

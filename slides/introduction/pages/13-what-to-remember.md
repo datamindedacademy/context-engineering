@@ -8,7 +8,7 @@ notes: introduction/notes/13-what-to-remember.md
 diagram:
   cols:
     - [The model rereads, its whole window, every turn]
-    - ["More to read,", worse answers]
+    - ["With more to read,", answers get worse]
     - [Keep only what, the step needs, in the window]
     - [Do in code, what needs, no model]
   code: code

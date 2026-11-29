@@ -27,6 +27,6 @@ diagram:
       - It may not load
 ---
 
-# The team's steps load if the description matches
+# What skills give you and what they depend on
 
 <SkillTradeOff />

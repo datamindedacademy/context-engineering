@@ -25,6 +25,6 @@ diagram:
     items: [the delivery date, sending the label]
 ---
 
-# Back to the ticket: the rule and the case
+# The agent now answers from the current policy
 
 <RagBackToTicket />

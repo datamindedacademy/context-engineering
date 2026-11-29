@@ -24,7 +24,7 @@ The frame does not follow the pattern of a technology chapter. It opens the cour
 
 ## Voice
 
-As in the chapters (`slides/COURSE-BRIEF.md`): spoken, plain, short sentences, second person. The terms of `slides/RUNNING-EXAMPLE.md`, word for word. The move names: load it just in time, write it outside, shrink what is there, isolate it.
+As in the chapters (`slides/COURSE-BRIEF.md`): spoken, plain, short sentences, second person. The terms of `slides/RUNNING-EXAMPLE.md`, word for word. The method names: load it just in time, write it outside, shrink what is there, isolate it.
 
 ## Names
 
@@ -34,7 +34,7 @@ As in the chapters (`slides/COURSE-BRIEF.md`): spoken, plain, short sentences, s
 
 ## Testing
 
-"Test it on your own tickets" is said two times in the deck: in the Introduction ("For every move: measure the change") and on the last line of "When to use what" (card 5). No other frame slide says it.
+"Test it on your own tickets" is said two times in the deck: in the Introduction ("For every method: evaluate performance after changes") and on the last line of "When to use what" (card 5). No other frame slide says it.
 
 ## 1. Trainers
 - **Title**: Your trainers
@@ -69,7 +69,7 @@ As in the chapters (`slides/COURSE-BRIEF.md`): spoken, plain, short sentences, s
 - **Section**: Conclusions (after "What to remember about subagents")
 - **Beat**: the course in one picture
 - **Headline**: Each technology controls one part of the context window; context engineering is the right information, at the right time, in the right amount.
-- **Visual**: the context window (DgWindow), filled from the floor up: instructions, tool list, ticket, then the passages, the procedure and the findings. Beside it, one row per technology with an arrow to its part of the window: the name, what it puts in the window, and its moves by name in the accent colour (no small four moves drawings: too small to read, review of 27 November 2026). RAG: the passages, found by meaning with embeddings (load it just in time). MCP: the tool list, few tools and small results (load it just in time). Skills: the procedure, only when a ticket needs it (load it just in time). Subagents: the findings, the reading in its own window (isolate it). One click per technology, in chapter order, then the line on context engineering.
+- **Visual**: the context window (DgWindow), filled from the floor up: instructions, tool list, ticket, then the passages, the procedure and the findings. Beside it, one row per technology with an arrow to its part of the window: the name, what it puts in the window, and its methods by name in the accent colour (no small four methods drawings: too small to read, review of 27 November 2026). RAG: the passages, found by meaning with embeddings (load it just in time). MCP: the tool list, few tools and small results (load it just in time). Skills: the procedure, only when a ticket needs it (load it just in time). Subagents: the findings, the reading in its own window (isolate it). One click per technology, in chapter order, then the line on context engineering.
 - **Component**: FrameRecap
 
 ## 5. When to use what

@@ -16,6 +16,6 @@ diagram:
   reply: 'Four sentences in the team’s order, signed “The support team”'
 ---
 
-# Back to the ticket: both follow the procedure
+# Both tickets now follow the same procedure
 
 <SkillBothTickets />

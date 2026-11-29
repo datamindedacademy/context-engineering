@@ -23,6 +23,6 @@ diagram:
   line: the model answers from your own documents
 ---
 
-# One search brings in what the ticket needs
+# RAG: the agent searches your documents
 
 <RagOneSearch />

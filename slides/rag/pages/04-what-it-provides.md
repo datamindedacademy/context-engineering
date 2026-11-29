@@ -17,7 +17,7 @@ diagram:
     items:
       - Only as good as the search
       - The index must follow the documents
-      - "Who writes to the index writes into the window"
+      - Text added to the index can reach the window
 ---
 
 # What RAG gives you and what it depends on

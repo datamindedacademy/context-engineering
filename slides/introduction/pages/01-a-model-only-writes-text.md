@@ -16,7 +16,7 @@ diagram:
   next: likely next words
   limits:
     - [It can't act, it only writes text]
-    - [It knows only its training, "up to a date, nothing of yours"]
+    - [It only knows its training data, "which has none of your data"]
     - [It predicts, an exact answer can be wrong]
 ---
 

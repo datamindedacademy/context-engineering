@@ -18,10 +18,10 @@ diagram:
   plain:
     cap: PLAIN SEARCH
     hit: "1st · return · order 2050"
-  say: "An exact match needs no index: a text search, a query, a filter."
+  say: "For an exact match, use a text search, a query or a filter."
 ---
 
-# Exact names need a plain search
+# For exact names and numbers, use a plain search
 
 <RagPlainSearch />
 

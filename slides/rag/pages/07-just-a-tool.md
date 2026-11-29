@@ -20,6 +20,6 @@ diagram:
   source: source
 ---
 
-# To the model, RAG is just a tool
+# For an agent, RAG is a search tool
 
 <RagJustATool />

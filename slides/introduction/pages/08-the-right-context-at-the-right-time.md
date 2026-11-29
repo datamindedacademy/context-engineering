@@ -16,6 +16,6 @@ diagram:
   rule: keep only what the step needs in the window
 ---
 
-# The right context at the right time
+# Context engineering: keep only what is needed
 
 <IntroRightContext />

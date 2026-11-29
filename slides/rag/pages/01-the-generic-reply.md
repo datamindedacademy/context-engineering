@@ -23,6 +23,6 @@ diagram:
     case: emails a free return label
 ---
 
-# The model knows only its training, not this store
+# An LLM only knows about its training data
 
 <RagGenericReply />
