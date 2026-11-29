@@ -1,5 +1,5 @@
-<!-- Frame, "Workshop setup". The path the room follows live, in five steps, each a few words and what to click or type, drawn simply. Left: the repository, as a QR code of its URL (public/images/frame/repo-qr.svg, made with CoreImage and checked to decode to exactly https://github.com/datamindedacademy/context-engineering) and the URL under it in monospace. Right, top row: 1 open it in Codespaces (the buttons to click: Code, then New with options), 2 paste the OpenRouter key (the MODEL_API_KEY field, then Create codespace), 3 choose Allow (the button). Bottom row: 4 check that it runs (the three commands in a pale monospace box), 5 open the viewer (its path). The button to click is violet; a button passed on the way is grey. Every step has the number style of the exercise slides (violet serif). HTML, not SVG. No clicks: the slide stays up while the room works. What each step does is in the notes (rewritten 29 November 2026: fewer words, the path drawn).
-  diagram: repo { cap, url: [lines], qr (the image path) }, steps: [{ b (a few words), btn?: [labels, the last one is clicked], field? (the name of the secret), code?: [lines], path? }] (five). -->
+<!-- Frame, "Workshop setup". The path the room follows live, in four steps, each a few words and what to click or type, drawn simply. Left: the repository, as a QR code of its URL (public/images/frame/repo-qr.svg, made with CoreImage and checked to decode to exactly https://github.com/datamindedacademy/context-engineering) and the URL under it in monospace. Right, a two by two grid. Top row: 1 open it in Codespaces (the buttons to click: Code, then New with options), 2 paste the OpenRouter key (the MODEL_API_KEY field, then Create codespace). Bottom row: 3 check that it runs (the commands in a pale monospace box), 4 open the viewer (its path). The Allow step for automatic tasks is in the notes only (30 November 2026). The button to click is violet; a button passed on the way is grey. Every step has the number style of the exercise slides (violet serif). HTML, not SVG. No clicks: the slide stays up while the room works. What each step does is in the notes (rewritten 29 November 2026: fewer words, the path drawn).
+  diagram: repo { cap, url: [lines], qr (the image path) }, steps: [{ b (a few words), btn?: [labels, the last one is clicked], field? (the name of the secret), code?: [lines], path? }] (four). -->
 <script setup lang="ts">
 import { useDg } from '../../composables/useDg'
 const { t } = useDg()
@@ -19,9 +19,9 @@ const btn = (last: boolean) => ({
       <div v-for="(l, j) in t.repo.url" :key="j" :style="{ fontFamily: MONO, fontSize: '13px', lineHeight: 1.45, color: '#080635' }">{{ l }}</div>
     </div>
 
-    <!-- the five steps -->
-    <div style="display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 20px; row-gap: 26px">
-      <div v-for="(st, i) in t.steps" :key="i" :style="{ gridColumn: st.code ? 'span 2' : undefined, borderTop: '1px solid #e4e3ec', paddingTop: '12px', minWidth: 0 }">
+    <!-- the four steps, two by two -->
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 32px; row-gap: 30px">
+      <div v-for="(st, i) in t.steps" :key="i" :style="{ borderTop: '1px solid #e4e3ec', paddingTop: '12px', minWidth: 0 }">
         <div style="display: flex; align-items: baseline; gap: 12px">
           <b style="font-family: 'El Messiri', Georgia, serif; font-size: 26px; line-height: 1; color: #543edc">{{ i + 1 }}</b>
           <span style="font-size: 19px; font-weight: 700; line-height: 1.25; color: #080635">{{ st.b }}</span>
@@ -36,7 +36,7 @@ const btn = (last: boolean) => ({
             <span :style="btn(k === st.btn.length - 1)">{{ b }}</span>
           </template>
           <div v-if="st.code" style="background: #f5f5f8; border: 1px solid #e4e3ec; border-radius: 8px; padding: 9px 16px">
-            <div v-for="(c, j) in st.code" :key="j" :style="{ fontFamily: MONO, fontSize: '14.5px', lineHeight: 1.6, color: '#080635', whiteSpace: 'nowrap' }">{{ c }}</div>
+            <div v-for="(c, j) in st.code" :key="j" :style="{ fontFamily: MONO, fontSize: '14.5px', lineHeight: 1.6, color: '#080635', whiteSpace: 'pre' }">{{ c }}</div>
           </div>
           <div v-if="st.path" style="background: #f5f5f8; border: 1px solid #e4e3ec; border-radius: 8px; padding: 9px 14px" :style="{ fontFamily: MONO, fontSize: '15px', color: '#080635', whiteSpace: 'nowrap' }">{{ st.path }}</div>
         </div>
