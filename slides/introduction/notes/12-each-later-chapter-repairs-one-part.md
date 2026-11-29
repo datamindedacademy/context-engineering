@@ -4,7 +4,7 @@
 
 [click] MCP. Two parts of this window: the tool list, and the order history, which is a tool result. Today the agent has one tool; the store has four systems, orders, payments, shipping and returns, and every tool of every system would fill the window before the ticket arrives. The MCP chapter connects each system once, loads the tool definitions when the task needs them, and designs each tool around the task: an orders tool that returns one order, not the whole history. That is the direct repair of the problem you see in the example. Load it just in time.
 
-[click] Skills. The support team has a procedure for each kind of ticket. Put all of them in the instructions, and every turn of every ticket reads all of them. A skill keeps each procedure in a file outside the window, and loads it only for the ticket that needs it. Write it outside, load it just in time.
+[click] Skills. The support team has a procedure for each kind of ticket. Put all of them in the instructions, and every turn of every ticket reads all of them. A skill keeps each procedure in a file outside the window, and loads it only for the ticket that needs it. Load it just in time.
 
 [click] Subagents. Not for a lookup like this one: one order is one tool call. Some tickets need real investigations, each reading many records, for example a missing item, a late parcel and a double charge in one ticket. A subagent does that reading in its own window and sends back only its findings, a few lines. Isolate it.
 

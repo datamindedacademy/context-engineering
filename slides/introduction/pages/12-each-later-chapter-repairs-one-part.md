@@ -21,7 +21,7 @@ diagram:
       moves: load it just in time
       to: [tools, history]
     - chapter: Skills
-      moves: write it outside, load it just in time
+      moves: load it just in time
       to: [procedure]
     - chapter: Subagents
       moves: isolate it

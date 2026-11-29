@@ -4,7 +4,7 @@
 
 [click] So the agent calls the tool that loads a skill. In the exercise it is get_skill_instructions, one of three skill tools that the framework adds. The procedure enters the window as the tool result: the steps and the form of the reply. Only for this ticket. The kettle ticket loads nothing.
 
-[click] The name: Agent Skills. Each procedure waits on disk until a ticket needs it. In the introduction's words: write it outside, load it just in time.
+[click] The name: Agent Skills. Each procedure waits on disk until a ticket needs it. In the introduction's words: load it just in time.
 
 The runbook: the shelf holds every runbook, and you read only the spines. You take one down when the ticket in front of you needs it.
 

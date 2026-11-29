@@ -4,7 +4,7 @@
 
 [click] MCP decides where the tools come from: the tool list, and every tool result after it. Each tool enters the window twice, its definition up front and its result each time it runs, so keep them few and small, and load the definitions when the task needs them. Load it just in time.
 
-[click] Skills hold the team's procedures outside the window. The instructions keep one line per skill; the procedure loads only when a ticket needs it. Write it outside, load it just in time.
+[click] Skills hold the team's procedures outside the window. The instructions keep one line per skill; the procedure loads only when a ticket needs it. Load it just in time.
 
 [click] Subagents do the reading in their own window. Only the findings come back to the main agent. Isolate it.
 
