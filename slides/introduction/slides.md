@@ -43,21 +43,21 @@ src: ./pages/11-measure-the-change.md
 ---
 
 ---
-src: ./pages/12-an-example.md
+src: ./pages/12-each-later-chapter-repairs-one-part.md
 ---
 
 ---
-src: ./pages/13-the-support-agent.md
+src: ./pages/13-what-to-remember.md
 ---
 
 ---
-src: ./pages/14-every-order-goes-in.md
+src: ./pages/14-an-example.md
 ---
 
 ---
-src: ./pages/15-each-later-chapter-repairs-one-part.md
+src: ./pages/15-the-support-agent.md
 ---
 
 ---
-src: ./pages/16-what-to-remember.md
+src: ./pages/16-every-order-goes-in.md
 ---

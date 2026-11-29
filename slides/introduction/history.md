@@ -14,6 +14,8 @@
 
 - 2026-11-29, polish: slide 13 (IntroSupportAgent) centred between the title and the footer, the ticket's words 16px. Words, clicks and layout unchanged. Why: presenter, polish pass after the simplification (empty areas, uneven spacing).
 
+- 2026-11-30, presenter decision (reorder): the map of the course ("Each later chapter repairs one part of this window", was 15) and What to remember (was 16) move before the example: new order 11 measure the change, 12 the map, 13 What to remember, 14 the example divider, 15 the support agent, 16 every order goes in. The chapter ends on the problem slide; the next slide in the deck is the Workshop setup divider. Pages and notes renamed, `outline:` and `notes:` keys, slides.md, the outline cards and the day 2 recap's import updated. Headings below use these numbers; older lines keep the numbers of their day. Why: presenter decision, 30 November 2026.
+
 ## Part 1 divider (was 1, removed)
 - 2026-11-27, feedback round 2, Introduction action points: removed from the flow, page and notes deleted; the first slide's notes take over its text. Why: General action point "Reduce the three opening slides to one".
 
@@ -99,13 +101,15 @@
 - 2026-11-27, feedback round 2, Introduction action points: the only place in the chapter that states the testing approach; slide unchanged. Notes: "each later chapter ends with this test" replaced by "the end of the course comes back to this test"; the Bridge says the example applies Part 3. Why: General action point on testing, action point "Introduction".
 - 2026-11-29, simplification: the line "The agent evaluation course goes deeper." is gone (the notes already point to the later course); the rule line has more space under the count row.
 - 2026-11-30, redesign: the table of five named rows became one picture: the stack of tasks runs twice through the agent, a row of ticks and crosses per run, a bar that counts the right answers (IntroMeasureChange); notes follow the new clicks. Why: presenter, approved draft.
+- 2026-11-30, presenter decision (reorder): slide unchanged. Notes: the Bridge leads to the map of the course, now the next slide.
 
-## 12. Example divider (was 13)
+## 14. Example divider (was 12, earlier 13)
 - 2026-11-24, feedback round 2: new divider "Before we move on: an example" (section index "Introduction · An example"), so the example block opens after the concepts. Why: feedback A.
 - 2026-11-24, feedback round 2, follow-up: notes: the block is the agent and its problem, about 4 min.
 - 2026-11-27, feedback round 2, Introduction action points: title was "Before we move on: an example"; now "Context engineering on the support agent". Notes: Part 3 applied to the agent, about 6 min, with the new slide on which chapter repairs each part. Why: action point "Introduction".
+- 2026-11-30, presenter decision (reorder): now 14, after What to remember; the example ends the chapter. Notes: about 4 min, the agent and its problem; it is the window of the map of the course.
 
-## 13. The support agent answers the store's tickets (was 14, earlier 5)
+## 15. The support agent answers the store's tickets (was 13, earlier 14 and 5)
 - 2026-11-24, feedback round 1: new slide (IntroSupportAgent): the store, the support agent, a ticket, what the agent does for it, its one tool. Why: presenter's decision 4 (the agent gets its own slide before its first ticket).
 - 2026-11-24, feedback round 1, numbers rule: the call reads `read_orders(customer)` (was `customer_id`), the same shape as the later slides; notes say the exercise's argument is the customer id. Why: presenter, no ids in the example.
 - 2026-11-24, feedback round 2: moved into the example block after Part 3 (label An example); notes refer to the loop of Part 1. Why: feedback A.
@@ -113,8 +117,9 @@
 
 - 2026-11-24, feedback round 2, second follow-up: the ticket card shows the ticket's words (refund for the broken headphones bought last month); the card grows with its lines.
 - 2026-11-27, feedback round 2, Introduction action points: number only (slide on the do-not-change list).
+- 2026-11-30, presenter decision (reorder): now 15; slide and notes unchanged.
 
-## 14. Every order goes in, the reply comes last (was 15, earlier 15 and 16, 6 and 9)
+## 16. Every order goes in, the reply comes last (was 14, earlier 15, 16, 6 and 9)
 - 2026-11-23, intro rework 2, section A fixes: title was "The whole order history", a topic, not a claim (Feynman review). "the other 90 stay" moved into the history bracket (visual review). Notes name the orders tool, say what the support agent and the dashed line are, and open the real case with "Here it all fits" (Feynman review).
 - 2026-11-24, feedback round 1: was slide 5. Notes: the agent is introduced on the slide before, so the opening no longer explains it. Why: presenter's decision 4.
 - 2026-11-24, feedback round 1, numbers rule: no ids or dates on the slide: "a long-time customer" (was since 2019), `read_orders(customer)`, "about 90 orders" (was 91), "last month's order" (was order 4417), "the other orders stay" (was the other 90). Notes say the same words; exact values in one line at the end. Why: presenter, numbers add cognitive load.
@@ -122,26 +127,29 @@
 - 2026-11-24, feedback round 2, follow-up: one slide for the problem (IntroWrongReply replaces IntroOrderHistory and IntroReplyLast): the call and the whole order history drop in with its size, last month's order is marked, and the reply is added last at the top of the full window, from the 2022 order. Three clicks. Notes merge both slides and say in one sentence that the next chapters solve this. Why: presenter, the two slides made one point.
 - 2026-11-24, feedback round 2, second follow-up: no label under the ticket quote. New ticket words, "I want a refund for the broken headphones I bought last month.", and a reply that is wrong at first sight, "These headphones were already refunded in December 2022.", taken from a look-alike entry (coral, "a 2022 order: refunded"); last month's order is outlined in grey. Two clicks (the history; the reply and its entry): the separate click on last month's order and the other look-alike outlines are gone. `[verify]` the fixtures show order 1794 as delivered, not refunded. Why: presenter, the old reply read as a reasonable mix-up.
 - 2026-11-27, feedback round 2, Introduction action points: number only (slide on the do-not-change list). Notes: the Bridge leads to the new slide (the same window with the four moves on it). Why: action point "Introduction".
+- 2026-11-30, presenter decision (reorder): now 16, the last slide of the chapter; slide unchanged. Notes: the problem is said as the one the map's chapters repair; the Bridge leads to the workshop setup, then RAG.
 
-## 14b. The reply comes last (was 16, earlier 9; merged into 15, now 14)
+## 16b. The reply comes last (was 16, earlier 9; merged into the problem slide, now 16)
 - 2026-11-23, intro rework 2, section B: built from the card. IntroReplyLast is a grey callback of IntroOrderHistory (same geometry) with the reply mark from the Subagents chapter (coral line at the window top); the wrong reply uses order 1794, one of three look-alike rows (rows 2, 4, 10; order 4417 on row 7).
 - 2026-11-23, intro rework 2, section B fixes: the notes no longer put the agent at the right end of the test's line (its window is near the left) and say "when the window is fullest" instead of "where the model reads worst"; the drawing label says the same; the notes state that today's date is in the instructions; a coral connector joins the reply mark to the reply's words, and order 1794 in the reply turns coral at click 2. Why: Feynman and visual review.
 - 2026-11-24, feedback round 1, numbers rule: the reply now says "the headphones you bought in December 2022" against the ticket's "last month"; "December 2022" turns coral at click 2 (new `hit:` key in IntroReplyLast, replacing the order-number match); labels "last month's order" and "the 2022 order, an older look-alike"; no customer year, no ids. Exact values in one notes line. Why: presenter, no order ids.
 - 2026-11-24, feedback round 2: moved into the example block; no customer name on the slide; notes call back the test of Part 2. Why: feedback A, I.
 - 2026-11-24, feedback round 2, follow-up: page, notes and card removed; merged into 15.
 
-## 15. Each later chapter repairs one part of this window
+## 12. Each later chapter repairs one part of this window (was 15)
 - 2026-11-27, feedback round 2, Introduction action points: new slide after "Every order goes in, the reply comes last" (component IntroChapterRepairs): the support agent's full window from slide 14 (no reply mark, a dashed slot at the top for the store's rules), and one tag per click joined to the part each later chapter repairs: RAG the store's rules, MCP the tool list, Skills the instructions (load it just in time), Subagents the order history (isolate it). Each tag holds the small four moves diagram with the chapter's move lit. Notes say what each chapter repairs, where the two other moves come back, and the consultant comparison. Why: action point "Introduction" (make the link between the context engineering part and the example agent clear; decided form: keep the slide order, one new slide).
 - 2026-11-27, review of the Introduction: agrees with the deck's final recap (FrameRecap): the slots on top are passages, procedure, findings; the moves per technology are the recap's (Skills: write it outside, load it just in time). MCP now joins the tool list and the order history ("one order, not the history", the direct repair of this ticket); Subagents joins the findings slot, framed as work that reads many records, not this lookup; RAG joins the passages slot, Skills the procedure slot. The small four moves diagrams in the tags are gone (too small to read); each tag names its moves in violet. The support agent moved to the bottom right. Notes rewritten to match. Why: review findings 1, 2 and 3.
 - 2026-11-29, simplification: the two grey lines in each tag are gone (the notes say what each chapter repairs); the tags are 60 high and sit level with their part of the window. Why: presenter, draft 2 approved.
+- 2026-11-30, presenter decision (reorder): now 12, the last slide of Part 3 (label Context engineering), before What to remember and the example; slide unchanged. Notes: the window is the agent of this course, met in a few minutes; read it as any agent's full window; the MCP repair points to the example; the Bridge leads to What to remember. Open: the drawing names example terms before the example (support agent, ticket, read_orders(customer), order history); proposal in card 12.
 
-## 16. What to remember about context engineering (was 18, earlier 16)
+## 13. What to remember about context engineering (was 16, earlier 18)
 - 2026-11-23, intro rework 2, section C fixes: the drawings' violet parts dim with their column; cards taller, labels top-aligned, drawings 16 lower. Why: visual review.
 - 2026-11-24, feedback round 1: was slide 16. Column 3 draws the small four moves diagram (load it just in time and write it outside lit, navy once done) instead of its own small window; notes say so. Why: the four moves slide it refers to changed (presenter's decision 6).
 - 2026-11-24, feedback round 1, Part 3 second pass: drawing unchanged; the notes say the two lit moves are the ones the agent keeps (the orders tool and the case notes), not "the two this chapter showed". Why: the chapter now shows all four.
 - 2026-11-24, feedback round 2: number only.
 - 2026-11-24, feedback round 2, follow-up: column 3 lights all four moves (no repair in the chapter); notes and Bridge hand over to RAG for the solutions.
 - 2026-11-27, feedback round 2, Introduction action points: slide unchanged. Notes: the testing paragraph is gone (the chapter states it once, on "For every move: measure the change"); the four moves line points to the slide before. Why: General action point on testing.
+- 2026-11-30, presenter decision (reorder): now 13, before the example; slide unchanged. Notes: the reply-last takeaway points to the example that follows; the four moves line points to the map; the Bridge leads into the example (was: to RAG). The day 2 recap (`parts/04-recap.md`) imports the page by its new path.
 
 ## 17 to 25. Extras (were 19 to 26, earlier 17 to 25)
 - 2026-11-23, intro rework 2, section X: the Extras divider notes and six Extras slides written, each standing alone (pages, notes, components IntroCompaction, IntroAgentsFile, IntroReadWrite, IntroAttentionShared, IntroMiddleWorst, IntroToolChoice). Sources added to the cards; numbers checked at the source (Liu et al. tables read in the PDF; Manus, agents.md, Anthropic and RAG-MCP pages fetched). Slide 23 shows two bars, not a curve: no curve was found. Why: the user asked for the Extras slides to give feedback on.

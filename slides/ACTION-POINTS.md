@@ -211,6 +211,13 @@ Presenter request: less text on the slides, no small grey sub text unless it car
 
 - Frame · "Your trainers" · Updated · the pictures of Ege and Mario (cropped to head and shoulders), in the form of the speaker slide of the Agentic AI in production deck: a rounded portrait, name, role, and three fact rows of one line each (role, background, in this course); no fun fact · General: trainer slide
 
+### 2026-11-30 · Introduction order
+
+- Introduction · "Each later chapter repairs one part of this window" · Updated · moved to slide 12, right after "For every move: measure the change"; it is now the last slide of Part 3; notes say the room meets this agent in a few minutes · Presenter
+- Introduction · "What to remember about context engineering" · Updated · moved to slide 13; its bridge leads into the example · Presenter
+- Introduction · example divider, "The support agent answers the store's tickets", "Every order goes in, the reply comes last" · Updated · now slides 14 to 16, the end of the chapter; the bridge of the last one leads to the workshop setup · Presenter
+- Recap · "Recap of day 1" · Updated · the import follows the new file name of "What to remember" · Presenter
+
 ## General
 
 - [x] Add a trainer slide for Ege and Mario: one picture and some facts for each. Use placeholders for the pictures.

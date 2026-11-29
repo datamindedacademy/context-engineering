@@ -1,10 +1,10 @@
 ---
 layout: default
-outline: 13
+outline: 15
 label: 'An example'
 class: sm
 clicks: 3
-notes: introduction/notes/13-the-support-agent.md
+notes: introduction/notes/15-the-support-agent.md
 diagram:
   store: THE STORE
   storeNote: an online store

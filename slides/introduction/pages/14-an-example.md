@@ -2,9 +2,9 @@
 layout: section
 class: course-divider
 title: "Introduction · An example"
-outline: 12
+outline: 14
 clicks: 0
-notes: introduction/notes/12-an-example.md
+notes: introduction/notes/14-an-example.md
 ---
 
 <p class="section-index">Introduction · An example</p>

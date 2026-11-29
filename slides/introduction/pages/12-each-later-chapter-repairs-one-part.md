@@ -1,10 +1,10 @@
 ---
 layout: default
-outline: 15
-label: 'An example'
+outline: 12
+label: 'Context engineering'
 class: sm
 clicks: 4
-notes: introduction/notes/15-each-later-chapter-repairs-one-part.md
+notes: introduction/notes/12-each-later-chapter-repairs-one-part.md
 diagram:
   agent: support agent
   window:

@@ -1,10 +1,10 @@
 ---
 layout: default
-outline: 14
+outline: 16
 label: 'An example'
 class: sm
 clicks: 2
-notes: introduction/notes/14-every-order-goes-in.md
+notes: introduction/notes/16-every-order-goes-in.md
 diagram:
   ticket: ["“I want a refund for", "the broken headphones", "I bought last month.”"]
   agent: support agent

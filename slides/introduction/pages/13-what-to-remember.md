@@ -1,10 +1,10 @@
 ---
 layout: default
-outline: 16
+outline: 13
 label: 'What to remember'
 class: sm
 clicks: 3
-notes: introduction/notes/16-what-to-remember.md
+notes: introduction/notes/13-what-to-remember.md
 diagram:
   cols:
     - [The model rereads, its whole window, every turn]

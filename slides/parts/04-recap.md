@@ -17,7 +17,7 @@ Bridge: "Yesterday in three slides."
 -->
 
 ---
-src: ../introduction/pages/16-what-to-remember.md
+src: ../introduction/pages/13-what-to-remember.md
 ---
 
 ---

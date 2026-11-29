@@ -10,4 +10,4 @@ A real set is bigger than five. The model provider's guide on evals: "20-50 simp
 
 The consultant again: you don't judge a new way of working on one case. You give the consultant the same ten cases, whose answers you already know, before and after, and compare.
 
-Bridge: that is Part 3 in general terms. Now apply it to one agent: the agent of this course.
+Bridge: that is Part 3 in general terms. One more picture: where the rest of the course uses these moves.

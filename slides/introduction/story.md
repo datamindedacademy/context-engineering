@@ -88,6 +88,12 @@ The room is short on time: no bloat, few words per slide.
 - The testing approach is stated in the Introduction once ("For every move: measure the change") and at the end of the deck; What to remember does not repeat it.
 - Implementer's choices (`[added]`, to confirm): the slide title "Each later chapter repairs one part of this window"; the example divider's title "Context engineering on the support agent". After the review of the same day: slide 15 agrees with the deck's final recap (slots passages, procedure, findings; the recap's moves per technology), MCP joins the tool list and the order history, Subagents is work that reads many records, the tags name the moves in words (no small diagrams); slides 1 to 4 carry the label "Part 1 of 3 · What the agent sees"; on the four moves slide the loaded slab stays in the window from write on.
 
+### Reorder of the last slides (30 November 2026, presenter decision)
+
+- New order of the end of the chapter: "For every move: measure the change", then "Each later chapter repairs one part of this window" (the map of the course, last slide of Part 3), then "What to remember about context engineering", then the example: its divider, "The support agent answers the store's tickets" and "Every order goes in, the reply comes last". The Introduction ends on the example; the next slide in the deck is the "Workshop setup" divider.
+- The slides of the two example slides do not change; the notes of the moved slides and their neighbours follow the new order.
+- `[open]` The map's drawing names example terms (support agent, ticket, `read_orders(customer)`, order history) before the example introduces them; a proposal is in outline card 12.
+
 ## The story
 
 **Question.** What does the model read at each step, and how do you keep only what that step needs?

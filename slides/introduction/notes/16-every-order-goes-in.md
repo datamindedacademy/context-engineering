@@ -8,8 +8,8 @@ The consultant again: you asked about one order, the assistant put the customer'
 
 This is a known mistake in tool design. A model provider's guide on writing tools gives the same case: a tool that returns all contacts makes the agent read through each one, "wasting its limited context space on irrelevant information". https://www.anthropic.com/engineering/writing-tools-for-agents Sometimes the result does not even fit: a database's tool server returned 28,254 tokens for one security check, more than a coding agent's limit of 25,000 tokens for one tool result, so the call failed (August 2025). https://github.com/supabase/mcp/issues/124
 
-That is the problem the next chapters solve, each with its own method: the right context at the right time.
+That is the problem the next chapters solve, each with its own method, each on one part of this window, as on the map of the course: the right context at the right time.
 
 Exact values, for the presenter (exercise data): today is 18 March 2026; customer c-1042 (Lena Vos in the fixtures), a customer since 2019; 91 orders; last month's order is order 4417, 12 February 2026, 89.00 euro; the same headphones are in three older orders: 1378 (June 2021), 1428 (September 2021) and 1794 (December 2022), the 2022 order. [verify] In the fixtures today, order 1794 is "delivered" with a succeeded charge, not refunded: the slide needs it as returned and refunded (ask Mario to change the fixture, or change the slide).
 
-Bridge: so where does context engineering fix this window? Look at it again with the four moves of Part 3.
+Bridge: the support agent still answers from the wrong order, and it does not know this store's rules. The next chapters fix that, one method at a time, starting with RAG. First, the workshop setup.
