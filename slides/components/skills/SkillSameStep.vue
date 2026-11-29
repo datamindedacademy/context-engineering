@@ -1,4 +1,4 @@
-<!-- Skills, "Deterministic where you can" (Extras). One step of the broken-item procedure, run three times two ways: in words (the model counts, and one run counts from the wrong date) and as a script (the same answer every run).
+<!-- Skills, "Deterministic where you can" (Extras). One step of the refund procedure, run three times two ways: in words (the model counts, and one run counts from the wrong date) and as a script (the same answer every run).
   State 01: the step (a tag) with the order's dates. Clicks: 1 IN WORDS: three runs, the odd one coral with its note; 2 AS A SCRIPT: the script's call and three runs with the same answer; the words lane turns grey except its wrong run, which stays coral.
   diagram: step: { main, note }, lanes: [{ cap, note, runs: [{ cap, main, odd?, why? }] }] (two lanes, three runs each; odd: the wrong run, coral, with why under it). -->
 <script setup lang="ts">

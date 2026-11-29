@@ -88,18 +88,3 @@ Args:
         customer's message, or anything about this one order.
 """
 ```
-
-## Advanced A
-
-In `1-rag/search.py`, next to `policies`:
-
-```python
-past_cases = Knowledge(vector_db=table("past_cases"))
-```
-
-Then a second function, `search_past_cases`, that searches `past_cases`.
-
-## The whole solution
-
-`solutions/1-rag/` at the root of the repository: `search.py` (two tools)
-and `instructions.md`.

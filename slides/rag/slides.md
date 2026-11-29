@@ -31,11 +31,11 @@ src: ./pages/08-meaning-not-words.md
 ---
 
 ---
-src: ./pages/09-index-once-search-every-time.md
+src: ./pages/09-an-embedding-is-a-vector.md
 ---
 
 ---
-src: ./pages/10-the-near-miss.md
+src: ./pages/10-index-once-search-every-time.md
 ---
 
 ---
@@ -79,49 +79,13 @@ src: ./pages/20-a-plain-search-instead.md
 ---
 
 ---
-src: ./pages/21-three-questions-decide.md
+src: ./pages/21-back-to-the-ticket.md
 ---
 
 ---
-src: ./pages/22-back-to-the-ticket.md
+src: ./pages/22-what-to-remember-about-rag.md
 ---
 
 ---
-src: ./pages/23-test-it-on-your-own-tickets.md
----
-
----
-src: ./pages/24-what-to-remember-about-rag.md
----
-
----
-src: ./pages/25-extras-divider.md
----
-
----
-src: ./pages/26-answer-only-from-the-passages.md
----
-
----
-src: ./pages/27-check-the-draft-against-its-passages.md
----
-
----
-src: ./pages/28-rewrite-the-query.md
----
-
----
-src: ./pages/29-compress-a-passage.md
----
-
----
-src: ./pages/30-search-a-page-as-an-image.md
----
-
----
-src: ./pages/31-a-long-window-against-rag.md
----
-
----
-src: ./pages/32-guard-who-writes.md
+src: ./pages/23-exercise-lead-up.md
 ---

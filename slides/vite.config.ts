@@ -13,9 +13,11 @@ export default defineConfig({
   plugins: [{
     name: 'notes-file-reload',
     configureServer(server) {
+      // <chapter>/notes and <chapter>/extras/notes (slides that left the chapter flow)
       const dirs = readdirSync(root, { withFileTypes: true })
-        .filter(d => d.isDirectory() && existsSync(join(root, d.name, 'notes')))
-        .map(d => join(root, d.name, 'notes'))
+        .filter(d => d.isDirectory())
+        .flatMap(d => [join(root, d.name, 'notes'), join(root, d.name, 'extras', 'notes')])
+        .filter(existsSync)
       server.watcher.add(dirs)
       server.watcher.on('change', (file) => {
         if (basename(dirname(file)) !== 'notes' || !file.endsWith('.md')) return

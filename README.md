@@ -7,93 +7,128 @@ Give an agent the right information, at the right time, in the right amount.
 
 Your agent works in the demo, then gets worse on real work: it forgets instructions halfway, picks the wrong tool, or drowns in documents. That is almost always a context problem. At each step, the model only knows what is in its context window, so the performance and quality of an agent depend on what it receives there.
 
-In this course you learn the core ideas of context engineering (context, memory, progressive disclosure) and the technologies that put them into practice: skills, subagents, MCP and RAG. You build a skill, a Model Context Protocol (MCP) server and a Retrieval-Augmented Generation (RAG) pipeline in hands-on exercises.
-
-We use Claude Code in the exercises because it is easy to set up and use. The same techniques apply when you build your own agents.
+In this course you learn the core ideas of context engineering (context, memory, progressive disclosure) and the technologies that put them into practice: RAG, MCP, skills and subagents.
 
 ## What you learn
 
 - What makes up context, such as the system prompt, instruction files and tool results.
 - Why context is a finite resource, and how to avoid quality drops on long context.
 - When to use the context window and when to use external storage.
+- What RAG is, and its main parts: chunking, embeddings and similarity search.
+- How to connect agents to tools and data with MCP: the problem it solves, its architecture and its primitives.
 - What a skill is, how to write a good one, and the benefits of progressive disclosure.
 - What subagents are, and how they isolate context and reduce main context bloat.
-- How to connect agents to tools and data with MCP: the problem it solves, its architecture and its primitives.
-- What RAG is, and its main parts: chunking, embeddings and similarity search.
 
 After the course you can:
 
 - Choose the right context engineering approach for a task.
 - Explain how context and memory shape agent behavior, and find failures caused by too little, too much, or the wrong context.
 - Manage context for long-running agentic tasks.
+- Design and build a Retrieval-Augmented Generation (RAG) pipeline.
+- Build and use Model Context Protocol (MCP) servers.
 - Write skills that use progressive disclosure and code execution.
-- Build and use MCP servers.
-- Design and build a RAG pipeline.
 
 ## Prerequisites
 
 - Working knowledge of Python.
 - Some experience with a coding agent, such as Claude Code.
 
-## Course outline
+## The course
 
-| Day | Chapter | Duration |
-| --- | ------- | -------- |
-| 1 | Introduction | 0.5h |
-| 1 | RAG | 1.5h to 2h |
-| 1 | MCP | 2h |
-| 2 | Recap of day 1 | |
-| 2 | Skills | 1.5h to 2h |
-| 2 | Subagents | 1h |
+| Day | Chapter | In the exercises |
+| --- | ------- | ---------------- |
+| 1 | Introduction | |
+| 1 | RAG | You build a search over the store's documents and give it to the agent as a tool. |
+| 1 | MCP | You connect MCP servers to the agent, and you build one. |
+| 2 | Skills | You move the team's procedures into a skill that the agent loads when it needs it. |
+| 2 | Subagents | You hand the reading to subagents, and compare the result with one agent. |
+
+## The exercises
+
+In the exercises you build the customer support agent of an online store, with [Agno](https://docs.agno.com), a Python framework for agents. Every chapter gives the agent one capability, and a page shows what each change does to the context window. The same techniques apply to any agent, in any framework.
+
+Start with [`exercises/README.md`](exercises/README.md). It explains the folder, the agent and how to run it. Then open the exercises of a chapter:
+
+- [`exercises/1-rag/README.md`](exercises/1-rag/README.md)
+- [`exercises/2-mcp/README.md`](exercises/2-mcp/README.md)
+- [`exercises/3-skills/README.md`](exercises/3-skills/README.md)
+- [`exercises/4-subagents/README.md`](exercises/4-subagents/README.md)
 
 ## Repository layout
 
 | Folder | Content |
 | ------ | ------- |
-| [`slides/`](slides/) | The Slidev deck. One file per chapter. See [`slides/README.md`](slides/README.md). |
-| [`exercises/`](exercises/) | The agent you build, the store's data, and one numbered folder per chapter with its exercises. |
-| [`solutions/`](solutions/) | Reference solutions, one folder per chapter. |
-| [`support/`](support/) | The code that runs the exercises. Installed by `uv sync`. |
+| [`exercises/`](exercises/) | The store's data, and one numbered folder per chapter with its agent and its exercises. This is where you work. |
+| [`support/`](support/) | The code that runs the exercises. Installed by `uv sync`. You do not need to read it. |
+| [`slides/`](slides/) | The slides of the course. |
 
 ## Getting started in GitHub Codespaces
 
-Click the badge above, or **Code → Codespaces → Create codespace on main** on the
-repository page. The devcontainer builds Python 3.14, `uv` and Node, runs `uv sync`,
-creates `exercises/.env` and installs opencode. The first build takes a few minutes; if a
-setup step fails, the creation log ends with the steps to rerun. Codespaces asks for a
-`MODEL_API_KEY` secret when you create the codespace: fill it in, and you don't have to
-edit `.env`.
+A codespace is the quickest way to start: everything is installed for you.
 
-When the codespace opens, VS Code asks whether to allow automatic tasks in this folder:
-choose **Allow**. That opens a terminal at the bottom. Press **Ctrl+Esc** to open
-[opencode](#a-coding-assistant) next to the editor.
+1. Click the **Open in GitHub Codespaces** badge above. On the repository page, the same
+   page is under **Code → Codespaces → ... → New with options**.
+2. Fill in the `MODEL_API_KEY` secret on that page: your API key for the model. With the
+   secret set, you don't have to edit `.env`.
+3. Click **Create codespace**. The first build takes a few minutes. If a setup step
+   fails, the creation log ends with the steps to rerun.
+4. When the codespace opens, VS Code asks whether to allow automatic tasks in this
+   folder: choose **Allow**. That opens a terminal at the bottom.
+
+If you created the codespace without the secret, put the key in `exercises/.env`, after
+`MODEL_API_KEY=`.
+
+The codespace has Python 3.14, `uv`, Node, the MCP Inspector and
+[opencode](#a-coding-assistant).
 
 ## Getting started locally
 
-You need [uv](https://docs.astral.sh/uv/getting-started/installation/). Then:
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/).
 
 ```bash
 uv sync
 ```
 
-Run anything through `uv run`.
+```bash
+cp exercises/.env.example exercises/.env
+```
+
+Put your API key in `exercises/.env`, after `MODEL_API_KEY=`. Any provider that speaks
+the OpenAI chat format works: the file also holds the URL and the name of the model.
+
+Run anything through `uv run`. To check your setup:
+
+```bash
+cd exercises
+uv run python 1-rag/agent.py --list
+```
+
+The MCP chapter also uses the MCP Inspector and opencode. The Inspector needs a recent
+[Node.js](https://nodejs.org) (the current LTS works):
+
+```bash
+npm install -g @modelcontextprotocol/inspector@2.16.0
+```
+
+For opencode, follow [its install guide](https://opencode.ai/docs/).
 
 ## A coding assistant
 
-The devcontainer installs [opencode](https://opencode.ai), a coding assistant for the
-terminal. `opencode.json` at the root of the repository points it at OpenRouter with
-`anthropic/claude-haiku-5.5`, and it uses the same `MODEL_API_KEY` as the exercises. It reads the key
-from the environment, not from `exercises/.env`: with the Codespaces secret set that works
-out of the box, otherwise `export MODEL_API_KEY=...` first. In VS Code, press **Ctrl+Esc**
-(**Cmd+Esc** on a Mac) to open it next to the editor, or run **Tasks: Run Task → opencode**
-and pick the folder to start it in. Or start it in a terminal, from the folder you work in:
+The codespace comes with [opencode](https://opencode.ai), a coding assistant for the
+terminal. Use it to read code you didn't write, or to draft a tool or an MCP server.
+
+In VS Code, press **Ctrl+Esc** (**Cmd+Esc** on a Mac) to open it next to the editor. Or
+start it in a terminal, from the folder you work in:
 
 ```bash
 cd exercises
 opencode
 ```
 
-Use it to read code you didn't write, or to draft a tool or an MCP server.
+`opencode.json` at the root of the repository sets its model, and it uses the same
+`MODEL_API_KEY` as the exercises. It reads the key from the environment, not from
+`exercises/.env`: with the Codespaces secret set that works out of the box, otherwise
+run `export MODEL_API_KEY=...` first.
 
 ## Further reading
 

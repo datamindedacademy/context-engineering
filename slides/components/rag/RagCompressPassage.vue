@@ -1,6 +1,6 @@
 <!-- RAG, Extras, "Compress a passage". One passage as the search returns it (the current returns policy, a white card, one block per rule) on the left; the window on the right.
-  State 01: the ticket (cap and one serif line, top left), the passage under it (cap with its source, the card, its rules in navy, each rule one block of one or two lines) and the window (instructions, tool list, ticket, the tool call). Clicks: 1 the rules that answer the ticket get a pale violet mark and turn violet and bold; the other rules turn grey; 2 an arrow from the card into the window and the cut passage drops in (violet at its click, then soft), with its rule count note under the arrow; the marked rules turn navy.
-  diagram: ticket { cap, text }, passage { cap, lines: [{ text (one string or a list of lines), keep (true for the rules that answer) }] }, window { cap, base: [instructions, tool list, ticket], call, query, cut: [lines] }, note. -->
+  State 01: the ticket (cap and one serif line, top left), the passage under it (cap with its source, the card, its rules in navy, each rule one block of one or two lines) and the window (instructions, tool list, ticket). Clicks: 1 the rules that answer the ticket get a pale violet mark and turn violet and bold; the other rules turn grey; 2 an arrow from the card into the window and the cut passage drops in (violet at its click, then soft), with its rule count note under the arrow; the marked rules turn navy.
+  diagram: ticket { cap, text }, passage { cap, lines: [{ text (one string or a list of lines), keep (true for the rules that answer) }] }, window { cap, base: [instructions, tool list, ticket], cut: [lines] }, note. -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDg } from '../../composables/useDg'
@@ -11,7 +11,6 @@ const slabs = computed(() => [
   { label: t.value.window.base[0], tone: 'navy' },
   { label: t.value.window.base[1], tone: 'navy' },
   { label: t.value.window.base[2] },
-  { label: t.value.window.call, sub: t.value.window.query, h: 38 },
   { label: t.value.window.cut, h: 62, size: 14, at: 2 },
 ])
 // each rule is one block: its lines, its top y and its height
@@ -45,8 +44,8 @@ const fill = (keep: boolean) => (clicks.value < 1 ? '#080635' : keep ? (now(1) ?
     <DgWindow :x="640" :y="26" :w="228" :h="262" :cap="t.window.cap" :slabs="slabs" />
 
     <DgStep :at="2">
-      <DgArrow d="M508 117 H648" :tone="now(2) ? 'violet' : 'navy'" />
-      <text x="576" y="142" text-anchor="middle" class="dg-note">{{ t.note }}</text>
+      <DgArrow d="M508 159 H648" :tone="now(2) ? 'violet' : 'navy'" />
+      <text x="576" y="184" text-anchor="middle" class="dg-note">{{ t.note }}</text>
     </DgStep>
   </svg>
 </template>

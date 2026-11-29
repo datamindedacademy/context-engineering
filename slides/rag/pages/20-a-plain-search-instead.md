@@ -6,21 +6,18 @@ class: sm
 clicks: 3
 notes: rag/notes/20-a-plain-search-instead.md
 diagram:
-  query: { cap: QUERY, text: order 2050, note: "one past case, by its number" }
+  query: { cap: QUERY, text: order 2050 }
   meaning:
     cap: SEARCH BY MEANING
-    note: the number is a field, not in the text
     rows:
-      - "1 · price drop"
-      - "2 · price drop"
-      - "3 · double charge"
+      - "1st · price drop"
+      - "2nd · price drop"
+      - "3rd · price drop"
     more: "…"
-    hit: "about 90th · return · order 2050"
+    hit: "about 60th · return · order 2050"
   plain:
     cap: PLAIN SEARCH
-    note: exact match on the order field
-    hit: "1 · return · order 2050"
-    hitNote: the only case with that number
+    hit: "1st · return · order 2050"
   say: "An exact match needs no index: a text search, a query, a filter."
 ---
 

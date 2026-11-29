@@ -1,4 +1,4 @@
-<!-- Skills, the ticket and the support agent on the left of a drawing, as in the first slide of the Subagents chapter: the ticket quoted (serif), the customer under it, the agent glyph, and a dashed line to the window. Used by "Left out or typed in", "The instructions grow", "One procedure per ticket" and later slides.
+<!-- Skills, the ticket and the support agent on the left of a drawing, as in the first slide of the Subagents chapter: the ticket quoted (serif), the customer under it when given (the slides give none), the agent glyph, and a dashed line to the window. Used by "The instructions grow", "One procedure per ticket" and "A skill may not load".
   Use it inside <svg class="dg">. Props: lines (the ticket, one string per line), customer, agent (the label under the glyph), x (centre, 160), y (top of the first line, 96), to (end of the dashed line, 316; 0 for none), muted (all grey: a callback).
   diagram: none of its own; the slide component passes the words. -->
 <script setup lang="ts">

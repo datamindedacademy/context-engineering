@@ -12,18 +12,15 @@ diagram:
     call: "tool call: search"
     result: a passage, with its source
   prompt:
-    cap: IN THE PROMPT
-    doc: when to hand over
-    docNote: "one page: the 100 euro limit"
-    slab: the hand-over rules
-    why: ["short, rarely changes", every ticket checks it]
+    cap: GENERAL INSTRUCTIONS
+    chips: [role, steps of the job, tone]
+    slab: the job
   index:
-    cap: BEHIND A SEARCH
+    cap: DOMAIN KNOWLEDGE
     box: index
     docs: [policies, past cases]
-    why: ["large, changes often", one passage per ticket]
 ---
 
-# Small, stable documents go in the prompt
+# Instructions hold the job, a search the domain
 
 <RagPromptOrIndex />
