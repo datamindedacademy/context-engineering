@@ -82,7 +82,7 @@ Run anything through `uv run`.
 
 The devcontainer installs [opencode](https://opencode.ai), a coding assistant for the
 terminal. `opencode.json` at the root of the repository points it at OpenRouter with
-`qwen/qwen4-max`, and it uses the same `MODEL_API_KEY` as the exercises. It reads the key
+`anthropic/claude-haiku-5.5`, and it uses the same `MODEL_API_KEY` as the exercises. It reads the key
 from the environment, not from `exercises/.env`: with the Codespaces secret set that works
 out of the box, otherwise `export MODEL_API_KEY=...` first. In VS Code, press **Ctrl+Esc**
 (**Cmd+Esc** on a Mac) to open it next to the editor, or run **Tasks: Run Task → opencode**

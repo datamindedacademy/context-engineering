@@ -1,11 +1,11 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "openrouter/qwen/qwen4-max",
+  "model": "openrouter/anthropic/claude-haiku-5.5",
   "provider": {
     "openrouter": {
       "options": { "apiKey": "{env:MODEL_API_KEY}" },
       "models": {
-        "qwen/qwen4-max": { "name": "Qwen4 Max" }
+        "anthropic/claude-haiku-5.5": { "name": "Claude Haiku 5.5" }
       }
     }
   }
