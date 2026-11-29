@@ -1,6 +1,7 @@
-<!-- RAG, "The prompt instead". Two sets of documents, two ways into the same window: a short, stable page pasted into the instructions (left), the large, changing policies and past cases behind the search (right).
-  State 01: the window (instructions, tool list, ticket). Clicks: 1 IN THE PROMPT: the page (a doc glyph, its name and note) and an arrow into a strip inside the instructions slab, with why (two grey lines), 2 BEHIND A SEARCH: the documents, the index (the dots of the pipeline's index), the tool call and one passage drop into the window, with an arrow from the index, and why. The left side turns grey at click 2 (said).
-  diagram: window { cap, base: [instructions, tool list, ticket], call, result }, prompt { cap, doc, docNote, slab, why: [2 lines] }, index { cap, box, docs: [2 lines], why: [2 lines] }. -->
+<!-- RAG, "Instructions hold the job, a search the domain" (slide 19, page file 19-the-prompt-instead.md). The message (redesign of 30 November 2026): general instructions go in the instructions; domain knowledge sits behind a search. No "stable against changing" idea, no "why" lines. Redesigned 30 November 2026 from the approved draft.
+  Left: three chips of general instructions (role, steps of the job, tone) and an arrow into a strip inside the instructions slab. Right: the domain documents (policies, past cases), the index, and one passage that drops into the window through the tool call.
+  State 01: the window (instructions, tool list, ticket). Clicks: 1 the general instructions into the instructions slab, 2 the domain knowledge behind the search; the left side turns grey (said).
+  diagram: window { cap, base: [instructions, tool list, ticket], call, result }, prompt { cap, chips: [3 short labels], slab }, index { cap, box, docs: [2 labels] }. -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDg } from '../../composables/useDg'
@@ -29,11 +30,8 @@ const DOTS = [[614, 122], [636, 130], [660, 120], [620, 148], [648, 152], [670, 
     </DgWindow>
 
     <DgStep :at="1" :cap="t.prompt.cap" :cx="30" :cy="84" after="done">
-      <IxGlyph kind="doc" :x="56" :y="138" :s="2" :tone="now(1) ? 'violet' : past(1) ? 'grey' : 'navy'" />
-      <text x="92" y="134" class="dg-b">{{ t.prompt.doc }}</text>
-      <text x="92" y="156" class="dg-note">{{ t.prompt.docNote }}</text>
-      <DgArrow d="M200 168 C 260 176, 290 269, 336 269" :tone="now(1) ? 'violet' : 'grey'" />
-      <text v-for="(l, j) in t.prompt.why" :key="j" x="30" :y="240 + j * 22" class="dg-note">{{ l }}</text>
+      <DgSlab v-for="(c, k) in t.prompt.chips" :key="k" :x="30" :y="104 + k * 46" :w="170" :h="34" :rx="17" :label="c" :size="15" bold :tone="now(1) ? 'violet' : past(1) ? 'paper' : 'ink'" :muted="past(1)" />
+      <DgArrow d="M208 188 C 270 196, 290 269, 336 269" :tone="now(1) ? 'violet' : 'grey'" />
     </DgStep>
 
     <DgStep :at="2" :cap="t.index.cap" :cx="590" :cy="84">
@@ -44,7 +42,6 @@ const DOTS = [[614, 122], [636, 130], [660, 120], [620, 148], [648, 152], [670, 
       <text v-for="(l, j) in t.index.docs" :key="j" x="780" :y="182 + j * 20" text-anchor="middle" class="dg-note">{{ l }}</text>
       <DgArrow d="M746 136 H700" tone="navy" />
       <DgArrow d="M584 136 H536" :tone="now(2) ? 'violet' : 'navy'" />
-      <text v-for="(l, j) in t.index.why" :key="j" x="590" :y="240 + j * 22" class="dg-note">{{ l }}</text>
     </DgStep>
   </svg>
 </template>

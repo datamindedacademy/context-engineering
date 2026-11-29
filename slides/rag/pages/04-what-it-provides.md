@@ -9,17 +9,17 @@ diagram:
   get:
     cap: WHAT IT PROVIDES
     items:
-      - { b: A small window, s: only what the step needs }
-      - { b: A source on every passage }
-      - { b: Room to grow, s: "more documents, the same window" }
+      - Only the passages the step needs
+      - A source on every passage
+      - More documents, same window
   pay:
     cap: WHAT TO KEEP IN MIND
     items:
-      - { b: The search decides, s: "what it misses, the agent never sees" }
-      - { b: An index to keep current }
-      - { b: Who writes to the index, s: writes into the window }
+      - Only as good as the search
+      - The index must follow the documents
+      - "Who writes to the index writes into the window"
 ---
 
-# A small window, but the search decides
+# What RAG gives you and what it depends on
 
 <RagGetPay />

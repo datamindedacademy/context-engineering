@@ -6,14 +6,12 @@ class: sm
 clicks: 3
 notes: rag/notes/17-fewer-failed-retrievals.md
 diagram:
-  cap: "FAILED RETRIEVALS: THE RIGHT CHUNK NOT IN THE TOP 20"
+  cap: FEWER FAILED RETRIEVALS THAN WITH SEARCH BY MEANING ALONE
   unit: "%"
   bars:
-    - { label: search by meaning alone, value: 5.7 }
-    - { label: + chunk context, value: 3.7, mark: 1 }
-    - { label: + exact words, value: 2.9, mark: 3 }
-    - { label: + reranking, value: 1.9, mark: 4 }
-  drop: "−67%"
+    - { label: + chunk context, value: 35 }
+    - { label: + exact words, value: 49 }
+    - { label: + reranking, value: 67 }
 ---
 
 # One test: two thirds fewer failed retrievals

@@ -1,53 +1,42 @@
-<!-- Introduction, "The whole window is reread every turn". The agent loop on the left (model, harness); the window holds the user's message, and each turn adds the model's tool call and the tool result; the model's reply comes last; the model rereads all of it every turn.
-  State 01: the loop, and the window with the instructions, the tool list and the ticket, marked as the user's message. Clicks: 1 turn one (a tool call and a tool result drop in, each marked with who wrote it; the loop arrows violet), 2 turn two, 3 the reply drops in, marked as written by the model, 4 the whole window: a violet frame, the "reads" arrow violet with "the whole window, every turn", and under the loop "the model keeps nothing between calls".
-  diagram: model, harness: [2 lines], reads, call, result, window { cap, base: [instructions, tool list, ticket] }, turn: [call, result], reply, who { ticket, call, result, reply }, reread: [2 lines], keeps: [2 lines]. -->
+<!-- Introduction, "The whole window is reread every turn". Three context windows side by side, one per turn, each fuller than the last: the window grows with every turn, and the model reads all of it again each time.
+  Each window: what the model reads at that turn (the floor slabs and the turns so far), and on top what it writes at that turn (violet at its click, then soft); no caption under the window.
+  State 01: the window of turn 1 with the floor (instructions, tool list, user message). Clicks: 1 turn 1: the model writes a tool call (on top); 2 the window of turn 2: the same floor, the first tool call and its tool result, and the new tool call on top; 3 the window of turn 3: two tool calls and results, and the reply on top; 4 a violet bracket beside what each window's model reads (all of it below the new slab) and the line under the drawing.
+  diagram: caps: [3 window caps], base: [instructions, tool list, user message], call, result, reply, line. -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDg } from '../../composables/useDg'
 const { t, now } = useDg()
-const slabs = computed(() => [
-  { label: t.value.window.base[0], tone: 'navy' },
-  { label: t.value.window.base[1], tone: 'navy' },
-  { label: t.value.window.base[2], h: 22 },
-  ...[1, 2].flatMap(n => [
-    { label: t.value.turn[0], h: 22, size: 14, at: n },
-    { label: t.value.turn[1], h: 36, at: n },
-  ]),
-  { label: t.value.reply, h: 30, at: 3 },
+const X = [40, 334, 628], W = 200, Y = 40, H = 280
+const floor = computed(() => [
+  { label: t.value.base[0], tone: 'navy' },
+  { label: t.value.base[1], tone: 'navy' },
+  { label: t.value.base[2], h: 22 },
 ])
-// who wrote a slab: a short tick from the window's edge and a note, at the slab's middle
-const WHO = [{ i: 2, key: 'ticket', at: 0 }, { i: 3, key: 'call', at: 1 }, { i: 4, key: 'result', at: 1 }, { i: 7, key: 'reply', at: 3 }]
+const turn = computed(() => [{ label: t.value.call, h: 22, size: 14 }, { label: t.value.result, h: 30 }])
+// window n (0, 1, 2): the floor, n earlier turns, and what the model writes at this turn (a tool call, or the reply at the last)
+const slabs = (n: number) => [
+  ...floor.value,
+  ...Array.from({ length: n }).flatMap(() => turn.value),
+  n < 2 ? { label: t.value.call, h: 22, size: 14, hi: n + 1, ...(n === 0 ? { at: 1 } : {}) } : { label: t.value.reply, h: 28, hi: 3 },
+]
 </script>
 
 <template>
-  <svg class="dg" viewBox="0 0 868 380">
-    <IxGlyph kind="agent" :x="150" :y="112" :s="2.4" />
-    <text x="150" y="166" text-anchor="middle" class="dg-b">{{ t.model }}</text>
-    <DgSlab :x="80" :y="244" :w="140" :h="56" :rx="8" tone="navy" :label="t.harness" />
-    <DgArrow d="M322 112 H186" :tone="now(4) ? 'violet' : 'navy'" />
-    <text x="254" y="100" text-anchor="middle" :class="now(4) ? 'dg-b dg-violet' : ''">{{ t.reads }}</text>
-    <DgArrow d="M150 178 V236" :tone="now(1) ? 'violet' : 'navy'" />
-    <text x="162" y="212" :class="now(1) ? 'dg-violet' : 'dg-note'">{{ t.call }}</text>
-    <DgArrow d="M226 272 H322" :tone="now(1) ? 'violet' : 'navy'" />
-    <text x="274" y="296" text-anchor="middle" :class="now(1) ? 'dg-violet' : 'dg-note'">{{ t.result }}</text>
-
-    <DgWindow :slabs="slabs">
-      <template #default="{ s }">
-        <template v-for="w in WHO" :key="w.key">
-          <DgStep :at="w.at" :appear="w.at > 0">
-            <path :d="`M546 ${s[w.i].y + s[w.i].h / 2} H560`" class="dg-line g" style="stroke-width:1.5" />
-            <text x="568" :y="s[w.i].y + s[w.i].h / 2 + 5" :class="now(w.at) && w.at > 0 ? 'dg-b dg-violet' : 'dg-note'">{{ t.who[w.key] }}</text>
-          </DgStep>
-        </template>
-        <DgStep :at="4">
-          <rect x="330" y="30" width="210" height="310" rx="12" style="fill:none; stroke:#543edc; stroke-width:3" />
-        </DgStep>
-      </template>
-    </DgWindow>
+  <svg class="dg" viewBox="0 0 868 372">
+    <template v-for="n in [0, 1, 2]" :key="n">
+      <DgStep :at="n + 1" :appear="n > 0">
+        <DgWindow :x="X[n]" :y="Y" :w="W" :h="H" :cap="t.caps[n]" :slabs="slabs(n)">
+          <template #default="{ s }">
+            <DgStep :at="4">
+              <path :d="`M${X[n] - 6} ${s[s.length - 2].y} h-8 V${s[0].y + s[0].h} h8`" class="dg-line v" style="stroke-width:2.5" />
+            </DgStep>
+          </template>
+        </DgWindow>
+      </DgStep>
+    </template>
 
     <DgStep :at="4">
-      <text v-for="(l, i) in t.reread" :key="i" x="254" :y="134 + i * 20" text-anchor="middle" class="dg-b dg-violet">{{ l }}</text>
-      <text v-for="(l, i) in t.keeps" :key="'k' + i" x="150" :y="334 + i * 20" text-anchor="middle" class="dg-b dg-violet">{{ l }}</text>
+      <text x="434" y="362" text-anchor="middle" class="dg-b dg-violet" style="font-size:18px">{{ t.line }}</text>
     </DgStep>
   </svg>
 </template>

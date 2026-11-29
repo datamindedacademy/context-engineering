@@ -1,11 +1,9 @@
-~1.5 min. Part 3 asks a simple question: does this set of documents need an index at all? Start with the cheapest way in. The window holds what it always holds: the instructions, the tool list and the ticket.
+~1.5 min. Part 3 asks a simple question: what goes where? Two kinds of text reach the window: general instructions, and the store's domain knowledge. The window holds what it always holds: the instructions, the tool list and the ticket.
 
-[click] Some documents belong in the prompt. The prompt here means the instructions: the text at the start of every context, the slab at the floor of the window. Take the page that says when to hand a ticket to a team lead: a refund above 100 euro, a customer who mentions a lawyer, a third broken item in six months. It is one short page, it rarely changes, and every ticket checks it. Pasted into the instructions, it is there on every turn: no index to build, and no search that can miss it. (Exercise fixtures: `policies/escalation.md`.) [speaker: confirm which of the store's documents is small and stable enough; the hand-over page is our proposal.]
+[click] General instructions go in the instructions: the role of the agent, the steps of the job, the tone of the reply. They apply to every ticket, so they sit in the instructions slab at the floor of the window, read on every turn, with no search that can miss them. That is the job.
 
-How small is small? A model provider's retrieval guide sets the bar at what fits: under 200,000 tokens, about 500 pages. https://www.anthropic.com/news/contextual-retrieval By that bar the store's 25,000 tokens would fit. Fitting is not enough: you saw at the start of the chapter that pasted pages are reread on every turn, bury the one passage the ticket needs, and go stale when a policy changes. So small means: small enough that rereading it costs little and buries nothing. Stable means: the pasted copy does not go stale.
+[click] Domain knowledge sits behind the search: the store's policies and its past cases. A ticket needs one passage of them, not all of them, so the agent searches when a ticket needs it, and the passage comes in with its source. That is the paste-it-all-in problem from the start of the chapter, and the search is load it just in time. The general instructions turn grey: said.
 
-[click] The rest stays behind the search: the policies and the past cases. They are large, the support team updates the policies often, the past cases grow with every ticket, and a ticket needs one passage of them. That is the paste-it-all-in problem from the start of the chapter, and the search is load it just in time.
+The consultant again: the job description, which you read before every case; and the archive, which the assistant fetches from when you ask.
 
-The consultant again: the one sheet pinned above the desk, which you read every time; and the archive, which the assistant fetches from when you ask.
-
-Bridge: and some documents need no index for a different reason: you know their exact name.
+Bridge: and some domain knowledge needs no index either: you know its exact name.

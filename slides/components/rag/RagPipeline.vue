@@ -1,5 +1,5 @@
 <!-- RAG, the chapter's pipeline (shared: "Index once, search every time" builds it, "The components you can tune" marks its four components, the Part 2 slides show it small with their component lit). Pages use it and never redraw it.
-  Two rows. INDEXING TIME (once, and again when documents change): documents -chunking-> chunks -embedding-> index. QUERY TIME (on every search): query -embedding-> search (fed by the index) -closest few | refining-> passages -> the context window.
+  Two rows. INDEXING TIME (once, and again when documents change): documents -chunking-> chunks -embedding-> index. SEARCH TIME (on every search): query -embedding-> search (fed by the index) -closest few | refining-> passages -> the context window.
   The four components, with general names: 1 chunking, 2 embedding (on both rows), 3 the search method (the search box reads "search method" once knobs are on), 4 refining (the search-to-passages step: everything done to the results after the search, reranking first; labelled once knobs are on).
   Large (default): sized by its wrapper, viewBox 868 x 320. Small: the corner version, 300 px wide (top 100 px, right 56 px, under a one-line title), placed top right by the component itself (position absolute), all grey, no words, the knob numbers only, the lit component violet.
   lit: chunking | embedding | search | refining: that component violet. knobs: show the four numbered markers, "search method" and "refining" (default false large, true small). knobsAt: the markers appear one per click from this click (1 at knobsAt, 2 at knobsAt + 1, ...), each violet at its click. build: the large picture builds from this click: 0 caps and documents, build chunking and chunks, build + 1 embedding and index, build + 2 the query and the search, build + 3 the passages (each with a grey source dot) and the window; each part is violet at its click and navy after (large only). grey: every part grey (a callback); lit stays violet.
@@ -13,7 +13,7 @@ const p = withDefaults(defineProps<{ small?: boolean, lit?: Comp | '', knobs?: b
 const { t, now, clicks } = useDg()
 
 const D = {
-  indexing: 'INDEXING TIME', indexingNote: 'once, and again when documents change', query: 'QUERY TIME', queryNote: 'on every search',
+  indexing: 'INDEXING TIME', indexingNote: 'once, and again when documents change', query: 'SEARCH TIME', queryNote: 'on every search',
   documents: 'documents', chunking: 'chunking', chunks: 'chunks', embedding: 'embedding', index: 'index', queryBox: 'query',
   search: 'search', method: ['search', 'method'], closest: 'closest few', refining: 'refining', passages: 'passages', window: 'CONTEXT WINDOW',
 }
@@ -79,7 +79,7 @@ const MARKERS: { c: Comp, n: number, x: number, y: number }[] = [
         <text v-if="!small" x="450" y="148" text-anchor="middle" :style="lblK(1)">{{ w.index }}</text>
       </DgStep>
 
-      <!-- query time -->
+      <!-- search time -->
       <DgStep :at="B + 2" :appear="stepped">
         <DgTag v-if="!small" :x="20" :y="238" :w="100" :h="36" :lines="w.queryBox" :hi="live(2)" :bar="live(2) ? 'violet' : quiet ? false : 'navy'" />
         <rect v-else x="20" y="238" width="100" height="36" rx="5" style="fill:#fff; stroke:#b4b2c6; stroke-width:5" />

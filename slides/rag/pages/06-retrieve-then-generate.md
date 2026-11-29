@@ -13,9 +13,7 @@ diagram:
   passages: passages
   generate: GENERATE
   model: model
-  withQuestion: with the question
   answer: answer
-  answerNote: from the passages
 ---
 
 # Retrieve first, then generate

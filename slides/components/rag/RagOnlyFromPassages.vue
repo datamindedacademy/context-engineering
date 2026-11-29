@@ -1,6 +1,6 @@
-<!-- RAG, Extras, "Answer only from the passages". The window after one search (instructions, tool list, ticket, the tool call, two passages) on the left; the lines the instructions add on the right, one per click.
+<!-- RAG, Extras, "Answer only from the passages". The window after one search (instructions, tool list, ticket, two passages) on the left; the lines the instructions add on the right, one per click.
   State 01: the window. Clicks: 1 to 3 one rule each (a tag, with a grey note under it when the rule has one), violet at its click, navy after; the instructions slab turns violet at click 1 and a violet line leads from it to the rules.
-  diagram: window { cap, base: [instructions, tool list, ticket], call, query, passages: [2 lines] }, cap, rules: [{ text, note (optional) }] (three). -->
+  diagram: window { cap, base: [instructions, tool list, ticket], passages: [2 lines] }, cap, rules: [{ text, note (optional) }] (three). -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDg } from '../../composables/useDg'
@@ -10,7 +10,6 @@ const slabs = computed(() => [
   { label: t.value.window.base[0], tone: 'navy', hi: [1, 2, 3] },
   { label: t.value.window.base[1], tone: 'navy' },
   { label: t.value.window.base[2] },
-  { label: t.value.window.call, sub: t.value.window.query, h: 38 },
   ...(t.value.window.passages ?? []).map((p: string) => ({ label: p, h: 24, size: 13 })),
 ])
 </script>

@@ -42,11 +42,14 @@ The first time, the export needs a browser. If it asks for one, run
 | Chapter | File |
 | --- | --- |
 | Introduction | `parts/01-introduction.md` |
+| Workshop setup | `parts/07-workshop-setup.md` |
 | RAG | `parts/06-rag.md` |
 | MCP | `parts/05-mcp.md` |
 | Recap of day 1 | `parts/04-recap.md` |
 | Skills | `parts/02-skills.md` |
 | Subagents | `parts/03-subagents.md` |
+| Conclusions | `parts/08-conclusions.md` |
+| Extras, at the end of the deck | `parts/09-extras.md` |
 
 The Introduction, RAG and Skills chapters keep one file per slide, in `introduction/pages/`,
 `rag/pages/` and `skills/pages/`. The speaker notes of those slides are in the `notes/`
