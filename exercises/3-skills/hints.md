@@ -110,3 +110,8 @@ In `SKILL.md`, steps 2 and 3 become:
 
 Name the script and its argument, not a tool. The skill then also works in
 other apps.
+
+## The whole solution
+
+`solutions/3-skills/` at the root of the repository: `agent.py` and the
+`skills/refund/` folder.
