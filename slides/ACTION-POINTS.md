@@ -186,6 +186,16 @@ Presenter request: less text on the slides, no small grey sub text unless it car
 - Drafts waiting for the presenter (`slides/drafts/`): RAG "Small, stable documents go in the instructions" (new message: general instructions against domain knowledge) and Introduction "For every move: measure the change" (one simple drawing)
 - Titles · Not changed · two title passes were made and dropped (presenter); the low priority point stays open
 
+### 2026-11-29 · Polish
+
+- 14 slides · Updated · larger, centred drawings and even spacing; no words, titles or clicks changed (Frame 1, 5; Introduction 13; RAG 6, 8, 9, 14, 17, 20, 22; Skills 5, 7, 14, 21) · Polish
+- RAG · "Embedding: the model decides what is close" · Updated · the tag reads "Same texts, another model: another similarity." (was "Models differ: choose for your language."); the notes say why: its training data and its languages · Presenter
+- Frame · "Workshop setup" · Updated · five short numbered steps with the buttons and commands drawn; a QR code of the repository (verified) · Presenter: more concise and visual
+- Frame · "The exercises build the support agent with Agno" · Updated · sub lines removed; the two code lines the table names are marked · Presenter: more concise and visual
+- RAG · "Exercise: give the support agent a search" · Updated · one layout with the Skills exercise slide: the ticket, five steps with a small drawing each, the viewer · Presenter: more concise and visual
+- Skills · "Exercise: the refund procedure as a skill" · Updated · same layout as the RAG exercise slide · Presenter: more concise and visual
+- Drafts waiting for the presenter (`slides/drafts/`, not in the deck): RAG 19, Introduction 11, Introduction 2 "Instructions tell the model its job", Skills 1 "Typed from memory", Skills 9 "three levels", Skills 19 "Back to the ticket"
+
 ## General
 
 - [x] Add a trainer slide for Ege and Mario: one picture and some facts for each. Use placeholders for the pictures.

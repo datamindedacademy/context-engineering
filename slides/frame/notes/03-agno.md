@@ -2,7 +2,7 @@
 
 Left: the agent of the RAG chapter, exactly as it is in exercises/1-rag/agent.py. Agent runs the loop: it calls the model, runs the tools the model asks for, appends their results, and calls the model again. The model is OpenAILike, which talks to any provider that speaks the OpenAI chat format; the three settings come from exercises/.env. db keeps the conversation while the program runs and adds nothing to the window. tool_call_limit stops a run that keeps calling tools.
 
-Right: the words of this course, and where you find them in Agno.
+Right: the words of this course, and where you find them in Agno. The two marked lines in the code are the first two rows of the table: system_message is the instructions, tools holds the tools.
 The instructions are system_message, read from instructions.md. Agno adds nothing to it.
 A tool is a Python function, or a Toolkit, a group of functions, such as StoreTools in tools.py. Agno turns the name, the type hints and the docstring into the tool definition: the docstring is the description the model reads.
 The search of the RAG chapter is knowledge: a Knowledge over the index, and the model calls a tool named search_knowledge_base. From EX 4 on, the search is your own function, given to the agent as a tool like any other.

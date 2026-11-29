@@ -16,7 +16,7 @@ diagram:
   answer: "returns · 8th"
   miss: "size guide · 2nd"
   first: "old page · 1st"
-  rule: ["Models differ:", "choose for your language."]
+  rule: ["Same texts, another model:", "another similarity."]
 ---
 
 # Embedding: the model decides what is close

@@ -6,18 +6,16 @@ class: sm
 clicks: 0
 notes: frame/notes/02-workshop-setup.md
 diagram:
+  repo:
+    cap: THE REPOSITORY
+    url: [github.com/, datamindedacademy/, context-engineering]
+    qr: /images/frame/repo-qr.svg
   steps:
-    - b: Open the repository in Codespaces, with options
-      s: '<code>github.com/datamindedacademy/context-engineering</code>: the Codespaces badge, or Code → … → New with options'
-    - b: Fill in your OpenRouter API key
-      s: 'That page asks for the secret <code>MODEL_API_KEY</code>; then choose Create codespace'
-    - b: Choose Allow
-      s: 'VS Code asks to allow automatic tasks in this folder; that opens a terminal'
-    - b: Check that the agent runs
-      s: 'It lists the tickets, then answers one'
-      code: ['cd exercises', 'uv run python 2-mcp/agent.py --list', 'uv run python 2-mcp/agent.py broken-headphones']
-    - b: Open the viewer
-      s: '<code>exercises/runs/view.html</code> shows what the model read; reload it after each run'
+    - { b: Open it in Codespaces, btn: [Code, New with options] }
+    - { b: Paste your OpenRouter key, field: MODEL_API_KEY, btn: [Create codespace] }
+    - { b: Choose Allow, btn: [Allow] }
+    - { b: Check that it runs, code: ['cd exercises', 'uv run python 2-mcp/agent.py --list', 'uv run python 2-mcp/agent.py broken-headphones'] }
+    - { b: Open the viewer, path: runs/view.html }
 ---
 
 # Workshop setup

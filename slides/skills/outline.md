@@ -231,6 +231,6 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Section**: Exercise
 - **Beat**: remember
 - **Headline**: The exercise turns the refund procedure into a skill, on the same ticket.
-- **Visual**: words: the ticket (the broken headphones) and the four test tickets with a short note each; the five steps of the exercise, one line each; what to watch in the viewer (`runs/view.html`, opened with `uv run python -m support.view`).
+- **Visual**: the exercise form shared with the RAG exercise slide (29 November 2026): the ticket (the broken headphones) and the four test tickets as ids (what each tests is in the notes); the five steps, a few words each with a small drawing of the chapter (the window with five procedures, the folder, the description line, a step moving to a reference, the code box); what to watch in the viewer, a tag with `runs/view.html` and `uv run python -m support.view`.
 - **Sources**: `exercises/3-skills/README.md`, `exercises/README.md` (the viewer).
 - **Open**: `[added]` the lead-up slide (action points, General: "Add a short lead-up slide before each exercise"). The other chapters' lead-up slides may set a shared form; align when they exist.

@@ -7,6 +7,8 @@
 
 - 2026-11-29, polish: slides 6, 8, 9, 14, 17, 20 and 22 use the canvas better: larger drawings and text, centred between the title and the footer (RagClassic, RagMeaningWords, RagVector, RagEmbedding, RagFailedRetrievals, RagPlainSearch), and the column drawings of the remember slide the same size (RagRemember). Words, clicks and layout unchanged. Why: presenter, polish pass after the simplification (empty areas, uneven spacing).
 
+- 2026-11-29, polish, third pass: slide 23 (the exercise) made shorter and more visual, in one form with the Skills exercise slide: each step a few words with a small drawing of the chapter; the viewer rows became one tag with the path, the command and one grey line; the step details stay in the notes. Why: presenter, fewer words and a family look for the exercise slides.
+
 ## 1. The generic reply
 - 2026-11-23, section A fixes: the reply drops into the window as a slab, with an arrow to its words (Mario's order); window height 262 like slides 2 and 3; customer line cut to the name (visual and Feynman reviews).
 - 2026-11-24, feedback round 1: title cut to one line; notes drop the old 14-day rule; numbers rule applied.
@@ -108,6 +110,7 @@
 - 2026-11-27, slide action points and exercise review: ranks remeasured on the exercise index with the archived page in it: size guide 2nd, returns 8th (were 1st and 7th, archived page left out); the notes say the archived 14-day page is 1st and point to refining; the notes no longer say the notebook compares embedding models.
 - 2026-11-27, review of the second pass: a small grey point "old page · 1st" shows the first result; the rule tag ends at "choose for your language"; testing sentences removed from the notes (RagEmbedding).
 - 2026-11-29, simplification: the two-line note beside the map removed (what the model decided is in the notes); the rule tag cut to "Models differ: choose for your language." and moved up; clicks unchanged (click 2 turns the near miss coral).
+- 2026-11-29, polish, second pass: the rule tag reads "Same texts, another model: another similarity." (was "Models differ: choose for your language."); the notes of click 3 say that each model gives its own similarity for the same two texts, because of its training data and its languages. Why: presenter, the old line did not say what differs.
 
 ## 15. Search method
 - 2026-11-23, section B fixes: the exact-words hit is violet at its click; "+" and "=" on the caps line draw the merge; the two source lists dim at click 3; notes say why the slide leaves the sweater ticket (both reviews).

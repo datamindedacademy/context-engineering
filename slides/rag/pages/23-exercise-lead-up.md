@@ -13,18 +13,15 @@ diagram:
   steps:
     cap: THE STEPS
     rows:
-      - "A search by hand, in a notebook"
-      - Every document in the instructions
-      - "Agno's search, connected to the agent"
-      - Your own search tool over the policies
-      - "Repair the tool: its result and its description"
+      - { icon: notebook, text: 'A search by hand, in a notebook' }
+      - { icon: stuffed, text: Every document in the instructions }
+      - { icon: search, text: "Agno's search, on the agent" }
+      - { icon: tool, text: Your own search tool }
+      - { icon: repair, text: Repair its result and description }
   viewer:
-    cap: WATCH IN THE VIEWER
-    path: runs/view.html
-    rows:
-      - the tokens of each block, and over the run
-      - the query the model writes
-      - the files in each tool result
+    main: 'Watch in the viewer: runs/view.html'
+    cmd: uv run python -m support.view
+    note: 'the tokens of each block, the query, the files it finds'
 ---
 
 # Exercise: give the support agent a search

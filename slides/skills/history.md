@@ -4,6 +4,8 @@ What changed in which round and why, per slide.
 
 - 2026-11-29, polish: slides 5, 7, 14 and 21 use the canvas better: a larger logo, illustration and timeline (SkillHistory); the folder tree evenly spaced and the where tags under their columns (SkillFolder); the file text 15px and the drawing centred (SkillRareCases); larger text on the exercise slide (SkillExercise). Words, clicks and layout unchanged. Why: presenter, polish pass after the simplification (empty areas, uneven spacing).
 
+- 2026-11-29, polish, third pass: slide 21 (the exercise) made shorter and more visual, in one form with the RAG exercise slide: the test tickets as ids (their notes in the speaker notes), each step a few words with a small drawing of the chapter, the viewer tag with the path and the command. Why: presenter, fewer words and a family look for the exercise slides.
+
 ## 1. Typed from memory
 
 - Round skills-rework-2 fix (23 November 2026): notes define policy against procedure before the runs (Feynman); run connectors end straight on the cards (visual).
