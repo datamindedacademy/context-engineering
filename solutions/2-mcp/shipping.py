@@ -1,12 +1,16 @@
-"""MCP exercise, medium: the shipping server. One possible solution.
+"""MCP exercise: the shipping server. One possible solution.
 
-Copy it over exercises/2-mcp/servers/shipping.py to use it.
+Copy it over exercises/2-mcp/servers/shipping.py to use it. The tool is
+EX 3 to 5; the resources and the prompt at the bottom are the optional
+exercise on resources and prompts.
 """
 
 from datetime import datetime
+from pathlib import Path
 
 from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
+from mcp.server.mcpserver.resources import TextResource
 
 from support.store import Store, StoreError
 
@@ -36,6 +40,25 @@ def shipment(order_id: str) -> str:
     if shipped:
         lines.append(f"Shipped {_when(shipped['at'])}. Promised by {s['promised_by']}.")
     return "\n".join(lines)
+
+
+# Resources and prompts: one resource per policy, policy://returns, policy://late-delivery, ...
+# Fixed URIs rather than a template ("policy://{name}"): a client lists fixed
+# resources, so the app or the model can see which policies there are.
+for doc in store.policies():
+    name = Path(doc.path).stem
+    mcp.add_resource(TextResource(uri=f"policy://{name}", name=name, title=doc.meta.get("title"),
+                                  mime_type="text/markdown", text=doc.text))
+
+
+@mcp.prompt()
+def late_delivery(order_id: str) -> str:
+    """Draft a reply to a customer whose parcel is late."""
+    return (f"A customer asks where the parcel of order {order_id} is: it is late.\n"
+            f"1. Look up the shipment of order {order_id}.\n"
+            "2. Read the resource policy://late-delivery for what we offer.\n"
+            "3. Draft a short reply: where the parcel is, when it should arrive, and what "
+            "the policy offers. Say sorry once. Don't promise anything the policy doesn't.")
 
 
 if __name__ == "__main__":
