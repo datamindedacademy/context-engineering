@@ -9,12 +9,12 @@ title: "MCP"
 # MCP
 
 <!--
-Owner: Mario. Duration: 2h: 45 min theory (about 36.5 min of slides, the rest for questions), 75 min exercise (exercises/2-mcp/README.md).
+Owner: Mario. Duration: 2h: 45 min theory (about 38 min of slides, the rest for questions), 75 min exercise (exercises/2-mcp/README.md).
 
 The flow, the same for every chapter:
 1. The problem (~5.5 min): the support agent knows the store's rules but can't see the delivery date, so it refuses a refund the customer is owed. A hand-written tool fixes it, until a second agent needs the same tool and a second system (Stripe, for the refund) needs one in every agent: agents × systems. MCP is the shared protocol, with its own slide: one open standard, and ready-made servers from Stripe and Shopify.
 2. How MCP works (~8.5 min): to the model, an MCP tool is just a tool. Host, client, server. Resources and prompts, briefly. Building a server is easy: ten lines of Python, checked in the MCP Inspector.
-3. Design tools for the model (~15 min): two requests do the work, list and call, so every tool enters the window twice. Connecting every server fills the window (tool bloat), so load definitions when the task needs them. Design tools around tasks, not endpoints, write each of a tool's five parts for the model, and test them on real tickets.
+3. Design tools for the model (~15 min): two requests do the work, list and call, so every tool enters the window twice. Connecting every server fills the window (tool bloat), so load definitions when the task needs them. Design tools around tasks, not endpoints, write each of a tool's five parts for the model, and test them on real tickets. Then one slide introduces the exercise (~1.5 min: MCPTools in Agno, the three steps, the docs).
 4. MCP or not (~4.5 min): what a CLI is; the repaired support agent, with an interface chosen per system. The general rule (MCP, CLI or a plain function) comes back at the end of the course, once skills are in.
 5. One summary slide.
 
@@ -65,7 +65,7 @@ clicks: 5
 </svg>
 <div v-click="4" style="display: grid; grid-template-columns: auto 1fr 1fr; gap: 16px; align-items: center; margin-top: 0.6rem">
   <span class="sm-cap" style="white-space: nowrap">It has no connection to</span>
-  <div v-for="(t, k) in [['shipping', 'read the delivery date'], ['Stripe', 'refund the 89 euro']]" :key="t[0]" class="sm-tag sm-plain" style="display: flex; align-items: center; gap: 10px; padding: 8px 16px; white-space: nowrap" :style="{ opacity: $clicks >= 4 + k ? 1 : 0, transition: 'opacity 0.4s' }">
+  <div v-for="(t, k) in [['shipping', 'read the delivery date'], ['payments', 'refund the 89 euro']]" :key="t[0]" class="sm-tag sm-plain" style="display: flex; align-items: center; gap: 10px; padding: 8px 16px; white-space: nowrap" :style="{ opacity: $clicks >= 4 + k ? 1 : 0, transition: 'opacity 0.4s' }">
     <svg width="16" height="16" viewBox="0 0 18 18" style="flex: none"><path d="M4 4 L14 14 M14 4 L4 14" style="fill:none;stroke:#fc6b51;stroke-width:2.4;stroke-linecap:round"/></svg>
     <b style="font-size: 18px; color: #080635">{{ t[0] }}</b>
     <span style="margin: 0 0 0 auto; font-size: 16px; color: #686276">{{ t[1] }}</span>
@@ -828,6 +828,63 @@ Two tips from the same post. Paste the transcripts into a coding agent and ask i
 The Skills chapter uses the same loop for skills: test on real tasks first, then write.
 
 Source: https://www.anthropic.com/engineering/writing-tools-for-agents (11 Sep 2025). Agent evaluation deck (Jesús).
+
+Bridge: time to try it. You connect the support agent to its systems yourself.
+-->
+
+---
+layout: default
+title: "Exercise: connect the agent to its systems"
+label: 'MCP'
+class: sm
+clicks: 3
+---
+
+# Exercise: connect the agent to its systems
+
+<div style="display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: start; margin-top: 0.4rem">
+<div style="min-width: 0">
+<div class="sm-cap" style="margin-bottom: 8px">MCP in Agno</div>
+<div class="sm-code">
+
+```python
+from agno.tools.mcp import MCPTools
+
+agent = Agent(
+    ...,
+    tools=[
+        # local: Agno starts the server
+        MCPTools(command="python my_server.py"),
+        # remote: Agno connects to a URL
+        MCPTools(url="https://.../mcp",
+                 transport="streamable-http"),
+    ],
+)
+```
+
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; min-width: 0">
+  <div v-click="1" class="sm-tag"><b>Connect · EX 0–2</b><span>Swap a function for a server, then add 46 tools</span></div>
+  <div v-click="2" class="sm-tag"><b>Build · EX 3–5</b><span>Write the shipping server, check it in the Inspector</span></div>
+  <div v-click="3" class="sm-tag"><b>Share · EX 6</b><span>Same server, another app: opencode</span></div>
+</div>
+</div>
+
+<p class="sm-src">Docs: <a href="https://docs.agno.com/tools/mcp/overview">Agno MCPTools</a> · <a href="https://py.sdk.modelcontextprotocol.io/servers/tools/">MCP Python SDK</a> · Instructions: exercises/2-mcp/README.md</p>
+
+<!--
+~1.5 min. 75 minutes, the instructions are in exercises/2-mcp/README.md. Same ticket as the whole chapter: broken headphones from order 4417, and the agent can't see the delivery date.
+
+Left: what MCP looks like in Agno, the framework our agent is built with. One class, MCPTools. Give it the command that starts a local server and Agno starts it, asks for its tools with tools/list and passes every call through with tools/call: the two requests from Part 2. Give it a URL instead and it connects to a remote server. To the model, the result is just more tools.
+
+[click] Connect, EX 0 to 2. Swap the agent's orders function for the orders server we give you, and watch the window change. Then connect the shop admin server, 46 tools, and see what tool bloat costs.
+
+[click] Build, EX 3 to 5. Nobody ships a server for the in-house shipping system, so you write one with the MCP Python SDK, as on the slide "Building a server is the easy part". Check it in the Inspector, connect it, and the agent finally sees the delivery date.
+
+[click] Share, EX 6. Connect the same server to opencode, the coding assistant in the codespace, without changing a line. If you have time: run it over HTTP, and the optional exercise on resources and prompts.
+
+Docs at the bottom: Agno's MCPTools (https://docs.agno.com/tools/mcp/overview) and the MCP Python SDK (https://py.sdk.modelcontextprotocol.io/servers/tools/). The README links the page for each step.
 
 Bridge: so far we assumed the tool should be an MCP server at all. Often it shouldn't.
 -->

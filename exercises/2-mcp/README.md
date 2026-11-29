@@ -46,6 +46,9 @@ replace `StoreTools()` with Agno's `MCPTools`
 (`from agno.tools.mcp import MCPTools`), which takes the command that starts
 the server.
 
+Docs: [Agno `MCPTools` over stdio](https://docs.agno.com/tools/mcp/transports/stdio),
+[MCP architecture: host, client, server](https://modelcontextprotocol.io/docs/learn/architecture)
+
 <details><summary>Stuck?</summary>
 
 ```python
@@ -57,9 +60,10 @@ Run `broken-headphones` and open the page.
 
 **Look for:**
 
-- The tool definitions now come from the server: `find_orders` and
-  `read_order`. Click one. How does it differ from the definition of the
-  old `read_orders` function?
+- The tool definitions now come from the MCP server we connected. It
+  provides two tools: `find_orders` and `read_order`. Click one and look at
+  its name, description and inputs. Can you find where each part comes from
+  in `2-mcp/servers/orders.py`?
 - Compared with EX 0, the definitions take more tokens and the results far
   fewer. Which change comes from MCP, and which from how `orders.py` was
   written?
@@ -109,6 +113,9 @@ Open `2-mcp/servers/shipping.py` and do the three TODOs:
    message that tells the model what to do next. Any other exception reaches
    the model as "Error executing tool ..." and nothing more.
 
+Docs (MCP Python SDK v2): [Tools](https://py.sdk.modelcontextprotocol.io/servers/tools/),
+[Handling errors](https://py.sdk.modelcontextprotocol.io/servers/handling-errors/)
+
 ### EX 4. Test it in the MCP Inspector
 
 The Inspector is a page where you call a server's tools by hand, without an
@@ -122,9 +129,10 @@ It opens in your browser. Under **Servers**, switch the server on (it is
 listed as `uv`, the command that starts it).
 
 - **Tools**: pick your tool. Is its description the one you meant to write?
-- Call it with `4417`, `5140`, then with `9999` (no such order), then with `2577`
-  (an order that was cancelled). What does the model get back in each case?
+- Call it with `4417`, `5140`, then with `9999` (no such order). What does the model get back in each case?
   Does your error tell it what to do next?
+
+Docs: [MCP Inspector](https://modelcontextprotocol.io/docs/tools/inspector)
 
 
 ### EX 5. Connect it
@@ -138,23 +146,13 @@ again.
 ### EX 6. Same server, another app
 
 Your server isn't tied to the agent: any MCP client can start it. opencode,
-the coding assistant in this codespace, is one. Create `exercises/opencode.json` and add the following to it:
+the coding assistant in this codespace, is one. You add an MCP server to opencode with one terminal command:
 
-```json
-{
-  "$schema": "https://opencode.ai/config.json",
-  "mcp": {
-    "shipping": {
-      "type": "local",
-      "command": ["uv", "run", "python", "2-mcp/servers/shipping.py"]
-    }
-  }
-}
+```bash
+opencode mcp add shipping -- uv run python 2-mcp/servers/shipping.py
 ```
 
-opencode adds this file to the `opencode.json` at the root of the repository,
-which sets the model, and starts the server in the folder you started opencode
-in. So start it from `exercises/`, check that the server connects, and ask:
+Start it from `exercises/`, check that the server connects, and ask:
 
 ```bash
 cd exercises
@@ -166,14 +164,18 @@ opencode
 
 **Look for:** opencode calls your tool as `shipping_shipment`: it puts the
 server's name in front, so the tools of two servers can't clash. The
-description and inputs are the ones the agent saw. You wrote no code for
-opencode: the server stayed the same, only the client changed.
+description and inputs are the ones the agent saw. You wrote no additional code for
+opencode: the server stayed the same.
+
+Docs: [opencode MCP servers](https://opencode.ai/docs/mcp-servers)
 
 #### Dig deeper (optional): start the server yourself
 
-So far the client starts the server: one server process per client, gone
-when the client stops. A server can also run on its own and wait for
-clients over HTTP. That is how vendors ship theirs: a URL, not a command.
+You may have noticed that we always give the harness the command that
+starts the server. That is because so far the harness starts the server,
+and when we close the harness, the server stops too. A server can also run
+on its own and wait for clients to connect over HTTP. That is how vendors
+ship theirs.
 
 1. At the bottom of `2-mcp/servers/shipping.py`, change `mcp.run()` to
    `mcp.run("streamable-http")`. Then, in its own terminal, from
@@ -183,12 +185,12 @@ clients over HTTP. That is how vendors ship theirs: a URL, not a command.
    uv run python 2-mcp/servers/shipping.py
    ```
 
-   It listens on `http://127.0.0.1:8000/mcp`. Change it back to
-   `mcp.run()` when you are done.
-2. In `exercises/opencode.json`, swap the command for the URL:
+   It listens on `http://127.0.0.1:8000/mcp`.
+2. Remove the server you connected to opencode in EX 6 by deleting the file
+   `exercises/opencode.json`. Then connect opencode to the running server:
 
-   ```json
-   "shipping": { "type": "remote", "url": "http://127.0.0.1:8000/mcp" }
+   ```bash
+   opencode mcp add shipping --url http://127.0.0.1:8000/mcp
    ```
 
 3. Point the agent at the same server:
@@ -199,72 +201,41 @@ clients over HTTP. That is how vendors ship theirs: a URL, not a command.
 **Discuss:** who starts the server, who stops it, and where can it run? What
 does a server on a URL need that one on stdin/stdout doesn't?
 
----
-
-## Advanced: (still needs to be reviewed)
-
-### A. Optimize the servers
-
-Test your tools on more than one ticket, as on the slide "Test the tools on
-real tickets":
-
-1. Run `broken-headphones`, `where-is-my-kettle` (no order number in it)
-   and `three-issues` (a missing charger, a late parcel and a double charge).
-2. For each one, read every tool call on the page: wrong tool, wrong
-   arguments, a result that is too big, too many calls?
-3. Fix your shipping server: the name, the description, the inputs, the
-   result, the errors. The packing scans in the shipment record matter for
-   one of these tickets.
-4. Put the shop admin server back, but give the agent only the tools it needs:
-   `MCPTools(..., include_tools=[...])`. What do the definitions cost now?
-5. Run the three tickets again and fill in a before/after table: solved or
-   not, tool calls, tokens in the fullest window, tokens read over the run.
-
-### B. Build the client
-
-`MCPTools` does three things for you: it starts the server, asks for its
-tools, and passes each call through. Write it yourself, in about 40 lines,
-with the `mcp` SDK:
-
-1. Start the server and open a `ClientSession` over stdio.
-2. Call `list_tools()` and turn each tool into an Agno `Function` with the
-   same name, description and input schema.
-3. Give each function an entrypoint that calls `call_tool()` and returns the
-   text of the result.
-4. Print every message that goes to the server and back.
-
-**Done when** the page shows the same definitions as with `MCPTools`, and
-your printout shows one `tools/list` and one `tools/call` per tool the
-agent used.
-
-### C. Resources and prompts
-
-A server can offer more than tools: resources (content the app chooses to
-put in the window) and prompts (templates the user picks).
-
-1. Add the store's policies to your shipping server as resources, with
-   `@mcp.resource("policy://{name}")`. `store.policies()` gives you the
-   documents.
-2. Add one prompt, for example a reply template for late deliveries, with
-   `@mcp.prompt()`.
-3. Find both in the Inspector, under Resources and Prompts.
-4. `MCPTools` only passes tools to the model. To get a resource into the
-   window, read it yourself (with your client from B, or a short
-   `ClientSession`) and add it to the instructions as a `## ` section. Find
-   it on the page: the instructions block is now bigger.
-
-**Discuss:** who decides that this policy goes into the window: the model,
-the app or the user? What changes compared with a tool?
+Docs: [Running your server (SDK)](https://py.sdk.modelcontextprotocol.io/run/),
+[Agno `MCPTools` over HTTP](https://docs.agno.com/tools/mcp/transports/streamable_http),
+[MCP transports (spec)](https://modelcontextprotocol.io/specification/latest/basic/transports)
 
 ---
 
-## Debrief questions
+### Resources and prompts (Optional)
 
-- What does one server cost before the ticket arrives?
-- The agent read all 46 shop admin definitions at every call, and called
-  tools that couldn't answer the ticket. What did that cost? What would
-  have kept it away from them (fewer tools, clearer descriptions)?
-- The shop admin server can refund (`create_refund`), even though the
-  instructions say the agent can't. Who decided the agent gets that power?
-- Would the shipping system need an MCP server at all, or would a plain
-  function do? (The three questions from Part 3.)
+A server can offer more than tools: resources (documents to read) and
+prompts (templates to start a conversation from). The MCP spec gives each
+one to a different party: the model calls tools, the app picks resources,
+the user picks prompts.
+
+1. Add the store's policies to your shipping server, one resource each:
+   loop over `store.policies()` (each document has a `.path` and a `.text`)
+   and call `mcp.add_resource(TextResource(uri=..., name=..., text=...))`,
+   with `TextResource` from `mcp.server.mcpserver.resources`. The file name
+   makes a good URI: `policy://returns`, `policy://late-delivery`.
+2. Add one prompt with `@mcp.prompt()`: a reply template for a late
+   delivery that takes an order number.
+3. Find both in the Inspector, under **Resources** and **Prompts**.
+4. Restart opencode from `exercises/`. Type `/shipping:` and pick your
+   prompt, with `5140` as the order number. Then ask: "What does the
+   store's returns policy say? Use the shipping server."
+
+**Look for:** in opencode the prompt is a slash command: you chose it. The
+policy came in through a tool call, `read_mcp_resource`: the model chose it.
+Now run `broken-headphones` with the agent again: the page shows no
+resources and no prompts. `MCPTools` only passes tools on.
+
+**Discuss:** the spec says the app picks resources. Agno ignores them and
+opencode lets the model pick them. Who should decide that a policy goes
+into the window, and what does each choice cost?
+
+Docs: SDK [Resources](https://py.sdk.modelcontextprotocol.io/servers/resources/)
+and [Prompts](https://py.sdk.modelcontextprotocol.io/servers/prompts/);
+spec [Resources](https://modelcontextprotocol.io/specification/latest/server/resources)
+and [Prompts](https://modelcontextprotocol.io/specification/latest/server/prompts)
