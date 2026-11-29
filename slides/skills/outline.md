@@ -70,7 +70,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Section**: The problem
 - **Beat**: what can go wrong
 - **Headline**: Typed into each request from memory, the procedure changes with who types it, and so do the resolution and the reply.
-- **Visual**: contrast: the same headphones ticket, typed in by two colleagues from memory. Side by side: each typed request, then the resolution (one bold line each, a large "≠" between them) and the reply it led to (one refunds at once and the customer keeps the headphones; the other asks for a photo and the headphones back; those details are in the notes since the simplification of 29 November 2026). No order number, no amounts on the slide.
+- **Visual**: contrast: the same headphones ticket, typed in by two colleagues from memory. As one picture (redesign, 30 November 2026): the ticket forks into two lanes, one per colleague, each with the typed request, then a tag with the resolution (one bold line) and the reply it led to; the two tags face each other across a large "≠" (one refunds at once and the customer keeps the headphones; the other asks for a photo and the headphones back; those details are in the notes since the simplification of 29 November 2026). No order number, no amounts on the slide.
 - **Sources**: the policy (a full refund within 30 days of delivery; no photo and no return needed under 150 euro): `exercises/data/policies/broken-on-arrival.md`; the procedure: `exercises/3-skills/procedures/refund.md`; the ticket `broken-headphones` (order 4417, 89 euro, ordered 12 February, delivered 3 March): `exercises/data/tickets.json`, `orders.json`, `shipments.json`.
 - **Open**: the two typed requests and their replies are made up for the slide. `[verify]` with the course model that each typed request leads to the resolution shown; no model run yet. The agent of the Skills exercise only reads orders and shipments; the slides keep the agent as the MCP chapter left it (the notes say so).
 
@@ -135,7 +135,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Section**: How skills work
 - **Beat**: under the hood
 - **Headline**: A skill enters the window in three levels, each when needed.
-- **Visual**: mechanism: three levels enter the window: the description always, with the skill tools (about 800 tokens in the exercise, in the notes); the body on a match; references and scripts when needed; one cap and one bold line per level, no sub lines. The parts on the left stand beside their level, with no folder card, so the column does not read as file order.
+- **Visual**: mechanism, as three moments of the same window side by side (redesign, 30 November 2026, in the form of the Introduction's "The whole window is reread every turn"): LEVEL 1 the window as a ticket arrives (the instructions with the description line, the skill tools, the ticket), always; LEVEL 2 the body drops in, on a match; LEVEL 3 a reference drops in on top, when a step needs it. One cap and one bold line per window, no sub lines; the parts on disk are not drawn (each slab names its part). The skill tools cost (about 800 tokens) is in the notes.
 - **Sources**: Agent Skills overview (Anthropic): https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview; verified in `research/B.md` (G3). The skill tools and their cost: a recorded run of the exercise (`exercises/runs/20261126-142126-broken-headphones.jsonl`, counted with the viewer's encoding on 27 November 2026: the three tool definitions about 400 tokens, the framework's skill text in the instructions with the one skill about 400).
 - **Open**: `[verify]` the 800 tokens on the course model's run before the session (the encoding is the viewer's estimate).
 
@@ -214,7 +214,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Section**: When to use a skill, or not
 - **Beat**: solved
 - **Headline**: Back to the ticket: both tickets follow the team's procedure.
-- **Visual**: callback: both tickets, the headphones and the silent earbuds, in three rows, one per click: the skill (refund), the resolution (refund about 90 and about 60 euro, keep them), and one reply line both share, across both columns (four sentences in the team's order, signed "The support team"). The facts and the exact values in the notes.
+- **Visual**: callback, as one picture (redesign, 30 November 2026): both tickets, the headphones and the silent earbuds, run into one skill card (refund) and come out as their own resolution (refund about 90 and about 60 euro, keep them), one per click; then a dashed arrow from the skill to the reply line both share (four sentences in the team's order, signed "The support team"). The facts and the exact values in the notes.
 - **Sources**: the values of `broken-headphones` (order 4417, delivered 3 March, 15 days, refund 89 euro) and `silent-earbud` (order 5144, delivered 9 March, 9 days, refund 59 euro): `exercises/data/`; the limits: `exercises/data/policies/broken-on-arrival.md`, `policies/payments.md`; the solution: `solutions/3-skills/`.
 - **Open**: `[verify]` with the course model that the solution agent reaches both resolutions, and the same steps and form on three runs of each (the notes say so); the slide shows the team's form, not a recorded run.
 

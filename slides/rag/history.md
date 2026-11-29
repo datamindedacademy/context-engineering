@@ -146,6 +146,7 @@
 - 2026-11-27, slide action points and exercise review: notes: about 31,000 tokens; the exercise's instructions hold one store rule, as in its debrief.
 - 2026-11-27, review of the second pass: title "Small, stable documents go in the instructions" (was "... in the prompt"); cap IN THE INSTRUCTIONS; notes say "instructions" only.
 - 2026-11-29, simplification: the page note ("one page: the 100 euro limit") removed; the two grey why lines on each side cut to one bold line ("short, rarely changes", "large, changes often").
+- 2026-11-30, redesign: new message and title, "Instructions hold the job, a search the domain" (was "Small, stable documents go in the instructions"): general instructions (role, steps of the job, tone) into the instructions, domain knowledge behind the search (RagPromptOrIndex); the stable-against-changing idea, the why lines and the hand-over page are gone; notes rewritten. The same change in the Part 3 divider notes, the notes of 22, the outline (card 19, Promise, card 2), the chapter divider notes, the RAG row of "When to use what" and the first question of the extras flowchart. Why: presenter, approved draft.
 
 ## 20. A plain search instead
 - 2026-11-23, section C fixes: note "the number is a field, not in the text"; notes give the customer's reason to ask for order 2050; the meaning arrow ends on a bracket around the list, not on one row (both reviews).

@@ -9,8 +9,8 @@ diagram:
   cols: [Technology, Use it when, Not when, What it costs]
   rows:
     - name: RAG
-      use: ['many documents that change,', 'found by what they mean']
-      not: ['a short, stable page: <b>the prompt</b>', 'exact names: <b>a plain search</b>']
+      use: ['domain knowledge,', 'found by what it means']
+      not: ['general rules: <b>the instructions</b>', 'exact names: <b>a plain search</b>']
       cost: ['an index to keep up to date', 'answers as good as the search']
     - name: MCP
       use: ['a tool other agents also use,', 'per-user logins, or no shell']

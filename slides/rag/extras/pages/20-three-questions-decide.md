@@ -6,11 +6,11 @@ class: sm
 clicks: 4
 notes: rag/extras/notes/20-three-questions-decide.md
 diagram:
-  start: a set of documents
+  start: a text the agent needs
   yes: "yes"
   no: "no"
   questions:
-    - { q: [Small and, stable?], way: the prompt, eg: the hand-over rules }
+    - { q: ["General, for", every ticket?], way: the instructions, eg: "role, steps, tone" }
     - { q: [Found by exact, names or fields?], way: a plain search, eg: a past case by its number }
     - { q: [Can you keep, an index current?], way: "an index: RAG", eg: "policies, past cases" }
   last:

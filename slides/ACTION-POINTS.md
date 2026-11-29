@@ -195,7 +195,17 @@ Presenter request: less text on the slides, no small grey sub text unless it car
 - RAG · "Exercise: give the support agent a search" · Updated · one layout with the Skills exercise slide: the ticket, five steps with a small drawing each, the viewer · Presenter: more concise and visual
 - Skills · "Exercise: the refund procedure as a skill" · Updated · same layout as the RAG exercise slide · Presenter: more concise and visual
 - Frame · "Workshop setup" · Updated · the "Allow" step removed (it stays in the notes); the check runs the agent of the first exercise, `1-rag/agent.py sweater-return`, until the repository has its own setup check · Presenter
-- Drafts waiting for the presenter (`slides/drafts/`, not in the deck): RAG 19, Introduction 11, Introduction 2 "Instructions tell the model its job", Skills 1 "Typed from memory", Skills 9 "three levels", Skills 19 "Back to the ticket"
+
+### 2026-11-30 · Redesign of six slides (approved drafts)
+
+- Introduction · "Instructions tell the model its job" · Updated · three AGENTS.md cards became one folder tree (home, repo, subfolder), joined into the window · Redesign
+- Introduction · "For every move: measure the change" · Updated · the table became one picture: a stack of tasks runs twice through the agent, before and after the change · Redesign
+- RAG · "Instructions hold the job, a search the domain" · Updated · title was "Small, stable documents go in the instructions"; new message: general instructions in the instructions, domain knowledge behind a search; the stable-against-changing idea is dropped · Redesign (presenter)
+- RAG · Part 3 divider, "What to remember about RAG", chapter notes, extras "Three questions decide" · Updated · the old idea removed; the first question of the extras flowchart is "General, for every ticket?" · Redesign
+- Frame · "When to use what" · Updated · RAG row: "domain knowledge, found by what it means"; "general rules: the instructions" · Redesign
+- Skills · "Typed from memory, one ticket ends two ways" · Updated · the table became a fork: the ticket splits into two lanes, one per colleague · Redesign
+- Skills · "A skill enters the window in three levels" · Updated · three moments of the same window: always, on a match, when a step needs it · Redesign
+- Skills · "Back to the ticket: both follow the procedure" · Updated · both tickets run into one skill card and come out as their own resolution · Redesign
 
 ## General
 

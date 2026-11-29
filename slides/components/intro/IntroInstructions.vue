@@ -1,15 +1,15 @@
-<!-- Introduction, "Instructions tell the model its job". A light reminder: one instructions block at the floor of the window, made of two rows, the system prompt and AGENTS.md; what the system prompt holds and where the AGENTS.md files live point at their rows; the whole block is read at every turn.
-  State 01: the window with the instructions block (its name on top, the two rows inside). Clicks: 1 what the system prompt holds: three chips (role, rules, tone and format) and an arrow into the system prompt row (violet); 2 the AGENTS.md files: three file cards (home folder, repo, subfolder: the level only) and an arrow into the AGENTS.md row (violet); 3 the whole block violet and the note under the window: read at every turn.
-  diagram: window { cap }, block (the block's name), rows: [system prompt, AGENTS.md], holds: [3 chips], file (the file name), levels: [3 levels], every. -->
+<!-- Introduction, "Instructions tell the model its job". A light reminder: one instructions block at the floor of the window, made of two rows, the system prompt and AGENTS.md; what the system prompt holds (three chips) points at its row; the AGENTS.md files drawn as what they are: one folder tree (a card), the home folder, the repo inside it, a subfolder inside that, each with its own AGENTS.md at the end of its row. A bracket groups the three files and one arrow takes them into the AGENTS.md row: the agent reads them all and joins them into one text (the notes say it). Redesigned 30 November 2026 from the approved draft.
+  State 01: the window with the instructions block (its name on top, the two rows inside). Clicks: 1 the three chips and an arrow into the system prompt row (violet); 2 the folder tree, the bracket over its three files and the arrow into the AGENTS.md row (violet); 3 the whole block violet and the note under the window: read at every turn.
+  diagram: window { cap }, block, rows: [system prompt, AGENTS.md], holds: [3 chips], file, levels: [home folder, repo, subfolder], every. -->
 <script setup lang="ts">
 import { useDg } from '../../composables/useDg'
 const { t, now } = useDg()
 const CHIP = [{ x: 420, w: 100 }, { x: 532, w: 100 }, { x: 644, w: 176 }]
-const FILE_X = [420, 560, 700]
-// the instructions block and its two rows (bottom: system prompt, top: AGENTS.md)
 const B = { x: 72, y: 210, w: 186, h: 120 }
 const ROW = { sp: 286, md: 248, h: 30 }
 const MONO = 'font-family: ui-monospace, Menlo, monospace'
+// the folder tree: one row per level, each indented under the one before; the files in one column
+const T = { x: 420, y: 40, w: 400, h: 156 }, TY = [86, 126, 166], IND = 30, FX = 664
 </script>
 
 <template>
@@ -26,14 +26,16 @@ const MONO = 'font-family: ui-monospace, Menlo, monospace'
       <DgArrow :d="`M412 ${ROW.sp + ROW.h / 2} H252`" :tone="now(1) ? 'violet' : 'navy'" />
     </DgStep>
 
-    <DgStep :at="2">
-      <g v-for="(x, i) in FILE_X" :key="i">
-        <rect :x="x" y="62" width="120" height="84" rx="8" class="ix-card" :style="now(2) ? { stroke: '#543edc' } : undefined" />
-        <IxGlyph kind="doc" :x="x + 60" :y="90" :s="1" :tone="now(2) ? 'violet' : 'navy'" />
-        <text :x="x + 60" y="130" text-anchor="middle" :style="MONO + '; font-size:14px'">{{ t.file }}</text>
-        <text :x="x + 60" y="172" text-anchor="middle" class="dg-b" style="font-size:16px">{{ t.levels[i] }}</text>
+    <DgStep v-slot="{ now: n }" :at="2">
+      <rect :x="T.x" :y="T.y" :width="T.w" :height="T.h" rx="10" class="ix-card" :style="n ? { stroke: '#543edc' } : undefined" />
+      <g v-for="(lv, i) in t.levels" :key="i">
+        <path v-if="i > 0" :d="`M${T.x + 30 + (i - 1) * IND} ${TY[i - 1] + 8} V${TY[i] - 5} H${T.x + 22 + i * IND}`" class="dg-line g" style="stroke-width:1.5" />
+        <text :x="T.x + 24 + i * IND" :y="TY[i]" class="dg-b" style="font-size:16px">{{ lv }}</text>
+        <IxGlyph kind="doc" :x="FX" :y="TY[i] - 5" :s="0.9" :tone="n ? 'violet' : 'navy'" />
+        <text :x="FX + 18" :y="TY[i]" :style="MONO + '; font-size:15px'">{{ t.file }}</text>
       </g>
-      <DgArrow :d="`M412 104 H360 Q344 104 344 120 V${ROW.md + ROW.h / 2} H252`" :tone="now(2) ? 'violet' : 'navy'" />
+      <path :d="`M${T.x - 8} ${TY[0] - 16} h-10 V${TY[2] + 8} h10`" class="dg-line" :class="{ v: n }" />
+      <DgArrow :d="`M${T.x - 18} ${TY[1] - 4} H356 Q344 ${TY[1] - 4} 344 ${TY[1] + 8} V${ROW.md + ROW.h / 2} H252`" :tone="n ? 'violet' : 'navy'" />
     </DgStep>
 
     <DgStep :at="3">

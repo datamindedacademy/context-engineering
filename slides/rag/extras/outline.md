@@ -19,7 +19,7 @@ The names, numbers and citation rules of `rag/outline.md` apply here too. Card 2
 - **Beat**: solved
 - **Extra**: the flowchart of Part 3. Moved out of the flow on 27 November 2026 (slide action points: the flowchart slides go to an extras file at the end of the deck). In the flow it would fit in Part 3 after "Exact names need a plain search", before back to the ticket.
 - **Headline**: Three questions decide if a set of documents needs an index.
-- **Visual**: words: three questions as a small decision flow, in Mario's form.
+- **Visual**: words: three questions as a small decision flow, in Mario's form. Since 30 November 2026 the first question is "General, for every ticket?" (the instructions: role, steps, tone), in line with "Instructions hold the job, a search the domain"; the old first question "Small and stable?" is gone.
 - **Sources**: Anthropic, Effective context engineering for AI agents, 2025 (glob and grep just in time, no stale index; up-front retrieval for less dynamic content): https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents; Anthropic, Introducing Contextual Retrieval, Sep 2024 ("the simplest solution"): https://www.anthropic.com/news/contextual-retrieval
 - **Open**: `[added]` the wording of the three questions and of the fourth way in (search the live files).
 

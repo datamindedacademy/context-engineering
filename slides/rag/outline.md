@@ -10,7 +10,7 @@ Written down on 23 November 2026 from the approved storyboard in `story.md` (flo
 
 **Big idea.** RAG brings in only the passages a step needs, each with its source.
 
-**Promise.** You can give an agent one search tool over a large, changing set of documents that returns only the passages a step needs, each with its source; make that search find the right passage and not a near miss, with the creators' rules; and say when the instructions or a plain search is the better choice.
+**Promise.** You can give an agent one search tool over your domain documents that returns only the passages a step needs, each with its source; make that search find the right passage and not a near miss, with the creators' rules; and say when the instructions or a plain search is the better choice.
 
 **From.** When an agent must answer from their own documents, they paste the documents into the instructions, or hope the model knows.
 
@@ -79,7 +79,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Section**: The problem
 - **Beat**: what can go wrong
 - **Headline**: Pasting every policy and past case in buries the one passage that answers.
-- **Visual**: contrast: every policy and past case pasted into the instructions (the instructions slab grows and holds them, as on "Small, stable documents go in the instructions"), with their size; the passage that answers is one row among many. Trimmed (slide action points, 27 November 2026): two clicks, no look-alike outlines, no "read again on every turn" note; the look-alikes and the cost per turn are in the notes. The size and the passage are one bold line each, no grey line under them (simplification, 29 November 2026).
+- **Visual**: contrast: every policy and past case pasted into the instructions (the instructions slab grows and holds them, as on "Instructions hold the job, a search the domain"), with their size; the passage that answers is one row among many. Trimmed (slide action points, 27 November 2026): two clicks, no look-alike outlines, no "read again on every turn" note; the look-alikes and the cost per turn are in the notes. The size and the passage are one bold line each, no grey line under them (simplification, 29 November 2026).
 - **Sources**: `exercises/1-rag/README.md`, EX 2 (the instructions block about 31,000 tokens with every document, about 220 without); `solutions/1-rag/NOTES.md` (policies about 3,400 tokens, past cases about 28,000). Data `policies/returns-2024.md` (archived, 14 days), `policies/size-guide.md`, `policies/holiday-returns.md` (look-alikes, in the notes).
 - **Open**: Numbers on the slide (user, 24 November 2026): no order, customer or case ids; rounded values with "about"; exact values in the notes and Sources. The slide says about 31,000 tokens, the viewer's count in EX 2.
 
@@ -210,13 +210,13 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Section**: When to use RAG, or not
 
 ## 19. The instructions instead
-- **Title**: Small, stable documents go in the instructions
+- **Title**: Instructions hold the job, a search the domain
 - **Section**: When to use RAG, or not
 - **Beat**: goal
-- **Headline**: A small, stable set of documents goes straight into the instructions.
-- **Visual**: contrast: a small set of documents straight in the instructions, beside an index; one bold line of why on each side ("short, rarely changes", "large, changes often"), the page's content in the notes (simplification, 29 November 2026).
-- **Sources**: Anthropic, Introducing Contextual Retrieval, Sep 2024 (under 200,000 tokens): https://www.anthropic.com/news/contextual-retrieval; exercise data `policies/escalation.md` (the hand-over page); `exercises/1-rag/instructions.md` holds one store rule (broken on arrival), the same rule as in the policies (a debrief question).
-- **Open**: `[speaker: which of the store's documents is small and stable enough]`; the writer proposes the hand-over page (`policies/escalation.md`, the 100 euro limit) `[added]`; the 200,000-token value is in the notes only; The slide and What to remember say "instructions", not "prompt" (review, 27 November 2026).
+- **Headline**: General instructions go in the instructions; domain knowledge sits behind a search.
+- **Visual**: contrast (redesign, 30 November 2026): the same window; left, GENERAL INSTRUCTIONS, three chips (role, steps of the job, tone) go into a strip "the job" inside the instructions slab; right, DOMAIN KNOWLEDGE, the policies and past cases behind the index, and one passage comes into the window through the tool call. No "why" lines, no hand-over page; the idea of stable against changing documents is dropped. Two clicks; the left side turns grey at click 2.
+- **Sources**: `exercises/1-rag/instructions.md` (the agent's general instructions); the exercise data `policies/` and `cases/` (the domain knowledge behind the search).
+- **Open**: The slide and What to remember say "instructions", not "prompt" (review, 27 November 2026).
 
 ## 20. A plain search instead
 - **Title**: Exact names need a plain search

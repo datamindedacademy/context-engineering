@@ -12,17 +12,15 @@ diagram:
     call: "tool call: search"
     result: a passage, with its source
   prompt:
-    cap: IN THE INSTRUCTIONS
-    doc: when to hand over
-    slab: the hand-over rules
-    why: "short, rarely changes"
+    cap: GENERAL INSTRUCTIONS
+    chips: [role, steps of the job, tone]
+    slab: the job
   index:
-    cap: BEHIND A SEARCH
+    cap: DOMAIN KNOWLEDGE
     box: index
     docs: [policies, past cases]
-    why: "large, changes often"
 ---
 
-# Small, stable documents go in the instructions
+# Instructions hold the job, a search the domain
 
 <RagPromptOrIndex />

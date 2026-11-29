@@ -71,6 +71,10 @@ Three proposals and a judge (`.rework/rag-rework/restructure/`): 14 slides. The 
 - A Source line stays only where the slide shows the source's own numbers, quote or screenshot: removed on slide 3, kept on "One test: two thirds fewer failed retrievals".
 - The flow is now 21 slides with 3 dividers, about 33 minutes.
 
+### Redesign of slide 19 (30 November 2026, user decision)
+
+- Slide 19 changes its message and title: "Instructions hold the job, a search the domain" (was "Small, stable documents go in the instructions"). General instructions (role, steps of the job, tone) go in the instructions; domain knowledge (the policies, the past cases) sits behind a search. The idea of stable against changing documents is dropped from the chapter: the Part 3 divider notes, the notes of "What to remember about RAG", the Promise and card 2 of the outline, the chapter divider notes, the RAG row of "When to use what" and the first question of the extras flowchart ("General, for every ticket?") follow it. The Promise above is kept as it was written; the outline holds the new wording.
+
 ## The story
 
 

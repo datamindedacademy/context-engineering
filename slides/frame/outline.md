@@ -77,7 +77,7 @@ As in the chapters (`slides/COURSE-BRIEF.md`): spoken, plain, short sentences, s
 - **Section**: Conclusions
 - **Beat**: choose
 - **Headline**: Each technology has a need it fits, a cheaper choice for the other cases, and a cost; test each choice on your own tickets.
-- **Visual**: one table, one row per technology (RAG, MCP, Skills, Subagents): use it when, not when (with the alternative in bold), what it costs. At most two lines per column, each a plain claim that reads without the notes. One row per click, then the test line in violet serif.
+- **Visual**: one table, one row per technology (RAG, MCP, Skills, Subagents): use it when, not when (with the alternative in bold), what it costs. At most two lines per column, each a plain claim that reads without the notes. Since 30 November 2026 the RAG row reads "domain knowledge, found by what it means" and "general rules: the instructions" (the redesign of RAG 19: no stable against changing documents). One row per click, then the test line in violet serif.
 - **Sources**: the four decision flows: RAG "Three questions decide if you need an index" (`rag/extras/`), MCP "Three questions decide if a tool needs a server" (`parts/05-mcp.md`), Skills "Four questions decide if it belongs in a skill" (`skills/extras/`), Subagents "Four questions decide if work goes to a subagent" (`parts/03-subagents.md`); the costs from each chapter's trade-off slide ("What RAG gives you and what it depends on", "The team's steps load if the description matches", "Isolation buys a clean context, and costs a handoff") and the MCP flow's "A server costs".
 - **Component**: FrameWhenToUse
 - **Open**: `[speaker]` the name of the later course on agent evaluation; the Bridge to the close of the course.

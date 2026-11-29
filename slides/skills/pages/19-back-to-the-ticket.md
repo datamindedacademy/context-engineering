@@ -9,14 +9,11 @@ diagram:
   tickets:
     - lines: ["“My headphones arrived broken.", "I'd like my money back.”"]
     - lines: ["“… the left one makes", "no sound at all.”"]
-  rows:
-    - cap: SKILL
-      mono: true
-      cells: [refund, refund]
-    - cap: RESOLUTION
-      cells: ['refund about 90 euro, keep them', 'refund about 60 euro, keep them']
-    - cap: REPLY
-      span: 'Four sentences in the team’s order, signed “The support team”'
+  skill:
+    cap: SKILL
+    name: refund
+  resolution: ['refund about 90 euro, keep them', 'refund about 60 euro, keep them']
+  reply: 'Four sentences in the team’s order, signed “The support team”'
 ---
 
 # Back to the ticket: both follow the procedure

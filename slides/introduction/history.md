@@ -32,6 +32,7 @@
 - 2026-11-27, feedback round 2, Introduction action points: number only.
 - 2026-11-27, review of the Introduction: label "Part 1 of 3 · What the agent sees". Why: review finding 5.
 - 2026-11-29, simplification: the grey line under each AGENTS.md level is gone ("every project", "this project", "that folder"); the cards show the level only; the notes already say what each covers.
+- 2026-11-30, redesign: the three AGENTS.md cards became one folder tree (home folder, repo, subfolder, each with its AGENTS.md), a bracket over the files and one arrow into the AGENTS.md row (IntroInstructions); notes say what the tree shows. Why: presenter, approved draft.
 
 ## 3. A tool does what the model can't (was 4, earlier 3)
 - 2026-11-23, intro rework 2, section A fixes: the ticket is in the window from the start, so the tool call has a reason (Feynman review); slab order instructions, tool list, ticket, tool call, tool result. Tool call slab 22px / 14px as on the next slide. Notes open on "the model still only writes text" and map the assistant to the harness.
@@ -97,6 +98,7 @@
 - 2026-11-24, feedback round 2: title was "One ticket is not proof: measure the change"; now before the example, so the rows are general (the task you fixed, task 2 to 5), the count row says right answers; notes without tickets; Bridge opens the example. Why: feedback A, G.
 - 2026-11-27, feedback round 2, Introduction action points: the only place in the chapter that states the testing approach; slide unchanged. Notes: "each later chapter ends with this test" replaced by "the end of the course comes back to this test"; the Bridge says the example applies Part 3. Why: General action point on testing, action point "Introduction".
 - 2026-11-29, simplification: the line "The agent evaluation course goes deeper." is gone (the notes already point to the later course); the rule line has more space under the count row.
+- 2026-11-30, redesign: the table of five named rows became one picture: the stack of tasks runs twice through the agent, a row of ticks and crosses per run, a bar that counts the right answers (IntroMeasureChange); notes follow the new clicks. Why: presenter, approved draft.
 
 ## 12. Example divider (was 13)
 - 2026-11-24, feedback round 2: new divider "Before we move on: an example" (section index "Introduction · An example"), so the example block opens after the concepts. Why: feedback A.

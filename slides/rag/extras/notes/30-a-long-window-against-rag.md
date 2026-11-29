@@ -8,4 +8,4 @@ For the support agent: the store's 44 policy pages are about 3,400 tokens. They 
 
 Sending everyone the whole binder or sending them the page: the binder holds the answer more often, and costs everyone the reading.
 
-Where it fits, if you bring it into the flow: in Part 3, next to "The prompt instead".
+Where it fits, if you bring it into the flow: in Part 3, next to "Instructions hold the job, a search the domain".

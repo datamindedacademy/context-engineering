@@ -13,6 +13,7 @@ What changed in which round and why, per slide.
 - Feedback round 2 (24 November 2026): the customer's name removed from the slide (SkillTwoColleagues draws no customer line).
 - Feedback round 3, phase 2 (27 November 2026): notes: the exercise data path (`exercises/data/policies/`), and that the agent of the Skills exercise only reads orders and shipments (Skills: correct the notes that contradict the exercise).
 - 2026-11-29, simplification: the grey line under each resolution is gone (the notes say what each colleague's words lead to); the resolution is one bold line per column with a large "≠" on the divider between them; the reply row stays. Why: presenter, draft 6 approved with the reply row kept.
+- 2026-11-30, redesign: the table became one picture: the ticket forks into two lanes, one per colleague, each ending in a tag with the resolution and the reply, the "≠" between the tags (SkillTwoColleagues). Why: presenter, approved draft.
 
 ## 2. The instructions grow
 
@@ -72,6 +73,7 @@ What changed in which round and why, per slide.
 - Feedback round 3, phase 2 (27 November 2026): now slide 9; the skill tools slab in the window at level 1, "about 800 tokens" in the level note (SkillWindow: tools; SkillThreeLevels) (Skills: show the fixed cost of the skill tools). Notes name the three tools and the measured split.
 - Review fix (27 November 2026): the folder card and the folder name dropped from the disk column, cap "THE PARTS, BY LEVEL", so the column does not read as file order; notes say so.
 - 2026-11-29, simplification: the grey notes removed ("with the skill tools, about 800 tokens", "a reference, or a script's output"), and the sub lines "with one line per skill", "three definitions" and "the steps"; one cap and one bold line per level.
+- 2026-11-30, redesign: the three columns (part on disk, slab, level label) became three moments of the same window side by side, one per level (SkillThreeLevels); the first note paragraph follows. Why: presenter, approved draft.
 
 ## 10. A script runs outside the window (was 9)
 
@@ -155,6 +157,7 @@ What changed in which round and why, per slide.
 - Feedback round 3 (27 November 2026): now slide 18 (files renamed to 18-back-to-the-ticket) after the four questions and the test left the flow; Bridge leads to "What to remember about skills".
 - Feedback round 3, phase 2 (27 November 2026): now slide 19; trimmed to three rows (SKILL refund, RESOLUTION, REPLY "the team's four sentences"), shorter tickets, no reply cards and no facts row; the facts stay in the notes (SkillBothTickets rebuilt) (Skills: trim "Back to the ticket").
 - Review fix (27 November 2026): the reply row is one line both tickets share, across both columns; taller rows and larger text fill the slide (SkillBothTickets: span).
+- 2026-11-30, redesign: the table became one picture: both tickets run into one skill card and come out as their own resolution; a dashed arrow from the skill to the reply line (SkillBothTickets). Why: presenter, approved draft.
 
 ## 20. What to remember about skills (was 19)
 
