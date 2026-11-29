@@ -1,8 +1,11 @@
 # Context Engineering slides
 
-A [Slidev](https://sli.dev) deck for the Context Engineering course.
+The slides of the course, as a [Slidev](https://sli.dev) deck: Markdown files that
+Slidev turns into a presentation in your browser.
 
-## Preview and export
+## Open the slides
+
+You need [Node.js](https://nodejs.org) 20.12 or later.
 
 ```sh
 cd slides
@@ -10,38 +13,41 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3030. Use the arrow keys to navigate, `o` for the overview, and `p` for presenter mode.
+Then open http://localhost:3030. In a codespace, VS Code offers to open the forwarded
+port for you.
+
+| Key | What it does |
+| --- | --- |
+| Arrow keys, or space | The next or the previous step |
+| `o` | An overview of all slides |
+| `g` | Go to a slide by its number |
+| `f` | Full screen |
+
+For the presenter view, with the speaker notes, open http://localhost:3030/presenter.
+
+## Save the slides as a PDF
 
 ```sh
-npm run build
 npm run export -- --output context-engineering.pdf
 ```
 
-## Editable files
+The first time, the export needs a browser. If it asks for one, run
+`npx playwright install chromium` and export again.
 
-The deck uses [Slidev imports](https://sli.dev/features/importing-slides). Each chapter has its own file. Edit only the file for the chapter you own:
+## Where the slides are
 
-| File | Chapter | Day | Owner |
-| --- | --- | --- | --- |
-| `slides.md` | Deck settings, cover, overview, and chapter order | | Shared |
-| `parts/01-introduction.md` (chapter divider) and `introduction/` (one page per slide in `pages/`, described in `outline.md`) | Introduction | 1 | Ege |
-| `parts/06-rag.md` | RAG | 1 | Ege |
-| `parts/05-mcp.md` | MCP | 1 | Mario |
-| `parts/04-recap.md` | Recap of day 1 | 2 | TBD |
-| `parts/02-skills.md` | Skills | 2 | Ege |
-| `parts/03-subagents.md` | Subagents | 2 | Mario |
+`slides.md` holds the cover and the order of the chapters. Each chapter is one file in
+`parts/`:
 
-The Introduction keeps its outline and its slides in sync: after a change, run `python3 -I .claude/skills/course-rework/scripts/check_sync.py slides/introduction` from the repository root. `introduction/parked/` holds slides that left the Introduction and belong to the MCP and Subagents chapters. The `course-rework` skill in `.claude/skills/` is the method used for the rework.
+| Chapter | File |
+| --- | --- |
+| Introduction | `parts/01-introduction.md` |
+| RAG | `parts/06-rag.md` |
+| MCP | `parts/05-mcp.md` |
+| Recap of day 1 | `parts/04-recap.md` |
+| Skills | `parts/02-skills.md` |
+| Subagents | `parts/03-subagents.md` |
 
-Rules for parallel work:
-
-- Edit `slides.md` only to change the opening, the global settings, or the chapter order.
-- Put images in `public/images/<chapter>/` and refer to them as `/images/<chapter>/...`.
-- Put styles for one chapter in a `<style>` block in that chapter file.
-- `style.css` holds deck-wide styles. Agree on changes to it before you make them.
-- Do not change `theme/`. It is the shared Dataminded theme from [playground-agentic-slides](https://github.com/datamindedbe/playground-agentic-slides).
-
-## Runtime
-
-The deck uses Slidev 52.19.1. Use Node.js 20.12 or later and the locked dependencies.
-Floating Vue is pinned to 5.2.2 because 5.4.0 breaks the Twoslash integration.
+The Introduction, RAG and Skills chapters keep one file per slide, in `introduction/pages/`,
+`rag/pages/` and `skills/pages/`. The speaker notes of those slides are in the `notes/`
+folder next to them.
