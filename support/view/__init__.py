@@ -4,6 +4,8 @@
 
 writes runs/view.html. Open it in a browser; it needs no server. The agent
 rebuilds it after every conversation, so reload the page to see new ones.
+In a codespace the browser runs on your laptop and can't open that file, so
+serve() serves it at a localhost address, which VS Code forwards to the laptop.
 
 For each model call the page draws the context window, cut into blocks by
 support/blocks.py with a token count each. The same text often sits in many
@@ -13,12 +15,19 @@ text once.
 
 import hashlib
 import json
+import os
+import socket
+import subprocess
+import sys
+import time
 from pathlib import Path
 
 from support.blocks import blocks_of
 from support.trace import RUNS
 
 HERE = Path(__file__).resolve().parent
+IN_CODESPACE = os.environ.get("CODESPACES") == "true"
+PORT = 8765
 
 
 def _read(path: Path) -> list[dict]:
@@ -88,3 +97,28 @@ def build_page(runs_dir: Path = RUNS) -> Path:
     runs_dir.mkdir(parents=True, exist_ok=True)
     out.write_text(page)
     return out
+
+
+def _listening() -> bool:
+    try:
+        socket.create_connection(("127.0.0.1", PORT), timeout=0.2).close()
+        return True
+    except OSError:
+        return False
+
+
+def serve(runs_dir: Path = RUNS) -> str:
+    """Serve runs_dir on localhost:PORT, unless it already is, and return the page's address.
+
+    The server runs in the background and outlives this process, so a later
+    call finds it running and only returns the address.
+    """
+    if not _listening():
+        subprocess.Popen([sys.executable, "-m", "http.server", str(PORT), "--bind", "127.0.0.1",
+                          "--directory", str(runs_dir)],
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+        for _ in range(50):  # wait for it to listen, so the browser doesn't open on nothing
+            if _listening():
+                break
+            time.sleep(0.1)
+    return f"http://localhost:{PORT}/view.html"

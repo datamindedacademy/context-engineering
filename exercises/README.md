@@ -101,7 +101,9 @@ messages of the conversation unless you turn on `add_history_to_context`.
 Every conversation of every agent is recorded in `runs/`, one JSON file per conversation,
 with the exact request of every model call (see `support/trace.py`). After each
 message the agent rebuilds one page over all of them: `runs/view.html`.
-Open it in a browser once, then reload it to see new runs.
+Open it in a browser once, then reload it to see new runs. In a codespace,
+the agent prints a `http://localhost:8765/view.html` link instead: click it,
+then reload that tab.
 
 You only need to rebuild it by hand after you delete traces or change the
 viewer. That also opens it:
