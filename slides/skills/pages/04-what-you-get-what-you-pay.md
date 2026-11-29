@@ -9,22 +9,22 @@ diagram:
   flow:
     ticket: { cap: TICKET, lines: ['“… I''d like my', 'money back.”'] }
     desc: { cap: DESCRIPTION, lines: ['… or asks for', 'money back.'] }
-    proc: { cap: THE BODY, lines: ["the team's steps", and the reply form] }
+    proc: { cap: THE BODY, lines: ["the team's steps"] }
     hit: money back
     match: matches
     loads: loads
   get:
     cap: WHAT IT PROVIDES
     items:
-      - { b: "The team's steps on every such ticket" }
-      - { b: Only one line per skill up front }
-      - { b: One file to change when steps change }
+      - ["The team's steps", on every such ticket]
+      - [One line per skill, up front]
+      - One file to change
   pay:
     cap: WHAT TO KEEP IN MIND
     items:
-      - { b: The description must match the ticket }
-      - { b: Every load reads the whole body }
-      - { b: It may not load on every ticket }
+      - [The description, must match]
+      - [Every load reads, the whole body]
+      - It may not load
 ---
 
 # The team's steps load if the description matches

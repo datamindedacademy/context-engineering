@@ -1,6 +1,6 @@
 <!-- RAG, "Embedding". The index as one embedding model places it: every chunk a point, close in meaning is close together; the pipeline small in the corner, embedding lit. A drawing, not measured positions.
-  State 01: the map (a pale panel with its cap) with four groups of grey points and their names; the returns rule sits at the edge of the returns group, the size guide at the edge of the sizes group (navy points). Clicks: 1 the query lands as a violet point between them, nearer the size guide; two violet lines join it to both, which get their labels (with their ranks); a small grey point nearer still is the first result (old, a grey label: the archived returns page, said on "Refining"); 2 the size guide's point and label turn coral (the near miss), and the note on the right says what the model decided (violet at its click, navy after); 3 the rule, as a tag with a violet bar, under the note.
-  diagram: cap, groups: [{ name }] (four: payments, late parcels, returns, sizes and care), query, answer, miss, first (the small label of the first result, optional), note: [2 lines], rule: [lines]. -->
+  State 01: the map (a pale panel with its cap) with four groups of grey points and their names; the returns rule sits at the edge of the returns group, the size guide at the edge of the sizes group (navy points). Clicks: 1 the query lands as a violet point between them, nearer the size guide; two violet lines join it to both, which get their labels (with their ranks); a small grey point nearer still is the first result (old, a grey label: the archived returns page, said on "Refining"); 2 the size guide's point and label turn coral (the near miss; what the model decided is in the notes); 3 the rule, as a tag with a violet bar, on the right of the map.
+  diagram: cap, groups: [{ name }] (four: payments, late parcels, returns, sizes and care), query, answer, miss, first (the small label of the first result, optional), rule: [lines]. -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDg } from '../../composables/useDg'
@@ -49,14 +49,9 @@ const OLD = [398, 158]
       <text :x="ARC[0] + 14" :y="ARC[1] + 5" class="dg-b" :style="{ fontSize: '14px', fill: missOn ? '#c2412a' : '#080635', transition: 'fill 0.4s' }">{{ t.miss }}</text>
     </g>
 
-    <!-- 2 · what the model decided -->
-    <g v-click="2">
-      <text v-for="(l, i) in t.note" :key="i" x="552" :y="146 + i * 24" class="dg-b" :style="{ fontSize: '18px', fill: now(2) ? '#543edc' : '#080635' }">{{ l }}</text>
-    </g>
-
-    <!-- 3 · the rule -->
+    <!-- 2 · the near miss turns coral (above); 3 · the rule -->
     <g v-click="3">
-      <DgTag :x="552" :y="210" :w="316" :h="66" :lines="t.rule" :size="16" :lh="23" bar="violet" :hi="now(3)" />
+      <DgTag :x="552" :y="150" :w="316" :h="72" :lines="t.rule" :size="19" :lh="26" bar="violet" :hi="now(3)" />
     </g>
   </svg>
 </template>

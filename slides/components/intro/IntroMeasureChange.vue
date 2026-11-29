@@ -1,6 +1,6 @@
 <!-- Introduction, "For every move: measure the change". The same small set of tasks run twice (general labels since feedback round 2; the row key stays `ticket`), before a change to the context and after it: a tick (right reply) or a cross (wrong reply, coral) per task and run, and the right replies counted as ticks under each run. The marks are an illustration, not a measurement.
-  State 01: the column caps of the two runs and the first row only, the task you fixed (a tag): a cross before, a tick after (violet). Clicks: 1 the cap of the task column and the other rows, each with its mark before the change; 2 their marks after the change (new ticks violet), and the task that was right before and is wrong after gets its note (coral); 3 under a rule, the count row: its label and the ticks of each run as a tally (the after tally violet), and under the drawing the two lines: the rule (serif, violet) and the pointer to the later course (navy).
-  diagram: cols: [3 caps: tasks, before, after], rows: [{ ticket (the task's label), before (true | false), after (true | false) }] (five rows; the first is the task you fixed), broke (the note of a task that was right and broke), total (the label of the count row), say (the rule), more (the pointer to the later course). -->
+  State 01: the column caps of the two runs and the first row only, the task you fixed (a tag): a cross before, a tick after (violet). Clicks: 1 the cap of the task column and the other rows, each with its mark before the change; 2 their marks after the change (new ticks violet), and the task that was right before and is wrong after gets its note (coral); 3 under a rule, the count row: its label and the ticks of each run as a tally (the after tally violet), and under the drawing the rule (serif, violet); the pointer to the later course is in the notes.
+  diagram: cols: [3 caps: tasks, before, after], rows: [{ ticket (the task's label), before (true | false), after (true | false) }] (five rows; the first is the task you fixed), broke (the note of a task that was right and broke), total (the label of the count row), say (the rule). -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDg } from '../../composables/useDg'
@@ -49,7 +49,6 @@ const tallyX = (cx: number, n: number, k: number) => cx + (k - (n - 1) / 2) * 26
       </DgStep>
     </svg>
 
-    <p v-click="3" class="sm-say" style="margin-top: 6px">{{ t.say }}</p>
-    <p v-click="3" class="ix-line" style="font-size: 19px; margin-top: 8px">{{ t.more }}</p>
+    <p v-click="3" class="sm-say" style="margin-top: 20px">{{ t.say }}</p>
   </div>
 </template>

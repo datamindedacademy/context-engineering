@@ -1,6 +1,6 @@
-<!-- Introduction, "A tool does what the model can't". A tool as a box: the function the harness runs, what it adds (act, look up, compute), a name and a description; the description sits in the window, the result enters it.
-  State 01: the window with the instructions and the user message (the tool list slot stays empty), and the tool box with its function. Clicks: 1 what the function adds, three chips inside it (the answers to the three limits), 2 the name and description (a tag in the tool) and the tool list slab they become in the window, 3 the tool call the model writes and the arrow to the function, 4 the tool result back into the window, 5 the model's reply to the user drops in on top (violet), so the sequence ends on the answer.
-  diagram: window { cap, base: [instructions, tool list, user message, tool call, tool result, reply to the user] }, tool, fn, fnNote, does: [3 chips], tag, desc, call, result. -->
+<!-- Introduction, "A tool does what the model can't". A tool as a box: the function the harness runs, what it adds (act, look up, compute), a name and a description; the description sits in the window, the result enters it. No grey sub lines: who runs the function and when the description is read are in the notes.
+  State 01: the window with the instructions and the user message (the tool list slot stays empty), and the tool box with its function. Clicks: 1 what the function adds, three chips inside it (the answers to the three limits), 2 the name and description (a tag in the tool), a dashed arrow, and the tool list slab they become in the window, 3 the tool call the model writes and the arrow to the function, 4 the tool result back into the window, 5 the model's reply to the user drops in on top (violet), so the sequence ends on the answer.
+  diagram: window { cap, base: [instructions, tool list, user message, tool call, tool result, reply to the user] }, tool, fn, does: [3 chips], tag, call, result. -->
 <script setup lang="ts">
 import { useDg } from '../../composables/useDg'
 const { t, now } = useDg()
@@ -20,8 +20,7 @@ const { t, now } = useDg()
     <text x="520" y="92" class="dg-cap">{{ t.tool }}</text>
     <rect x="520" y="104" width="300" height="220" rx="16" class="dg-frame" />
     <DgSlab :x="536" :y="122" :w="268" :h="138" :rx="8" tone="navy" />
-    <text x="670" y="156" text-anchor="middle" class="dg-b" style="font-size:17px">{{ t.fn }}</text>
-    <text x="670" y="180" text-anchor="middle" class="dg-note">{{ t.fnNote }}</text>
+    <text x="670" y="169" text-anchor="middle" class="dg-b" style="font-size:17px">{{ t.fn }}</text>
 
     <DgStep :at="1">
       <DgSlab v-for="(d, i) in t.does" :key="i" :x="544 + i * 86" :y="204" :w="80" :h="38" :rx="6" :tone="now(1) ? 'violet' : 'ink'" :label="d" :size="14" />
@@ -30,7 +29,6 @@ const { t, now } = useDg()
     <DgStep :at="2">
       <DgTag :x="536" :y="274" :w="268" :h="30" :lines="t.tag" :bar="now(2) ? 'violet' : 'navy'" />
       <DgArrow d="M528 289 H278" :tone="now(2) ? 'violet' : 'grey'" dash />
-      <text x="408" y="314" text-anchor="middle" :class="now(2) ? 'dg-violet' : 'dg-note'">{{ t.desc }}</text>
     </DgStep>
 
     <DgStep :at="3">

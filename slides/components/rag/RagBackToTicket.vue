@@ -1,5 +1,5 @@
-<!-- RAG, "Back to the ticket". The sweater ticket (RagTicket, grey) and the window with the search tools of the exercise's solution (EX 5 and advanced A): two tool calls, each with its query, and their results, then the reply. The window is wider than on "One search" (x 322, w 232) and taller (y 20, h 300) so that each query reads at 14px; the queries and results are the ones the solution's tools return (measured on the exercise index). State 01: the ticket column and the window with the instructions, the tool list and the ticket (grey). Clicks: 1 the first tool call (the query as its label, the tool's name under it) and its result drop in (violet), with the click's note lines on the right; 2 the second tool call and its result drop in, with their note lines (the first note goes away); 3 the reply drops in (violet) and an arrow leads to its words (serif, in a tag) on the right; the notes go away; the agent glyph turns navy (it wrote the reply); 4 what no document holds: a cap and two dashed violet boxes under the reply (the facts of the order, the action).
-  diagram: ticket: [3 lines], customer, agent, window { cap, base: [instructions, tool list, ticket], calls: [{ q, tool }] (two), results: [{ label, sub }] (two), reply }, notes: [[lines], [lines]] (one list per tool call), reply { cap, lines }, missing { cap, items: [2 lines] }. -->
+<!-- RAG, "Back to the ticket". The sweater ticket (RagTicket, grey) and the window with the search tools of the exercise's solution (EX 5 and advanced A): two tool calls, each with its query, and their results, one line each (the tool names and the other pages and cases found are in the notes), then the reply. The window is wider than on "One search" (x 322, w 232) and taller (y 20, h 300) so that each query reads at 14px; the queries and results are the ones the solution's tools return (measured on the exercise index). State 01: the ticket column and the window with the instructions, the tool list and the ticket (grey). Clicks: 1 the first tool call (the query as its label) and its result drop in (violet), with the click's note lines on the right; 2 the second tool call and its result drop in, with their note lines (the first note goes away); 3 the reply drops in (violet) and an arrow leads to its words (serif, in a tag) on the right; the notes go away; the agent glyph turns navy (it wrote the reply); 4 what no document holds: a cap and two dashed violet boxes under the reply (a fact of the order, an action; short labels).
+  diagram: ticket: [3 lines], customer, agent, window { cap, base: [instructions, tool list, ticket], calls: [2 queries], results: [2 lines], reply }, notes: [[lines], [lines]] (one list per tool call), reply { cap, lines }, missing { cap, items: [2 lines] }. -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDg } from '../../composables/useDg'
@@ -10,13 +10,13 @@ const slabs = computed(() => [
   { label: W.value.base[1], h: 22, tone: 'soft', muted: true },
   { label: W.value.base[2], h: 22, muted: true },
   ...[0, 1].flatMap((k) => [
-    { label: W.value.calls[k].q, sub: W.value.calls[k].tool, h: 36, size: 14, at: k + 1, muted: clicks.value > k + 1 },
-    { label: W.value.results[k].label, sub: W.value.results[k].sub, h: 36, size: 14, at: k + 1, tone: clicks.value >= 3 ? 'navy' : 'soft' },
+    { label: W.value.calls[k], h: 26, size: 14, at: k + 1, muted: clicks.value > k + 1 },
+    { label: W.value.results[k], h: 26, size: 14, at: k + 1, tone: clicks.value >= 3 ? 'navy' : 'soft' },
   ]),
   { label: W.value.reply, h: 26, at: 3 },
 ])
 // the note lines of click k sit beside its two slabs
-const noteY = (k: number, s: any[]) => s[4 + k * 2].y + 4
+const noteY = (k: number, s: any[]) => s[4 + k * 2].y - 2
 </script>
 
 <template>
@@ -27,7 +27,7 @@ const noteY = (k: number, s: any[]) => s[4 + k * 2].y + 4
         <template v-for="k in [0, 1]" :key="k">
           <g v-if="clicks === k + 1">
             <path :d="`M562 ${s[4 + k * 2].y + 2} h8 V${s[3 + k * 2].y + s[3 + k * 2].h - 2} h-8`" class="dg-line v" />
-            <text v-for="(l, j) in t.notes[k]" :key="j" x="582" :y="noteY(k, s) + 8 + j * 22" class="dg-b" :style="{ fontSize: '15px', fill: j === 0 ? '#543edc' : '#080635' }">{{ l }}</text>
+            <text v-for="(l, j) in t.notes[k]" :key="j" x="582" :y="noteY(k, s) + 14 + j * 20" class="dg-b" :style="{ fontSize: '15px', fill: j === 0 ? '#543edc' : '#080635' }">{{ l }}</text>
           </g>
         </template>
         <DgStep :at="3">

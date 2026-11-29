@@ -16,8 +16,8 @@ diagram:
   resolution:
     cap: RESOLUTION
     cells:
-      - { main: Refunds at once, note: the customer keeps the headphones }
-      - { main: No refund yet, note: a photo and the headphones back first }
+      - { main: Refunds at once }
+      - { main: No refund yet }
   reply:
     cap: REPLY
     cells:

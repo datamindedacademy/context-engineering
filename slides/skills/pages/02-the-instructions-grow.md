@@ -14,8 +14,8 @@ diagram:
     sub: with five procedures
     ticket: ticket
   procs: [refund, double charge, late parcel, missing item, return]
-  needed: [refund, the one this ticket needs]
-  others: [the other four, read on every turn anyway]
+  needed: the one this ticket needs
+  others: the other four, read anyway
 ---
 
 # In the instructions, every turn reads all five

@@ -11,16 +11,14 @@ diagram:
   window:
     cap: CONTEXT WINDOW
     instr: instructions
-    sub: with one line per skill
     ticket: ticket
-    tools: [skill tools, three definitions]
+    tools: [skill tools]
   levels:
     - disk: name + description
       slab: description
       cap: LEVEL 1
       main: always
-      note: with the skill tools, about 800 tokens
-    - disk: [SKILL.md body, the steps]
+    - disk: SKILL.md body
       mono: true
       slab: SKILL.md body
       cap: LEVEL 2
@@ -30,7 +28,6 @@ diagram:
       slab: a reference
       cap: LEVEL 3
       main: when a step needs it
-      note: a reference, or a script's output
 ---
 
 # A skill enters the window in three levels

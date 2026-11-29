@@ -1,15 +1,15 @@
-<!-- Skills, "Typed from memory". The same headphones ticket, typed in by two colleagues from memory, side by side; under each typed request, the resolution and the reply it led to. The table form of "Back to the ticket" (SkillBothTickets): row caps on the left, two columns, the divider grows with the rows.
-  State 01: the ticket (quoted, serif). Clicks: 1 the two typed requests (colleague A and B, monospace in white cards), 2 the two resolutions, 3 the two replies (serif, in reply cards). The row of the current click is violet; earlier rows stay navy (the picture builds up).
-  diagram: ticket (one line), cols: [two column heads], typed: { cap, cells: [[lines], [lines]] }, resolution: { cap, cells: [{ main, note }] (two) }, reply: { cap, cells: [[lines], [lines]] }. -->
+<!-- Skills, "Typed from memory". The same headphones ticket, typed in by two colleagues from memory, side by side; under each typed request, the resolution and the reply it led to. The table form of "Back to the ticket" (SkillBothTickets): row caps on the left, two columns, the divider grows with the rows. The resolution is one bold line per column, with a large "≠" on the divider between them; no grey note under it since the simplification of 29 November 2026 (in the notes).
+  State 01: the ticket (quoted, serif). Clicks: 1 the two typed requests (colleague A and B, monospace in white cards), 2 the two resolutions and the "≠", 3 the two replies (serif, in reply cards). The row of the current click is violet; earlier rows stay navy (the picture builds up).
+  diagram: ticket (one line), cols: [two column heads], typed: { cap, cells: [[lines], [lines]] }, resolution: { cap, cells: [{ main }] (two) }, reply: { cap, cells: [[lines], [lines]] }. -->
 <script setup lang="ts">
 import { useDg } from '../../composables/useDg'
 const { t } = useDg()
 // the two columns: left edge of each cell
 const COL = [150, 530], W = 300
 // the rows: the typed request (a card), the resolution (text), the reply (a card)
-const TYPED = { y: 116, h: 64 }, RES = { y: 228 }, REPLY = { y: 276, h: 64 }
+const TYPED = { y: 116, h: 64 }, RES = { y: 232 }, REPLY = { y: 272, h: 64 }
 // bottom of each row, for the divider between the columns and the rule under the row
-const BOT = [192, 258, 348]
+const BOT = [192, 256, 344]
 const MONO = { fontFamily: 'ui-monospace, Menlo, monospace', fontSize: '14px' }
 </script>
 
@@ -30,11 +30,11 @@ const MONO = { fontFamily: 'ui-monospace, Menlo, monospace', fontSize: '14px' }
     </DgStep>
 
     <DgStep v-slot="{ now: n }" :at="2" :cap="t.resolution.cap" :cx="0" :cy="RES.y">
-      <path :d="`M510 ${BOT[0]} V${BOT[1]}`" class="dg-line g" style="stroke-width:1" />
+      <path :d="`M510 ${BOT[0]} V${RES.y - 30} M510 ${RES.y + 12} V${BOT[1]}`" class="dg-line g" style="stroke-width:1" />
       <g v-for="(c, k) in t.resolution.cells" :key="k">
-        <text :x="COL[k]" :y="RES.y" class="dg-b" :class="{ 'dg-violet': n }" style="font-size:17px">{{ c.main }}</text>
-        <text :x="COL[k]" :y="RES.y + 21" class="dg-note">{{ c.note }}</text>
+        <text :x="COL[k]" :y="RES.y" class="dg-b" :class="{ 'dg-violet': n }" style="font-size:20px">{{ c.main }}</text>
       </g>
+      <text x="510" :y="RES.y + 4" text-anchor="middle" class="dg-serif" :style="{ fontSize: '36px', fill: n ? '#543edc' : '#080635' }">≠</text>
       <path :d="`M0 ${BOT[1]} H868`" style="stroke:#e4e3ec; stroke-width:1" />
     </DgStep>
 

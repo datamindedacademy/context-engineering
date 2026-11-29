@@ -1,6 +1,6 @@
 <!-- Skills, "A script runs outside the window". Callback of "Three levels" (same window, grey: the instructions block with the skill's description line, the skill tools when window.tools is given, the ticket and the loaded body); the skill's script runs outside the window, and only its output drops in.
-  State 01: the grey window. Clicks: 1 the call to the script drops in, the step that asks for it on the left of the body (the step must say "run"), the script appears outside the window (a box with its name and a few grey lines of its code) with its arrow and note (its code stays outside), 2 the output drops in (its real first lines), with the arrow back and its note on the left; the call, its arrow and the step's note turn grey.
-  diagram: window { cap, instr, sub, ticket, tools?: [label, sub] }, desc, body, step: [2 lines], call, script, code: [three short lines of the script], outside: [2 lines], output: [lines], back: [2 lines]. -->
+  State 01: the grey window. Clicks: 1 the call to the script drops in, the step that asks for it on the left of the body (one bold line; the step must say "run"), the script appears outside the window (a box with its name and a few grey lines of its code) with its arrow and its label under it (one bold line: it runs outside), 2 the output drops in (its real first lines), with the arrow back and its label on the left (one bold line); the call, its arrow and the step's label turn grey.
+  diagram: window { cap, instr, sub?, ticket, tools?: [label, sub?] }, desc, body, step (one line), call, script, code: [three short lines of the script], outside (one line), output: [lines], back (one line). -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDg } from '../../composables/useDg'
@@ -8,7 +8,7 @@ const { t } = useDg()
 const MONO = { fontFamily: 'ui-monospace, Menlo, monospace', fontSize: '13px' }
 const rows = computed(() => [{ label: t.value.desc, size: 14 }])
 // the skill tools, grey, as on "Three levels"
-const tools = computed(() => (t.value.window?.tools ? { label: t.value.window.tools[0], sub: t.value.window.tools[1], h: 38, tone: 'soft', muted: true } : undefined))
+const tools = computed(() => (t.value.window?.tools ? { label: t.value.window.tools[0], sub: t.value.window.tools[1], h: t.value.window.tools[1] ? 38 : 26, tone: 'soft', muted: true } : undefined))
 // the index of the output slab: 0 instructions, (tools), ticket, body, call, output
 const OUT = computed(() => (tools.value ? 5 : 4))
 const more = computed(() => [
@@ -29,9 +29,8 @@ const more = computed(() => [
       </template>
       <template #default="{ s, ix }">
         <DgStep v-if="t.step" v-slot="{ now: n }" :at="1" after="done">
-          <text x="312" :y="s[ix.more].y + 24" text-anchor="end" class="dg-b" :class="{ 'dg-violet': n }" style="font-size:17px">{{ t.step[0] }}</text>
-          <text x="312" :y="s[ix.more].y + 46" text-anchor="end" class="dg-note">{{ t.step[1] }}</text>
-          <DgArrow :d="`M318 ${s[ix.more].y + 18} H${s[ix.more].x - 6}`" :tone="n ? 'violet' : 'grey'" />
+          <text x="312" :y="s[ix.more].y + s[ix.more].h / 2 + 6" text-anchor="end" class="dg-b" :class="{ 'dg-violet': n }" style="font-size:17px">{{ t.step }}</text>
+          <DgArrow :d="`M318 ${s[ix.more].y + s[ix.more].h / 2} H${s[ix.more].x - 6}`" :tone="n ? 'violet' : 'grey'" />
         </DgStep>
         <DgStep v-slot="{ now: n }" :at="1">
           <DgArrow :d="`M532 ${s[ix.more + 1].y + 11} H612`" :tone="n ? 'violet' : 'grey'" />
@@ -39,13 +38,11 @@ const more = computed(() => [
             <text x="730" :y="s[ix.more + 1].y + 13" text-anchor="middle" class="dg-b" style="font-size:15px">{{ t.script }}</text>
             <text v-for="(l, j) in t.code" :key="j" x="636" :y="s[ix.more + 1].y + 38 + j * 18" :style="{ ...MONO, fill: '#8a88a3' }">{{ l }}</text>
           </DgSlab>
-          <text x="620" :y="s[ix.more + 1].y + 116" class="dg-b" :class="{ 'dg-violet': n }" style="font-size:17px">{{ t.outside[0] }}</text>
-          <text x="620" :y="s[ix.more + 1].y + 138" class="dg-note">{{ t.outside[1] }}</text>
+          <text x="620" :y="s[ix.more + 1].y + 116" class="dg-b" :class="{ 'dg-violet': n }" style="font-size:17px">{{ t.outside }}</text>
         </DgStep>
         <DgStep v-slot="{ now: n }" :at="2">
           <DgArrow :d="`M730 ${s[ix.more + 1].y - 13} V${s[ix.more + 2].y + 30} H534`" :tone="n ? 'violet' : 'navy'" />
-          <text x="312" :y="s[ix.more + 2].y + 36" text-anchor="end" class="dg-b" :class="{ 'dg-violet': n }" style="font-size:17px">{{ t.back[0] }}</text>
-          <text x="312" :y="s[ix.more + 2].y + 58" text-anchor="end" class="dg-note">{{ t.back[1] }}</text>
+          <text x="312" :y="s[ix.more + 2].y + s[ix.more + 2].h / 2 + 6" text-anchor="end" class="dg-b" :class="{ 'dg-violet': n }" style="font-size:17px">{{ t.back }}</text>
         </DgStep>
       </template>
     </SkillWindow>

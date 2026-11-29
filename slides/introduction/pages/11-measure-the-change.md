@@ -16,7 +16,6 @@ diagram:
   broke: the change broke it
   total: right answers
   say: Keep the change only if the set gets better.
-  more: The agent evaluation course goes deeper.
 ---
 
 # For every move: measure the change

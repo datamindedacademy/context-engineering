@@ -1,13 +1,13 @@
-<!-- Skills, "A skill may not load". The cracked-vacuum ticket and the agent on the left (SkillTicket); the window (SkillWindow, same frame as "One procedure per ticket"): the instructions block with one line per skill, the ticket, and no skill loaded. Right, below: the skill on disk with its step 5 (the refund limit), not loaded. The refund call drops in with nothing to stop it; the refund tool's refusal drops in on top: the check that holds is in code.
-  State 01: the ticket, the agent and the window (no line violet). Clicks: 1 the skill on disk (cap, file, step 5), dashed to its line in the instructions, 2 the refund call drops in coral (the danger), with its note, 3 the refusal drops in, with its note (the check in code). The skill card, the call and its note turn grey once the next click passes.
-  diagram: ticket: [lines], agent, window { cap, instr, sub, ticket }, descs: [five skill names, the refund one first], skill: { cap, file, step: [2 lines] }, call, danger: [2 lines], result: [label, sub], held: [2 lines]. -->
+<!-- Skills, "A skill may not load". The cracked-vacuum ticket and the agent on the left (SkillTicket); the window (SkillWindow, same frame as "One procedure per ticket"): the instructions block with one line per skill, the ticket, and no skill loaded. Right, below: the skill on disk with its steps 4 and 5 (the limits), not loaded. The refund call drops in with nothing to stop it; the refund tool's refusal drops in on top: the check that holds is in code, drawn as the Introduction's code box with an arrow into the refusal.
+  State 01: the ticket, the agent and the window (no line violet). Clicks: 1 the skill on disk (cap, file, steps), dashed to its line in the instructions, 2 the refund call drops in coral (the danger), with one coral line, 3 the refusal drops in (one word), with the code box, its arrow into the refusal and one bold line. The skill card, the call and its line turn grey once the next click passes. No grey notes since the simplification of 29 November 2026 (in the notes).
+  diagram: ticket: [lines], agent, window { cap, instr, sub, ticket }, descs: [five skill names, the refund one first], skill: { cap, file, step: [2 lines] }, call, danger, result, code (the code box's label), held (each one string). -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDg } from '../../composables/useDg'
 const { t } = useDg()
 const more = computed(() => [
   { label: t.value.call, h: 22, size: 13, mono: true, at: 2 },
-  { h: 34, at: 3 },
+  { h: 30, at: 3 },
 ])
 // the slab of the call and of the refusal: after the instructions block and the ticket
 const CALL = 2, RES = 3
@@ -27,8 +27,7 @@ const MONO_S = { fontFamily: 'ui-monospace, Menlo, monospace', fontSize: '13px' 
           <text :x="box.x + box.w / 2" :y="Math.round(box.y + box.h / 2 + 13 * 0.35)" text-anchor="middle" :style="MONO_S">{{ t.call }}</text>
         </g>
         <g v-if="i === RES">
-          <text :x="box.x + box.w / 2" :y="box.y + 15" text-anchor="middle" style="font-size:15px">{{ t.result[0] }}</text>
-          <text :x="box.x + box.w / 2" :y="box.y + 29" text-anchor="middle" style="font-size:13px; font-weight:400">{{ t.result[1] }}</text>
+          <text :x="box.x + box.w / 2" :y="box.y + 21" text-anchor="middle" style="font-size:15px">{{ t.result }}</text>
         </g>
       </template>
       <template #default="{ s, rows: r, ix }">
@@ -39,12 +38,12 @@ const MONO_S = { fontFamily: 'ui-monospace, Menlo, monospace', fontSize: '13px' 
           <text v-for="(l, j) in t.skill.step" :key="j" x="598" :y="248 + j * 24" style="font-size:16px">{{ l }}</text>
         </DgStep>
         <DgStep v-slot="{ now: n }" :at="2" after="done">
-          <text x="580" :y="s[ix.more].y + 18" class="dg-b" :style="{ fontSize: '17px', fill: n ? '#c2412a' : undefined }">{{ t.danger[0] }}</text>
-          <text x="580" :y="s[ix.more].y + 40" class="dg-note">{{ t.danger[1] }}</text>
+          <text x="580" :y="s[ix.more].y + 17" class="dg-b" :style="{ fontSize: '17px', fill: n ? '#c2412a' : undefined }">{{ t.danger }}</text>
         </DgStep>
         <DgStep v-slot="{ now: n }" :at="3">
-          <text x="580" :y="s[RES].y + 4" class="dg-b" :class="{ 'dg-violet': n }" style="font-size:17px">{{ t.held[0] }}</text>
-          <text x="580" :y="s[RES].y + 24" class="dg-note">{{ t.held[1] }}</text>
+          <DgArrow :d="`M576 ${s[RES].y + s[RES].h / 2} H${s[RES].x + s[RES].w + 4}`" :tone="n ? 'violet' : 'navy'" />
+          <DgSlab :x="580" :y="s[RES].y + s[RES].h / 2 - 15" :w="62" :h="30" :label="t.code" bold :tone="n ? 'violet' : 'navy'" />
+          <text x="658" :y="s[RES].y + s[RES].h / 2 + 6" class="dg-b" :class="{ 'dg-violet': n }" style="font-size:17px">{{ t.held }}</text>
         </DgStep>
       </template>
     </SkillWindow>

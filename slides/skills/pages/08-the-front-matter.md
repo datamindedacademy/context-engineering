@@ -19,14 +19,14 @@ diagram:
   groups:
     - cap: THE STANDARD REQUIRES
       tags:
-        - { main: name, mono: true, note: a short id }
+        - { main: name, mono: true }
         - { main: description, mono: true, note: what it does and when to use it }
     - cap: THE STANDARD ALLOWS
       tags:
         - { main: ["license, compatibility,", "metadata, allowed-tools"], mono: true }
     - cap: ONE CODING AGENT ADDS
       tags:
-        - { main: "who may invoke it, and more", note: extensions to the standard }
+        - { main: "who may invoke it, and more" }
 ---
 
 # SKILL.md opens with a name and a description

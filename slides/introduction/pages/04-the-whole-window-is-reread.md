@@ -11,7 +11,6 @@ diagram:
   call: tool call
   result: tool result
   reply: reply
-  writes: [writes a tool call, writes a tool call, writes the reply]
   line: Every turn, the model reads the whole window again.
 ---
 

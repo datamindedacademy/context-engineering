@@ -1,6 +1,6 @@
 <!-- Introduction, "Each later chapter repairs one part of this window". The support agent's full window from "Every order goes in, the reply comes last" (same DgWindow geometry, no reply mark) and four tags around it, one per later chapter, each joined to the part of the window it repairs. Agrees with the deck's final recap (FrameRecap): the same floor slabs, the same slabs per technology (passages, procedure, findings; MCP the tool list) and the same move names per technology.
-  State 01: the support agent and its window: instructions, tool list, ticket, the tool call, the order history, and three dashed empty slots on top for what the later chapters bring in (passages, procedure, findings). Clicks: 1 to 4 one tag each, in the order of the course: 1 RAG (left top) to the passages slot; 2 MCP (left bottom) to the tool list and the order history (one order, not the history); 3 Skills (right) to the procedure slot; 4 Subagents (right top) to the findings slot. Each tag: the chapter name, its moves by name in the accent colour (violet), and two grey lines; no small four moves diagram (too small to read). The current tag's bar and its part of the window are violet; a done tag's bar turns grey.
-  diagram: agent, window { cap, base: [instructions, tool list, ticket], call, history }, slots: [passages, procedure, findings] (bottom up), parts: [{ chapter, moves, line: [2 lines], to: [targets] }] (four, in the click order; targets: tools | history | passages | procedure | findings). -->
+  State 01: the support agent and its window: instructions, tool list, ticket, the tool call, the order history, and three dashed empty slots on top for what the later chapters bring in (passages, procedure, findings). Clicks: 1 to 4 one tag each, in the order of the course: 1 RAG (left) to the passages slot; 2 MCP (left bottom) to the tool list and the order history (one order, not the history); 3 Skills (right) to the procedure slot; 4 Subagents (right top) to the findings slot. Each tag (h 60, level with its part of the window): the chapter name and its moves by name in the accent colour (violet); no grey lines since the simplification of 29 November 2026 (they are in the notes), no small four moves diagram. The current tag's bar and its part of the window are violet; a done tag's bar turns grey.
+  diagram: agent, window { cap, base: [instructions, tool list, ticket], call, history }, slots: [passages, procedure, findings] (bottom up), parts: [{ chapter, moves, to: [targets] }] (four, in the click order; targets: tools | history | passages | procedure | findings). -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDg } from '../../composables/useDg'
@@ -23,12 +23,12 @@ const SLOT_H = 22
 const slotY = (j: number) => 116 - (j + 1) * SLOT_H - j * 4 // top of slot j, bottom up above the order history (120..220)
 const PART_Y: Record<string, number> = { tools: 289, history: 170, passages: slotY(0) + 11, procedure: slotY(1) + 11, findings: slotY(2) + 11 }
 // the tags: w 290, h 92; side l joins from x 290, side r from x 578
-const W = 290, H = 92
+const W = 290, H = 60
 const TAG = [
-  { x: 0, y: 14 },    // RAG
-  { x: 0, y: 200 },   // MCP
-  { x: 578, y: 132 }, // Skills
-  { x: 578, y: 14 },  // Subagents
+  { x: 0, y: 52 },    // RAG
+  { x: 0, y: 206 },   // MCP
+  { x: 578, y: 104 }, // Skills
+  { x: 578, y: 22 },  // Subagents
 ]
 const join = (k: number, part: string) => {
   const g = TAG[k], left = g.x === 0
@@ -65,9 +65,8 @@ const join = (k: number, part: string) => {
       <path v-for="to in p.to" :key="to" :d="join(k, to)" class="dg-line g" />
       <rect :x="TAG[k].x" :y="TAG[k].y" :width="W" :height="H" rx="6" class="ix-tag" />
       <rect :x="TAG[k].x" :y="TAG[k].y" width="4" :height="H" :style="{ fill: now(k + 1) ? '#543edc' : '#b4b2c6', transition: 'fill 0.4s' }" />
-      <text :x="TAG[k].x + 20" :y="TAG[k].y + 26" class="dg-b" style="font-size:18px">{{ p.chapter }}</text>
-      <text :x="TAG[k].x + 20" :y="TAG[k].y + 47" class="dg-b dg-violet" style="font-size:15px">{{ p.moves }}</text>
-      <text v-for="(l, j) in p.line" :key="j" :x="TAG[k].x + 20" :y="TAG[k].y + 68 + j * 18" class="dg-note">{{ l }}</text>
+      <text :x="TAG[k].x + 20" :y="TAG[k].y + 25" class="dg-b" style="font-size:18px">{{ p.chapter }}</text>
+      <text :x="TAG[k].x + 20" :y="TAG[k].y + 46" class="dg-b dg-violet" style="font-size:15px">{{ p.moves }}</text>
     </DgStep>
   </svg>
 </template>

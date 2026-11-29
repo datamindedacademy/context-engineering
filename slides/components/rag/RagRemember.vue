@@ -1,6 +1,6 @@
 <!-- RAG, "What to remember about RAG". Four takeaways in four columns, in the form of the Subagents and MCP chapters (and IntroRemember), each with one small drawing from the chapter.
   State 01: column 1 (the documents outside, three passages in a small window). Clicks: 1 to 3 one column each (2 the near miss: the size guide ranked above the right one, which moved up; 3 the old page: the archived page struck through and grey, the current page under it violet ("Refining"); 4 the ways in: three small tags, prompt and plain search grey, the index violet ("When to use RAG, or not")). The frame, the words and the violet parts of a drawing are violet only in the current column; done columns turn navy. The near miss stays coral. Since 27 November 2026 no column names the test or draws the three questions flowchart (both left the flow).
-  diagram: cols: [[lines], [lines], [lines], [lines]] (two or three lines each), miss: [2 short labels: the near miss, the answer], ranks: [their two ranks] (optional, 1 and 2), old: [2 short labels: the archived page, the current one], ways: [3 short labels, the index last]. -->
+  diagram: cols: [[lines], [lines], [lines], [lines]] (two or three lines each), miss: [2 short labels: the near miss, the answer], ranks: [their two ranks, written as ranks: 2nd, 8th] (optional, 1 and 2), old: [2 short labels: the archived page, the current one], ways: [3 short labels, the index last]. -->
 <script setup lang="ts">
 import { useDg } from '../../composables/useDg'
 const { t, now } = useDg()
@@ -31,8 +31,8 @@ const V = '#543edc', N = '#080635'
 
       <!-- 2: the near miss ranked first; the right chunk moved up -->
       <DgStep :at="1">
-        <text :x="cx(1) - 74" y="87" text-anchor="middle" class="dg-serif" style="font-size:18px; fill:#c2412a">{{ t.ranks?.[0] ?? 1 }}</text>
-        <text :x="cx(1) - 74" y="133" text-anchor="middle" class="dg-serif" style="font-size:18px; fill:#080635">{{ t.ranks?.[1] ?? 2 }}</text>
+        <text :x="cx(1) - 66" y="87" text-anchor="end" class="dg-serif" style="font-size:18px; fill:#c2412a">{{ t.ranks?.[0] ?? 1 }}</text>
+        <text :x="cx(1) - 66" y="133" text-anchor="end" class="dg-serif" style="font-size:18px; fill:#080635">{{ t.ranks?.[1] ?? 2 }}</text>
         <DgSlab :x="cx(1) - 58" :y="66" :w="120" :h="30" :rx="5" tone="coral" :label="t.miss[0]" :size="14" />
         <DgSlab :x="cx(1) - 58" :y="112" :w="120" :h="30" :rx="5" :tone="now(1) ? 'violet' : 'navy'" :label="t.miss[1]" :size="14" />
         <DgArrow :d="`M${cx(1) + 68} 127 C ${cx(1) + 94} 120, ${cx(1) + 94} 62, ${cx(1) + 70} 56`" :tone="now(1) ? 'violet' : 'navy'" />

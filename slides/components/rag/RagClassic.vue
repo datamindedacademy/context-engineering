@@ -1,6 +1,6 @@
 <!-- RAG, "Retrieve, then generate". Classic RAG with generic labels, left to right: a question and the documents; a retriever finds the passages; the passages go with the question to the model; the model answers from them. Caps RETRIEVE (over the retriever and the passages) and GENERATE (over the model and the answer).
-  State 01: the question (a tag) and the documents (doc glyphs, top). Clicks: 1 RETRIEVE: the retriever, the arrows from the question and from the documents into it, and the passages it returns (violet at this click, navy after); 2 GENERATE: the model (agent glyph), the arrow from the passages and the line from the question under the drawing, with its label; 3 the answer (a tag, violet bar) and its note.
-  diagram: question, documents, retriever, passages, model, withQuestion, answer, answerNote, retrieve (cap), generate (cap). -->
+  State 01: the question (a tag) and the documents (doc glyphs, top). Clicks: 1 RETRIEVE: the retriever, the arrows from the question and from the documents into it, and the passages it returns (violet at this click, navy after); 2 GENERATE: the model (agent glyph), the arrow from the passages and the line from the question under the drawing (no label: the notes say it); 3 the answer (a tag, violet bar).
+  diagram: question, documents, retriever, passages, model, answer, retrieve (cap), generate (cap). -->
 <script setup lang="ts">
 import { useDg } from '../../composables/useDg'
 const { t, now } = useDg()
@@ -33,7 +33,6 @@ const ink = (k: number) => (now(k) ? '#543edc' : '#080635')
       <DgArrow d="M524 188 H580" :tone="now(2) ? 'violet' : 'navy'" />
       <path d="M75 216 V270 H620 V226" class="dg-line" :class="now(2) ? 'v' : 'g'" />
       <DgArrow d="M620 236 V222" :tone="now(2) ? 'violet' : 'grey'" />
-      <text x="340" y="262" text-anchor="middle" class="dg-note">{{ t.withQuestion }}</text>
       <IxGlyph kind="agent" :x="620" :y="188" :s="2" :tone="now(2) ? 'violet' : 'navy'" />
       <text x="620" y="146" text-anchor="middle" class="dg-b" :style="{ fontSize: '15px', fill: ink(2) }">{{ t.model }}</text>
     </DgStep>
@@ -42,7 +41,6 @@ const ink = (k: number) => (now(k) ? '#543edc' : '#080635')
     <DgStep :at="3">
       <DgArrow d="M654 188 H700" :tone="now(3) ? 'violet' : 'navy'" />
       <DgTag :x="708" :y="164" :w="160" :h="48" :lines="t.answer" :size="18" bar="violet" :hi="now(3)" />
-      <text x="788" y="238" text-anchor="middle" class="dg-note">{{ t.answerNote }}</text>
     </DgStep>
   </svg>
 </template>

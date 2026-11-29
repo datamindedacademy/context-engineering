@@ -21,6 +21,7 @@
 - 2026-11-24, feedback round 2: notes only: general examples for the limits (a record, an email; your company, your customers), since the example now comes after Part 3; the Bridge leads to the new Instructions slide.
 - 2026-11-27, feedback round 2, Introduction action points: number only (the Part 1 divider left the flow). Notes open with what the divider said: Part 1 of 3, what the agent sees, about 7 min, no divider, its name the label of its slides. Why: General action point "Reduce the opening slides".
 - 2026-11-27, review of the Introduction: label now "Part 1 of 3 · What the agent sees" (slides 1 to 4), so the Part 2 divider's "Part 2 of 3" follows a named Part 1. Why: review finding 5 (the smaller fix).
+- 2026-11-29, simplification: the grey line under each limit was removed, then put back the same day: the slide is again as committed (each limit with its line). Why: presenter, the lines carry the point of the limits.
 
 ## 2. Instructions tell the model its job (was 3)
 - 2026-11-24, feedback round 2: new slide (IntroInstructions), a light reminder before the tool: the instructions are the system prompt (role, rules, tone and format); AGENTS.md files in the home folder, the repo and a subfolder add to them; read at every turn. Replaces the AGENTS.md extra. Why: feedback B.
@@ -28,6 +29,7 @@
 - 2026-11-24, feedback round 2, third follow-up: one instructions block with two rows inside, system prompt and AGENTS.md (AGENTS.md was a separate slab, "the system prompt" a sub line); the chips point at the system prompt row, the files at the AGENTS.md row; notes, card and voice rule say the instructions are made of the system prompt and files such as AGENTS.md. Why: presenter.
 - 2026-11-27, feedback round 2, Introduction action points: number only.
 - 2026-11-27, review of the Introduction: label "Part 1 of 3 · What the agent sees". Why: review finding 5.
+- 2026-11-29, simplification: the grey line under each AGENTS.md level is gone ("every project", "this project", "that folder"); the cards show the level only; the notes already say what each covers.
 
 ## 3. A tool does what the model can't (was 4, earlier 3)
 - 2026-11-23, intro rework 2, section A fixes: the ticket is in the window from the start, so the tool call has a reason (Feynman review); slab order instructions, tool list, ticket, tool call, tool result. Tool call slab 22px / 14px as on the next slide. Notes open on "the model still only writes text" and map the assistant to the harness.
@@ -35,6 +37,7 @@
 - 2026-11-24, feedback round 2: click 5: the model's reply to the user drops in on top of the tool result, so the window sequence ends on the answer (the presenter: it looked unfinished). Notes: general examples (send an email, your records). Why: feedback C, G.
 - 2026-11-27, feedback round 2, Introduction action points: number only.
 - 2026-11-27, review of the Introduction: label "Part 1 of 3 · What the agent sees". Why: review finding 5.
+- 2026-11-29, simplification: the grey lines "the harness runs it" (under the function, now centred in its slab) and "read at every step" (under the dashed arrow) are gone; the notes already say both.
 
 ## 4. The whole window is reread every turn (was 5, earlier 4)
 - 2026-11-23, intro rework 2, section A fixes: arrow label "reads" (was "reads it all", repeated at click 4); cut "nothing leaves on its own", centred "reread every turn" on the bracket; loop arrows violet at click 1 (visual review). Notes define a turn (Feynman review).
@@ -42,6 +45,7 @@
 - 2026-11-24, feedback round 2: redrawn as three context windows side by side (turn 1, turn 2, turn 3), each fuller than the last, with what the model writes on top of each; click 4: a violet bracket beside what each one reads and one line, "Every turn, the model reads the whole window again." The loop drawing and the who-wrote-it notes are gone. Bridge leads to Part 2. Why: feedback D.
 - 2026-11-27, feedback round 2, Introduction action points: number only.
 - 2026-11-27, review of the Introduction: label "Part 1 of 3 · What the agent sees". Why: review finding 5.
+- 2026-11-29, simplification: the captions under the three windows ("writes a tool call", "writes the reply") are gone, since the slab on top of each window shows what the model writes; the line under the drawing moved up; the notes already say it.
 
 ## 5. Part 2 divider (was 6, earlier 7)
 - 2026-11-23, intro rework 2, section B fixes: the notes say "when it writes the reply", not "where in its window" (the reply is late in time, not in a weak place). Why: Feynman review.
@@ -83,12 +87,14 @@
 - 2026-11-24, feedback round 1, Part 3 second pass: notes only: the Bridge says the first move uses this principle (the orders tool finds the order in code). Why: presenter, an explicit link to the four moves.
 - 2026-11-24, feedback round 2: now after the four moves; title starts "For every move:" so it reads as a practice for all four; floor says user message; notes say how it holds for each move. Why: feedback A, G.
 - 2026-11-27, feedback round 2, Introduction action points: number only.
+- 2026-11-29, simplification: the lane names moved above the windows (under them they touched the bottom edge); the windows are shorter; "read and written" and "costs tokens" are gone, "same result, every time" is one line, both lines stack under the code box; the notes already say all of it. Why: presenter, draft 9 approved.
 
 ## 11. For every move: measure the change (was 12, earlier 15 and 17)
 - 2026-11-24, feedback round 1, evaluation: new slide after "Back to the ticket" (presenter's request): the same five tickets of the exercise run before and after the change, a tick or a cross per run (one ticket breaks), the right replies counted as ticks, and one line to the agent evaluation course by its role. Component IntroMeasureChange. Notes in Mario's form, 3 clicks: the marks are an illustration; compare the reply and the tokens; the evals guide quote with its URL; `[speaker: name of the agent evaluation course]`. Slide 16's Bridge now leads to it. What to remember and the Extras move one number up (pages and notes renamed). Why: presenter, 24 November 2026.
 - 2026-11-24, feedback round 1, Part 3 second pass: renumbered; notes name the four moves as the change. Why: the new Part 3.
 - 2026-11-24, feedback round 2: title was "One ticket is not proof: measure the change"; now before the example, so the rows are general (the task you fixed, task 2 to 5), the count row says right answers; notes without tickets; Bridge opens the example. Why: feedback A, G.
 - 2026-11-27, feedback round 2, Introduction action points: the only place in the chapter that states the testing approach; slide unchanged. Notes: "each later chapter ends with this test" replaced by "the end of the course comes back to this test"; the Bridge says the example applies Part 3. Why: General action point on testing, action point "Introduction".
+- 2026-11-29, simplification: the line "The agent evaluation course goes deeper." is gone (the notes already point to the later course); the rule line has more space under the count row.
 
 ## 12. Example divider (was 13)
 - 2026-11-24, feedback round 2: new divider "Before we move on: an example" (section index "Introduction · An example"), so the example block opens after the concepts. Why: feedback A.
@@ -123,6 +129,7 @@
 ## 15. Each later chapter repairs one part of this window
 - 2026-11-27, feedback round 2, Introduction action points: new slide after "Every order goes in, the reply comes last" (component IntroChapterRepairs): the support agent's full window from slide 14 (no reply mark, a dashed slot at the top for the store's rules), and one tag per click joined to the part each later chapter repairs: RAG the store's rules, MCP the tool list, Skills the instructions (load it just in time), Subagents the order history (isolate it). Each tag holds the small four moves diagram with the chapter's move lit. Notes say what each chapter repairs, where the two other moves come back, and the consultant comparison. Why: action point "Introduction" (make the link between the context engineering part and the example agent clear; decided form: keep the slide order, one new slide).
 - 2026-11-27, review of the Introduction: agrees with the deck's final recap (FrameRecap): the slots on top are passages, procedure, findings; the moves per technology are the recap's (Skills: write it outside, load it just in time). MCP now joins the tool list and the order history ("one order, not the history", the direct repair of this ticket); Subagents joins the findings slot, framed as work that reads many records, not this lookup; RAG joins the passages slot, Skills the procedure slot. The small four moves diagrams in the tags are gone (too small to read); each tag names its moves in violet. The support agent moved to the bottom right. Notes rewritten to match. Why: review findings 1, 2 and 3.
+- 2026-11-29, simplification: the two grey lines in each tag are gone (the notes say what each chapter repairs); the tags are 60 high and sit level with their part of the window. Why: presenter, draft 2 approved.
 
 ## 16. What to remember about context engineering (was 18, earlier 16)
 - 2026-11-23, intro rework 2, section C fixes: the drawings' violet parts dim with their column; cards taller, labels top-aligned, drawings 16 lower. Why: visual review.

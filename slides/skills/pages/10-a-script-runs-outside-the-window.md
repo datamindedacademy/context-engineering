@@ -9,18 +9,17 @@ diagram:
   window:
     cap: CONTEXT WINDOW
     instr: instructions
-    sub: with one line per skill
     ticket: ticket
-    tools: [skill tools, three definitions]
+    tools: [skill tools]
   desc: description
   body: SKILL.md body
-  step: ['step 2 says “run”', the script runs; it is not read]
+  step: 'step 2 says “run”'
   call: get_skill_script(…)
   script: refund_facts.py
   code: ['order = store.order(…)', 'delivered = …', 'print(f"delivered: …")']
-  outside: [runs outside the window, its code never enters]
+  outside: runs outside the window
   output: ["delivered: 03 March 2026", "days since delivery: 15"]
-  back: [only the output comes back, a few lines]
+  back: only the output comes back
 ---
 
 # Only the script's output enters the window

@@ -33,12 +33,8 @@ diagram:
   tickets:
     - { main: 'Headphones, earbuds', note: about 90 and 60 euro }
   rareTicket: { main: Vacuum cleaner, note: about 190 euro }
-  unread:
-    main: not read
-    note: by these tickets, so it costs nothing
-  read:
-    main: read
-    note: only by the ticket that needs it
+  unread: not read
+  read: read
 ---
 
 # Move rare cases to references

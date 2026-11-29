@@ -13,8 +13,8 @@ diagram:
     base: [instructions, tool list, ticket]
     policies: policies
     cases: past cases
-  size: ["about 31,000 tokens", every policy and past case]
-  passage: [one passage answers, "30 days, tags attached"]
+  size: "about 31,000 tokens"
+  passage: one passage answers
 ---
 
 # Pasting it all in buries the answer

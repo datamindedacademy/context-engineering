@@ -19,9 +19,10 @@ diagram:
     file: refund/SKILL.md
     step: ['4. 150 euro or more: no refund', '5. Above 100 euro: no refund']
   call: refund(about 190 euro)
-  danger: [above the limit, nothing in the window says stop]
-  result: [refused, above 100 euro per ticket]
-  held: [the refund tool refuses, 'a check in code, on every ticket']
+  danger: above the limit
+  result: refused
+  code: code
+  held: the refund tool refuses
 ---
 
 # A must-hold step can't depend on a skill

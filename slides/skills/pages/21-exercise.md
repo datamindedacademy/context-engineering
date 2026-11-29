@@ -27,7 +27,7 @@ diagram:
   watch:
     main: 'Watch in the viewer: runs/view.html'
     cmd: uv run python -m support.view
-    note: 'the tokens of each block, the call to get_skill_instructions, and what each ticket loads'
+    note: 'the tokens of each block, and what each ticket loads'
 ---
 
 # Exercise: the refund procedure as a skill

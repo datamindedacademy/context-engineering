@@ -12,13 +12,13 @@ diagram:
     base: [instructions, tool list, user message]
   rows: the rows
   sorted: the rows, sorted
-  tokens: [all in tokens, read and written]
+  tokens: all in tokens
   model: the model does it
   code: code
   codeLane: code does it
   output: the output
-  outputNote: [only the output, costs tokens]
-  same: [same result, every time]
+  outputNote: only the output
+  same: same result, every time
 ---
 
 # For every move: do in code what needs no model

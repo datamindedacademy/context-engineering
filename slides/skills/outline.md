@@ -70,7 +70,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Section**: The problem
 - **Beat**: what can go wrong
 - **Headline**: Typed into each request from memory, the procedure changes with who types it, and so do the resolution and the reply.
-- **Visual**: contrast: the same headphones ticket, typed in by two colleagues from memory. Side by side: each typed request, then the resolution and the reply it led to (one refunds at once and the customer keeps the headphones; the other asks for a photo and the headphones back). No order number, no amounts on the slide.
+- **Visual**: contrast: the same headphones ticket, typed in by two colleagues from memory. Side by side: each typed request, then the resolution (one bold line each, a large "≠" between them) and the reply it led to (one refunds at once and the customer keeps the headphones; the other asks for a photo and the headphones back; those details are in the notes since the simplification of 29 November 2026). No order number, no amounts on the slide.
 - **Sources**: the policy (a full refund within 30 days of delivery; no photo and no return needed under 150 euro): `exercises/data/policies/broken-on-arrival.md`; the procedure: `exercises/3-skills/procedures/refund.md`; the ticket `broken-headphones` (order 4417, 89 euro, ordered 12 February, delivered 3 March): `exercises/data/tickets.json`, `orders.json`, `shipments.json`.
 - **Open**: the two typed requests and their replies are made up for the slide. `[verify]` with the course model that each typed request leads to the resolution shown; no model run yet. The agent of the Skills exercise only reads orders and shipments; the slides keep the agent as the MCP chapter left it (the notes say so).
 
@@ -87,7 +87,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Section**: The problem
 - **Beat**: solved
 - **Headline**: A skill loads each procedure only for the ticket that needs it.
-- **Visual**: mechanism: the same window; the instructions block now holds one line per skill instead of five procedures; the refund line matches ("asks for money back", the exercise's first description) and the procedure enters through `get_skill_instructions`, the exercise's tool. Caption AGENT SKILLS with one line; the history moved to the next slide.
+- **Visual**: mechanism: the same window; the instructions block now holds one line per skill instead of five procedures; the refund line matches (one bold line: its description matches; the quote "asks for money back", the exercise's first description, is in the notes) and the procedure enters through `get_skill_instructions`, the exercise's tool. Caption AGENT SKILLS with one line; the history moved to the next slide.
 - **Sources**: the description and the tool: `exercises/3-skills/skills/refund/SKILL.md`, `exercises/3-skills/README.md` (EX 2).
 
 ## 4. What you get, what you pay
@@ -95,7 +95,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Section**: The problem
 - **Beat**: goal
 - **Headline**: Skills buy the team's steps, and cost a description that must match.
-- **Visual**: mechanism, then contrast: a strip on top draws the title: the ticket ("money back") → matches → the description ("… or asks for money back.") → loads → the SKILL.md body (the team's steps and the reply form). Under it WHAT IT PROVIDES and WHAT TO KEEP IN MIND (the wording of the RAG chapter), three one-line items each, one column per click.
+- **Visual**: mechanism, then contrast: a strip on top draws the title: the ticket ("money back") → matches → the description ("… or asks for money back.") → loads → the SKILL.md body (the team's steps). Under it a 3 x 2 grid in the form of the RAG trade-off slide (RagGetPay): WHAT IT PROVIDES and WHAT TO KEEP IN MIND (the wording of the RAG chapter), each cell a small drawing and a short bold line (two tickets, one set of steps; one line per skill up front; one file to change / the description must match; every load reads the whole body; it may not load), one column per click.
 - **Sources**: the refund limit in the notes (100 euro per ticket without approval): `exercises/data/policies/payments.md`.
 - **Open**: `[added]` the three costs, each paid back in Part 2 or Part 3.
 
@@ -104,7 +104,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Section**: The problem
 - **Beat**: under the hood
 - **Headline**: Skills began at Anthropic in 2025, and became an open standard that a neutral foundation holds.
-- **Visual**: timeline: the Anthropic logo over the illustration of its skills article on the left; three points on a vertical line, one per click, the year once per year: 2025 a folder with a SKILL.md, two required fields; other agents read the same folders, an open standard the same year; 2026 a neutral foundation holds it, more than 70 agent platforms. The problem it answered (a coding agent that did general work well but did not know a team's procedures) is in the notes only: the first slides show it. Citation line.
+- **Visual**: timeline: the Anthropic logo over the illustration of its skills article on the left; three points on a vertical line, one per click, one bold line each, the year once per year: 2025 a folder with a SKILL.md; other agents read the same folders; 2026 a neutral foundation holds the standard. The two required fields, the open standard of 2025 and the 70 platforms are in the notes. The problem it answered (a coding agent that did general work well but did not know a team's procedures) is in the notes only: the first slides show it. Citation line.
 - **Sources**: Introducing Agent Skills (Anthropic, 16 October 2025): https://claude.com/blog/skills, with its update note on the open standard (18 December 2025); OpenAI Codex, experimental skills support (2 December 2025): https://github.com/openai/codex/pull/7412; Donating Agent Skills to the Agentic AI Foundation (Anthropic, 22 October 2026): https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation ("It handled general knowledge work well, but often lacked the procedural knowledge that real business tasks need"; "Within weeks of our October 2025 launch ... wrote loaders for Codex, Cursor, and OpenCode"; "More than 70 agent platforms"); the two required fields from the first version: the launch spec (screenshot `public/images/skills/candidates/skills-2025-10-launch-spec-frontmatter.png`). Logo: the wordmark of anthropic.com, taken from the site's header on 27 November 2026 (`public/images/skills/anthropic-logo.svg`).
 - **Open**: `[added]` an approved exception to the course brief (history as a slide of its own, user 27 November 2026). `[verify]` source of the illustration (`public/images/skills/skills-illustration.svg`, copied from the demegroup workshop deck, whose SOURCES.md names Anthropic's engineering article of 16 October 2025). `[verify]` the URL of the launch spec behind the screenshot of the two required fields.
 
@@ -118,7 +118,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Section**: How skills work
 - **Beat**: under the hood
 - **Headline**: A skill is a folder: SKILL.md, plus scripts and references; the folder lives in the repo or in your home folder.
-- **Visual**: example: the real folder of the exercise's refund skill, as it ends: `SKILL.md`, `scripts/refund_facts.py`, `references/item-of-150-euro-or-more.md`; beside each part a card with what it is and a peek at its real first lines. Then where the folder lives: in the repo (a project skill) or in your home folder (a personal skill). Generic labels, no paths.
+- **Visual**: example: the real folder of the exercise's refund skill, as it ends: `SKILL.md`, `scripts/refund_facts.py`, `references/item-of-150-euro-or-more.md`; beside each part a card with what it is, one line (the peeks at the first lines left the slide in the simplification of 29 November 2026). Then where the folder lives: in the repo (three heads: everyone who works in it) or in your home folder (one head: you). Generic labels, no paths.
 - **Sources**: the folder: `exercises/3-skills/skills/refund/` and `solutions/3-skills/skills/refund/`. Introducing Agent Skills (Anthropic, 2025): https://claude.com/blog/skills (G1: "folders that include instructions, scripts, and resources"). Where skills live, checked 24 November 2026: https://agentskills.io/client-implementation/adding-skills-support; https://code.claude.com/docs/en/skills.
 - **Open**: the place of the folder is a convention of the tools, not part of the standard: the slide says "in the repo" and "in your home folder" and names no path.
 
@@ -135,7 +135,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Section**: How skills work
 - **Beat**: under the hood
 - **Headline**: A skill enters the window in three levels, each when needed.
-- **Visual**: mechanism: three levels enter the window: the description always, with the skill tools (about 800 tokens in the exercise); the body on a match; references and scripts when needed. The parts on the left stand beside their level, with no folder card, so the column does not read as file order.
+- **Visual**: mechanism: three levels enter the window: the description always, with the skill tools (about 800 tokens in the exercise, in the notes); the body on a match; references and scripts when needed; one cap and one bold line per level, no sub lines. The parts on the left stand beside their level, with no folder card, so the column does not read as file order.
 - **Sources**: Agent Skills overview (Anthropic): https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview; verified in `research/B.md` (G3). The skill tools and their cost: a recorded run of the exercise (`exercises/runs/20261126-142126-broken-headphones.jsonl`, counted with the viewer's encoding on 27 November 2026: the three tool definitions about 400 tokens, the framework's skill text in the instructions with the one skill about 400).
 - **Open**: `[verify]` the 800 tokens on the course model's run before the session (the encoding is the viewer's estimate).
 
@@ -196,7 +196,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Section**: When to use a skill, or not
 - **Beat**: what can go wrong
 - **Headline**: A step that must always hold can't depend on a skill loading.
-- **Visual**: example: cap SUPPOSE IT DOES NOT LOAD; on disk steps 4 and 5, which would both stop this refund (150 euro or more; above 100 euro); the refund call goes out, the refund tool refuses: the limit of step 5 belongs in code.
+- **Visual**: example: cap SUPPOSE IT DOES NOT LOAD; on disk steps 4 and 5, which would both stop this refund (150 euro or more; above 100 euro); the refund call goes out, the refund tool refuses, with the Introduction's code box and an arrow into the refusal: the limit of step 5 belongs in code (no grey notes since the simplification of 29 November 2026).
 - **Sources**: Extend Claude with skills (Anthropic): https://code.claude.com/docs/en/skills; Agent Skills overview, security considerations (Anthropic): https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview; verified in `research/CD.md` (G4). The refund limit (100 euro per ticket): `exercises/data/policies/payments.md`; the refusal of the refund: `support/store.py`; the ticket `cracked-vacuum` (order 5150, 189 euro): `exercises/data/`.
 - **Open**: `[added]` a what if: the skill does not load, and the agent has a refund tool (the agent of the MCP chapter; the agent of the Skills exercise has none). `[verify]` no model run; the refusal text is the store's own message.
 

@@ -17,13 +17,10 @@ diagram:
     lines: ["“Most stores take clothing back", "within 14 days. Please check", "the store's return policy.”"]
   training:
     slab: training
-    note: nothing of this store
   store:
-    cap: THIS STORE
+    cap: "THIS STORE'S DOCUMENTS"
     rule: 30 days, tags attached
-    ruleSrc: "policy: returns"
-    case: the team emails a free return label
-    caseSrc: "past case: a return accepted in January"
+    case: emails a free return label
 ---
 
 # The model knows only its training, not this store

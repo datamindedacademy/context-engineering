@@ -9,9 +9,9 @@ diagram:
   logo: Anthropic
   art: The illustration of Anthropic's article on Agent Skills
   steps:
-    - { year: '2025', main: A folder with a SKILL.md, note: 'two required fields: a name and a description' }
-    - { year: '2025', main: Other agents read the same folders, note: an open standard the same year }
-    - { year: '2026', main: A neutral foundation holds the standard, note: more than 70 agent platforms support it }
+    - { year: '2025', main: A folder with a SKILL.md }
+    - { year: '2025', main: Other agents read the same folders }
+    - { year: '2026', main: A neutral foundation holds the standard }
 ---
 
 # Skills began at Anthropic, now an open standard

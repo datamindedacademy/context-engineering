@@ -14,13 +14,10 @@ diagram:
     sub: with one line per skill
     ticket: ticket
   descs: [refund, double-charge, late-parcel, missing-item, return]
-  match:
-    - refund
-    - 'its description matches:'
-    - '“asks for money back”'
+  match: its description matches
   call: get_skill_instructions
-  proc: [refund procedure, steps and reply form]
-  enters: [the procedure enters, only for this ticket]
+  proc: refund procedure
+  enters: only this procedure enters
   name: AGENT SKILLS
   line: Each procedure waits on disk until a ticket needs it.
 ---

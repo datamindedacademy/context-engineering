@@ -16,19 +16,15 @@ diagram:
   parts:
     - chapter: RAG
       moves: load it just in time
-      line: ["the store's rules:", only the passages a ticket needs]
       to: [passages]
     - chapter: MCP
       moves: load it just in time
-      line: ["few tools, small results:", "one order, not the history"]
       to: [tools, history]
     - chapter: Skills
       moves: write it outside, load it just in time
-      line: ["the team's procedure,", only when a ticket needs it]
       to: [procedure]
     - chapter: Subagents
       moves: isolate it
-      line: [work that reads many records, "in its own window: findings come back"]
       to: [findings]
 ---
 

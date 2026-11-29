@@ -12,10 +12,7 @@ diagram:
   rows: [system prompt, AGENTS.md]
   holds: [role, rules, tone and format]
   file: AGENTS.md
-  levels:
-    - [home folder, every project]
-    - [repo, this project]
-    - [subfolder, that folder]
+  levels: [home folder, repo, subfolder]
   every: read at every turn
 ---
 

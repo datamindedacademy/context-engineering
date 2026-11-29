@@ -1,6 +1,6 @@
 <!-- Skills, "Rare cases wait outside". The exercise's refund skill: its SKILL.md in the middle, with a special case among the steps (step 4, an item of 150 euro or more); the case moves out to a file in references/ on the right, SKILL.md gets shorter, a pointer line takes the case's place and the steps under it move up. Then the tickets on the left: the common tickets read only SKILL.md; the ticket of the case reads SKILL.md and then the reference.
-  State 01: SKILL.md with the case in the body (its lines violet). Clicks: 1 the case's lines slide out to the right and fade, and the reference card appears with its own first lines (refLines), the SKILL.md frame shrinks, the pointer lines appear where the case was, the lines under it move up, 2 the common tickets (one tag), their arrow to SKILL.md, the case's lines navy, and the note over the reference (unread), 3 the ticket of the case, its arrow to SKILL.md and on to the reference (violet), the reference card and its lines violet, and the note over the reference changes from unread to read.
-  diagram: file (the path above SKILL.md), body: [lines before the case], rare: [the case's lines], pointer: [lines], tail: [lines after the case], ref (the path above the reference), refLines: [the reference's first lines], tickets: [{ main, note }] (the common tickets; one or two tags), rareTicket: { main, note }, unread: { main, note }, read: { main, note }. -->
+  State 01: SKILL.md with the case in the body (its lines violet). Clicks: 1 the case's lines slide out to the right and fade, and the reference card appears with its own first lines (refLines), the SKILL.md frame shrinks, the pointer lines appear where the case was, the lines under it move up, 2 the common tickets (one tag), their arrow to SKILL.md, the case's lines navy, and the label over the reference (not read), 3 the ticket of the case, its arrow to SKILL.md and on to the reference (violet), the reference card and its lines violet, and the label over the reference changes from not read to read.
+  diagram: file (the path above SKILL.md), body: [lines before the case], rare: [the case's lines], pointer: [lines], tail: [lines after the case], ref (the path above the reference), refLines: [the reference's first lines], tickets: [{ main, note }] (the common tickets; one or two tags; note: the price, which tells why), rareTicket: { main, note }, unread, read (one bold line each, over the reference). -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDg } from '../../composables/useDg'
@@ -62,14 +62,12 @@ const pointerY = computed(() => R0.value + 6)
         <DgArrow :d="`M${TX + TW + 6} ${rows[i] + TH / 2} H${FX - 6}`" tone="grey" />
       </g>
       <g :style="{ opacity: clicks >= 3 ? 0 : 1, transition: 'opacity 0.4s' }">
-        <text :x="RX" :y="RY - 62" class="dg-b" style="font-size:17px">{{ t.unread.main }}</text>
-        <text :x="RX" :y="RY - 40" class="dg-note">{{ t.unread.note }}</text>
+        <text :x="RX" :y="RY - 40" class="dg-b" style="font-size:17px">{{ t.unread }}</text>
       </g>
     </DgStep>
 
     <DgStep :at="3">
-      <text :x="RX" :y="RY - 62" class="dg-b dg-violet" style="font-size:17px">{{ t.read.main }}</text>
-      <text :x="RX" :y="RY - 40" class="dg-note">{{ t.read.note }}</text>
+      <text :x="RX" :y="RY - 40" class="dg-b dg-violet" style="font-size:17px">{{ t.read }}</text>
       <rect :x="TX" :y="rareY" :width="TW" :height="TH" rx="6" class="ix-tag" />
       <rect :x="TX" :y="rareY" width="4" :height="TH" class="ix-bar" />
       <text :x="TX + 16" :y="rareY + 20" class="dg-b dg-violet" style="font-size:16px">{{ t.rareTicket.main }}</text>

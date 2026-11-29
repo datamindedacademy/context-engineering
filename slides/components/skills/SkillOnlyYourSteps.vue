@@ -1,6 +1,6 @@
 <!-- Skills, "Only what it can't know". Two SKILL.md bodies side by side, as in Mario's "Design tools around tasks": on the left a first draft full of general advice the model already knows, on the right lines of the real refund body: the team's steps and its reply form.
-  State 01: the left body (navy text). Clicks: 1 its general lines struck out and grey, with its verdict, 2 the right body box with its step lines (violet; the box has its full height already), with their caption, 3 the reply lines under the steps (violet; the steps navy again), with their caption. Headings (lines that start with #) stay navy. Captions turn grey once the next click passes.
-  diagram: draft: { cap, lines (headings, lines that start with #, are never struck), main, note }, body: { cap, steps: [lines], reply: [lines], sign, caps: [{ main, note }] (two: steps, reply) }. -->
+  State 01: the left body (navy text). Clicks: 1 its general lines struck out and grey, with its verdict (one bold line), 2 the right body box with its step lines (violet; the box has its full height already), with their caption (one bold line), 3 the reply lines under the steps (violet; the steps navy again), with their caption (one bold line). Headings (lines that start with #) stay navy. Captions turn grey once the next click passes.
+  diagram: draft: { cap, lines (headings, lines that start with #, are never struck), main }, body: { cap, steps: [lines], reply: [lines], sign, caps: [two lines: steps, reply] }. -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDg } from '../../composables/useDg'
@@ -30,7 +30,6 @@ const head = (l: string) => l.startsWith('#')
     <DgStep :at="1" after="done">
       <template v-for="(l, i) in draft" :key="i"><path v-if="!head(l)" :d="strike(l, i)" class="dg-line g" style="stroke-width:1.5; stroke:#8a88a3" /></template>
       <text x="0" :y="BOT" class="dg-b" style="font-size:17px">{{ t.draft.main }}</text>
-      <text x="0" :y="BOT + 22" class="dg-note">{{ t.draft.note }}</text>
     </DgStep>
 
     <DgStep v-slot="{ now }" :at="2">
@@ -45,8 +44,7 @@ const head = (l: string) => l.startsWith('#')
     </DgStep>
 
     <DgStep v-for="(c, k) in t.body.caps" :key="k" v-slot="{ now }" :at="k + 2" after="done">
-      <text :x="RX + k * 210" :y="BOT" class="dg-b" :class="{ 'dg-violet': now }" style="font-size:17px">{{ c.main }}</text>
-      <text :x="RX + k * 210" :y="BOT + 22" class="dg-note">{{ c.note }}</text>
+      <text :x="RX + k * 210" :y="BOT" class="dg-b" :class="{ 'dg-violet': now }" style="font-size:17px">{{ c }}</text>
     </DgStep>
   </svg>
 </template>

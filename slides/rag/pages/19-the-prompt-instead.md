@@ -14,14 +14,13 @@ diagram:
   prompt:
     cap: IN THE INSTRUCTIONS
     doc: when to hand over
-    docNote: "one page: the 100 euro limit"
     slab: the hand-over rules
-    why: ["short, rarely changes", every ticket checks it]
+    why: "short, rarely changes"
   index:
     cap: BEHIND A SEARCH
     box: index
     docs: [policies, past cases]
-    why: ["large, changes often", one passage per ticket]
+    why: "large, changes often"
 ---
 
 # Small, stable documents go in the instructions

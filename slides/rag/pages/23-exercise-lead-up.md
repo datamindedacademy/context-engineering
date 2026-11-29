@@ -9,9 +9,7 @@ diagram:
   ticket:
     cap: THE TICKET
     text: "“The merino sweater I bought last month is too small. Can I send it back?”"
-    tag:
-      b: The rule changed from 14 to 30 days in January
-      s: the old page is still in the documents
+    tag: An old page still says 14 days
   steps:
     cap: THE STEPS
     rows:

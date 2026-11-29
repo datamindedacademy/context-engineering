@@ -9,7 +9,6 @@ diagram:
   window:
     cap: CONTEXT WINDOW
     instr: instructions
-    sub: with one line per skill
     ticket: ticket
   descs: [refund, double-charge, late-parcel, missing-item, return]
   every:
@@ -24,7 +23,6 @@ diagram:
     rows:
       - the steps for a broken item
       - a reply in four sentences
-    note: read only when a ticket matches
   ask: 'Ask of every line: does every ticket need it?'
 ---
 

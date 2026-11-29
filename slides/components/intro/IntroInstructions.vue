@@ -1,6 +1,6 @@
 <!-- Introduction, "Instructions tell the model its job". A light reminder: one instructions block at the floor of the window, made of two rows, the system prompt and AGENTS.md; what the system prompt holds and where the AGENTS.md files live point at their rows; the whole block is read at every turn.
-  State 01: the window with the instructions block (its name on top, the two rows inside). Clicks: 1 what the system prompt holds: three chips (role, rules, tone and format) and an arrow into the system prompt row (violet); 2 the AGENTS.md files: three file cards (home folder, repo, subfolder, each with what it covers) and an arrow into the AGENTS.md row (violet); 3 the whole block violet and the note under the window: read at every turn.
-  diagram: window { cap }, block (the block's name), rows: [system prompt, AGENTS.md], holds: [3 chips], file (the file name), levels: [[level, what it covers] x3], every. -->
+  State 01: the window with the instructions block (its name on top, the two rows inside). Clicks: 1 what the system prompt holds: three chips (role, rules, tone and format) and an arrow into the system prompt row (violet); 2 the AGENTS.md files: three file cards (home folder, repo, subfolder: the level only) and an arrow into the AGENTS.md row (violet); 3 the whole block violet and the note under the window: read at every turn.
+  diagram: window { cap }, block (the block's name), rows: [system prompt, AGENTS.md], holds: [3 chips], file (the file name), levels: [3 levels], every. -->
 <script setup lang="ts">
 import { useDg } from '../../composables/useDg'
 const { t, now } = useDg()
@@ -31,8 +31,7 @@ const MONO = 'font-family: ui-monospace, Menlo, monospace'
         <rect :x="x" y="62" width="120" height="84" rx="8" class="ix-card" :style="now(2) ? { stroke: '#543edc' } : undefined" />
         <IxGlyph kind="doc" :x="x + 60" :y="90" :s="1" :tone="now(2) ? 'violet' : 'navy'" />
         <text :x="x + 60" y="130" text-anchor="middle" :style="MONO + '; font-size:14px'">{{ t.file }}</text>
-        <text :x="x + 60" y="170" text-anchor="middle" class="dg-b" style="font-size:16px">{{ t.levels[i][0] }}</text>
-        <text :x="x + 60" y="192" text-anchor="middle" class="dg-note">{{ t.levels[i][1] }}</text>
+        <text :x="x + 60" y="172" text-anchor="middle" class="dg-b" style="font-size:16px">{{ t.levels[i] }}</text>
       </g>
       <DgArrow :d="`M412 104 H360 Q344 104 344 120 V${ROW.md + ROW.h / 2} H252`" :tone="now(2) ? 'violet' : 'navy'" />
     </DgStep>

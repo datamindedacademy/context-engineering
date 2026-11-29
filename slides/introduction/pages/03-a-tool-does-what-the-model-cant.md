@@ -11,10 +11,8 @@ diagram:
     base: [instructions, tool list, user message, tool call, tool result, reply to the user]
   tool: TOOL
   fn: function
-  fnNote: the harness runs it
   does: [act, look up, compute]
   tag: name + description
-  desc: read at every step
   call: input
   result: result
 ---

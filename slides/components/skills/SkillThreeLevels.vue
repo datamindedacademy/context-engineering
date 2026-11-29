@@ -1,6 +1,6 @@
 <!-- Skills, "Three levels". Generic: the parts of a skill on the left (its description, its body, its references and scripts), each level with its window slab, not in file order (without disk.folder no folder card is drawn, so the column does not read as a file), the window in the middle (SkillWindow: the instructions block with the skill's one line, the skill tools, and the ticket), and each level entering the window at its own time; the level caps on the right.
   State 01: the skill on disk and the window with the instructions (the skill's description line inside) and the ticket. Clicks: 1 level 1 (the description, on disk and in the window, and the skill tools, violet: they are there from the start), 2 level 2 (the body drops in on a match), 3 level 3 (a reference drops in when a step needs it). Each level's arrow and cap turn grey once the next click passes.
-  diagram: disk: { cap, folder? }, window { cap, instr, sub, ticket, tools: [label, sub] }, levels: [{ disk, mono?, slab, cap, main, note? }] (three: description, body, references and scripts; disk: one line or [line, sub line]; mono: the disk line in monospace). The cap, main and note of each level are centred on its slab. -->
+  diagram: disk: { cap, folder? }, window { cap, instr, sub?, ticket, tools: [label, sub?] }, levels: [{ disk, mono?, slab, cap, main, note? }] (three: description, body, references and scripts; disk: one line or [line, sub line]; mono: the disk line in monospace). The cap, main and note of each level are centred on its slab. The slide gives no sub lines and no notes: one cap and one bold line per level. -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDg } from '../../composables/useDg'
@@ -12,7 +12,7 @@ const capY = (b: { y: number, h: number }, lv: any) => Math.round(b.y + b.h / 2 
 const diskLines = (lv: any) => (Array.isArray(lv.disk) ? lv.disk : [lv.disk])
 const MONO = 'ui-monospace, Menlo, monospace'
 // the skill tools: their definitions sit in the window on every call, like the description
-const tools = computed(() => (t.value.window?.tools ? { label: t.value.window.tools[0], sub: t.value.window.tools[1], h: 38, hi: 1 } : undefined))
+const tools = computed(() => (t.value.window?.tools ? { label: t.value.window.tools[0], sub: t.value.window.tools[1], h: t.value.window.tools[1] ? 38 : 26, hi: 1 } : undefined))
 const more = computed(() => [
   { label: L.value[1]?.slab, h: 88, at: 2 },
   { label: L.value[2]?.slab, h: 40, at: 3 },

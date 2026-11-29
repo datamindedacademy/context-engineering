@@ -165,6 +165,27 @@ Decided
 - Frame · "Workshop setup" divider · Added · a divider slide opens the block between the Introduction and RAG · Presenter request
 - Frame · "The exercises build the support agent with Agno" · Updated · the Agno logo at the right of the "In Agno" column head (official file, from the Agno repository README) · Presenter request
 
+### 2026-11-29 · Simplification
+
+Presenter request: less text on the slides, no small grey sub text unless it carries the point, grids with small drawings in place of text tags. 38 slides changed (Introduction 7, RAG 17, Skills 14); the cut text is in the speaker notes. Before and after of each slide were reviewed on a review page.
+
+- Introduction · slides 1 to 4, 10, 11, 15 · Updated · grey sub lines and captions removed; lane names above the windows on "do in code what needs no model"; shorter tags on "Each later chapter repairs one part of this window" · Simplification
+- RAG · "What RAG gives you and what it depends on" · Updated · six sentences became a 3 x 2 grid of small drawings · Simplification
+- RAG · "The model knows only its training, not this store" · Updated · source lines and note removed; an arrow from training to the reply · Simplification
+- RAG · "Search method: combine meaning and words" · Updated · the "finds / misses" notes removed; larger ranked lists · Simplification
+- RAG · "One test: two thirds fewer failed retrievals" · Updated · the start line and the failure rates moved to the notes · Simplification
+- RAG · slides 2, 3, 6, 8, 9, 10, 12, 14, 16, 19, 20, 21, 23 · Updated · grey sub lines removed or shortened · Simplification
+- Skills · "The team's steps load if the description matches" · Updated · six text tags became a 3 x 2 grid of small drawings · Simplification
+- Skills · "Typed from memory, one ticket ends two ways" · Updated · grey lines removed, a "≠" between the two resolutions; the reply row stays (presenter) · Simplification
+- Skills · "A skill is a folder with a SKILL.md" · Updated · the peeks at the files removed; one line per card · Simplification
+- Skills · "A must-hold step can't depend on a skill" · Updated · grey lines removed; a code box points into the refusal · Simplification
+- Skills · slides 2, 3, 5, 8, 9, 10, 13, 14, 16, 21 · Updated · grey sub lines removed or shortened · Simplification
+- RAG · "Chunking: one idea per chunk" · Updated · redrawn (presenter): the whole page as one blurred point far from the question on a vector plane, the chunks as separate points with one close to it; a page that splits into chunks; two small neutral choices (where to cut, what the search returns); no method is marked as better · Simplification
+- RAG · "Refining", "Search method", "Exact names need a plain search", "What to remember about RAG" · Updated · ranks written as "1st", "8th", "was 8th" · Presenter
+- Introduction · "A model only writes text" · Updated · back to its version before the simplification: the grey line under each limit stays · Presenter
+- Drafts waiting for the presenter (`slides/drafts/`): RAG "Small, stable documents go in the instructions" (new message: general instructions against domain knowledge) and Introduction "For every move: measure the change" (one simple drawing)
+- Titles · Not changed · two title passes were made and dropped (presenter); the low priority point stays open
+
 ## General
 
 - [x] Add a trainer slide for Ege and Mario: one picture and some facts for each. Use placeholders for the pictures.

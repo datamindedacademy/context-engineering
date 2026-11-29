@@ -19,7 +19,6 @@ diagram:
       - '## The reply'
       - 'Write a clear and kind reply.'
     main: cut it
-    note: the model already knows it
   body:
     cap: ONLY YOUR TEAM KNOWS
     steps:
@@ -35,9 +34,7 @@ diagram:
       - '1. Sorry, with the name of the item.'
       - '2. What we do, with the amount. …'
     sign: 'Sign with "The support team".'
-    caps:
-      - { main: your steps, note: 'the order, and where to stop' }
-      - { main: your reply form, note: the same on every ticket }
+    caps: [your steps, your reply form]
 ---
 
 # Write only what the model can't know

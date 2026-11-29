@@ -9,6 +9,8 @@
 - 2026-11-23, section A fixes: the reply drops into the window as a slab, with an arrow to its words (Mario's order); window height 262 like slides 2 and 3; customer line cut to the name (visual and Feynman reviews).
 - 2026-11-24, feedback round 1: title cut to one line; notes drop the old 14-day rule; numbers rule applied.
 - 2026-11-27, slide action points and exercise review: title "The model knows only its training, not this store": the chapter opens from the Introduction's "A model only writes text"; the Introduction's training slab under the reply at click 1 ("nothing of this store"); THIS STORE moved down to make room; notes open on the limit and frame RAG as the model using your own data, and say what the bare agent did in the trainers' runs.
+- 2026-11-29, simplification: the note "nothing of this store" and the two source lines are gone (the notes name both sources); a short arrow joins the training slab to the reply; each store fact is a tag with a doc glyph under the cap THIS STORE'S DOCUMENTS; the past case reads "emails a free return label" so it fits its tag. Why: presenter, draft 3 approved.
+
 
 ## 2. Paste it all in
 - 2026-11-23, section A fixes: two grey look-alike rows (archived 14-day page, refused 2024 case) beside the lit passage at click 2; a new past case drops onto the pile at click 3; window height 262; citation line for the exercise sizes (both reviews).
@@ -16,6 +18,7 @@
 - 2026-11-24, feedback round 2: the unlabelled slab of a new past case (click 3) removed; at click 3 only the bracket turns violet with its note.
 - 2026-11-27, slide action points and exercise review: trimmed: two clicks, no look-alike outlines, no look-alike note, no "read again on every turn" note (said in the notes); size "about 31,000 tokens" (the viewer's count in EX 2, was about 25,000); notes name the old 14-day page among the look-alikes and the README as source (RagPasteAll).
 - 2026-11-27, review of the second pass: the documents are drawn inside the instructions slab, which grows at click 1 (as EX 2 does it), not as slabs above the ticket (RagPasteAll).
+- 2026-11-29, simplification: the grey lines under the size and under the passage removed (one bold line each; what they said is in the notes).
 
 ## 3. One search, two passages
 - 2026-11-23, section A fixes: title and headline "One search brings in only the passages this ticket needs"; no query text on the slide (the exercise query returns other pages); labels passage "free, by email" (no second "14 days"); history line shortened (Feynman review).
@@ -24,6 +27,7 @@
 - 2026-11-27, slide action points: Source line of Lewis et al. removed (the drawing is ours, not the paper's); the notes keep the paper and its link.
 - 2026-11-27, slide action points and exercise review: caption line "a search brings in your own documents, the model answers from them" (the frame of the opening); notes say how RAG lets the model use your own data; data paths updated.
 - 2026-11-27, review of the second pass: caption line shortened to "the model answers from your own documents" (it wrapped).
+- 2026-11-29, simplification: the query sub line in the tool call and "with sources" under "3 passages" removed; the tool call slab is one line.
 
 ## 4. What it provides
 - 2026-11-23, section A fixes: third gain "Grows without filling the window" replaces "Current answers", which contradicted the index cost; notes define the index and give the third cost an example (Feynman review).
@@ -31,6 +35,8 @@
 - 2026-11-24, feedback round 2: title "What RAG gives you and what it depends on"; every item one plain statement that continues its column heading, no sub lines; notes follow the new wording.
 - 2026-11-27, slide action points and exercise review: notes: about 31,000 tokens (was 25,000).
 - 2026-11-27, review of the second pass: notes map the three points to the parts: the first to Part 2, the second to refining and Part 3, the third to advanced C of the exercise.
+- 2026-11-29, simplification: the six sentences became a 3 x 2 grid, each cell a small drawing and one short bold line (component RagGetPay rebuilt in SVG: a small window with two passages; a passage with its source; many documents, the same window; a search that misses a passage; a changed document and its index; a person whose document enters the window, coral); the full sentences are in the notes already. Why: presenter, draft 4 approved (the form for every list of text tags).
+
 
 ## 5. Part 1 divider
 - 2026-11-24, feedback round 1: divider notes follow the new Part 1 order, about 9 min.
@@ -39,6 +45,7 @@
 
 ## 6. Retrieve, then generate
 - 2026-11-24, feedback round 1: new slide "Retrieve first, then generate": classic RAG with generic labels (new component RagClassic); the 2020 design in the notes.
+- 2026-11-29, simplification: the grey labels "with the question" and "from the passages" removed (the notes say both).
 
 ## 7. Just a tool
 - 2026-11-23, section A fixes: title and headline "To the model, RAG is one more tool: it writes the query and sees only the passages"; source pills 13px; query arrow grey once done; notes drop the Self-RAG quote and the terms explained later (both reviews).
@@ -49,16 +56,19 @@
 - 2026-11-24, feedback round 1: title cut to one line.
 - 2026-11-27, slide action points and exercise review: query box rendered and fixed: it had a smaller height than the passage box, its closing quote touched the right edge, and the arrows left from its corners; now the passage box's height and line, 272 wide, arrows from its right edge (RagMeaningWords); Bridge leads to the embedding slide.
 - 2026-11-27, review of the second pass: notes point the near miss to Embedding in Part 2.
+- 2026-11-29, simplification: the four grey notes removed ("the query", "policy: returns", "no word in common", "close in meaning"); each search keeps its cap.
 
 ## 9. An embedding is a vector (new)
 - 2026-11-27, slide action points and exercise review: new slide "An embedding turns a text into a vector": a word, the embedding model and its vector; the notebook's words as points (PCA of the course model, measured); the similarity of three pairs (0.76, 0.51, 0.63, measured with the notebook's function). No candidate figure used: the notebook's own words explain the exercise better (RagVector).
 - 2026-11-27, review of the second pass: the plot uses the notebook's 16 words (recomputed PCA); cap "THE NOTEBOOK'S WORDS: CLOSE IN MEANING, CLOSE TOGETHER"; pairs sorted high to low; a grey line says what a low value means (RagVector).
+- 2026-11-29, simplification: the grey footnote on low values and the middle pair ("Can I send it back?" · the returns rule) moved to the notes; two pairs left; the map cap cut to "CLOSE IN MEANING, CLOSE TOGETHER"; "a vector of 384 numbers" cut to "384 numbers".
 
 ## 10. Index once, search every time
 - 2026-11-23, section A fixes: RagPipeline build shows each click's parts violet, navy after; a grey source dot on each passage; notes name the dots in the index and carry the consultant comparison (both reviews).
 - 2026-11-24, feedback round 1: title "Index once, search every time".
 - 2026-11-24, feedback round 2: the Bridge now says in one sentence that a first RAG is easy but its results are not always the right passage, into Part 2.
 - 2026-11-27, slide action points and exercise review: renumbered 9 to 10; cap SEARCH TIME (was QUERY TIME, RagPipeline); notes say search time and point back to the embedding slide for the vector.
+- 2026-11-29, simplification: the grey notes beside the row caps removed (page key `pipeline: { indexingNote: '', queryNote: '' }`; RagPipeline unchanged).
 
 ## Removed: The near miss (was 10)
 - 2026-11-23, section A fixes: the differing words ("14 days", "30 days") bold; "closeness" before each score and explained in the notes; result 1 violet at its click; consultant comparison (both reviews).
@@ -79,6 +89,7 @@
 - 2026-11-24, feedback round 2: notes no longer refer to the near miss slide.
 - 2026-11-27, slide action points and exercise review: notes: refining is a filter on a field and reranking; the way to test a component comes from advanced D, not the notebook; search time.
 - 2026-11-27, review of the second pass: notes: the testing sentence (advanced D) removed.
+- 2026-11-29, simplification: the grey notes beside the row caps removed, as on slide 10 (page key only).
 
 ## 13. Chunking
 - 2026-11-23, section B fixes: notes cut the SEC-filing example (a parallel example) and define front matter (Feynman review).
@@ -86,6 +97,7 @@
 - 2026-11-24, feedback round 2: one grey line at click 3, "Chunking methods differ, and so do the results."; notes say the exercise notebook shows the methods.
 - 2026-11-27, slide action points and exercise review: notes: step 1 of the notebook shows three chunking methods; `HeadingChunking` named as the exercise index's chunking.
 - 2026-11-27, review of the second pass: the methods line moved under "the rule stays whole", at body contrast, one line; the last band moved down; context line "From the size guide;"; testing sentence removed from the notes (RagChunking).
+- 2026-11-29, redrawn: why chunk, as points on a vector plane (the question; the whole page one blurred point far from it; the chunks as separate points, the answering one next to the question), the page that splits into chunks, and two small neutral choices: where to cut (fixed size, by heading) and what the search returns (the chunk, or its document). The 200-character cut, the cross and tick, and the context line left the slide; notes rewritten for the new clicks (the contextual chunk stays in the notes); notes of the Part 2 divider and "One test" no longer point to the context line on this slide. Why: presenter, draft 2 of the chunking redraft approved.
 
 ## 14. Embedding
 - 2026-11-23, section B fixes: note "An embedding places by topic. 14 and 30 days sit together."; rule adds "Check dates and status in code"; notes drop the claim that nothing after the embedding can find a far chunk (false with hybrid search) and shorten "search with a question"; the query point sits next to the returns pages (both reviews).
@@ -93,17 +105,23 @@
 - 2026-11-24, feedback round 2: the rule tag says "Models differ, and so do the results: choose for your language, and test it."; notes introduce the query and define the near miss (the slide that did is gone) and say the notebook shows a few models.
 - 2026-11-27, slide action points and exercise review: ranks remeasured on the exercise index with the archived page in it: size guide 2nd, returns 8th (were 1st and 7th, archived page left out); the notes say the archived 14-day page is 1st and point to refining; the notes no longer say the notebook compares embedding models.
 - 2026-11-27, review of the second pass: a small grey point "old page · 1st" shows the first result; the rule tag ends at "choose for your language"; testing sentences removed from the notes (RagEmbedding).
+- 2026-11-29, simplification: the two-line note beside the map removed (what the model decided is in the notes); the rule tag cut to "Models differ: choose for your language." and moved up; clicks unchanged (click 2 turns the near miss coral).
 
 ## 15. Search method
 - 2026-11-23, section B fixes: the exact-words hit is violet at its click; "+" and "=" on the caps line draw the merge; the two source lists dim at click 3; notes say why the slide leaves the sweater ticket (both reviews).
 - 2026-11-24, feedback round 1: renamed Search method; title "Search method: combine meaning and words"; three beats with what each finds and misses; keyword search named; exercise citation line deleted (RagHybridSearch renamed RagSearchMethod).
 - 2026-11-27, slide action points and exercise review: notes: the exercise searches by meaning and advanced D switches to hybrid; search time.
+- 2026-11-29, simplification: the grey "finds / misses" notes under the caps, "both lists, merged by rank" and "no other chunk holds them" are gone (the notes say what each method finds and misses); the three ranked lists moved up and are larger. Why: presenter, draft 5 approved.
+- 2026-11-29, rank wording: the list numbers are written as ranks (1st, 2nd, 3rd) left of the rows; the columns are 280 wide. Why: presenter, ranks as ranks on every RAG slide.
+
 
 ## 16. Refining
 - 2026-11-23, section B fixes: click 4 added: the archived page among the kept turns coral, with "still archived: filter it in code"; "was 26" violet at click 3 (visual review); notes refer to chunking by idea.
 - 2026-11-24, feedback round 1: renamed Refining; the example is the new near miss, measured with a small open reranker (returns rule from seventh to third); the archived beat removed, 3 clicks; exercise citation line deleted (RagReranking renamed RagRefining).
 - 2026-11-27, slide action points and exercise review: the archived 14-day returns page is first in the wide list (coral), and a new click filters it out on its status field before the reranker (4 clicks); kept ranks "was 2, 4, 8" (remeasured on the exercise index, the archived page dropped, the other 19 reranked); notes: the filter is what EX 5 does, the old page as a failure (RagRefining).
 - 2026-11-27, review of the second pass: "clothing sizes" renamed "size guide", the one name on every slide.
+- 2026-11-29, simplification: the grey notes under SEARCH WIDE, KEEP THE BEST FEW and the reranker removed; only "was 8" kept beside the kept rows; the filter note cut to "dropped: archived".
+- 2026-11-29, rank wording: the wide list reads 1st, 2nd, 3rd, 4th, 8th and the kept row "was 8th" (was "was 8"). Why: presenter.
 
 ## 17. Fewer failed retrievals
 - 2026-11-23, section B fixes: title and headline "On one provider's test, these components cut failed retrievals by two thirds" (the provider created contextual retrieval, not RAG); done bars grey, not navy; notes name ideas, not slides (both reviews).
@@ -111,6 +129,7 @@
 - 2026-11-24, feedback round 2: redrawn as three growing bars of the reductions the source states (35%, 49%, 67% fewer failed retrievals than search by meaning alone), each with its stated failure rate under it (3.7%, 2.9%, 1.9%) and the start (5.7%) above; nothing derived; notes follow.
 - 2026-11-27, slide action points: Source line kept (the bars are the source's own numbers); notes no longer say that Part 3 ends with the test.
 - 2026-11-27, review of the second pass: the numbered markers under the bars removed (unexplained); labels centred on the bars; testing sentence removed from the notes (RagFailedRetrievals).
+- 2026-11-29, simplification: the start line, the definition of a failed retrieval and the failure rate under each bar moved to the notes; the cap names the starting point ("... THAN WITH SEARCH BY MEANING ALONE"); bars taller.
 
 ## 18. Part 3 divider
 - 2026-11-27, slide action points: notes drop the flowchart and the test; about 6 min.
@@ -121,12 +140,15 @@
 - 2026-11-24, feedback round 1: title cut to one line.
 - 2026-11-27, slide action points and exercise review: notes: about 31,000 tokens; the exercise's instructions hold one store rule, as in its debrief.
 - 2026-11-27, review of the second pass: title "Small, stable documents go in the instructions" (was "... in the prompt"); cap IN THE INSTRUCTIONS; notes say "instructions" only.
+- 2026-11-29, simplification: the page note ("one page: the 100 euro limit") removed; the two grey why lines on each side cut to one bold line ("short, rarely changes", "large, changes often").
 
 ## 20. A plain search instead
 - 2026-11-23, section C fixes: note "the number is a field, not in the text"; notes give the customer's reason to ask for order 2050; the meaning arrow ends on a bracket around the list, not on one row (both reviews).
 - 2026-11-24, feedback round 1: title cut to one line; only the asked-for order number stays on the slide; rank shown as about 90th; exercise citation line deleted.
 - 2026-11-27, slide action points: Bridge goes straight back to the ticket (the three questions moved to extras).
 - 2026-11-27, slide action points and exercise review: rank remeasured on the exercise index: about 60th (57th of 203, was about 90th); top three are three price drops; old script paths removed; the meaning note says "a number carries little meaning" (the order number is in the indexed text since the exercise's `support/store.py`, so "not in the text" was wrong).
+- 2026-11-29, simplification: the four grey notes (under the query, both caps and the plain result) removed; the notes say all four.
+- 2026-11-29, rank wording: the rows read "1st · price drop" and "1st · return · order 2050" (were bare numbers). Why: presenter.
 
 ## Moved to extras: 20. Three questions decide
 - 2026-11-23, section C fixes: fourth way "the agent searches the files itself", turn by turn, told apart from the plain search in the notes; notes drop "the order of cost"; drawing raised 14px so the line clears the footer (both reviews).
@@ -140,6 +162,7 @@
 - 2026-11-27, slide action points: renumbered 21 to 20; Bridge goes to What to remember (the test slide was deleted).
 - 2026-11-27, slide action points and exercise review: renumbered 20 to 21; shows the repair of the exercise, not a reranker: the query of the repaired tool ("return window for clothing") and a date on each passage; notes describe EX 5 (description and result) and advanced A, with the solution path.
 - 2026-11-27, review of the second pass: redrawn as what the solution's tools really return: click 1 the policy search ("return window for clothing": the returns page of January 2026 and four more current pages), click 2 the past case search ("sweater too small, return": three cases of 2024 and 2025 under the 14-day rule; the policy wins, the reply keeps their form), click 3 the reply, click 4 the missing facts (4 clicks); wider window so the queries read at 14px; notes follow (RagBackToTicket).
+- 2026-11-29, simplification: each tool call and result one line (the tool names and "and 4 more policy pages" removed; the past case result reads "3 past cases · 14 days"); the click 1 note lines cut to two; the IN NO DOCUMENT boxes shortened to "the delivery date" and "sending the label".
 
 ## Removed: Test it on your own tickets (was 22)
 - 2026-11-23, section C fixes: column caps come with their clicks; EXPECTED POLICY with "policy: payments" etc. in the normal font; notes say "policy" throughout and call the tested search the first build of the exercise, before the tuning (both reviews).
@@ -152,9 +175,11 @@
 - 2026-11-27, slide action points: renumbered 23 to 21; the fourth takeaway (the test) and the third drawing (the three questions) left as they are, open on the card.
 - 2026-11-27, slide action points and exercise review: renumbered 21 to 22; no takeaway names the test and no drawing shows the three questions: takeaway 3 is now "An old page looks like the answer: filter it in code" (drawing: the archived page struck out, the current one kept), takeaway 4 "An index only when ..." (drawing: three ways in, the index lit); near miss ranks 2 and 8; Bridge goes to the exercise lead-up (RagRemember).
 - 2026-11-27, review of the second pass: column 4 says "instructions", not "prompt" (text and drawing).
+- 2026-11-29, rank wording: column 2 reads "2nd" and "8th" beside the near miss and the answer (were bare numbers). Why: presenter.
 
 ## 23. Exercise lead-up (new)
 - 2026-11-27, slide action points and exercise review: new last slide "Exercise: give the support agent a search": the ticket and what makes it hard (14 to 30 days, the old page still in the documents), the five steps of the exercise, what to watch in the viewer (`runs/view.html`) (RagExercise).
+- 2026-11-29, simplification: the tag cut to one bold line, "An old page still says 14 days" (the grey line and the 14-to-30 change are in the notes).
 
 ## Removed: Extras divider (was 24)
 - 2026-11-23, Extras written: notes list the seven Extras slides; no Bridge (the slides stand alone).

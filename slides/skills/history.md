@@ -8,6 +8,7 @@ What changed in which round and why, per slide.
 - Feedback round 1 (24 November 2026): new example (story change): two colleagues type the procedure from memory; side by side, the typed requests, the resolutions and the replies (SkillTwoColleagues replaces SkillThreeRuns); title "Typed from memory, one ticket ends two ways"; ticket without its order number, no amounts on the slide; files renamed to 01-typed-from-memory.
 - Feedback round 2 (24 November 2026): the customer's name removed from the slide (SkillTwoColleagues draws no customer line).
 - Feedback round 3, phase 2 (27 November 2026): notes: the exercise data path (`exercises/data/policies/`), and that the agent of the Skills exercise only reads orders and shipments (Skills: correct the notes that contradict the exercise).
+- 2026-11-29, simplification: the grey line under each resolution is gone (the notes say what each colleague's words lead to); the resolution is one bold line per column with a large "≠" on the divider between them; the reply row stays. Why: presenter, draft 6 approved with the reply row kept.
 
 ## 2. The instructions grow
 
@@ -15,6 +16,7 @@ What changed in which round and why, per slide.
 - Feedback round 1 (24 November 2026): one-line title "In the instructions, every turn reads all five"; ticket without its order number.
 - Feedback round 2 (24 November 2026): window redrawn ("I have no idea what those things are in the context window"): the ticket and the instructions as one block that visibly holds the five procedures; broken item marked at click 1, a bracket on the other four ("read on every turn anyway") at click 2. Tool list, the IN THE INSTRUCTIONS bracket, the "procedure" sub lines and the customer's name dropped. SkillWindow rebuilt (instr, sub, rows, ticket).
 - Feedback round 3, phase 2 (27 November 2026): the procedure row "broken item" is now "refund", as the exercise file (Skills: one name for the skill); notes too.
+- 2026-11-29, simplification: the grey notes under the two labels removed; one bold line each: "the one this ticket needs" (replaces "refund", which repeated the row) and "the other four, read anyway". The sub line "with five procedures" stays: it says what the rows are.
 
 ## 3. One procedure per ticket
 
@@ -23,6 +25,7 @@ What changed in which round and why, per slide.
 - Feedback round 2 (24 November 2026): the small four moves diagram (DgFourMoves) and its label "Load it just in time" removed (bloat); the notes name the move in one sentence. The window: the instructions block now holds one line per skill; no tool list; no customer name.
 - Feedback round 3, phase 2 (27 November 2026): skill `refund`; the match quotes the exercise's first description ("asks for money back"); the call is `get_skill_instructions`, the exercise's tool; the history line under the drawing gave way to one line ("Each procedure waits on disk until a ticket needs it"): the history has its own slide now. Notes rewritten; Bridge to the history slide.
 - Review fix (27 November 2026): Bridge leads to the trade-off again ("that sounds free").
+- 2026-11-29, simplification: the grey notes removed (the quote of the description, "only for this ticket") and the procedure slab's sub line "steps and reply form"; one bold line each: "its description matches", "only this procedure enters"; the quote and the details stay in the notes. Caption unchanged.
 
 ## 4. What you get, what you pay
 
@@ -31,11 +34,13 @@ What changed in which round and why, per slide.
 - Feedback round 2 (24 November 2026): every item rewritten as a plain statement that continues its heading, sub lines folded in ("The description decides" became "You are limited by how well the description matches the ticket"); title "The team's steps load if the description matches"; headings kept (shared with the RAG chapter).
 - Feedback round 3, phase 2 (27 November 2026): still slide 4 after the review fix; a strip on top draws the mechanism of the title: the ticket, matches, the description ("… or asks for money back."), loads, the body; the items cut to one line each; the columns at clicks 1 and 2 (SkillTradeOff, flow added) (Skills: add drawings).
 - Review fix (27 November 2026): Bridge leads to the history slide.
+- 2026-11-29, simplification: the two columns of text tags became a 3 x 2 grid of small drawings with a short bold line each (the form of the RAG trade-off slide, RagGetPay); the items shortened; the grey line "and the reply form" in the strip's body box removed (SkillTradeOff, all SVG).
 
 ## 5. Where skills come from
 
 - Feedback round 3, phase 2 (27 November 2026): new slide in the flow (user decision; an approved exception to the brief's rule that history is not a slide of its own): a timeline of four points, years only (2025 the gap, 2025 the folder with two required fields, 2025 other agents and the open standard, 2026 the foundation and more than 70 platforms), the Anthropic logo (from anthropic.com) and the skills illustration on the left, citation line (SkillHistory). Replaces the Extras "Agents needed a portable way to carry expertise" and "One provider's skills became an open standard", whose timeline had the adopters after the standard and the two fields with the standard (Skills: the history of skills at Anthropic).
 - Review fix (27 November 2026): moved after "The team's steps load if the description matches", just before the Part 1 divider (files renamed to 05-where-skills-come-from), so it does not split the solution from its trade-off; the first point cut (the first slides show the problem; the quote stays in the notes); three points, the year once per year; title "Skills began at Anthropic, now an open standard" (one line). Bridges fixed.
+- 2026-11-29, simplification: the grey note under each point removed (two required fields, open standard the same year, more than 70 platforms: in the notes); one bold line per point; source line kept.
 
 ## 6. Part 1 divider (was 5)
 
@@ -46,12 +51,14 @@ What changed in which round and why, per slide.
 - Round skills-rework-2 fix (23 November 2026): title order follows the tree (scripts, then references) on card and page; tag mains no longer repeat the file names; references/ turns violet at its click; notes point to ideas, not slides (Feynman must, visual).
 - Feedback round 1 (24 November 2026): references/ holds partner-items.md and warranty.md, made up and marked WHAT IF; click 4: where the folder lives, in the repo (project skill) or in your home folder (personal skill), checked against agentskills.io and the coding agent's docs; title "A skill is a folder with a SKILL.md".
 - Feedback round 3, phase 2 (27 November 2026): now slide 7; the real folder of the exercise's refund skill (`SKILL.md`, `scripts/refund_facts.py`, `references/item-of-150-euro-or-more.md`), the made-up `partner-items.md`, `warranty.md` and the WHAT IF pill removed; each part's card shows a peek at its real first lines (SkillFolder) (Skills: add drawings, one name, the exercise's reference).
+- 2026-11-29, simplification: the peeks at the files' first lines are gone, each card is one bold line level with its part of the tree; the grey notes under "In the repo" and "In your home folder" are gone, three heads and one head say who gets the skill; the notes already say all of it. Why: presenter, draft 7 approved.
 
 ## 8. The front matter (was 7)
 
 - Round skills-rework-2 fix (23 November 2026): path above the card in monospace, normal case; blank line cut so the card clears the footer; description lines violet from click 2 to the end, later groups navy; 'subagent runs' replaced by 'and more' in the drawing and plain words in the notes (Feynman, visual).
 - Feedback round 1 (24 November 2026): one-line title "SKILL.md opens with a name and a description".
 - Feedback round 3, phase 2 (27 November 2026): now slide 8; the real front matter of `exercises/3-skills/skills/refund/SKILL.md` (name refund, the first description), a line from each field to its tag at click 2 (SkillFrontMatter) (Skills: add drawings, one name). Notes: the description is the exercise's starting one, keywords only.
+- 2026-11-29, simplification: the grey notes "a short id" and "extensions to the standard" removed; "what it does and when to use it" stays under description (the definition Part 2 builds on).
 
 ## 9. Three levels (was 8)
 
@@ -60,6 +67,7 @@ What changed in which round and why, per slide.
 - Feedback round 2 (24 November 2026): window: the skill's description is a row inside the instructions block; no tool list.
 - Feedback round 3, phase 2 (27 November 2026): now slide 9; the skill tools slab in the window at level 1, "about 800 tokens" in the level note (SkillWindow: tools; SkillThreeLevels) (Skills: show the fixed cost of the skill tools). Notes name the three tools and the measured split.
 - Review fix (27 November 2026): the folder card and the folder name dropped from the disk column, cap "THE PARTS, BY LEVEL", so the column does not read as file order; notes say so.
+- 2026-11-29, simplification: the grey notes removed ("with the skill tools, about 800 tokens", "a reference, or a script's output"), and the sub lines "with one line per skill", "three definitions" and "the steps"; one cap and one bold line per level.
 
 ## 10. A script runs outside the window (was 9)
 
@@ -68,6 +76,7 @@ What changed in which round and why, per slide.
 - Feedback round 2 (24 November 2026): the grey window follows "Three levels" (description row inside the instructions, no tool list); notes say "the headphones ticket".
 - Feedback round 3, phase 2 (27 November 2026): now slide 10; the call is `get_skill_script(…)`; a note at the body at click 1: step 2 says "run" (SkillScript: step) (Skills: the step must tell the agent to run the script, the tools of the exercise); real code lines; notes: the output as the hints print it, about 60 tokens.
 - Review fix (27 November 2026): the skill tools slab in the window, grey, as on "Three levels" (SkillScript: tools).
+- 2026-11-29, simplification: the grey notes removed ("the script runs; it is not read", "its code never enters", "a few lines"), and the sub lines "with one line per skill" and "three definitions"; one bold line per label.
 
 ## 11. Part 2 divider (was 10)
 
@@ -89,6 +98,7 @@ What changed in which round and why, per slide.
 - Round skills-rework-2 fix B (23 November 2026): reply lines appear at click 3, not with the steps; draft cap "A FIRST DRAFT" so the verdict waits for its click; headings stay navy; "…" shows the cut steps; notes say why the limits stay in the policies. From the visual and Feynman reviews.
 - Feedback round 1 (24 November 2026): one-line title "Write only what the model can't know".
 - Feedback round 3, phase 2 (27 November 2026): now slide 13; the real lines of the refund body (steps 4 and 5, "What we do"); notes: the body does name the limits, as the exercise's debrief asks (Skills: correct the notes that contradict the exercise).
+- 2026-11-29, simplification: the grey notes under the three captions removed; "cut it", "your steps", "your reply form" stay.
 
 ## 14. Rare cases wait outside (was 13)
 
@@ -98,6 +108,7 @@ What changed in which round and why, per slide.
 - Feedback round 2 (24 November 2026): customer names removed from the notes.
 - Feedback round 3, phase 2 (27 November 2026): now slide 14; the exercise's case: step 4 (an item of 150 euro or more) moves to `item-of-150-euro-or-more.md`, the steps under it move up; two ticket tags instead of four (headphones and earbuds, then the vacuum cleaner); the WHAT IF pill removed (SkillRareCases: tail added, pill dropped) (Skills: reduce the ticket boxes, use the exercise's case).
 - Review fix (27 November 2026): the solution's SKILL.md (step 2 runs refund_facts.py, as on the script slide); the reference card shows the real first lines of `item-of-150-euro-or-more.md` (refLines); the step's lines fade as they move.
+- 2026-11-29, simplification: the grey notes under "not read" and "read" removed; the prices under the tickets stay (they say why only the vacuum cleaner reads the reference).
 
 ## 15. Part 3 divider (was 14)
 
@@ -113,6 +124,7 @@ What changed in which round and why, per slide.
 - Feedback round 1 (24 November 2026): one-line title "What all tickets need stays in the instructions".
 - Feedback round 2 (24 November 2026): window: the five skill lines inside the instructions block, no tool list; the arrow from EVERY TICKET NEEDS goes into the top of the block.
 - Feedback round 3, phase 2 (27 November 2026): now slide 16; skill `refund`; "the job, in four steps", as the exercise's instructions; notes too.
+- 2026-11-29, simplification: the grey note "read only when a ticket matches" and the window's sub line "with one line per skill" removed.
 
 ## 17. A skill may not load (was 16)
 
@@ -122,6 +134,7 @@ What changed in which round and why, per slide.
 - Feedback round 2 (24 November 2026): window as on "One procedure per ticket" (no tool list); the customer's name removed from the slide and the notes; notes point to the trade-off at the start of the chapter; Bridge leads to the new MCP server or skill slide.
 - Feedback round 3, phase 2 (27 November 2026): now slide 17; skill `refund`, its step 5 (the refund limit) on the card; notes: step 5, the store's refusal in `support/store.py`, and that the Skills exercise has no refund tool (a what if).
 - Review fix (27 November 2026): cap "SUPPOSE IT DOES NOT LOAD"; the card shows steps 4 and 5, which would both stop the vacuum's refund; notes: the ticket matches most of the time, step 5 is the rule that must hold.
+- 2026-11-29, simplification: "nothing in the window says stop", "a check in code, on every ticket" and the refusal's "above 100 euro per ticket" are gone (in the notes); the Introduction's code box with an arrow into the refusal shows where the check runs. Why: presenter, draft 8 approved.
 
 ## 18. MCP server or skill (was 17)
 
@@ -155,6 +168,7 @@ What changed in which round and why, per slide.
 Slides that left the chapter flow on 27 November 2026. Moved slides keep their number from before the move; their files are in `extras/`. Feedback round 3, phase 2 (27 November 2026): the extras say `refund` for the skill and the exercise data path.
 - Feedback round 3, phase 2 (27 November 2026): now slide 20; column 4 draws three places for know-how (the instructions at the floor of the window, a skill on disk with a dashed arrow in, a code box) instead of the four questions flow (SkillRemember); Bridge to the exercise slide.
 - Review fix (27 November 2026): title "Exercise: the refund procedure as a skill" (one line); the viewer command `uv run python -m support.view` beside runs/view.html.
+- 2026-11-29, simplification: the viewer tag's grey line shortened to "the tokens of each block, and what each ticket loads"; the form (a list of steps) unchanged.
 
 ## Extras 18. Four questions
 

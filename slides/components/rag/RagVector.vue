@@ -1,5 +1,5 @@
-<!-- RAG, "An embedding is a vector". One word becomes a vector; the words of the exercise notebook as points; the similarity of three pairs. The map is the notebook's own picture: the positions are the two PCA directions of the course's embedding model (BAAI/bge-small-en-v1.5), measured 27 November 2026, not drawn by hand. State 01: left, a word (a tag), the embedding model (navy box) and the vector it returns (white box, monospace), with its note. Clicks: 1 the map: a pale panel with its cap and the notebook's words as points, close in meaning close together; 2 SIMILARITY: under the map, one row per pair, high to low: the pair, a bar of its similarity (violet for the close pairs, grey for the far one at this click, navy after) and its value; under the rows, a grey line on what a low value means.
-  diagram: text, model, vector, vectorNote, map { cap }, words: [16 words, the notebook's list in its order: refund, money back, reimbursement, parcel, package, delivery, sweater, jacket, t-shirt, kettle, toaster, blender, work, water cooler, amazon, complaint], similarity { cap, pairs: [{ a, v (0 to 1) }] (three, high to low; the last, lowest, is grey), low (a grey line under the rows: what a low value means) }. -->
+<!-- RAG, "An embedding is a vector". One word becomes a vector; the words of the exercise notebook as points; the similarity of two pairs. The map is the notebook's own picture: the positions are the two PCA directions of the course's embedding model (BAAI/bge-small-en-v1.5), measured 27 November 2026, not drawn by hand. State 01: left, a word (a tag), the embedding model (navy box) and the vector it returns (white box, monospace), with its size (one bold line). Clicks: 1 the map: a pale panel with its cap and the notebook's words as points, close in meaning close together; 2 SIMILARITY: under the map, one row per pair, high to low: the pair, a bar of its similarity (violet for the close pair, grey for the far one at this click, navy after) and its value. What a low value means is in the notes.
+  diagram: text, model, vector, vectorNote, map { cap }, words: [16 words, the notebook's list in its order: refund, money back, reimbursement, parcel, package, delivery, sweater, jacket, t-shirt, kettle, toaster, blender, work, water cooler, amazon, complaint], similarity { cap, pairs: [{ a, v (0 to 1) }] (two, high to low; the last, lowest, is grey) }. -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDg } from '../../composables/useDg'
@@ -20,7 +20,7 @@ const BAR = 200
 </script>
 
 <template>
-  <svg class="dg" viewBox="0 0 868 344">
+  <svg class="dg" viewBox="0 0 868 300">
     <!-- the word, the model, the vector -->
     <DgTag :x="0" :y="40" :w="150" :h="42" :lines="t.text" serif :size="21" :bold="false" bar="navy" />
     <DgArrow d="M75 88 V116" />
@@ -49,7 +49,6 @@ const BAR = 200
           :style="{ fill: now(2) ? (p.v === low ? '#b4b2c6' : '#543edc') : '#080635', transition: 'fill 0.4s' }" />
         <text x="868" :y="266 + i * 25" text-anchor="end" class="dg-b" style="font-size:15px">{{ p.v.toFixed(2) }}</text>
       </g>
-      <text x="316" y="340" class="dg-note">{{ t.similarity.low }}</text>
     </DgStep>
   </svg>
 </template>

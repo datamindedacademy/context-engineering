@@ -16,8 +16,7 @@ diagram:
   answer: "returns · 8th"
   miss: "size guide · 2nd"
   first: "old page · 1st"
-  note: [An embedding places by topic., Sweater and size pull to sizes.]
-  rule: ["Models differ, and so do the results:", "choose for your language."]
+  rule: ["Models differ:", "choose for your language."]
 ---
 
 # Embedding: the model decides what is close

@@ -12,10 +12,9 @@ diagram:
     cap: CONTEXT WINDOW
     base: [instructions, tool list, ticket]
     call: tool call
-    query: a query about returns
   docs: POLICIES · PAST CASES
   search: one search
-  back: [3 passages, with sources]
+  back: 3 passages
   passages:
     - "returns: 30 days, with tags"
     - "labels: free, by email"

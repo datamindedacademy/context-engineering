@@ -70,7 +70,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Section**: The problem
 - **Beat**: what can go wrong
 - **Headline**: The model knows only its training, so the agent answers the ticket from stores in general, not from this store.
-- **Visual**: example: the sweater ticket; the agent's generic reply, with the training slab of the Introduction's "A model only writes text" under it (nothing of this store), beside this store's rule and past case.
+- **Visual**: example: the sweater ticket; the agent's generic reply, with the training slab of the Introduction's "A model only writes text" under it and a short arrow into the reply, beside this store's rule and past case, each a tag with a doc glyph (no source lines on the slide since the simplification of 29 November 2026; the sources are in the notes).
 - **Sources**: exercise data (`exercises/data/`): ticket `sweater-return` (customer c-4471), `policies/returns.md`, `past_cases/2026-01-18-return-2050.md`; `solutions/1-rag/NOTES.md` (the bare agent does not know the rule, and says so).
 - **Open**: the generic reply on the slide is illustrative: `[speaker: the reply the course model gives, from the exercise run]`; in the trainers' runs the bare agent said it did not know the rule. Opening from the Introduction's limit and the frame "RAG lets the model use your own data": slide action points, 27 November 2026.
 
@@ -79,7 +79,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Section**: The problem
 - **Beat**: what can go wrong
 - **Headline**: Pasting every policy and past case in buries the one passage that answers.
-- **Visual**: contrast: every policy and past case pasted into the instructions (the instructions slab grows and holds them, as on "Small, stable documents go in the instructions"), with their size; the passage that answers is one row among many. Trimmed (slide action points, 27 November 2026): two clicks, no look-alike outlines, no "read again on every turn" note; the look-alikes and the cost per turn are in the notes.
+- **Visual**: contrast: every policy and past case pasted into the instructions (the instructions slab grows and holds them, as on "Small, stable documents go in the instructions"), with their size; the passage that answers is one row among many. Trimmed (slide action points, 27 November 2026): two clicks, no look-alike outlines, no "read again on every turn" note; the look-alikes and the cost per turn are in the notes. The size and the passage are one bold line each, no grey line under them (simplification, 29 November 2026).
 - **Sources**: `exercises/1-rag/README.md`, EX 2 (the instructions block about 31,000 tokens with every document, about 220 without); `solutions/1-rag/NOTES.md` (policies about 3,400 tokens, past cases about 28,000). Data `policies/returns-2024.md` (archived, 14 days), `policies/size-guide.md`, `policies/holiday-returns.md` (look-alikes, in the notes).
 - **Open**: Numbers on the slide (user, 24 November 2026): no order, customer or case ids; rounded values with "about"; exact values in the notes and Sources. The slide says about 31,000 tokens, the viewer's count in EX 2.
 
@@ -88,7 +88,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Section**: The problem
 - **Beat**: solved
 - **Headline**: One search brings in only the passages this ticket needs.
-- **Visual**: mechanism: one search; two policy passages and one past case enter the window, each with its source. Caption RETRIEVAL-AUGMENTED GENERATION, with the line "the model answers from your own documents" (the frame of the opening, one line); no Source line (the drawing is ours; the 2020 paper is in the notes, slide action points, 27 November 2026). No four moves diagram (feedback round 2).
+- **Visual**: mechanism: one search; two policy passages and one past case enter the window, each with its source; the tool call is one line and the arrow back says "3 passages" only (simplification, 29 November 2026). Caption RETRIEVAL-AUGMENTED GENERATION, with the line "the model answers from your own documents" (the frame of the opening, one line); no Source line (the drawing is ours; the 2020 paper is in the notes, slide action points, 27 November 2026). No four moves diagram (feedback round 2).
 - **Sources**: Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, May 2020: https://arxiv.org/abs/2005.11401
 - **Open**: passages from the exercise data: `policies/returns.md`, `policies/return-labels.md`, `past_cases/2026-01-18-return-2050.md`. The slide shows no query text: the exercise query "return window for clothing" (policies only, archived dropped) returns `size-guide.md`, `returns.md`, `holiday-returns.md` (`solutions/1-rag/NOTES.md`), not these three; the past case comes from the second tool (advanced A).
 
@@ -97,7 +97,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Section**: The problem
 - **Beat**: goal
 - **Headline**: RAG keeps the window small, and you are limited by how accurate the search is.
-- **Visual**: contrast: what it provides and what to keep in mind, in Mario's form: three items per column, each one plain statement that continues its column heading (feedback round 2).
+- **Visual**: contrast: what it provides and what to keep in mind, in Mario's form: three items per column, as a 3 x 2 grid where each cell is a small drawing and one short bold line (simplification, 29 November 2026; the full statements are in the notes).
 - **Open**: `[added]` the third point to keep in mind (whoever writes to the index reaches the window).
 
 ## 5. Part 1 divider
@@ -110,7 +110,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Section**: How RAG works
 - **Beat**: under the hood
 - **Headline**: Classic RAG: a retriever finds the passages that match the question, and the model answers from them.
-- **Visual**: mechanism: a question; a retriever finds the relevant passages in the documents; the passages go with the question to the model; the model answers from them. Generic labels, caps RETRIEVE and GENERATE.
+- **Visual**: mechanism: a question; a retriever finds the relevant passages in the documents; the passages go with the question to the model; the model answers from them. Generic labels, caps RETRIEVE and GENERATE; no grey labels on the question line or under the answer (simplification, 29 November 2026).
 - **Sources**: Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, May 2020 (a retriever over Wikipedia, then a generator): https://arxiv.org/abs/2005.11401
 - **Open**: `[added]` (user, 24 November 2026: one slide on the classic idea before the tool).
 
@@ -128,14 +128,14 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Section**: How RAG works
 - **Beat**: under the hood
 - **Headline**: A search by meaning finds the passage even when the words differ.
-- **Visual**: contrast: a search by words misses the passage; a search by meaning finds it. The query box has the passage box's height and line, and is wide enough for the quote; the arrows leave from its right edge (slide action points, 27 November 2026).
+- **Visual**: contrast: a search by words misses the passage; a search by meaning finds it. The query box has the passage box's height and line, and is wide enough for the quote; the arrows leave from its right edge (slide action points, 27 November 2026). Each search has its cap only: no grey notes under the caps or the boxes (simplification, 29 November 2026).
 
 ## 9. An embedding is a vector
 - **Title**: An embedding turns a text into a vector
 - **Section**: How RAG works
 - **Beat**: under the hood
 - **Headline**: An embedding model turns a text into a vector; the similarity of two vectors says how close two texts are in meaning.
-- **Visual**: mechanism: a word, the embedding model, the vector (its first numbers, 384 in all); the notebook's 16 words as points (the two PCA directions of the course model, measured, not drawn by hand), under the cap "THE NOTEBOOK'S WORDS: CLOSE IN MEANING, CLOSE TOGETHER"; the similarity of three pairs as bars, high to low, with their values and a grey line on what a low value means.
+- **Visual**: mechanism: a word, the embedding model, the vector (its first numbers, "384 numbers" under it); the notebook's 16 words as points (the two PCA directions of the course model, measured, not drawn by hand), under the cap "CLOSE IN MEANING, CLOSE TOGETHER"; the similarity of two pairs as bars (refund · money back, refund · kettle), high to low, with their values; the third pair and what a low value means are in the notes (simplification, 29 November 2026).
 - **Sources**: exercise notebook `exercises/1-rag/rag_pipeline.ipynb`, step 2 (the words, PCA, the `similarity` function), model BAAI/bge-small-en-v1.5, measured 27 November 2026: "refund" first five numbers -0.048, -0.023, 0.041, -0.008, -0.004 (384 in all); the 16 words of cell 11 (refund, money back, reimbursement, parcel, package, delivery, sweater, jacket, t-shirt, kettle, toaster, blender, work, water cooler, amazon, complaint); similarity refund · money back 0.761, refund · kettle 0.512, "Can I send it back?" · "You can return most items within 30 days of delivery." 0.634; PCA positions in `components/rag/RagVector.vue`. Candidate figures in `public/images/rag/candidates/` (Alammar, word2vec) not used: the notebook's own words explain the exercise better, and need no source line.
 - **Open**: `[added]` (slide action points, 27 November 2026: one embeddings slide before "Index once, search every time", with "vector", "similarity" and the notebook's word pairs).
 
@@ -144,7 +144,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Section**: How RAG works
 - **Beat**: under the hood
 - **Headline**: Documents are indexed once in chunks; each search returns the closest few.
-- **Visual**: mechanism: two rows, indexing time (once, and when documents change) and search time (every search, the cap SEARCH TIME since 27 November 2026); the pipeline picture starts here.
+- **Visual**: mechanism: two rows, indexing time and search time (the cap SEARCH TIME since 27 November 2026), caps only: how often each runs is in the notes (simplification, 29 November 2026); the pipeline picture starts here.
 - **Sources**: Anthropic, Introducing Contextual Retrieval, Sep 2024: https://www.anthropic.com/news/contextual-retrieval
 
 ## 11. Part 2 divider
@@ -157,24 +157,24 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Section**: Designing a good RAG
 - **Beat**: goal
 - **Headline**: A RAG has a few essential components; tune each one for your use case.
-- **Visual**: anchor: the pipeline with its four components marked: chunking, embedding, the search method, refining.
+- **Visual**: anchor: the pipeline with its four components marked: chunking, embedding, the search method, refining; the row caps without their grey notes (simplification, 29 November 2026).
 - **Open**: one picture of the pipeline that comes back small on the next four slides; not every knob, only these four (user, 23 November 2026). General names (user, 24 November 2026): "search method", not "hybrid search"; "refining" for everything done to the results after the search: a filter on a field and reranking.
 
 ## 13. Chunking
 - **Title**: Chunking: one idea per chunk
 - **Section**: Designing a good RAG
 - **Beat**: solved
-- **Headline**: Chunking: a small chunk carries one idea, so cut where the meaning holds and give each chunk its document's context.
-- **Visual**: mechanism, in three steps: why chunk (a whole page is one blurred point and fills the window; one idea per chunk is matched precisely); where to cut (every 200 characters cuts the rule in half, at the heading it stays whole); context (a size guide chunk alone, then with its document's context); one line under the heading note, at body contrast, that methods differ and so do the results, no method named (feedback round 2; moved there in the review of 27 November 2026); the pipeline small, chunking lit.
+- **Headline**: Chunking: a chunk carries one idea, so its vector lands closer to the question than the whole page's; where to cut and what the search returns are choices, with no single right one.
+- **Visual**: mechanism: a page that splits into three chunks; the vectors as points on a pale plane in the look of the chapter's map: the question, the whole page as one blurred point in the middle far from it (many ideas: noise), the chunks as separate points with the one that answers next to the question; then two small neutral choices: where to cut (fixed size, by heading) and what the search returns (the chunk, or its whole document). No method marked better, no sub text; the pipeline small, chunking lit (redrawn 29 November 2026, presenter; the contextual chunk is in the notes and on "One test").
 - **Sources**: Anthropic, Introducing Contextual Retrieval, Sep 2024 (chunk size, boundary and overlap; the contextualized chunk; one-time cost $1.02 per million document tokens): https://www.anthropic.com/news/contextual-retrieval. Fixtures: `policies/returns.md` cut every 200 characters splits "Tags must | still be attached" (checked 23 November 2026); `policies/size-guide.md`; notebook step 1 (`exercises/1-rag/rag_pipeline.ipynb`: fixed size, recursive, by heading); `support/chunking.py` (`HeadingChunking`, used by `exercises/1-rag/knowledge.py`) cuts a policy at its headings and puts the page title in front of each section.
-- **Open**: `[added]` the context line on the slide is written for the slide, in the form of the provider's example; the exercise index puts only the page title in front. The notebook's step 1 shows three chunking methods (checked 27 November 2026).
+- **Open**: the slide no longer shows the 200-character cut or the context line (presenter, 29 November 2026: no method is better than another). The notebook's step 1 shows three chunking methods (checked 27 November 2026). Returning the whole document is named as a choice; the exercise returns the chunk.
 
 ## 14. Embedding
 - **Title**: Embedding: the model decides what is close
 - **Section**: Designing a good RAG
 - **Beat**: solved
 - **Headline**: Embedding: the embedding model decides what counts as close in meaning.
-- **Visual**: mechanism: texts as points, close in meaning is close together; the query lands nearer the size guide (2nd) than the returns rule (8th) (the near miss, defined here since feedback round 2); the ranks are those of the exercise index, where the archived returns page is 1st: a small grey point nearer the query, labelled "old page · 1st" (review, 27 November 2026); the rule tag ends at "choose for your language" (testing is said only in the Introduction and at the end); the rule line says models differ and so do the results, no model named; embedding lit.
+- **Visual**: mechanism: texts as points, close in meaning is close together; the query lands nearer the size guide (2nd) than the returns rule (8th) (the near miss, defined here since feedback round 2); the ranks are those of the exercise index, where the archived returns page is 1st: a small grey point nearer the query, labelled "old page · 1st" (review, 27 November 2026); the rule tag reads "Models differ: choose for your language." (testing is said only in the Introduction and at the end), no model named; no note beside the map: what the model decided is in the notes (simplification, 29 November 2026); embedding lit.
 - **Sources**: Anthropic, Introducing Contextual Retrieval, Sep 2024 ("We found Gemini and Voyage embeddings to be particularly effective"): https://www.anthropic.com/news/contextual-retrieval. Measured on the exercise index (`exercises/1-rag/knowledge.py`, table `policies`, model BAAI/bge-small-en-v1.5, 27 November 2026), "can I return a sweater that is too small": 1 `policies/returns-2024.md` (archived), 2 `size-guide.md`, 3 `large-items.md`, 4 `clothing-care.md`, 5 `wrong-item.md`, 6 `holiday-returns.md`, 7 `exchanges.md`, 8 `returns.md`; fixture text of `size-guide.md`: "If a size does not fit, the customer can return the item and order another size. See the returns policy for the time limit." (moved here from the removed card "The near miss"); the exercise model is about 70 MB, English, 384 numbers per chunk (`exercises/1-rag/knowledge.py`).
 - **Open**: `[added]` (user: embeddings as a component); `[verify]` a primary source for choosing an embedding model by language and domain (the notes say it as advice, with no source); `[speaker: the language of your customers' tickets]`. The map is a drawing, not measured positions. The notes no longer say the notebook compares embedding models (it does not; 27 November 2026).
 
@@ -183,7 +183,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Section**: Designing a good RAG
 - **Beat**: solved
 - **Headline**: Search method: search by meaning, search by exact words, or both at once: hybrid search.
-- **Visual**: mechanism in three beats, in this order: search by meaning (what it finds, what it misses), keyword search by exact words (what it finds, what it misses), then both merged: hybrid search; search lit.
+- **Visual**: mechanism in three beats, in this order: search by meaning, keyword search by exact words, then both merged: hybrid search; each a cap and its ranked list, with no grey notes (what each finds and misses is in the notes since the simplification of 29 November 2026); search lit.
 - **Sources**: Anthropic, Introducing Contextual Retrieval, Sep 2024: https://www.anthropic.com/news/contextual-retrieval. Measured by the writer on the exercise index (249 chunks, 23 November 2026, rechecked 24 November), query "final sale": by meaning 1 `past_cases/2026-02-13-price-drop-1144.md`, 2 `policies/outlet.md`, 3 `past_cases/2024-06-03-price-drop-2295.md`; by exact words (plain BM25) only `policies/outlet.md`; merged by rank fusion over the top 20 of each: outlet first.
 - **Open**: `[verify]` rerun the lists with the final exercise index; the exercise searches by meaning (`SearchType.vector`) and advanced D switches to `SearchType.hybrid`; the BM25 and the merge on the slide were written for the slide.
 
@@ -192,7 +192,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Section**: Designing a good RAG
 - **Beat**: solved
 - **Headline**: Refining: improve the results after the search: drop what a field rules out, rerank a wide list and keep only the best few passages.
-- **Visual**: mechanism: a wide list where the archived 14-day returns page is first (coral) and the current returns rule eighth; a filter on the status field strikes the archived page; a reranker; the best three kept, the returns rule among them; refining lit.
+- **Visual**: mechanism: a wide list where the archived 14-day returns page is first (coral) and the current returns rule eighth; a filter on the status field strikes the archived page; a reranker; the best three kept, the returns rule among them with "was 8" beside it; no grey notes under the caps or the reranker, no other old ranks (simplification, 29 November 2026); refining lit.
 - **Sources**: Anthropic, Introducing Contextual Retrieval, Sep 2024 (top 150 retrieved, top 20 kept; the latency quote): https://www.anthropic.com/news/contextual-retrieval. Measured on the exercise index (`exercises/1-rag/knowledge.py`, table `policies`, 27 November 2026), query "can I return a sweater that is too small": the closest 20 policy chunks by meaning (1 `returns-2024.md`, archived, 14 days; 2 size guide; 3 items of 150 euro or more; 4 clothing care; 8 returns), the archived page dropped on its `status` field, the other 19 reranked with a small open cross-encoder (Xenova/ms-marco-MiniLM-L-6-v2 in fastembed): 1 size guide (was 2), 2 clothing care (was 4), 3 returns (was 8). Exercise EX 5 (`exercises/1-rag/README.md`, `solutions/1-rag/search.py`): the tool drops the archived pages (`meta_data["status"]`) and keeps five.
 - **Open**: `[verify]` the presenter reruns it with the reranker the course will use; the exercise has the filter and no reranker. The old page as a failure and the filter on a field: exercise review, 27 November 2026. Refining also covers cutting a passage down (Extras).
 
@@ -201,7 +201,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Section**: Designing a good RAG
 - **Beat**: solved
 - **Headline**: On one provider's test, these components cut failed retrievals by two thirds.
-- **Visual**: evidence (no numbered markers under the bars since 27 November 2026): the provider's reductions redrawn as three growing bars (35%, 49%, 67% fewer failed retrievals than search by meaning alone), its failure rates in grey under each bar (3.7%, 2.9%, 1.9%), the starting point (5.7%) and what a failed retrieval is above the bars; only numbers the source states, nothing derived (feedback round 2); source cited.
+- **Visual**: evidence (no numbered markers under the bars since 27 November 2026): the provider's reductions redrawn as three growing bars (35%, 49%, 67% fewer failed retrievals), under the cap "FEWER FAILED RETRIEVALS THAN WITH SEARCH BY MEANING ALONE"; the failure rates (5.7%, 3.7%, 2.9%, 1.9%) and what a failed retrieval is are in the notes (simplification, 29 November 2026); only numbers the source states, nothing derived (feedback round 2); source cited.
 - **Sources**: Anthropic, Introducing Contextual Retrieval, Sep 2024 (5.7% to 1.9%, top 20, with reranking): https://www.anthropic.com/news/contextual-retrieval. The steps, checked on the page 23 November 2026: contextual embeddings 5.7% to 3.7% (35%), with contextual BM25 2.9% (49%), reranked 1.9% (67%).
 
 ## 18. Part 3 divider
@@ -214,7 +214,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Section**: When to use RAG, or not
 - **Beat**: goal
 - **Headline**: A small, stable set of documents goes straight into the instructions.
-- **Visual**: contrast: a small set of documents straight in the instructions, beside an index.
+- **Visual**: contrast: a small set of documents straight in the instructions, beside an index; one bold line of why on each side ("short, rarely changes", "large, changes often"), the page's content in the notes (simplification, 29 November 2026).
 - **Sources**: Anthropic, Introducing Contextual Retrieval, Sep 2024 (under 200,000 tokens): https://www.anthropic.com/news/contextual-retrieval; exercise data `policies/escalation.md` (the hand-over page); `exercises/1-rag/instructions.md` holds one store rule (broken on arrival), the same rule as in the policies (a debrief question).
 - **Open**: `[speaker: which of the store's documents is small and stable enough]`; the writer proposes the hand-over page (`policies/escalation.md`, the 100 euro limit) `[added]`; the 200,000-token value is in the notes only; The slide and What to remember say "instructions", not "prompt" (review, 27 November 2026).
 
@@ -223,7 +223,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Section**: When to use RAG, or not
 - **Beat**: goal
 - **Headline**: Exact names and fields need a plain search, not an index.
-- **Visual**: example: an exact name or number; a plain search finds it, a search by meaning misses it.
+- **Visual**: example: an exact name or number; a plain search finds it, a search by meaning misses it; caps only, no grey notes (simplification, 29 November 2026).
 - **Sources**: Anthropic, Effective context engineering for AI agents, 2025: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents; exercise index, measured with `exercises/1-rag/knowledge.py` (table `past_cases`, 203 cases) on 27 November 2026: the query "order 2050" puts `past_cases/2026-01-18-return-2050.md` 57th (top three: price drops 2295, 1520, 1537); the order number is in the embedded text of a past case (`support/store.py` puts "Closed: <date>, order <number>" in front), yet the search by meaning ranks it far down; a text search for "2050" finds that one file.
 - **Open**: `[speaker: your team's practice: a SQL filter on metadata, then the semantic search]`; `[verify]` rerun the measurement before the course. Numbers on the slide (user, 24 November 2026): no order, customer or case ids; rounded values with "about"; exact values in the notes and Sources. This slide keeps one exact identifier (order 2050), since it is about exact matching; the rank 57 shows as "about 60th".
 
@@ -232,7 +232,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Section**: When to use RAG, or not
 - **Beat**: solved
 - **Headline**: Back to the ticket: with both search tools repaired, the agent takes the rule from the policy and the form of the reply from past cases.
-- **Visual**: the ticket of slide 1 (grey); the window grows with what really happens in the exercise's solution: click 1 the policy search (query "return window for clothing", result: the returns page of January 2026 and four more current pages), click 2 the past case search (query "sweater too small, return", result: three cases of 2024 and 2025 under the 14-day rule; the policy wins, the reply keeps their form), click 3 the reply, click 4 the facts of the order still missing. The queries read at 14px in a wider window.
+- **Visual**: the ticket of slide 1 (grey); the window grows with what really happens in the exercise's solution: click 1 the policy search (query "return window for clothing", result: the returns page of January 2026), click 2 the past case search (query "sweater too small, return", result: three past cases under the 14-day rule; the policy wins, the reply keeps their form), click 3 the reply, click 4 what no document holds (the delivery date, sending the label). Each tool call and result is one line: the tool names and the other pages are in the notes (simplification, 29 November 2026). The queries read at 14px in a wider window.
 - **Sources**: exercise data: ticket `sweater-return` (c-4471, order 5011 placed 24 February 2026), `policies/returns.md`, `policies/return-labels.md`, `past_cases/2026-01-18-return-2050.md`; `orders.json` (order 5011: placed 2026-02-24, status delivered, no delivery date). The repair of the exercise: `exercises/1-rag/README.md` EX 5 and advanced A, `exercises/1-rag/hints.md`, `solutions/1-rag/search.py` (the description: search for the rule, with the good example "return window for clothing"; the result: archived pages dropped, five passages, source and date as text; a second tool over the past cases); `solutions/1-rag/NOTES.md` (EX 5: right in 3 of 3, searches of about 460 tokens; the reply often adds that the delivery date must be checked). Measured 27 November 2026 with the solution's tools: `search_policies("return window for clothing")` returns size-guide, returns, holiday-returns, large-items, clothing-care; `search_past_cases("sweater too small, return")` returns 2025-08-10-return-3490 (refused), 2025-05-25-return-2963 (accepted, free label by email), 2024-12-04-return-1809 (refused). The January 2026 case of slide 3 does not come back for this query.
 - **Open**: `[speaker: the reply the course model gives with the solution's tools, from the exercise run]` (the reply on the slide is written by the writer); the last click shows what no document holds (the delivery date of the order, the action), the MCP chapter's start. The slide shows the repair of the exercise, with no reranker (exercise review, 27 November 2026). Numbers on the slide: no order, customer or case ids; the dates as month and year.
 
@@ -249,6 +249,6 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. Read it for the agent,
 - **Section**: Exercise
 - **Beat**: next
 - **Headline**: In the exercise you give the support agent a search, see it find the old page, and repair the tool.
-- **Visual**: the ticket and what makes it hard (the rule changed from 14 to 30 days, the old page still in the documents); the five steps, one line each; what to watch in the viewer (`runs/view.html`).
+- **Visual**: the ticket and what makes it hard (one line: an old page still says 14 days; the change of the rule is in the notes, simplification, 29 November 2026); the five steps, one line each; what to watch in the viewer (`runs/view.html`).
 - **Sources**: `exercises/1-rag/README.md` (EX 1 to EX 5, the viewer); `exercises/README.md` (the viewer, `runs/view.html`); `solutions/1-rag/NOTES.md`.
 - **Open**: `[added]` (slide action points, General: a short lead-up slide before each exercise; the RAG point from the exercise review: show the viewer one time). Agno is named here only. Other chapters' lead-up slides are written by other agents at the same time: check that the form matches.
