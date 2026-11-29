@@ -12,6 +12,8 @@
 
 - 2026-11-27, feedback round 2, Introduction action points: the Part 1 divider ("What the agent sees") leaves the flow; its page and notes are deleted and the part name stays the label of slides 1 to 4. Slides 2 to 15 move one number down (pages and notes renamed). New slide 15, "Each later chapter repairs one part of this window", after "Every order goes in, the reply comes last"; What to remember stays 16. Headings below use these numbers; older lines keep the numbers of their day. Why: General action point "Reduce the opening slides", action point "Introduction".
 
+- 2026-11-29, polish: slide 13 (IntroSupportAgent) centred between the title and the footer, the ticket's words 16px. Words, clicks and layout unchanged. Why: presenter, polish pass after the simplification (empty areas, uneven spacing).
+
 ## Part 1 divider (was 1, removed)
 - 2026-11-27, feedback round 2, Introduction action points: removed from the flow, page and notes deleted; the first slide's notes take over its text. Why: General action point "Reduce the three opening slides to one".
 
