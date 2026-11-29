@@ -17,7 +17,7 @@ from agno.knowledge.knowledge import Knowledge
 from agno.knowledge.reader.text_reader import TextReader
 from agno.utils.log import set_log_level_to_warning
 
-from support.store import read_document, store
+from support.store import store
 
 set_log_level_to_warning()  # Agno prints a line per document otherwise
 
@@ -62,15 +62,9 @@ def build_once(table, chunking) -> bool:
 
 
 def command_line(table, chunking, built_now: bool = False):
-    """The command line of 1-rag/knowledge.py: build again, try a search, or add one past case."""
+    """The command line of 1-rag/knowledge.py: build again, or try a search."""
     args = sys.argv[1:]
-    if args[:1] == ["--add"]:
-        document = read_document(Path(args[1]))
-        # In the index it is named like any other past case: the date it was closed and its order.
-        document.path = f"past_cases/{document.meta['closed']}-broken-item-{document.meta['order']}.md"
-        _add(document, [Knowledge(vector_db=table("documents")), Knowledge(vector_db=table("past_cases"))], chunking)
-        print(f"Added {args[1]} as {document.path}.")
-    elif args:
+    if args:
         query, name = args[0], args[1] if len(args) > 1 else "documents"
         if name not in TABLES:
             sys.exit(f"No index {name!r}. Choose one of: {', '.join(TABLES)}.")
