@@ -207,6 +207,10 @@ Presenter request: less text on the slides, no small grey sub text unless it car
 - Skills · "A skill enters the window in three levels" · Updated · three moments of the same window: always, on a match, when a step needs it · Redesign
 - Skills · "Back to the ticket: both follow the procedure" · Updated · both tickets run into one skill card and come out as their own resolution · Redesign
 
+### 2026-11-30 · Trainer slide
+
+- Frame · "Your trainers" · Updated · the pictures of Ege and Mario (cropped to head and shoulders), in the form of the speaker slide of the Agentic AI in production deck: a rounded portrait, name, role, and three fact rows (background, works on, in this course); no fun fact · General: trainer slide
+
 ## General
 
 - [x] Add a trainer slide for Ege and Mario: one picture and some facts for each. Use placeholders for the pictures.

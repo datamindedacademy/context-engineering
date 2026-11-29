@@ -8,11 +8,19 @@ notes: frame/notes/01-your-trainers.md
 diagram:
   people:
     - name: Ege Ozan Ozyedek
+      role: Data & AI engineer · Dataminded
       photo: /images/frame/ege-ozan-ozyedek.jpg
-      facts: ['[Ege: fact 1]', '[Ege: fact 2]', '[Ege: fact 3]']
+      rows:
+        - { k: BACKGROUND, v: ["Master's in Computer Science"] }
+        - { k: WORKS ON, v: ['An agentic AI use case'] }
+        - { k: IN THIS COURSE, v: ['Introduction, RAG, Skills'] }
     - name: Mario Massimetti
+      role: Data & AI engineer · Dataminded
       photo: /images/frame/mario-massimetti.jpg
-      facts: ['[Mario: fact 1]', '[Mario: fact 2]', '[Mario: fact 3]']
+      rows:
+        - { k: BACKGROUND, v: ["Master's in Computer Science"] }
+        - { k: WORKS ON, v: ['Platform engineering', 'before: operational data engineering'] }
+        - { k: IN THIS COURSE, v: ['MCP, Subagents'] }
 ---
 
 # Your trainers

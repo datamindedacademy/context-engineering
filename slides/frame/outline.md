@@ -41,9 +41,9 @@ As in the chapters (`slides/COURSE-BRIEF.md`): spoken, plain, short sentences, s
 - **Section**: Opening
 - **Beat**: who teaches
 - **Headline**: Ege and Mario teach the course.
-- **Visual**: two columns, one per trainer: the name, one picture, three short facts beside it. The pictures are placeholders: a neutral dashed frame with the path of the file to supply (`public/images/frame/ege-ozan-ozyedek.jpg`, `public/images/frame/mario-massimetti.jpg`); the picture shows by itself once the file is there. The facts are placeholders in square brackets, drawn grey.
+- **Visual**: two columns, one per trainer, in the form of the speaker slide of the Agentic AI in production deck: a tall rounded portrait (head and shoulders, `public/images/frame/ege-ozan-ozyedek.jpg`, `mario-massimetti.jpg`), the name, the role line (Data & AI engineer · Dataminded), and three fact rows with small labels: BACKGROUND, WORKS ON, IN THIS COURSE. No fun fact (presenter).
 - **Component**: FrameTrainers
-- **Open**: `[speaker]` the trainers supply their pictures and fill in their three facts each. No fact is invented on the slide.
+- **Open**: none. Pictures and facts supplied by the presenter (30 November 2026).
 
 ## 2. Workshop setup
 - **Title**: Workshop setup
