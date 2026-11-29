@@ -209,7 +209,7 @@ Presenter request: less text on the slides, no small grey sub text unless it car
 
 ### 2026-11-30 · Trainer slide
 
-- Frame · "Your trainers" · Updated · the pictures of Ege and Mario (cropped to head and shoulders), in the form of the speaker slide of the Agentic AI in production deck: a rounded portrait, name, role, and three fact rows (background, works on, in this course); no fun fact · General: trainer slide
+- Frame · "Your trainers" · Updated · the pictures of Ege and Mario (cropped to head and shoulders), in the form of the speaker slide of the Agentic AI in production deck: a rounded portrait, name, role, and three fact rows of one line each (role, background, in this course); no fun fact · General: trainer slide
 
 ## General
 

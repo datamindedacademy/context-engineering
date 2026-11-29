@@ -41,7 +41,7 @@ As in the chapters (`slides/COURSE-BRIEF.md`): spoken, plain, short sentences, s
 - **Section**: Opening
 - **Beat**: who teaches
 - **Headline**: Ege and Mario teach the course.
-- **Visual**: two columns, one per trainer, in the form of the speaker slide of the Agentic AI in production deck: a tall rounded portrait (head and shoulders, `public/images/frame/ege-ozan-ozyedek.jpg`, `mario-massimetti.jpg`), the name, the role line (Data & AI engineer · Dataminded), and three fact rows with small labels: BACKGROUND, WORKS ON, IN THIS COURSE. No fun fact (presenter).
+- **Visual**: two columns, one per trainer, in the form of the speaker slide of the Agentic AI in production deck: a tall rounded portrait (head and shoulders, `public/images/frame/ege-ozan-ozyedek.jpg`, `mario-massimetti.jpg`), the name, the role line (Data & AI engineer · Dataminded), and three fact rows with small labels, one line each: ROLE (Agentic AI engineering; Platform engineering), BACKGROUND, IN THIS COURSE. No fun fact (presenter).
 - **Component**: FrameTrainers
 - **Open**: none. Pictures and facts supplied by the presenter (30 November 2026).
 
