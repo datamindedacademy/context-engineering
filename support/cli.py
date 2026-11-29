@@ -10,7 +10,8 @@ From the exercises/ folder:
 
 Agno prints the conversation (aprint_response, acli_app). Every conversation
 is recorded in runs/ (see support/trace.py), and the page runs/view.html is
-rebuilt after every message. Open it once, then reload it.
+rebuilt after every message. Open it once, then reload it. In a codespace
+the line printed after each message is its localhost address instead.
 """
 
 import argparse
@@ -22,7 +23,7 @@ from agno.tools.mcp import MCPTools
 
 from support.store import store
 from support.trace import Trace
-from support.view import build_page
+from support.view import IN_CODESPACE, build_page, serve
 
 
 async def converse(agent, first: str | None, chat: bool, **ids):
@@ -84,4 +85,5 @@ def main(agent):
         for action in store.actions:
             print("action:", action)
         print(f"Trace: {trace.path}")
-        print(f"See what the model read: open {build_page()}")
+        page = build_page()
+        print(f"See what the model read: open {serve() if IN_CODESPACE else page}")
