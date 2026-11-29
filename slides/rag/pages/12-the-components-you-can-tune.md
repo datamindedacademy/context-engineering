@@ -9,6 +9,6 @@ diagram:
   pipeline: { indexingNote: '', queryNote: '' }
 ---
 
-# Four components decide what comes back
+# You can tune four components of RAG
 
 <RagPipeline knobs grey :knobs-at="1" />

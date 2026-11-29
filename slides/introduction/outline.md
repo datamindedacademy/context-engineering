@@ -12,9 +12,9 @@ Outline of the Introduction chapter only. The other chapters have their own owne
 
 From: they give the agent a tool that returns all the data and trust the big window. To: they ask of each piece in the window "does this step need it?".
 
-The Introduction is introductory. It does not follow the pattern of the technology chapters. Since feedback round 2 (24 November 2026) it gives the concepts first, in general terms, and the example after them. Three parts; Parts 2 and 3 have a divider in the form of Mario's chapters ("Introduction · Part N of 3"); Part 1 has none since 27 November 2026 (the opening of the deck is reduced: the chapter divider leads straight into the first slide); its slides carry the label "Part 1 of 3 · What the agent sees", so the Part 2 divider's "Part 2 of 3" follows a named Part 1. Part 3 ends on the map of the course, "Each later chapter repairs one part of this window": an agent's window with the moves of Part 3 on it and the later chapter that repairs each part. Then "What to remember". Then, as the last block of the chapter, the example with its own divider ("Context engineering on an example agent"): what the agent is and what the problem is, on one ticket (no repair: the later chapters bring the solutions). The chapter ends on the problem slide; the next slide in the deck is the "Workshop setup" divider (presenter decision, 30 November 2026: before, the map and What to remember came after the example). The extras are not in the chapter: good slides outside the flow, for the presenter to integrate later, in `extras/` and shown at the end of the deck.
+The Introduction is introductory. It does not follow the pattern of the technology chapters. Since feedback round 2 (24 November 2026) it gives the concepts first, in general terms, and the example after them. Three parts; Parts 2 and 3 have a divider in the form of Mario's chapters ("Introduction · Part N of 3"); Part 1 has none since 27 November 2026 (the opening of the deck is reduced: the chapter divider leads straight into the first slide); its slides carry the label "Part 1 of 3 · What the agent sees", so the Part 2 divider's "Part 2 of 3" follows a named Part 1. Part 3 ends on the map of the course, "Each later chapter repairs one part of this window": an agent's window with the methods of Part 3 on it and the later chapter that repairs each part. Then "What to remember". Then, as the last block of the chapter, the example with its own divider ("Context engineering on an example agent"): what the agent is and what the problem is, on one ticket (no repair: the later chapters bring the solutions). The chapter ends on the problem slide; the next slide in the deck is the "Workshop setup" divider (presenter decision, 30 November 2026: before, the map and What to remember came after the example). The extras are not in the chapter: good slides outside the flow, for the presenter to integrate later, in `extras/` and shown at the end of the deck.
 
-The four moves are shown in full once, on one slide, with the shared diagram `DgFourMoves` (`components/dg/`): one context window, and a mark on a fixed side for each move. It is the heart of Part 3 and shows the four moves in general terms, one per click, each with its name and its one line; the window changes with each move. No slide per move. The technology chapters do not show the diagram (feedback round 2); slide 12 names each later chapter's moves in words, as the deck's final recap does. Two practices follow it and hold for every move, with titles that say so: "For every move: do in code what needs no model" and "For every move: measure the change" (run the same set of your own tasks before and after a change to the context, and compare; it points to the agent evaluation course by its role). The testing approach is stated once in the chapter, on "For every move: measure the change"; What to remember does not repeat it (General action point: testing in the Introduction and at the end of the deck only). No example slide shows the four moves diagram; slide 12 names the moves in words. "Back to the ticket" (the repair with three moves) and its two close-ups ("One order, not the history" and "The case notes") are extras (`extras/`).
+The four methods are shown in full once, on one slide, with the shared diagram `DgFourMoves` (`components/dg/`): one context window, and a mark on a fixed side for each method. It is the heart of Part 3 and shows the four methods in general terms, one per click, each with its name and its one line; the window changes with each method. No slide per method. The technology chapters do not show the diagram (feedback round 2); slide 12 names each later chapter's methods in words, as the deck's final recap does. Two practices follow it and hold for every method, with titles that say so: "For every method: do in code what needs no model" and "For every method: evaluate performance after changes" (run the same set of your own tasks before and after a change to the context, and compare; it points to the agent evaluation course by its role). The testing approach is stated once in the chapter, on "For every method: evaluate performance after changes"; What to remember does not repeat it (General action point: testing in the Introduction and at the end of the deck only). No example slide shows the four methods diagram; slide 12 names the methods in words. "Back to the ticket" (the repair with three methods) and its two close-ups ("One order, not the history" and "The case notes") are extras (`extras/`).
 
 ## Section shape
 
@@ -36,7 +36,7 @@ The room is data engineers. They know agent, harness and tool from the precursor
 
 One word, one meaning. The terms come from `slides/RUNNING-EXAMPLE.md`, word for word: model, harness, agent, tool, tool result, context window, context, budget, instructions, ticket, reply, resolution, order history, case notes. "Budget" is the context window only, never money. Say "instructions". The instructions are made of the system prompt and files such as AGENTS.md (user, feedback round 2); the Instructions slide names both, everywhere else "instructions".
 
-The move names, the same in every chapter and in the notes: load it just in time, write it outside, shrink what is there, isolate it. "Load it just in time" is a tool or search that brings in only what the step needs. "Shrink what is there" cuts what is already in the window. Other names (write, select, compress) are not used, also not in the notes.
+The method names, the same in every chapter and in the notes: load it just in time, write it outside, shrink what is there, isolate it. "Load it just in time" is a tool or search that brings in only what the step needs. "Shrink what is there" cuts what is already in the window. Other names (write, select, compress) are not used, also not in the notes.
 
 Notes follow the form of Mario's chapters: the minutes first ("~2 min."), `[click]` where the speaker clicks, the point of the slide, and a last line "Bridge:" to the next slide. Notes never say slide numbers. One everyday comparison per idea, spoken in the notes and carried to the slides that build on it.
 
@@ -45,7 +45,7 @@ Notes follow the form of Mario's chapters: the minutes first ("~2 min."), `[clic
 The store's customer support agent, as `slides/RUNNING-EXAMPLE.md` describes it. It is hypothetical.
 
 - Concepts first, example after (feedback round 2, 24 November 2026): Parts 1 to 3 and the two practices use general labels only (user message, tool, tool call, tool result, data, notes, task). The example terms (store, ticket, order, order history, orders tool, case notes) appear only in the example block, in What to remember, and in the extras. `[open]` Since the reorder of 30 November 2026, slide 12 (the map of the course) comes before the example and still shows example terms (support agent, ticket, `read_orders(customer)`, order history): see card 12.
-- The example block, the last of the chapter (since 30 November 2026): the support agent on its own short slide (the store, the agent, its one tool that reads the customer's orders: the orders tool); then one problem slide: its first ticket, the whole order history in the window, and the reply added last. The map of the course (slide 12, before What to remember) shows an agent's window with the later chapter that repairs each part (RAG the passages, MCP the tool list and the order history, Skills the procedure, Subagents the findings), with its moves, as in the deck's final recap.
+- The example block, the last of the chapter (since 30 November 2026): the support agent on its own short slide (the store, the agent, its one tool that reads the customer's orders: the orders tool); then one problem slide: its first ticket, the whole order history in the window, and the reply added last. The map of the course (slide 12, before What to remember) shows an agent's window with the later chapter that repairs each part (RAG the passages, MCP the tool list and the order history, Skills the procedure, Subagents the findings), with its methods, as in the deck's final recap.
 - The ticket and its values come from the exercise fixtures (writer notes, 23 November 2026). No other number about the ticket or the order history is invented on a slide. The ticket on the slides: "I want a refund for the broken headphones I bought last month." (feedback round 2). The slides show the quote alone, with no label under it and no customer name; the fixture's name stays in the notes' exact values only.
 - The problem: for a ticket about one order, the orders tool returns the whole order history. All of it stays in the window, and the reply, added last, closes the request with a fact from a look-alike entry: "These headphones were already refunded in December 2022." `[verify]` the fixtures show no refunded 2022 order (see card 16).
 - No repair in the Introduction (feedback round 2, follow-up): the later chapters bring the solutions. The repair (the orders tool returns one order, the case notes, the old turns cleared) is an extra, "Back to the ticket" (`extras/`).
@@ -55,9 +55,9 @@ The store's customer support agent, as `slides/RUNNING-EXAMPLE.md` describes it.
 ## Names
 
 - No product, vendor or organisation names on slides. Generic labels: model provider, chat client, coding agent, database.
-- Allowed on slides as terms: model, tool, harness, context window, context, budget, instructions, tool list, tool call, tool result, user message, reply, and the four move names; from the example divider on, also ticket, order history, orders tool and case notes.
+- Allowed on slides as terms: model, tool, harness, context window, context, budget, instructions, tool list, tool call, tool result, user message, reply, and the four method names; from the example divider on, also ticket, order history, orders tool and case notes.
 - `AGENTS.md` (the name of the file convention) and "system prompt" are allowed on the Instructions slide.
-- MCP, RAG, Skills and Subagents appear on one slide only, slide 12, which names the chapter that repairs each part of the support agent's window (decided form of the action point "Introduction", 27 November 2026). No other links between chapters on the slides. The notes may say that later chapters go deeper into each move, at goal level only.
+- MCP, RAG, Skills and Subagents appear on one slide only, slide 12, which names the chapter that repairs each part of the support agent's window (decided form of the action point "Introduction", 27 November 2026). No other links between chapters on the slides. The notes may say that later chapters go deeper into each method, at goal level only.
 - Source names (authors, companies) appear in the card's Sources, in the notes, and on the slide only in the citation line: `<p class="sm-src">Source: Author, <a href="URL">Title</a>, Month Year</p>` (the form of the MCP and Subagents chapters; the year alone when the month is unknown), bottom left, only for a published source behind a number, a chart, a quote or a screenshot on that slide. No citation for the presenters' own data or the course exercise.
 
 ## 1. The limits of a model
@@ -86,7 +86,7 @@ The store's customer support agent, as `slides/RUNNING-EXAMPLE.md` describes it.
 - **Sources**: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview (the model picks a tool by its description; your code runs the call and sends back the result); https://platform.claude.com/docs/en/build-with-claude/context-windows (tool definitions and tool results count toward the window; read 2026-11-23)
 
 ## 4. The whole window, every turn
-- **Title**: The whole window is reread every turn
+- **Title**: The model rereads the whole window every turn
 - **Section**: What the agent sees
 - **Beat**: under the hood
 - **Headline**: The model keeps nothing between calls, so every turn it rereads the whole window: the user message, its own tool calls and reply, and every tool result.
@@ -113,7 +113,7 @@ The store's customer support agent, as `slides/RUNNING-EXAMPLE.md` describes it.
 - **Type**: Section divider
 
 ## 8. The right context at the right time
-- **Title**: The right context at the right time
+- **Title**: Context engineering: keep only what is needed
 - **Section**: Context engineering
 - **Beat**: goal
 - **Headline**: Context engineering keeps only what the step needs in the window.
@@ -121,24 +121,24 @@ The store's customer support agent, as `slides/RUNNING-EXAMPLE.md` describes it.
 - **Sources**: Anthropic, Effective context engineering for AI agents, 2025-09-29 (definition, smallest set of high-signal tokens, attention budget): https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents. History: Dex Horthy, 12-factor-agents commit bc4fa56, 2025-03-31: https://github.com/humanlayer/12-factor-agents/commit/bc4fa56. Title phrase: Philipp Schmid, 2025: https://www.philschmid.de/context-engineering (`research/C.md`, C1).
 - **Open**: history line in the notes only, none on the slide. [verify] the wording of the Lütke and Karpathy posts on X before quoting them (`research/C.md`).
 
-## 9. Four moves
-- **Title**: Four moves shape the window
+## 9. Four methods
+- **Title**: Four methods control what is in the window
 - **Section**: Context engineering
 - **Beat**: under the hood
-- **Headline**: Four moves decide what enters the window, what leaves it, and when.
-- **Visual**: mechanism, in general terms: the shared four moves diagram (`DgFourMoves`, its slide form) fills the slide: one context window, a mark on a fixed side for each move, and the window changes with each move. State 01: the window a few turns into a task (instructions, tool list, user message, the turns so far). One move per click, each with its name and its one line, no third line. 1 load it just in time: one slab comes in from all the data. 2 write it outside: a copy goes to the notes and the loaded slab stays in the window, grey, so the load and write arrows end on it (review, 27 November 2026). 3 shrink what is there: the turns press into one slab, the notes read back. 4 isolate it: a side task reads all the data in its own window, one slab comes back. The lit move violet, the earlier ones navy, their marks grey. Feedback round 2 (24 November 2026): general labels; the example comes after Part 3.
+- **Headline**: Four methods decide what enters the window, what leaves it, and when.
+- **Visual**: mechanism, in general terms: the shared four methods diagram (`DgFourMoves`, its slide form) fills the slide: one context window, a mark on a fixed side for each method, and the window changes with each method. State 01: the window a few turns into a task (instructions, tool list, user message, the turns so far). One method per click, each with its name and its one line, no third line. 1 load it just in time: one slab comes in from all the data. 2 write it outside: a copy goes to the notes and the loaded slab stays in the window, grey, so the load and write arrows end on it (review, 27 November 2026). 3 shrink what is there: the turns press into one slab, the notes read back. 4 isolate it: a side task reads all the data in its own window, one slab comes back. The lit method violet, the earlier ones navy, their marks grey. Feedback round 2 (24 November 2026): general labels; the example comes after Part 3.
 - **Sources**: "just in time" approach: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents (quote checked 2026-11-23). Structured note-taking and tool result clearing: the same guide (quotes checked 2026-11-23). Isolate: the same guide's sub-agent architectures ("each subagent might explore extensively ... but returns only a condensed, distilled summary of its work"; quote checked 2026-11-24).
 
 ## 10. Do in code what needs no model
-- **Title**: For every move: do in code what needs no model
+- **Title**: For every method: do in code what needs no model
 - **Section**: Context engineering
 - **Beat**: under the hood
-- **Headline**: In every move, a step with one right answer runs in code, not in the model.
+- **Headline**: In every method, a step with one right answer runs in code, not in the model.
 - **Visual**: contrast: one step done by the model, in tokens, and by code, where only the output costs tokens. The lane names stand above the two windows; each note is one bold line, no grey line under it (simplification, 29 November 2026).
 - **Sources**: Anthropic, Equipping agents for the real world with Agent Skills, 2025-10-16: https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills. Skill authoring best practices ("Only the script's output consumes tokens"): https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices (`research/C.md`, C2).
 
 ## 11. Measure the change
-- **Title**: For every move: measure the change
+- **Title**: For every method: evaluate performance after changes
 - **Section**: Context engineering
 - **Beat**: solved
 - **Headline**: One fixed task is not proof: run the same set of your own tasks before and after each change to the context, and compare.
@@ -147,12 +147,12 @@ The store's customer support agent, as `slides/RUNNING-EXAMPLE.md` describes it.
 - **Open**: `[speaker: name of the agent evaluation course]` in the notes. `[verify]` the ticks and crosses are an illustration: replace them with a real run of the exercise if one exists. `[added]` the task that was right and breaks (task 3).
 
 ## 12. Each later chapter repairs one part
-- **Title**: Each later chapter repairs one part of this window
+- **Title**: Each chapter fixes one part of this window
 - **Section**: Context engineering
 - **Beat**: map
-- **Headline**: Each later chapter repairs one part of the support agent's window with the moves of Part 3: RAG brings in passages, MCP keeps the tool list and the tool results small (one order, not the history), Skills bring in the procedure, and Subagents read many records in their own window and bring back findings.
-- **Visual**: the map of the course, last slide of Part 3 (moved before What to remember and the example, 30 November 2026); the window has the geometry of the problem slide (16), no reply mark, in agreement with the deck's final recap (`frame/pages/04-*`, `FrameRecap`): the window holds instructions, tool list, ticket, the call and the order history, and on top three dashed empty slots for what the later chapters bring in, with the recap's slab names: passages, procedure, findings. The support agent beside it. One tag per click, in the order of the course, joined to its parts: 1 RAG, the passages slot, load it just in time; 2 MCP, the tool list and the order history, load it just in time; 3 Skills, the procedure slot, load it just in time; 4 Subagents, the findings slot (work that reads many records, not this lookup), isolate it. Each tag: the chapter name and its moves by name in the accent colour (violet); no grey lines since the simplification of 29 November 2026 (in the notes); no small four moves diagram (too small to read). The current tag's bar and its parts violet. Component `IntroChapterRepairs`. Added 27 November 2026, action point "Introduction" (decided form then: one new slide after the problem slide); reviewed the same day; moved to the end of Part 3, 30 November 2026.
-- **Sources**: what each chapter repairs: `parts/06-rag.md` and `rag/outline.md` (the policies and past cases, one search tool), `parts/05-mcp.md` (tool bloat; load definitions when the task needs them; design tools around tasks; few tools, small tool results), `parts/02-skills.md` and `skills/outline.md` (procedures outside the window, loaded when a ticket matches), `parts/03-subagents.md` (raw records read in each subagent's own window, findings come back). Move names per technology: the final recap, `frame/pages/04-each-technology-controls-one-part-of-the-window.md`.
+- **Headline**: Each later chapter repairs one part of the support agent's window with the methods of Part 3: RAG brings in passages, MCP keeps the tool list and the tool results small (one order, not the history), Skills bring in the procedure, and Subagents read many records in their own window and bring back findings.
+- **Visual**: the map of the course, last slide of Part 3 (moved before What to remember and the example, 30 November 2026); the window has the geometry of the problem slide (16), no reply mark, in agreement with the deck's final recap (`frame/pages/04-*`, `FrameRecap`): the window holds instructions, tool list, ticket, the call and the order history, and on top three dashed empty slots for what the later chapters bring in, with the recap's slab names: passages, procedure, findings. The support agent beside it. One tag per click, in the order of the course, joined to its parts: 1 RAG, the passages slot, load it just in time; 2 MCP, the tool list and the order history, load it just in time; 3 Skills, the procedure slot, load it just in time; 4 Subagents, the findings slot (work that reads many records, not this lookup), isolate it. Each tag: the chapter name and its methods by name in the accent colour (violet); no grey lines since the simplification of 29 November 2026 (in the notes); no small four methods diagram (too small to read). The current tag's bar and its parts violet. Component `IntroChapterRepairs`. Added 27 November 2026, action point "Introduction" (decided form then: one new slide after the problem slide); reviewed the same day; moved to the end of Part 3, 30 November 2026.
+- **Sources**: what each chapter repairs: `parts/06-rag.md` and `rag/outline.md` (the policies and past cases, one search tool), `parts/05-mcp.md` (tool bloat; load definitions when the task needs them; design tools around tasks; few tools, small tool results), `parts/02-skills.md` and `skills/outline.md` (procedures outside the window, loaded when a ticket matches), `parts/03-subagents.md` (raw records read in each subagent's own window, findings come back). Method names per technology: the final recap, `frame/pages/04-each-technology-controls-one-part-of-the-window.md`.
 - **Open**: shrink what is there has no chapter of its own; the notes say so, as the recap's notes do. Since the slide now comes before the example, its drawing names example terms the room has not met yet: the support agent, ticket, `read_orders(customer)`, order history. Proposed, to confirm: the general labels of Part 3 (agent, user message, tool call, tool result) or a caption "the agent of this course, in a minute"; the title "this window" still holds (the window on the slide).
 
 ## 13. What to remember about context engineering
@@ -160,8 +160,8 @@ The store's customer support agent, as `slides/RUNNING-EXAMPLE.md` describes it.
 - **Section**: What to remember
 - **Beat**: remember
 - **Headline**: Keep only what the step needs in the window.
-- **Visual**: anchor: four takeaways, each with a small drawing from the chapter; the third draws the small four moves diagram with all four moves lit (no repair in this chapter; feedback round 2, follow-up).
-- **Notes**: the testing approach is not repeated here: the chapter states it once, on "For every move: measure the change" (27 November 2026, General action point on testing). The fourth takeaway stays "do in code what needs no model".
+- **Visual**: anchor: four takeaways, each with a small drawing from the chapter; the third draws the small four methods diagram with all four methods lit (no repair in this chapter; feedback round 2, follow-up).
+- **Notes**: the testing approach is not repeated here: the chapter states it once, on "For every method: evaluate performance after changes" (27 November 2026, General action point on testing). The fourth takeaway stays "do in code what needs no model".
 
 ## 14. Example divider
 - **Title**: Context engineering on an example agent
@@ -177,7 +177,7 @@ The store's customer support agent, as `slides/RUNNING-EXAMPLE.md` describes it.
 - **Sources**: `slides/RUNNING-EXAMPLE.md` (the store, the agent, ticket, reply, order history). The tool `read_orders(customer_id)` from the exercise fixtures (writer notes, 23 November 2026); the slides draw it as `read_orders(customer)`, with no ids (feedback round 1, 24 November 2026).
 
 ## 16. Every order goes in, the reply comes last
-- **Title**: Every order goes in, the reply comes last
+- **Title**: With every order in the window, the agent picks the wrong one
 - **Section**: An example
 - **Beat**: what can go wrong
 - **Headline**: For a ticket about last month's order, the orders tool returns the whole history, and the reply, added last in the full window, closes the request with a fact from a 2022 look-alike.

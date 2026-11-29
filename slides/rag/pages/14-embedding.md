@@ -16,9 +16,9 @@ diagram:
   answer: "returns · 8th"
   miss: "size guide · 2nd"
   first: "old page · 1st"
-  rule: ["Same texts, another model:", "another similarity."]
+  rule: ["Another embedding model", "gives another similarity."]
 ---
 
-# Embedding: the model decides what is close
+# Embedding: the model changes the results
 
 <RagEmbedding />

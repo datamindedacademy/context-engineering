@@ -14,7 +14,7 @@ diagram:
     - { year: '2026', main: A neutral foundation holds the standard }
 ---
 
-# Skills began at Anthropic, now an open standard
+# Skills started at Anthropic and became an open standard
 
 <SkillHistory />
 

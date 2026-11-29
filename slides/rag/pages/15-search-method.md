@@ -18,6 +18,6 @@ diagram:
     rows: ["policy: outlet items", "past case: towels, cheaper now", "past case: gloves, cheaper now"]
 ---
 
-# Search method: combine meaning and words
+# Search method: combine meaning and keywords
 
 <RagSearchMethod />

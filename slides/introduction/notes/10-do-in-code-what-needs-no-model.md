@@ -1,4 +1,4 @@
-~2 min. The first practice, for all four moves. Remember the third limit of the model: it predicts, so an exact answer can be wrong. Some steps have one right answer: sort the rows by date, filter them by a field, count them, compare an amount with a limit. Such a step is deterministic: the same input gives the same output every time. The model can do it, but it is the wrong component for it. On the left and on the right, the same window: the instructions, the tool list and the user message. Now the same step, done twice.
+~2 min. The first practice, for all four methods. Remember the third limit of the model: it predicts, so an exact answer can be wrong. Some steps have one right answer: sort the rows by date, filter them by a field, count them, compare an amount with a limit. Such a step is deterministic: the same input gives the same output every time. The model can do it, but it is the wrong component for it. On the left and on the right, the same window: the instructions, the tool list and the user message. Now the same step, done twice.
 
 [click] The model does it: the rows enter the window, the model reads every row and writes the sorted rows back, token by token. All of that is in the window, and every later turn reads it again. A model provider: "sorting a list via token generation is far more expensive than simply running a sorting algorithm." https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills
 
@@ -8,6 +8,6 @@
 
 The consultant again: the consultant doesn't copy the list in a new order by hand. The assistant presses sort and hands back one sorted page.
 
-It holds for every move. A tool that loads just in time finds the one record in code. Clearing old turns is code in the harness. The model only does the steps that need it.
+It holds for every method. A tool that loads just in time finds the one record in code. Clearing old turns is code in the harness. The model only does the steps that need it.
 
-Bridge: the second practice, for every move: how do you know a change helped?
+Bridge: the second practice, for every method: how do you know a change helped?

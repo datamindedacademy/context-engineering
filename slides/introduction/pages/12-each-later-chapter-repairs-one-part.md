@@ -28,6 +28,6 @@ diagram:
       to: [findings]
 ---
 
-# Each later chapter repairs one part of this window
+# Each chapter fixes one part of this window
 
 <IntroChapterRepairs />

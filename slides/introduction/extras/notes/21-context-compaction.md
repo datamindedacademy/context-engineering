@@ -4,10 +4,10 @@
 
 [click] The rest of the new window is free for the next steps.
 
-[click] In the four moves, this is shrink what is there: it cuts what is already in the window. The small picture lights its mark. The case notes are a different move: write it outside. The facts go to a file and come back when a step needs them.
+[click] In the four methods, this is shrink what is there: it cuts what is already in the window. The small picture lights its mark. The case notes are a different method: write it outside. The facts go to a file and come back when a step needs them.
 
 The consultant again: the folder is too thick, so the consultant writes one page that sums it up and throws out the old letters. If the page missed a detail, it is gone.
 
 The same guide warns: "overly aggressive compaction can result in the loss of subtle but critical context". A coding agent, in the guide's example, keeps "architectural decisions, unresolved bugs, and implementation details" and drops "redundant tool outputs or messages". The easiest first cut, in the guide's words: "clearing tool calls and results".
 
-Bridge: stands on its own. In the flow it fits after the four moves slide, as a close-up of shrink what is there; the case notes extra comes before it.
+Bridge: stands on its own. In the flow it fits after the four methods slide, as a close-up of shrink what is there; the case notes extra comes before it.

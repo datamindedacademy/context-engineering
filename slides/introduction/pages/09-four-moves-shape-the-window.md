@@ -25,6 +25,6 @@ diagram:
       line: ["do it in its own window,", take back only the result]
 ---
 
-# Four moves shape the window
+# Four methods control what is in the window
 
 <IntroFourMoves />

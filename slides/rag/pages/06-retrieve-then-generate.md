@@ -16,6 +16,6 @@ diagram:
   answer: answer
 ---
 
-# Retrieve first, then generate
+# RAG retrieves first, then generates the answer
 
 <RagClassic />

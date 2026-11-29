@@ -22,6 +22,6 @@ diagram:
       - ['“Sorry they broke. Send a photo and', 'the headphones, then we refund.”']
 ---
 
-# Typed from memory, one ticket ends two ways
+# Without a written procedure, two colleagues give different answers
 
 <SkillTwoColleagues />

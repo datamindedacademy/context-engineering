@@ -12,4 +12,4 @@ Is it general, for every ticket? The role of the agent, the steps of the job, th
 
 Ask the room: which of the texts your agent reads are general, for every ticket?
 
-Where it fits, if you bring it into the flow: in Part 3, after "Exact names need a plain search", as the summary of the part, before back to the ticket.
+Where it fits, if you bring it into the flow: in Part 3, after "For exact names and numbers, use a plain search", as the summary of the part, before back to the ticket.

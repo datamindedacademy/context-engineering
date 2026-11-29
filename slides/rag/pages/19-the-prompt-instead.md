@@ -21,6 +21,6 @@ diagram:
     docs: [policies, past cases]
 ---
 
-# Instructions hold the job, a search the domain
+# The instructions hold the job, the index holds domain knowledge
 
 <RagPromptOrIndex />

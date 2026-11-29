@@ -21,7 +21,7 @@ diagram:
     - cap: SIGNS IN AS
       cells: [each user, the keys on the machine]
       win: 0
-  say: A shell and one set of keys? A skill with a CLI is enough.
+  say: With a shell and one set of keys, a skill with a CLI is enough.
 ---
 
 # A skill with a CLI can replace an MCP server

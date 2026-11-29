@@ -10,6 +10,6 @@
 
 [click] Four technologies, one goal. Context engineering is giving the agent the right information, at the right time, in the right amount. Look at the window at one step and ask of each piece: does this step need it?
 
-The fourth move, shrink what is there, has no chapter of its own: the harness does it, by clearing old tool results or by compaction (context compaction, in the extras).
+The fourth method, shrink what is there, has no chapter of its own: the harness does it, by clearing old tool results or by compaction (context compaction, in the extras).
 
 Bridge: so which one do you use, and when?

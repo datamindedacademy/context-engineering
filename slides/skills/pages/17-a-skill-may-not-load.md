@@ -25,6 +25,6 @@ diagram:
   held: the refund tool refuses
 ---
 
-# A must-hold step can't depend on a skill
+# A skill can fail to load: enforce critical rules in code
 
 <SkillMayNotLoad />
