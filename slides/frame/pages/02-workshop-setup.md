@@ -13,8 +13,7 @@ diagram:
   steps:
     - { b: Open it in Codespaces, btn: [Code, New with options] }
     - { b: Paste your OpenRouter key, field: MODEL_API_KEY, btn: [Create codespace] }
-    - { b: Choose Allow, btn: [Allow] }
-    - { b: Check that it runs, code: ['cd exercises', 'uv run python 2-mcp/agent.py --list', 'uv run python 2-mcp/agent.py broken-headphones'] }
+    - { b: Check that it runs, code: ['cd exercises', 'uv run python 1-rag/agent.py sweater-return'] }
     - { b: Open the viewer, path: runs/view.html }
 ---
 

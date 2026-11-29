@@ -6,6 +6,7 @@ Changes to the slides are in `slides/ACTION-POINTS.md`.
 
 ## Setup
 
+- [ ] Add a setup check to the repository, so the workshop setup does not use an exercise as its test: one command (for example `uv run python -m support.check`) that checks the key, makes one model call with one tool call, writes a run for the viewer, and prints what is wrong when a step fails. Then put that command on the "Workshop setup" slide (it shows `uv run python 1-rag/agent.py sweater-return` until then) and in the READMEs.
 - [ ] Verify that `runs/view.html` opens in Codespaces. `support/view/__main__.py` opens a `file://` path inside the container. If it does not open, serve the `runs` folder on a forwarded port or add the Live Preview extension, and document the step.
 - [ ] Document where the API key comes from: the trainers supply it, or each participant makes an OpenRouter account.
 - [ ] Root `README.md`: replace "We use Claude Code in the exercises". The exercises use Agno and opencode.

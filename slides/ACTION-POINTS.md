@@ -194,6 +194,7 @@ Presenter request: less text on the slides, no small grey sub text unless it car
 - Frame · "The exercises build the support agent with Agno" · Updated · sub lines removed; the two code lines the table names are marked · Presenter: more concise and visual
 - RAG · "Exercise: give the support agent a search" · Updated · one layout with the Skills exercise slide: the ticket, five steps with a small drawing each, the viewer · Presenter: more concise and visual
 - Skills · "Exercise: the refund procedure as a skill" · Updated · same layout as the RAG exercise slide · Presenter: more concise and visual
+- Frame · "Workshop setup" · Updated · the "Allow" step removed (it stays in the notes); the check runs the agent of the first exercise, `1-rag/agent.py sweater-return`, until the repository has its own setup check · Presenter
 - Drafts waiting for the presenter (`slides/drafts/`, not in the deck): RAG 19, Introduction 11, Introduction 2 "Instructions tell the model its job", Skills 1 "Typed from memory", Skills 9 "three levels", Skills 19 "Back to the ticket"
 
 ## General
