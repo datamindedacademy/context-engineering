@@ -21,6 +21,6 @@ diagram:
   same: same result, every time
 ---
 
-# For every move: do in code what needs no model
+# For every method: do in code what needs no model
 
 <IntroCodeStep />

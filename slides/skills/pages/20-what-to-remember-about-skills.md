@@ -10,7 +10,7 @@ diagram:
     - [A skill is a folder, 'with SKILL.md: a name,', 'a description, steps']
     - [The description waits, 'in the window; the body', loads on a match]
     - ['Say what and when;', write only what the, model can't know]
-    - ['A skill for some tickets,', 'the instructions for all,', code for what must hold]
+    - ['Instructions for all,', 'a skill for some tickets,', code for hard rules]
   folder: [skill-name/, SKILL.md, scripts/, references/]
 ---
 

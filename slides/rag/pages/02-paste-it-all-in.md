@@ -17,6 +17,6 @@ diagram:
   passage: one passage answers
 ---
 
-# Pasting it all in buries the answer
+# With every document in the window, the answer is hard to find
 
 <RagPasteAll />

@@ -9,6 +9,6 @@ diagram:
   pipeline: { indexingNote: '', queryNote: '' }
 ---
 
-# Index once, search every time
+# Documents are indexed once, then searched on every question
 
 <RagPipeline :build="1" />

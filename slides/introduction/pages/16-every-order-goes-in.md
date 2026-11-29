@@ -21,6 +21,6 @@ diagram:
   right: last month's order
 ---
 
-# Every order goes in, the reply comes last
+# With every order in the window, the agent picks the wrong one
 
 <IntroWrongReply />

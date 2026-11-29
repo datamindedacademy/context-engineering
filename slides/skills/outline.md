@@ -27,7 +27,7 @@ The chapter follows the narrative pattern of the course brief (`slides/COURSE-BR
 
 - No goal slide and no remember slide per part. "What to remember about skills" holds the takeaways: four columns, one small drawing each from the chapter, one per click, no example.
 - One history slide in the flow, "Skills began at Anthropic, now an open standard", after "The team's steps load if the description matches", just before the Part 1 divider (user, 27 November 2026; moved there after review so that it does not split the solution from its trade-off: an approved exception to the brief's rule that history is not a slide of its own). It replaces the Extras "Agents needed a portable way to carry expertise" and "One provider's skills became an open standard", and the history line of "One procedure per ticket".
-- No slide shows the four moves diagram (`DgFourMoves`) (user, 24 November 2026: the callback is bloat). The notes may name the move in a few words: "load it just in time" (the skill loads on a match). Isolate stays with Subagents.
+- No slide shows the four methods diagram (`DgFourMoves`) (user, 24 November 2026: the callback is bloat). The notes may name the method in a few words: "load it just in time" (the skill loads on a match). Isolate stays with Subagents.
 - Context windows (user, 24 November 2026): a window shows only the blocks the slide's point needs, each with a label a first-time viewer understands. The chapter's window (`SkillWindow`) holds the instructions as one block that visibly contains its rows (the five procedures, or one line per skill), then the ticket, then what the slide adds. No tool list.
 - No customer names on the slides (user, 24 November 2026). Notes name the customer only on the first slide, for the exercise data.
 - Scripts come up in "A script runs outside the window" and in the repair. "Deterministic where you can" sits in the Extras (`extras/`). Do in code what needs no model: name it, do not explain it again.
@@ -66,7 +66,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - The creators' numbers (about 100 tokens per skill, a body under 500 lines) go in the notes only. Measured numbers of the exercise that a point needs (about 800 tokens for the skill tools) may be on a slide, rounded.
 
 ## 1. Typed from memory
-- **Title**: Typed from memory, one ticket ends two ways
+- **Title**: Without a written procedure, two colleagues give different answers
 - **Section**: The problem
 - **Beat**: what can go wrong
 - **Headline**: Typed into each request from memory, the procedure changes with who types it, and so do the resolution and the reply.
@@ -75,7 +75,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Open**: the two typed requests and their replies are made up for the slide. `[verify]` with the course model that each typed request leads to the resolution shown; no model run yet. The agent of the Skills exercise only reads orders and shipments; the slides keep the agent as the MCP chapter left it (the notes say so).
 
 ## 2. The instructions grow
-- **Title**: In the instructions, every turn reads all five
+- **Title**: The model reads all five procedures on every turn
 - **Section**: The problem
 - **Beat**: what can go wrong
 - **Headline**: Moved into the instructions, every procedure is read on every turn.
@@ -91,7 +91,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Sources**: the description and the tool: `exercises/3-skills/skills/refund/SKILL.md`, `exercises/3-skills/README.md` (EX 2).
 
 ## 4. What you get, what you pay
-- **Title**: The team's steps load if the description matches
+- **Title**: What skills give you and what they depend on
 - **Section**: The problem
 - **Beat**: goal
 - **Headline**: Skills buy the team's steps, and cost a description that must match.
@@ -100,7 +100,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Open**: `[added]` the three costs, each paid back in Part 2 or Part 3.
 
 ## 5. Where skills come from
-- **Title**: Skills began at Anthropic, now an open standard
+- **Title**: Skills started at Anthropic and became an open standard
 - **Section**: The problem
 - **Beat**: under the hood
 - **Headline**: Skills began at Anthropic in 2025, and became an open standard that a neutral foundation holds.
@@ -140,7 +140,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Open**: `[verify]` the 800 tokens on the course model's run before the session (the encoding is the viewer's estimate).
 
 ## 10. A script runs outside the window
-- **Title**: Only the script's output enters the window
+- **Title**: Only the output of a script enters the window
 - **Section**: How skills work
 - **Beat**: under the hood
 - **Headline**: A script runs outside the window; only its output comes back.
@@ -184,7 +184,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Type**: Section divider
 
 ## 16. Always needed stays put
-- **Title**: What all tickets need stays in the instructions
+- **Title**: Keep in the instructions what every ticket needs
 - **Section**: When to use a skill, or not
 - **Beat**: under the hood
 - **Headline**: What every ticket needs stays in the instructions, not in a skill.
@@ -192,7 +192,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Open**: keep the contrast here, or move it to the end of Part 1 (Mario's contrast slot). `[verify]` no checked source yet; `research/CD.md` (G6, not researched) lists one related line of the Agent Skills overview.
 
 ## 17. A skill may not load
-- **Title**: A must-hold step can't depend on a skill
+- **Title**: A skill can fail to load: enforce critical rules in code
 - **Section**: When to use a skill, or not
 - **Beat**: what can go wrong
 - **Headline**: A step that must always hold can't depend on a skill loading.
@@ -210,7 +210,7 @@ The store's support agent of `slides/RUNNING-EXAMPLE.md`. It is hypothetical.
 - **Open**: `[added]` new slide (user, 24 November 2026). The MCP chapter's "A CLI reaches the same system through a shell" and "Three questions decide if a tool needs a server" already compare a server with a CLI; this slide adds the skill's side, and the notes call back to them. The returns CLI is the MCP chapter's choice for the returns system (a what if in the exercises). Structured results and trust stay in the notes.
 
 ## 19. Back to the ticket
-- **Title**: Back to the ticket: both follow the procedure
+- **Title**: Both tickets now follow the same procedure
 - **Section**: When to use a skill, or not
 - **Beat**: solved
 - **Headline**: Back to the ticket: both tickets follow the team's procedure.

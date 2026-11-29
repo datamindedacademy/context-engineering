@@ -16,6 +16,6 @@ diagram:
   say: Keep the change only if the set gets better.
 ---
 
-# For every move: measure the change
+# For every method: evaluate performance after changes
 
 <IntroMeasureChange />

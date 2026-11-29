@@ -18,6 +18,6 @@ diagram:
   others: the other four, read anyway
 ---
 
-# In the instructions, every turn reads all five
+# The model reads all five procedures on every turn
 
 <SkillAllProcedures />

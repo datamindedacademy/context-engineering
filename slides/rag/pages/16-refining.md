@@ -26,6 +26,6 @@ diagram:
       - { was: 8, label: "returns · 30 days, tags" }
 ---
 
-# Refining: search wide, keep the best few
+# Refining: retrieve many chunks, keep the best
 
 <RagRefining />

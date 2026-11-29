@@ -36,6 +36,28 @@ mcp = MCPServer("shipping")
 #   - the type hints         -> the inputs
 #   - the docstring          -> the description: what it does, and when to use it
 #
+
+
+@mcp.tool()
+def shipment_status(order_number: str) -> str:
+    """Get the shipment status of an order.
+
+    Args:
+        order_number: The order number to check.
+
+    Returns:
+        A string describing the shipment status, including carrier, tracking number,
+        promised delivery date, current status, and any relevant events.
+    """
+    try:
+        shipment = store.shipment(order_number)
+    except StoreError as e:
+        raise ToolError(f"Error fetching shipment status for order {order_number}: {e}")
+    except Exception as e:
+        raise ToolError(f"Unexpected error: {e}")
+    return f"Carrier: {shipment['carrier']}, Tracking Number: {shipment['tracking_number']}, Promised By: {shipment['promised_by']}, Status: {shipment['status']}, Events: {shipment['events']}"
+
+
 # TODO 2: return what the agent needs to answer the customer, as text.
 #
 # TODO 3: when the store raises StoreError, raise ToolError with a message that

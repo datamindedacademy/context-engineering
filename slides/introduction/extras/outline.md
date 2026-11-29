@@ -8,16 +8,16 @@ Outline of the Introduction's extras: slides outside the chapter's flow, moved o
 - **Beat**: solved
 - **Extra**: the repair of the example's ticket. Moved out of the flow in feedback round 2, follow-up (24 November 2026): the Introduction shows only the agent and its problem; the later chapters bring the solutions. In the flow it would fit after the example's problem slide.
 - **Headline**: Back to the ticket: in a small window, the reply uses the right order.
-- **Visual**: callback: the window of the wrong reply (from the 2022 order), grey; then the repaired window (ticket, case notes with last month's order, free space); the reply uses the right order, last month's order. No four moves diagram (feedback round 2, follow-up).
+- **Visual**: callback: the window of the wrong reply (from the 2022 order), grey; then the repaired window (ticket, case notes with last month's order, free space); the reply uses the right order, last month's order. No four methods diagram (feedback round 2, follow-up).
 - **Open**: `[speaker: the reply of your own run]` in the notes. `[added]` isolate it is not used on this ticket (the side task left the flow with feedback round 2).
 
 ## 19. One order, not the history
 - **Title**: One order, not the history
 - **Section**: Extras
 - **Beat**: solved
-- **Extra**: a close-up of load it just in time on the ticket. Moved out of the flow in feedback round 1, second pass (24 November 2026): the four moves slide now shows the move. It belongs with back to the ticket, the Extra before it.
+- **Extra**: a close-up of load it just in time on the ticket. Moved out of the flow in feedback round 1, second pass (24 November 2026): the four methods slide now shows the method. It belongs with back to the ticket, the Extra before it.
 - **Headline**: The orders tool now finds the order in code and returns only it.
-- **Visual**: contrast: the orders tool before and after (`read_orders(customer)`, then `read_orders(customer, item, month)`); the result is one order, last month's order. The small four moves diagram, load it just in time lit.
+- **Visual**: contrast: the orders tool before and after (`read_orders(customer)`, then `read_orders(customer, item, month)`); the result is one order, last month's order. The small four methods diagram, load it just in time lit.
 - **Sources**: values from the exercise fixtures (writer notes, 23 November 2026). Anthropic, Writing effective tools for agents (search_contacts instead of list_contacts): https://www.anthropic.com/engineering/writing-tools-for-agents (`research/A.md`).
 - **Open**: [verify] "about 15,000 tokens" for 91 orders (an estimate; "about 90 orders" on the slide). The new arguments `item, month` are the writer's choice: match them with the exercise's tool.
 
@@ -25,9 +25,9 @@ Outline of the Introduction's extras: slides outside the chapter's flow, moved o
 - **Title**: The case notes
 - **Section**: Extras
 - **Beat**: solved
-- **Extra**: a close-up of write it outside and shrink what is there on the ticket. Moved out of the flow in feedback round 1, second pass (24 November 2026): the four moves slide now shows both moves. It belongs with back to the ticket, the Extra before it, after "One order, not the history".
+- **Extra**: a close-up of write it outside and shrink what is there on the ticket. Moved out of the flow in feedback round 1, second pass (24 November 2026): the four methods slide now shows both methods. It belongs with back to the ticket, the Extra before it, after "One order, not the history".
 - **Headline**: Case notes keep the facts outside the window until a step needs them.
-- **Visual**: mechanism: facts move from the window to the case notes (short facts in words: last month's order, headphones, arrived broken), old turns are cleared, and the facts come back when needed. The small four moves diagram, write it outside and shrink what is there lit.
+- **Visual**: mechanism: facts move from the window to the case notes (short facts in words: last month's order, headphones, arrived broken), old turns are cleared, and the facts come back when needed. The small four methods diagram, write it outside and shrink what is there lit.
 - **Sources**: Anthropic, Effective context engineering for AI agents (structured note-taking; tool result clearing): https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents (quotes checked 2026-11-23).
 
 ## 21. Context compaction
@@ -35,7 +35,7 @@ Outline of the Introduction's extras: slides outside the chapter's flow, moved o
 - **Section**: Extras
 - **Beat**: under the hood
 - **Headline**: When the window nears its limit, the turns so far become a short summary, and a new window starts from it.
-- **Visual**: contrast: a long window before and after it is summarized. The small four moves diagram, shrink what is there lit.
+- **Visual**: contrast: a long window before and after it is summarized. The small four methods diagram, shrink what is there lit.
 - **Sources**: Anthropic, Effective context engineering for AI agents, 2025 (compaction definition, what to keep, the warning on aggressive compaction): https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
 
 ## 22. How much an agent reads
