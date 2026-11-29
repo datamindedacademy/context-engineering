@@ -13,9 +13,9 @@ Owner: Mario. Duration: 2h: 45 min theory (about 36.5 min of slides, the rest fo
 
 The flow, the same for every chapter:
 1. The problem (~5.5 min): the support agent knows the store's rules but can't see the delivery date, so it refuses a refund the customer is owed. A hand-written tool fixes it, until a second agent needs the same tool and a second system (Stripe, for the refund) needs one in every agent: agents × systems. MCP is the shared protocol, with its own slide: one open standard, and ready-made servers from Stripe and Shopify.
-2. How MCP works (~7.5 min): to the model, an MCP tool is just a tool. Host, client, server. Resources and prompts, briefly. Building a server is easy: ten lines of Python.
+2. How MCP works (~8.5 min): to the model, an MCP tool is just a tool. Host, client, server. Resources and prompts, briefly. Building a server is easy: ten lines of Python, checked in the MCP Inspector.
 3. Design tools for the model (~15 min): two requests do the work, list and call, so every tool enters the window twice. Connecting every server fills the window (tool bloat), so load definitions when the task needs them. Design tools around tasks, not endpoints, write each of a tool's five parts for the model, and test them on real tickets.
-4. MCP or not (~7.5 min): what a CLI is; three questions decide whether a tool needs a server; the repaired support agent.
+4. MCP or not (~4.5 min): what a CLI is; the repaired support agent, with an interface chosen per system. The general rule (MCP, CLI or a plain function) comes back at the end of the course, once skills are in.
 5. One summary slide.
 
 Takeaway: MCP changes where an agent's tools come from, not what they cost. Use a server when a tool is shared, and design every tool to cost little context.
@@ -33,20 +33,20 @@ layout: default
 title: The agent can't reach the systems it needs
 label: 'MCP'
 class: sm
-clicks: 3
+clicks: 5
 ---
 
 # The agent can't reach the systems it needs
 
-<p class="sm-ask" style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.4rem; font-size: 21px"><span>“My headphones from order 4417 arrived broken. I'd like my money back.”</span><span class="ix-pill" style="font-family: 'DM Sans', sans-serif">what if</span></p>
-<div class="sm-tag sm-coral" style="margin-top: 0.8rem; padding: 10px 18px">
+<p class="sm-ask" style="margin-top: 0.4rem; font-size: 21px">“My headphones from order 4417 arrived broken. I'd like my money back.”</p>
+<div class="sm-tag sm-coral" style="margin-top: 0.8rem; padding: 10px 18px" :style="{ opacity: $clicks >= 2 ? 1 : 0, transition: 'opacity 0.4s' }">
   <div class="sm-cap" style="font-size: 12px">Agent</div>
   <div style="font-size: 19px; color: #080635; margin-top: 2px">“Broken items are refunded within 30 days. Your order is 34 days old, so I can't refund it.”</div>
 </div>
-<svg class="dg" viewBox="0 0 868 168" style="margin-top: 0.7rem">
+<svg class="dg" viewBox="0 0 868 168" style="margin-top: 0.7rem" :style="{ opacity: $clicks >= 1 ? 1 : 0, transition: 'opacity 0.4s' }">
   <text x="440" y="20" text-anchor="middle" class="dg-b" style="font-size:15px;fill:#c2412a">34 days since the order: refused</text>
   <path d="M90 40 V30 H790 V40" style="fill:none;stroke:#fc6b51;stroke-width:2"/>
-  <g :style="{ opacity: $clicks >= 1 ? 1 : 0, transition: 'opacity 0.4s' }">
+  <g :style="{ opacity: $clicks >= 3 ? 1 : 0, transition: 'opacity 0.4s' }">
     <text x="635" y="64" text-anchor="middle" class="dg-b dg-violet" style="font-size:15px">15 days since delivery: refund owed</text>
     <path d="M481 84 V74 H790 V84" style="fill:none;stroke:#543edc;stroke-width:2"/>
   </g>
@@ -57,15 +57,15 @@ clicks: 3
   <text x="90" y="156" text-anchor="middle" class="dg-note">in orders: the agent sees it</text>
   <text x="790" y="136" text-anchor="middle" class="dg-b" style="font-size:16px">18 Mar</text>
   <text x="790" y="156" text-anchor="middle" class="dg-note">ticket</text>
-  <g :style="{ opacity: $clicks >= 1 ? 1 : 0, transition: 'opacity 0.4s' }">
+  <g :style="{ opacity: $clicks >= 3 ? 1 : 0, transition: 'opacity 0.4s' }">
     <circle cx="481" cy="106" r="7" style="fill:#543edc"/>
     <text x="481" y="136" text-anchor="middle" class="dg-b dg-violet" style="font-size:16px">3 Mar · delivered</text>
     <text x="481" y="156" text-anchor="middle" class="dg-note">in shipping: the agent can't see it</text>
   </g>
 </svg>
-<div v-click="2" style="display: grid; grid-template-columns: auto 1fr 1fr; gap: 16px; align-items: center; margin-top: 0.6rem">
+<div v-click="4" style="display: grid; grid-template-columns: auto 1fr 1fr; gap: 16px; align-items: center; margin-top: 0.6rem">
   <span class="sm-cap" style="white-space: nowrap">It has no connection to</span>
-  <div v-for="(t, k) in [['shipping', 'read the delivery date'], ['Stripe', 'refund the 89 euro']]" :key="t[0]" class="sm-tag sm-plain" style="display: flex; align-items: center; gap: 10px; padding: 8px 16px; white-space: nowrap" :style="{ opacity: $clicks >= 2 + k ? 1 : 0, transition: 'opacity 0.4s' }">
+  <div v-for="(t, k) in [['shipping', 'read the delivery date'], ['Stripe', 'refund the 89 euro']]" :key="t[0]" class="sm-tag sm-plain" style="display: flex; align-items: center; gap: 10px; padding: 8px 16px; white-space: nowrap" :style="{ opacity: $clicks >= 4 + k ? 1 : 0, transition: 'opacity 0.4s' }">
     <svg width="16" height="16" viewBox="0 0 18 18" style="flex: none"><path d="M4 4 L14 14 M14 4 L4 14" style="fill:none;stroke:#fc6b51;stroke-width:2.4;stroke-linecap:round"/></svg>
     <b style="font-size: 18px; color: #080635">{{ t[0] }}</b>
     <span style="margin: 0 0 0 auto; font-size: 16px; color: #686276">{{ t[1] }}</span>
@@ -74,7 +74,9 @@ clicks: 3
 <!--
 ~2 min. Back to the support agent, with a new ticket. The customer writes on 18 March: the headphones from order 4417 arrived broken, and they want their money back.
 
-Read the agent's reply first. It sounds reasonable: it found the rule (since the RAG chapter it searches the policies), it looked up the order with the orders tool we wrote by hand in the Introduction (headphones, 89 euro, ordered on 12 February), and it counted. 34 days, past the 30, no refund. Ask the room what is wrong before you click.
+[click] The agent looks up the order with the orders tool we wrote by hand in the Introduction: headphones, 89 euro, ordered on 12 February. From the order to the ticket: 34 days.
+
+[click] Its reply sounds reasonable: it found the rule (since the RAG chapter it searches the policies) and it counted. 34 days, past the 30, no refund. Ask the room what is wrong before you click.
 
 [click] The rule is a full refund within 30 days of delivery, not of the order. The headphones were on backorder and were delivered on 3 March: 15 days ago, well inside the 30 days. The customer is owed a refund. Why does the agent know one date and not the other? They live in different systems. The order record, in Shopify, is written when the customer pays: items, price, order date. Delivery happens weeks later at the carrier, and this store tracks it in its own shipping system. The agent has a tool for orders and none for shipping, so it counted from the only date it had. Right rule, wrong case. The coral is the failure to remember: a refund the customer is owed, refused with the right rule.
 
@@ -98,17 +100,15 @@ clicks: 3
 # Every agent needs glue code for every system
 
 <svg class="dg" viewBox="0 0 868 314">
-  <g v-for="s in [['orders', 'Shopify', 42, 0], ['shipping', 'in-house', 114, 0], ['payments', 'Stripe', 186, 2], ['returns', 'in-house', 258, 3]]" :key="'l' + s[0]">
-    <path v-for="(a, i) in [[60, 0], [152, 1], [244, 3]]" :key="i" :d="`M366 ${a[0]} L700 ${s[2]}`" class="dg-line g" style="stroke-width:1.5" :style="{ opacity: Math.max(a[1], s[3]) <= $clicks ? 1 : 0, transition: 'opacity 0.5s' }"/>
-  </g>
-  <g v-for="(a, i) in [['support agent', 'Python function', 0], ['ChatGPT', 'GPT action', 1], ['Claude Code', 'plugin', 3]]" :key="a[0]" :style="{ opacity: a[2] <= $clicks ? 1 : 0, transition: 'opacity 0.5s' }">
-    <rect x="0" :y="20 + i * 92" width="366" height="80" rx="10" style="fill:#f3f3f7"/>
-    <IxGlyph kind="agent" :x="26" :y="42 + i * 92" :s="1" />
-    <text x="46" :y="48 + i * 92" class="dg-b" style="font-size:16px">{{ a[0] }}</text>
-    <text x="350" :y="48 + i * 92" text-anchor="end" class="dg-note">{{ a[1] }}</text>
-    <g v-for="(s, k) in [['orders', 0], ['shipping', 0], ['payments', 2], ['returns', 3]]" :key="s[0]" :style="{ opacity: Math.max(a[2], s[1]) <= $clicks ? 1 : 0, transition: 'opacity 0.4s' }">
-      <rect :x="46 + k * 78" :y="64 + i * 92" width="74" height="24" rx="5" style="fill:#fff;stroke:#b4b2c6;stroke-width:1.2"/>
-      <text :x="83 + k * 78" :y="81 + i * 92" text-anchor="middle" style="font-size:13px;fill:#4a4560">{{ s[0] }}</text>
+  <g v-for="(a, i) in [['support agent', 'Python functions', 0, '.py'], ['ChatGPT', 'GPT actions', 1, ' action'], ['Claude Code', 'plugins', 3, ' plugin']]" :key="a[0]" :style="{ opacity: a[2] <= $clicks ? 1 : 0, transition: 'opacity 0.5s' }">
+    <rect x="0" :y="20 + i * 92" width="412" height="80" rx="10" style="fill:#f3f3f7"/>
+    <IxGlyph kind="agent" :x="26" :y="50 + i * 92" :s="1" />
+    <text x="46" :y="56 + i * 92" class="dg-b" style="font-size:16px">{{ a[0] }}</text>
+    <text x="46" :y="78 + i * 92" class="dg-note">glue code: {{ a[1] }}</text>
+    <g v-for="(s, k) in [['orders', 42, 0], ['shipping', 114, 0], ['payments', 186, 2], ['returns', 258, 3]]" :key="s[0]" :style="{ opacity: Math.max(a[2], s[2]) <= $clicks ? 1 : 0, transition: 'opacity 0.4s' }">
+      <DgArrow :d="`M404 ${29.5 + i * 92 + k * 21} L696 ${s[1] + (i - 1) * 9}`" tone="grey" :width="1.5" />
+      <rect x="266" :y="21 + i * 92 + k * 21" width="138" height="17" rx="4" style="fill:#fff;stroke:#b4b2c6;stroke-width:1.2"/>
+      <text x="276" :y="33.5 + i * 92 + k * 21" style="font-size:12px;fill:#4a4560">{{ s[0] + a[3] }}</text>
     </g>
   </g>
   <g v-for="s in [['orders', 'Shopify', 42, 0], ['shipping', 'in-house', 114, 0], ['payments', 'Stripe', 186, 2], ['returns', 'in-house', 258, 3]]" :key="s[0]" class="dg-slab" :style="{ opacity: s[3] <= $clicks ? 1 : 0, transition: 'opacity 0.5s' }">
@@ -116,7 +116,7 @@ clicks: 3
     <text x="780" :y="s[2] - 3" text-anchor="middle" class="dg-b" style="font-size:15px">{{ s[0] }}</text>
     <text x="780" :y="s[2] + 15" text-anchor="middle" style="font-size:13px;fill:#686276">{{ s[1] }}</text>
   </g>
-  <text x="533" y="308" text-anchor="middle" class="dg-b" :style="{ opacity: $clicks >= 3 ? 1 : 0, transition: 'opacity 0.4s' }">3 × 4 = 12 tools to write and keep working</text>
+  <text x="556" y="308" text-anchor="middle" class="dg-b" :style="{ opacity: $clicks >= 3 ? 1 : 0, transition: 'opacity 0.4s' }">3 × 4 = 12 tools to write and keep working</text>
 </svg>
 <div style="margin-top: 0.7rem; min-height: 64px">
   <div class="ix-cap">{{ ['ONE AGENT, A SECOND TOOL', 'A SECOND AGENT', 'A THIRD SYSTEM', 'EVERY AGENT × EVERY SYSTEM'][$clicks] }}</div>
@@ -132,7 +132,7 @@ The support agent already has one tool, the orders tool from the Introduction. I
 
 [click] Now we want the agent to settle the ticket, not only answer it: refund the 89 euro. Refunds go through Stripe, the store's payment provider. That is one more tool, and again one per agent: six tools for two agents and three systems.
 
-[click] The developers want the same in Claude Code, and the agents also need the returns system. Three agents and four systems: twelve tools, each in its agent's format, each written by whoever builds that agent. When a system changes its API, every copy breaks. Every team building an agent repeats the work, and it grows with agents × systems.
+[click] The developers want the same in Claude Code, and the agents also need the returns system. Three agents and four systems: twelve tools, each in its agent's format, each written by whoever builds that agent. When a system changes its API, every copy breaks. Every team building an agent repeats the work, and it grows with agents × systems. Point at the picture: each white box is one piece of glue code, inside its agent and in that agent's format, and each arrow is one connection someone has to keep working. On the next slide the twelve boxes become one bar.
 
 Bridge: what if every agent and every system agreed on one way to talk?
 -->
@@ -169,10 +169,13 @@ clicks: 1
     </g>
   </g>
 </svg>
-<div style="margin-top: 0.8rem">
-  <div class="ix-cap">MCP · MODEL CONTEXT PROTOCOL</div>
-  <div class="ix-line" style="font-size: 20px">One open standard for connecting agents to tools and data.</div>
-  <div style="font-size: 15px; color: #686276; margin-top: 4px">Open since November 2024 · Linux Foundation · Claude, ChatGPT, Gemini, Copilot, Cursor, VS Code</div>
+<div style="display: flex; align-items: center; gap: 22px; margin-top: 0.8rem">
+  <img src="/images/mcp/mcp-mark.svg" alt="MCP logo" style="width: 64px; height: 64px; flex: none" />
+  <div>
+    <div class="ix-cap">MCP · MODEL CONTEXT PROTOCOL</div>
+    <div class="ix-line" style="font-size: 20px">One open standard for connecting agents to tools and data.</div>
+    <div style="font-size: 15px; color: #686276; margin-top: 4px">Open since November 2024 · Linux Foundation · Claude, ChatGPT, Gemini, Copilot, Cursor, VS Code</div>
+  </div>
 </div>
 <p v-click="1" class="sm-say" style="margin-top: 0.7rem; font-size: 21px">Stripe and Shopify already publish a server. You connect it.</p>
 
@@ -183,7 +186,7 @@ The agent side is mostly done for you. Claude, ChatGPT, Cursor and most agent pr
 
 What is left is one server per system: a small program that wraps the system's API and describes its tools in the standard way. Any agent that speaks MCP can then use any server. Twelve tools in three formats become four servers, and a fifth agent costs nothing on the system side. People compare it to USB-C: one plug, any device.
 
-It is an open standard, not one vendor's feature. Anthropic published it in November 2024. In December 2025 it was donated to the Agentic AI Foundation under the Linux Foundation, co-founded with OpenAI and Block. Claude, ChatGPT, Gemini, Copilot, Cursor and VS Code all support it.
+Show the logo, so students recognise it in docs, server listings and repositories. It is an open standard, not one vendor's feature. Anthropic published it in November 2024. In December 2025 it was donated to the Agentic AI Foundation under the Linux Foundation, co-founded with OpenAI and Block. Claude, ChatGPT, Gemini, Copilot, Cursor and VS Code all support it.
 
 [click] And because it is a standard, the server is built by whoever knows the system best, once, for everyone. Stripe runs an official remote MCP server at mcp.stripe.com, with tools for customers, payments and refunds, and a sign-in per user. Shopify publishes MCP servers for a store's catalog, cart and customer orders. The refund tool we were about to write in every agent already exists. The in-house systems, shipping and returns, have no vendor: the store writes those servers itself, once (Part 1 builds the shipping one).
 
@@ -313,7 +316,6 @@ clicks: 3
   <div v-click="1"><div class="ix-cap">CLIENT</div><div style="font-size: 18px; color: #080635; margin-top: 4px">inside the host, one per server</div></div>
   <div v-click="2"><div class="ix-cap">SERVER</div><div style="font-size: 18px; color: #080635; margin-top: 4px">offers one system's tools</div></div>
 </div>
-<p v-click="3" class="sm-say" style="margin-top: 0.9rem; font-size: 21px">Use the system owner's remote server if it exists. Run yours locally until others need it.</p>
 
 <!--
 ~2 min. The three roles in MCP.
@@ -324,7 +326,7 @@ The host is the application that contains the harness from the last slide. Your 
 
 [click] The server wraps one system and offers what it can do. Behind the server sits the system's normal API, with its normal access control. MCP standardises the agent-to-server side; the system itself doesn't need to know about MCP.
 
-[click] Two ways to connect, and this is the part that matters for design. That is the tip at the bottom. Remote, over HTTP: the server runs somewhere else, often run by the team that owns the system, or by an outside provider such as a payment provider. You install nothing and they keep it up to date. A remote server can make the user sign in with their own account (OAuth), so the agent can do only what that account may do: the support agent's payments account refunds up to 100 euro per ticket. GitHub, Atlassian, Databricks and Google all run remote servers. Local, over standard input and output (stdio): the server is a process the host starts on the same machine. Typical for your own servers and for tools that need local files. The shipping server is ours; we build it in two slides.
+[click] Two ways to connect, and this is the part that matters for design. The rule: use the system owner's remote server if it exists; run yours locally until others need it. Remote, over HTTP: the server runs somewhere else, often run by the team that owns the system, or by an outside provider such as a payment provider. You install nothing and they keep it up to date. A remote server can make the user sign in with their own account (OAuth), so the agent can do only what that account may do: the support agent's payments account refunds up to 100 euro per ticket. GitHub, Atlassian, Databricks and Google all run remote servers. Local, over standard input and output (stdio): the server is a process the host starts on the same machine. Typical for your own servers and for tools that need local files. The shipping server is ours; we build it in two slides.
 
 The messages are JSON-RPC. Since the spec version of 28 July 2026, MCP is stateless: no handshake or session to keep open. Many tutorials from 2025 still describe the old handshake and features such as sampling and roots, which are now deprecated.
 
@@ -438,13 +440,43 @@ if __name__ == "__main__":
 [click] A tool is a normal Python function with a decorator. Right: what the model sees. The function name becomes the tool name, the type hints become the inputs.
 [click] The docstring becomes the description. That description is the only thing the model reads to decide whether and how to use the tool, so it says what the tool does and when to use it. Same rule as in the Introduction: the agent can only choose what it can tell apart.
 [click] The body calls the shipping system's own API and returns one line ("Order 4417: delivered 3 March, left at the door"), not the system's full response. Access control stays where it was. The model never sees the code: it sees the name, the inputs and the description up front, and the result each time the tool runs. Right: the result joins what the model sees.
-[click] Run it. By default it talks over standard input and output, so a host on the same machine starts it as a local process: our agent, an IDE. To share it with agents elsewhere, the same code can run over HTTP as a remote server (we do that in Part 3). Each host has its own way to register a server (a config file or a command). To test a server without an agent, use the MCP Inspector: npx @modelcontextprotocol/inspector.
+[click] Run it. By default it talks over standard input and output, so a host on the same machine starts it as a local process: our agent, an IDE. To share it with agents elsewhere, the same code can run over HTTP as a remote server (we do that in Part 3). Each host has its own way to register a server (a config file or a command). Before any host, check it in the MCP Inspector: next slide.
 
 Version note: in SDK v1 this class was called FastMCP (from mcp.server.fastmcp import FastMCP). Most tutorials still show that. Since v2.0.0 (July 2026) it is MCPServer. The standalone FastMCP project is a separate library with more features.
 
 Adapted from the MCP workshop starter (Jan). SDK: https://github.com/modelcontextprotocol/python-sdk
 
-Bridge: the server runs. What happens when an agent connects to it?
+Bridge: the server runs. Before an agent connects, check what it shows.
+-->
+
+---
+layout: default
+title: Check the server in the Inspector
+label: 'How MCP works'
+class: sm
+---
+
+# Check the server in the Inspector
+
+<img src="/images/mcp/inspector-orders.png" alt="The MCP Inspector with the orders server connected: its two tools, read_order with its description, order id 4417, the result, and the protocol messages on the right" style="display: block; max-height: 350px; margin: 0.3rem auto 0; border: 1px solid #dddbe6; border-radius: 10px" />
+
+<div style="display: flex; align-items: center; gap: 14px; margin-top: 0.7rem">
+  <span class="sm-cap" style="white-space: nowrap">Try it</span>
+  <code style="font-size: 16px">cd exercises && mcp-inspector uv run python 2-mcp/servers/orders.py</code>
+</div>
+
+<!--
+~1 min. The official tool to test a server: the MCP Inspector. You give it the command that starts the server; it starts the server itself and opens in the browser. The command at the bottom is the orders server we provide in the exercises: run it from the exercises/ folder. In the Codespace mcp-inspector is already installed; elsewhere, use npx @modelcontextprotocol/inspector followed by the same server command.
+
+Read it left to right. Left: the tools the server announces, find_orders and read_order. Next: read_order as the model will see it, name, description and inputs. Is the description the one you meant to write? Then the result for order 4417, short and in plain text. Look at what is in it: the order date, 12 February, and the status delivered, but no delivery date. That is the gap from the start of the chapter, seen from the server's side. Far right, the panel that opens by default: the messages the Inspector sent the server, newest first. The top one is tools/call read_order, the click we just made; further down is tools/list, sent when it connected.
+
+This is MCP Inspector 2.17.0 in its default layout, with the message panel open. The Codespace pins 2.16.0, which looks the same (checked side by side). Someone who runs npx @modelcontextprotocol/inspector may get an older copy from their npx cache; add @latest to get the current one.
+
+What it does not test: no model is involved, so it can't show whether the agent picks this tool or passes the right arguments. That needs the agent and real tickets, at the end of Part 2.
+
+The exercise uses it in EX 4, on the shipping server you write in EX 3.
+
+Bridge: the Inspector's buttons send two requests to the server. Those two requests are where the cost of a tool comes from.
 -->
 
 ---
@@ -577,13 +609,13 @@ Production note (Jesús): a knowledge agent we built for a client, serving thous
 
 ---
 layout: default
-title: Load tool definitions when the task needs them
+title: One way to fight tool bloat
 label: 'Design tools for the model'
 class: sm
-clicks: 4
+clicks: 3
 ---
 
-# Load tool definitions when the task needs them
+# One way to fight tool bloat
 
 <svg class="dg" viewBox="0 0 868 330" style="width: 88%; display: block; margin: 0 auto">
   <text x="200" y="22" text-anchor="middle" class="dg-cap">ANOTHER SETUP · ~72K OF DEFINITIONS</text>
@@ -615,12 +647,10 @@ clicks: 4
   </g>
 </svg>
 
-<p v-click="4" class="sm-say" style="margin-top: 0.4rem">Connect only the servers the agent uses. Load their tools on search.</p>
-
 <p class="sm-src">Context use before any work, 200K window. Source: Anthropic, <a href="https://www.anthropic.com/engineering/advanced-tool-use">Introducing advanced tool use</a>, Nov 2025</p>
 
 <!--
-~3 min. The fix for tool bloat is the same move as in the Introduction: load it just in time. Back to the restaurant: instead of handing you the 50-page menu, the waiter asks what you feel like and brings the three dishes that fit.
+~3 min. One way to fight tool bloat: what Anthropic built, tool search. We show what they did and what they measured, not a rule to follow. It is the same move as in the Introduction: load it just in time. Back to the restaurant: instead of handing you the 50-page menu, the waiter asks what you feel like and brings the three dishes that fit.
 
 Left: a second, bigger test from the same post, with 50+ MCP tools loaded up front: about 72,000 tokens of definitions, 77,000 in total before any work starts. Bigger than the servers of the last slide, the same order of size.
 
@@ -633,10 +663,6 @@ This is not one vendor's trick. The pattern is "defer loading, then search": the
 OpenAI guide: https://developers.openai.com/api/docs/guides/tools-tool-search
 
 The price: one extra step, the search, before the first call to a new tool.
-
-[click] And before any of that, the cheapest lever: connect fewer servers. Many servers group their tools into toolsets you can switch on one by one (GitHub's server has a read-only mode and one toolset per area). Then defer what is left: deferring means the definition stays out of the window until a search loads it.
-
-Ask the room: which servers do you have connected right now, and how many of their tools did you use this week?
 
 Bridge: fewer definitions in the window. Now make the ones that stay good.
 -->
@@ -697,7 +723,7 @@ Stijn did exactly this when he built an MCP server for our Data Product Portal: 
 
 [click] Right: the same API, with tools designed for what the agent does. find_charges takes the facts from the ticket (order 4417, the last 30 days), calls three endpoints itself, and returns the matching charge in one line, with a way to get the next page. refund checks the amount against the order total before it calls the API; if the agent asks for too much, it gets an error that says what to do ("refund at most 89.00, the order total") instead of a bare 400. The four endpoints the support agent never needs are not tools at all.
 
-That is the cut: one tool per task, not one per endpoint. One reminder on results: when you use someone else's server, check how big its results are. Some hosts protect themselves (one example: Claude Code warns above 10,000 tokens per MCP result and cuts at 25,000); your own agent may not.
+That is the cut: one tool per task, not one per endpoint. Why the API looks the other way: an API is made of small, atomic endpoints because a programmer combines them once, in code, where each extra call is free and works the same every time. A model combines them at runtime: every step costs room in the window and is one more chance to pick the wrong tool or id. So the tool does the combining, and the model calls it once. One reminder on results: when you use someone else's server, check how big its results are. Some hosts protect themselves (one example: Claude Code warns above 10,000 tokens per MCP result and cuts at 25,000); your own agent may not.
 
 [click] Stijn's tip: start small. Pick the three to five most valuable tools, get those working, then add.
 
@@ -733,8 +759,6 @@ clicks: 1
     <text x="524" :y="r[1] + 6" class="dg-b dg-violet" style="font-size:17px">{{ r[0] }}</text>
   </g>
 </svg>
-
-<p class="sm-src">Source: Anthropic, <a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Writing effective tools for agents</a>, Sep 2025</p>
 
 <!--
 ~1.5 min. We have the cut: a few task-shaped tools. Now one of them up close. Writing a tool was easy in Part 1; writing one the model uses well takes more. The model sees five parts of it and nothing else: not the code, not the API docs. So each part is written for the model. Left: the shipping tool from Part 1, with an error added.
@@ -782,8 +806,6 @@ clicks: 3
 
 <p v-click="3" class="sm-say" style="margin-top: 1.2rem">Most fixes are a better name, description or result.</p>
 
-<p class="sm-src">Source: Anthropic, <a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Writing effective tools for agents</a>, Sep 2025</p>
-
 <!--
 ~2 min. The advice on the last two slides is a guess until you watch the model use the tools. The team that writes Claude's own tools works like this: build a quick prototype, then test it on real tasks.
 
@@ -821,181 +843,143 @@ title: "MCP · MCP or not"
 # MCP or not
 
 <!--
-Part 3 of 3, about 7.5 min: the question people ask most after a first MCP server. Is MCP the right way to give the agent this tool at all?
+Part 3 of 3, about 4.5 min: the question people ask most after a first MCP server. Is MCP the right way to give the agent this tool at all?
 
-What to remember from this part: a server pays off when the agent has no shell, when users sign in as themselves, or when many agents share the tool. Otherwise a CLI or a plain function is often enough.
+What to remember from this part: choose per system, not per agent. Who uses the tool, whose rights it acts with, and whether the agents that use it have a shell. The general rule comes back at the end of the course, when skills are in the picture too.
 -->
 
 ---
 layout: default
-title: A CLI reaches the same system through a shell
+title: With a shell, a tool loads just in time
+label: 'MCP or not'
+class: sm
+clicks: 2
+---
+
+# With a shell, a tool loads just in time
+
+<div style="display: flex; align-items: baseline; gap: 14px; margin-top: 0.2rem">
+  <span class="ix-cap" style="white-space: nowrap">CLI · COMMAND-LINE INTERFACE</span>
+  <span style="font-size: 17px; color: #080635">a program you run by typing a command in a shell, such as git, gh or aws</span>
+</div>
+
+<svg class="dg" viewBox="0 0 868 330" style="width: 92%; display: block; margin: 0.6rem auto 0">
+  <text x="170" y="22" text-anchor="middle" class="dg-cap">AN AGENT WITH MCP TOOLS</text>
+  <rect x="80" y="34" width="180" height="250" rx="12" class="dg-window"/>
+  <g class="dg-slab"><rect x="92" y="150" width="156" height="122" rx="4"/><text x="170" y="206" text-anchor="middle">definitions of</text><text x="170" y="226" text-anchor="middle">every tool</text></g>
+  <text x="170" y="322" text-anchor="middle" class="dg-serif" style="font-size:26px">all up front</text>
+
+  <text x="430" y="22" text-anchor="middle" class="dg-cap dg-violet">AN AGENT WITH A SHELL</text>
+  <rect x="340" y="34" width="180" height="250" rx="12" class="dg-window"/>
+  <g class="dg-slab-v"><rect x="352" y="266" width="156" height="6" rx="2"/></g>
+  <path d="M512 269 C 534 269, 534 262, 556 262" class="dg-line v"/>
+  <text x="564" y="258" class="dg-b" style="font-size:16px">a shell tool</text>
+  <text x="564" y="278" class="dg-note">and one line: "a returns CLI exists"</text>
+
+  <g v-click="1">
+    <g class="dg-slab-v" :style="{ transform: $clicks >= 1 ? 'none' : 'translateY(-40px)', transition: 'transform 0.5s ease-out' }"><rect x="352" y="228" width="156" height="34" rx="3"/></g>
+    <path d="M512 245 C 534 245, 534 192, 556 192" class="dg-line v"/>
+    <text x="564" y="188" class="dg-b dg-violet" style="font-size:16px;font-family:ui-monospace,Menlo,monospace">$ returns --help</text>
+    <text x="564" y="208" class="dg-note">its commands, read when it needs them</text>
+  </g>
+  <g v-click="2">
+    <g class="dg-slab-v" :style="{ transform: $clicks >= 2 ? 'none' : 'translateY(-40px)', transition: 'transform 0.5s ease-out' }"><rect x="352" y="214" width="156" height="10" rx="3"/></g>
+    <path d="M512 219 C 534 219, 534 122, 556 122" class="dg-line v"/>
+    <text x="564" y="118" class="dg-b dg-violet" style="font-size:16px;font-family:ui-monospace,Menlo,monospace">$ returns label 4417</text>
+    <text x="564" y="138" class="dg-note">one line back: "label sent"</text>
+    <text x="430" y="322" text-anchor="middle" class="dg-serif dg-violet" style="font-size:26px">only what it used</text>
+  </g>
+</svg>
+
+<!--
+~2.5 min. Why people compare MCP and CLIs at all. Some agents have a shell: one generic tool that runs any command, like a developer at a terminal. Coding agents such as Claude Code, Codex and Cursor have one, and so does any agent you give a sandbox. A CLI, a command-line interface, is a program you run that way: git, gh, aws. Many systems ship both a CLI and an MCP server, so an agent with a shell has two ways into the same system. The so-what: with the CLI, the agent loads the tool just in time, the move from the Introduction.
+
+Left: an agent with MCP tools. Connect a server and the definitions of every tool it offers sit in the window before any work, used or not. That is the tool bloat from Part 2.
+
+Right: the same agent with a shell, reaching the returns system through the returns team's CLI. Up front: the shell tool and one line in the instructions that says the CLI exists.
+
+[click] When the ticket needs a return label, the agent runs returns --help and reads the commands. Only now do they enter the window, and only this CLI's. For popular CLIs (git, gh, aws, dbt) the model often knows the commands from training and skips this step.
+
+[click] Then it runs the command and gets one line back. It can also filter what comes back before reading it: pipe a long listing through grep or head, and only the lines it needs enter the window. An MCP tool's result is as small as the server makes it.
+
+The drawing is schematic. A real measurement: Mario Zechner compared the Playwright MCP server, a browser-automation server with 21 tools and about 13,700 tokens of definitions, with the README of his own browser CLI: about 225 tokens. https://mariozechner.at/posts/2025-11-02-what-if-you-dont-need-mcp/
+
+The catch is in the title: it needs a shell. A chat app such as Claude.ai or ChatGPT has none; there an MCP server is the way in. If someone asks about rights: a CLI runs with the login on the machine where the agent runs, while a remote MCP server can sign in each user of a shared, hosted agent.
+
+Bridge: so which one? Back to our store, one system at a time.
+-->
+
+---
+layout: default
+title: Server or CLI, it depends on the tool
 label: 'MCP or not'
 class: sm
 clicks: 1
 ---
 
-# A CLI reaches the same system through a shell
+# Server or CLI, it depends on the tool
 
-<div style="margin-top: 0.2rem">
-  <div class="ix-cap">CLI · COMMAND-LINE INTERFACE</div>
-  <div class="ix-line" style="font-size: 19px">A program you run by typing a command in a shell (a terminal), such as git, gh or aws.</div>
-</div>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 1.4rem">
-  <div class="sm-tag" style="min-width: 0; padding: 14px 20px">
-    <b style="font-family: 'El Messiri', Georgia, serif; font-size: 24px; margin-bottom: 6px">MCP server</b>
-    <code style="width: fit-content; font-size: 15px; margin-bottom: 8px">return_label("4417", "broken")</code>
-    <div class="sm-kv" style="grid-template-columns: 96px 1fr"><i>Up front</i><span>definitions, or on search</span></div>
-    <div class="sm-kv" style="grid-template-columns: 96px 1fr"><i>Output</i><span>straight into the window</span></div>
-    <div class="sm-kv" style="grid-template-columns: 96px 1fr"><i>Acts as</i><span>each signed-in user, if remote</span></div>
-  </div>
-  <div v-click="1" class="sm-tag sm-plain" style="min-width: 0; padding: 14px 20px">
-    <b style="font-family: 'El Messiri', Georgia, serif; font-size: 24px; margin-bottom: 6px">CLI</b>
-    <code style="width: fit-content; font-size: 15px; margin-bottom: 8px">returns label 4417 --reason broken</code>
-    <div class="sm-kv" style="grid-template-columns: 96px 1fr"><i>Up front</i><span>a few lines on the CLI</span></div>
-    <div class="sm-kv" style="grid-template-columns: 96px 1fr"><i>Output</i><span>filtered first, e.g. <code>| grep</code></span></div>
-    <div class="sm-kv" style="grid-template-columns: 96px 1fr"><i>Acts as</i><span>whoever runs the shell</span></div>
-  </div>
-</div>
-<p v-click="1" class="sm-say" style="margin-top: 1.2rem">A CLI is cheaper with a shell. A server knows who is asking.</p>
+<svg class="dg" viewBox="0 0 868 300" style="margin-top: 1rem">
+  <line x1="434" y1="6" x2="434" y2="294" style="stroke:#e4e3ec;stroke-width:2"/>
+  <text x="20" y="22" class="dg-cap dg-violet">A SERVER WINS WHEN</text>
+  <IxGlyph v-for="y in [62, 86, 110]" :key="'g' + y" kind="agent" :x="34" :y="y" :s="0.6" />
+  <path v-for="y in [62, 86, 110]" :key="'l' + y" :d="`M46 ${y} C 60 ${y}, 60 86, 72 86`" class="dg-line v" style="stroke-width:1.5"/>
+  <rect x="72" y="70" width="18" height="32" rx="4" style="fill:#543edc"/>
+  <text x="116" y="82" class="dg-b" style="font-size:17px">several agents share it</text>
+  <text x="116" y="104" class="dg-note">build it once, every host can use it</text>
+  <rect x="22" y="148" width="68" height="40" rx="10" style="fill:#fff;stroke:#b4b2c6;stroke-width:1.5"/>
+  <path d="M34 188 L30 200 L46 188" style="fill:#fff;stroke:#b4b2c6;stroke-width:1.5;stroke-linejoin:round"/>
+  <text x="56" y="175" text-anchor="middle" style="font-size:18px;font-family:ui-monospace,Menlo,monospace;fill:#8a88a3">$_</text>
+  <path d="M38 182 L74 154" style="stroke:#fc6b51;stroke-width:2.4;stroke-linecap:round"/>
+  <text x="116" y="164" class="dg-b" style="font-size:17px">an agent has no shell</text>
+  <text x="116" y="186" class="dg-note">a chat app can't run a command</text>
+  <rect x="26" y="226" width="60" height="50" rx="6" style="fill:#ece9fb;stroke:#543edc;stroke-width:1.5"/>
+  <rect v-for="y in [236, 248, 260]" :key="'t' + y" x="36" :y="y" width="40" height="6" rx="2" style="fill:#543edc"/>
+  <text x="116" y="246" class="dg-b" style="font-size:17px">only some actions are allowed</text>
+  <text x="116" y="268" class="dg-note">it offers its tools, not any command</text>
 
-<!--
-~2.5 min. MCP is not the only way to give an agent a tool. First the word, for anyone who hasn't used one: a CLI is a program you run by typing a command in a shell, the terminal, instead of clicking in an app. Most developer platforms ship one. Then the same question, asked two ways.
-
-The example: send a return label for order 4417. Left: the returns system as an MCP server, like the one we built in Part 1. It offers a return_label tool, one tool per action; the model calls it with two arguments and gets one line back. Its definition sits in the window from the start, or after a tool search. Whatever the tool returns goes into the window as it is (some hosts, such as Claude Code, save very large results to a file instead). A remote server can sign in each user (OAuth), so the tool acts with that person's rights, and every call passes through one place you can log.
-
-[click] Right: the same returns system, reached through a command-line program that the returns team ships. Many agents have one generic tool that runs shell commands: coding agents such as Claude Code, Codex and Cursor, and any agent you give a sandbox. With it, the agent types the command and reads the text that comes back. Up front the window holds only the shell tool and a few lines that tell the agent the CLI exists; the rest comes in when the agent runs it, or runs it with --help to learn the options. Small, not zero. For popular CLIs (git, gh, aws, the Databricks CLI, dbt) the model often knows the commands from training and doesn't even need --help.
-
-The size difference can be large. Mario Zechner compared the Playwright MCP server, 21 tools and about 13,700 tokens of definitions, with the README of his own browser CLI: about 225 tokens. https://mariozechner.at/posts/2025-11-02-what-if-you-dont-need-mcp/
-
-Output: the agent can filter it before it reads it. Pipe a long listing through grep or jq, keep the first ten lines with head, or chain three commands in one script, and only the end result enters the window. An MCP tool can't do that; its result is as small as the server makes it.
-
-Acts as: the CLI runs with the rights of whoever is logged in on that machine, and its credentials sit wherever the agent runs. Fine on your laptop; on a shared, hosted agent that is one identity, and one set of secrets, for every user. That is the second question on the next slide.
-
-And the CLI needs a shell: no shell, no CLI. That is the first question.
-
-Click line: a CLI is cheaper when the agent has a shell; a server knows who is asking.
-
-Bridge: so which one, and when is MCP worth the trouble?
--->
-
----
-layout: default
-title: Three questions decide if a tool needs a server
-label: 'MCP or not'
-class: sm
-clicks: 4
----
-
-# Three questions decide if a tool needs a server
-
-<svg class="dg" viewBox="0 0 868 318" style="margin-top: 0.6rem">
-  <g class="dg-slab-s"><rect x="25" y="0" width="120" height="30" rx="15"/><text x="85" y="20" text-anchor="middle" style="font-size:14px">a tool to add</text></g>
-  <DgArrow d="M85 30 V58" tone="grey" />
-  <g v-for="(q, i) in [['No shell', 'for the agent?', 'a chat assistant'], ['Acts as each', 'signed-in user?', 'refunds: own limit'], ['Used by other', 'agents or apps?', 'shipping: 3 agents'], ['A good CLI', 'exists?', 'returns']]" :key="i" :style="{ opacity: $clicks >= i ? 1 : 0, transition: 'opacity 0.4s' }">
-    <template v-if="i > 0">
-      <DgArrow :d="`M${i * 180 - 20} 115 H${i * 180 + 8}`" tone="grey" />
-      <text :x="i * 180 - 6" y="106" text-anchor="middle" class="dg-note" style="font-size:13px">no</text>
-    </template>
-    <polygon :points="`${85 + i * 180},60 ${160 + i * 180},115 ${85 + i * 180},170 ${10 + i * 180},115`" style="fill:#fff;stroke:#080635;stroke-width:1.5"/>
-    <text :x="85 + i * 180" y="112" text-anchor="middle" class="dg-b" style="font-size:14px">{{ q[0] }}</text>
-    <text :x="85 + i * 180" y="130" text-anchor="middle" class="dg-b" style="font-size:14px">{{ q[1] }}</text>
-    <DgArrow :d="`M${85 + i * 180} 170 V218`" :tone="i < 3 ? 'violet' : 'navy'" />
-    <text :x="95 + i * 180" y="198" class="dg-note" style="font-size:13px">yes</text>
-    <text :x="85 + i * 180" y="300" text-anchor="middle" class="dg-note" style="font-size:13px">{{ q[2] }}</text>
-  </g>
-  <g class="dg-slab-v"><rect x="10" y="220" height="50" rx="8" :style="{ width: [150, 330, 510][Math.min($clicks, 2)] + 'px', transition: 'width 0.4s' }"/><text :x="10 + [150, 330, 510][Math.min($clicks, 2)] / 2" y="251" text-anchor="middle" style="font-size:18px">MCP server</text></g>
-  <g :style="{ opacity: $clicks >= 3 ? 1 : 0, transition: 'opacity 0.4s' }">
-    <g class="dg-slab"><rect x="550" y="220" width="150" height="50" rx="8"/><text x="625" y="251" text-anchor="middle" class="dg-b" style="font-size:18px">CLI</text></g>
-    <DgArrow d="M700 115 H726" tone="grey" />
-    <text x="713" y="106" text-anchor="middle" class="dg-note" style="font-size:13px">no</text>
-    <g class="dg-slab"><rect x="728" y="80" width="136" height="70" rx="8"/></g>
-    <text x="796" y="108" text-anchor="middle" class="dg-b" style="font-size:16px">a plain tool</text>
-    <text x="796" y="128" text-anchor="middle" class="dg-note" style="font-size:12px">a function in the</text>
-    <text x="796" y="143" text-anchor="middle" class="dg-note" style="font-size:12px">agent’s own code</text>
-  </g>
-</svg>
-<div v-click="4" style="display: flex; align-items: center; gap: 12px; margin-top: 1rem; flex-wrap: wrap">
-  <span class="sm-cap">A server costs</span>
-  <span class="sm-chip">all its tools in the window</span>
-  <span class="sm-chip">a process to run</span>
-  <span class="sm-chip">code and content you trust</span>
-</div>
-
-<style>
-.sm-chip { font-size: 15px; color: #080635; background: #eeedf3; border-radius: 999px; padding: 5px 14px; }
-</style>
-
-<!--
-~3 min. MCP is a protocol for sharing tools. It earns its place where sharing matters. Three questions, and one yes is enough.
-
-Does the agent run without a shell? A chat assistant such as Claude.ai or ChatGPT, or an agent hosted by a vendor, can't run a CLI. It can connect to a remote MCP server.
-
-[click] Must the tool act as each signed-in user? The support team also works in a chat assistant, and each person on it has their own refund limit. A remote payments server signs each one in through the host (OAuth), so the agent acts with that person's rights and can refund only up to that person's limit. A CLI acts as whoever logged in on that machine: fine on your laptop, but on a shared hosted agent that is one identity for every user. The question is about the tool, not the agent: a return label is the same whoever asks for it, so the returns tool doesn't need anyone's login.
-
-[click] Will other agents or apps use the tool? Build it once, maintained by the team or the provider that knows the system, and every MCP host can use it. That was the 12 vs 7 picture at the start of the chapter. Our shipping tool is used by the support agent, the team's chat assistant and the developers' Claude Code.
-
-[click] No to all three: one agent with a shell, a tool only it uses. Then the last question: is there a good CLI for it? If yes, use it. If not, write a plain tool: a function in the agent's own code, which every agent framework supports. For a tool this scoped, that is the least to build and run. A protocol between your agent and a server only it uses adds a process to run and gains nothing. And if no model decides when to call it (a nightly job always pulls the day's stuck parcels), that is ordinary code: call the API directly.
-
-[click] And what you take on with every server you connect. All its tools in the window: a ready-made server ships every tool its API has, where your own function adds one (Part 1). A process to run and keep up to date, or someone else's that can go down. And code and content you trust: a server is someone else's code, and everything it returns enters the window, where text can steer the agent. That is the security side, which has its own course; here it is a reason to connect few servers you know.
-
-When Mario Zechner benchmarked tools as an MCP server and as a CLI (120 runs over four tools, 30 per tool), both succeeded in every run at about the same cost. His conclusion: the protocol is just plumbing; what matters is the design of the tool. https://mariozechner.at/posts/2025-08-15-mcp-vs-cli/
-
-A larger test points the same way. Scale AI (July 2026) ran 50 long enterprise tasks through MCP and through a CLI generated from the same tools. On the newest models (Opus 4.8, GPT-5.5) both did about as well. The CLI runs took two to three times more turns and were 20 to 40% slower. Cost went either way with the host: in Claude Code, which saves large MCP results to files, MCP was cheaper per solved task; in the OpenAI Agents SDK, which sends them inline, the CLI was. https://labs.scale.com/blog/mcp-vs-cli
-Skip the "MCP uses 4 to 32 times more tokens" numbers you'll see online: they come from vendor benchmarks.
-
-A practical order, from several guides: start with a function or a CLI, and turn it into a server when a second agent or app needs it. And a common pair: a CLI plus a skill that tells the agent how to use it well. Skills are tomorrow's chapter.
-https://buildwithfern.com/post/mcp-vs-cli-api-access
-https://evilmartians.com/chronicles/most-mcp-servers-dont-need-to-exist-your-case-might-be-an-exception
-
-In the skills-and-MCP client workshop Ege and Jan put it as: prefer an established CLI when the agent has a shell; choose MCP when the server can do what the CLI can't, there is no shell, or MCP is the approved access route.
-
-Ask the room: which of your current integrations would still need to be an MCP server by these questions?
--->
-
----
-layout: default
-title: Each system gets the interface that fits
-label: 'MCP or not'
-class: sm
-clicks: 1
----
-
-# Each system gets the interface that fits
-
-<svg class="dg" viewBox="0 0 868 290">
-  <rect x="214" y="6" width="440" height="84" rx="8" class="ix-tag"/><rect x="214" y="6" width="4" height="84" class="ix-bar"/>
-  <IxGlyph kind="agent" :x="252" :y="48" :s="1.5" />
-  <text x="282" y="40" class="dg-b" style="font-size:19px">support agent</text>
-  <text x="282" y="66" class="dg-note">order · delivery date · refund · return label</text>
-  <DgArrow d="M300 90 C 300 130, 106 120, 106 156" />
-  <DgArrow d="M390 90 C 390 124, 324 124, 324 156" />
-  <DgArrow d="M478 90 C 478 124, 542 124, 542 156" />
-  <DgArrow d="M568 90 C 568 130, 760 120, 760 156" />
-  <g v-for="(t, i) in [{ k: 'MCP SERVER', n: 'orders', s: 'Shopify’s, remote', c: 'every agent uses it' }, { k: 'MCP SERVER', n: 'payments', s: 'Stripe’s, remote', c: 'acts as each user' }, { k: 'MCP SERVER', n: 'shipping', s: 'ours, remote', c: 'three agents use it' }, { k: 'CLI', n: 'returns', s: 'the returns team’s', c: 'one agent · a CLI exists' }]" :key="t.n">
-    <g class="dg-slab"><rect :x="4 + i * 218" y="160" width="204" height="118" rx="10"/></g>
-    <text :x="106 + i * 218" y="186" text-anchor="middle" class="dg-cap">{{ t.k }}</text>
-    <text :x="106 + i * 218" y="212" text-anchor="middle" class="dg-b" style="font-size:17px;font-family:ui-monospace,Menlo,monospace">{{ t.n }}</text>
-    <text :x="106 + i * 218" y="238" text-anchor="middle" style="font-size:14px">{{ t.s }}</text>
-    <text :x="106 + i * 218" y="262" text-anchor="middle" class="dg-b dg-violet" style="font-size:14px">{{ t.c }}</text>
+  <g v-click="1">
+    <text x="474" y="22" class="dg-cap">A CLI WINS WHEN</text>
+    <rect x="476" y="62" width="68" height="46" rx="6" style="fill:#080635"/>
+    <text x="490" y="91" style="font-size:18px;font-family:ui-monospace,Menlo,monospace;fill:#fff">$_</text>
+    <text x="570" y="82" class="dg-b" style="font-size:17px">its agents all have a shell</text>
+    <text x="570" y="104" class="dg-note">coding agents, or any agent in a sandbox</text>
+    <rect x="474" y="148" width="32" height="24" rx="5" style="fill:#f3f3f7;stroke:#b4b2c6;stroke-width:1.2"/>
+    <text x="490" y="165" text-anchor="middle" style="font-size:13px;font-family:ui-monospace,Menlo,monospace;fill:#080635">gh</text>
+    <rect x="512" y="148" width="36" height="24" rx="5" style="fill:#f3f3f7;stroke:#b4b2c6;stroke-width:1.2"/>
+    <text x="530" y="165" text-anchor="middle" style="font-size:13px;font-family:ui-monospace,Menlo,monospace;fill:#080635">git</text>
+    <rect x="490" y="176" width="40" height="24" rx="5" style="fill:#f3f3f7;stroke:#b4b2c6;stroke-width:1.2"/>
+    <text x="510" y="193" text-anchor="middle" style="font-size:13px;font-family:ui-monospace,Menlo,monospace;fill:#080635">aws</text>
+    <text x="570" y="164" class="dg-b" style="font-size:17px">a good CLI already exists</text>
+    <text x="570" y="186" class="dg-note">the model may know it from training</text>
+    <rect x="476" y="226" width="68" height="10" rx="3" style="fill:#d9d6e8"/>
+    <path d="M478 238 L502 262 M542 238 L518 262" style="stroke:#b4b2c6;stroke-width:1.5"/>
+    <rect x="500" y="264" width="20" height="10" rx="3" style="fill:#543edc"/>
+    <text x="570" y="246" class="dg-b" style="font-size:17px">context is tight</text>
+    <text x="570" y="268" class="dg-note">loaded just in time, output filtered first</text>
   </g>
 </svg>
 
-<p v-click="1" class="sm-say" style="margin-top: 1.2rem">Choose per system: who uses the tool, and where the agent runs.</p>
-
 <!--
-~2 min. Back to the ticket from the start of the chapter, with the systems in place, chosen with the questions from the last slide. Under each system, in violet, the answer that decided it.
+~2.5 min. The last slide showed what a CLI is good at. This one puts both sides next to each other, without our store, because the choice is the same in any company: look at the tool, not at the agent. The same agent can end up with a server for one system and a CLI for another.
 
-Orders: Shopify's remote MCP server, with filtered, paged results. All three agents look up orders, and Shopify already ships the server. It replaces our hand-written orders tool. Its definitions load on search.
+Left, when a server wins. Several agents share the tool: you build it once and every MCP host can use it, the agents × systems problem from the start of the chapter. An agent that needs it has no shell: a chat app such as Claude.ai or ChatGPT can't run a command, so a server is its only way in. And only some actions are allowed: an agent with a shell can run any command on its machine, which many teams won't allow in production; a server offers only the tools it defines.
 
-Payments: Stripe's remote MCP server. Nothing to install, and each user signs in with their own account. The support agent's account can refund up to 100 euro per ticket; above that, a person approves. Its definitions load on search.
+[click] Right, when a CLI wins. The agents that use the tool all have a shell: coding agents, or any agent you give a sandbox. A good CLI already exists: git, gh, aws, dbt, the Databricks CLI; the model often knows the commands from training, so there is nothing to build. And context is tight: the CLI loads just in time, as on the last slide, and the agent can filter the output before it reads it.
 
-Shipping: the shipping server we wrote in Part 1, now deployed over HTTP as a remote server, because the team's chat assistant and the developers' Claude Code use the same tool. A local server only serves agents on the same machine. Its definition is small: one task-shaped tool.
+When neither side wins, one agent and no CLI: a plain function in the agent's code. A protocol between your agent and a server only it uses adds a process and gains nothing.
 
-Returns: a returns CLI. No to the three questions: the support agent runs where it has a shell, a return label is the same whoever asks, and it is the only agent that makes return labels. The returns team already ships a CLI, so that costs a few lines until the agent runs it. Without that CLI, it would be a plain function in the agent's code.
+In our store: orders, shipping and payments are used by the team's ChatGPT too, so they get a server (Shopify's and Stripe's already exist; shipping is the one we built). Returns is used only by agents with a shell, and the returns team ships a CLI, so the support agent runs that.
 
-The result, the same rows as at the start: the agent sees the delivery on 3 March, 15 days ago, so the ticket is within the 30 days; it sends the return label and refunds the 89 euro. The window holds a few tool definitions instead of 55,000 tokens of them.
+Two more points, if someone asks. Context: with tool search (Part 2), MCP definitions also load on demand, so the CLI's advantage is smaller than the last slide's drawing suggests. And sign-in: a CLI can sign in properly too (gh auth login is OAuth), so on your own laptop both act as you. The difference is on a shared, hosted agent: a CLI keeps its token on the machine where the agent runs, readable by the model through the shell, and one login serves every user unless you build per-user sandboxes yourself. A remote MCP server gets a sign-in per user from the protocol, done by the host, and the token stays away from the model. The line is local or remote, not MCP or CLI.
 
-[click] So the choice is per system. Often both options exist: many vendors ship both a CLI and an MCP server; Astronomer, for example, ships the af CLI and an Airflow MCP server in one package (astro-airflow-mcp). In a chat app without a shell, you would pick the server. https://github.com/astronomer/agents/tree/main/astro-airflow-mcp
+The result: the agent sees the delivery on 3 March, 15 days ago, so the ticket is within the 30 days; it sends the return label and refunds the 89 euro. The window holds a few tool definitions instead of 55,000 tokens of them.
+
+Often both options exist: many vendors ship both a CLI and an MCP server; Astronomer, for example, ships the af CLI and an Airflow MCP server in one package (astro-airflow-mcp). https://github.com/astronomer/agents/tree/main/astro-airflow-mcp
+
+What every server you connect costs: all its tools in the window (a ready-made server ships every tool its API has, where your own function adds one); a process to run and keep up to date, or someone else's that can go down; and code and content you trust: a server is someone else's code, and everything it returns enters the window, where text can steer the agent. That is the security side, which has its own course; here it is a reason to connect few servers you know.
+
+If someone asks whether MCP or a CLI works better: when Mario Zechner benchmarked tools as an MCP server and as a CLI (120 runs over four tools, 30 per tool), both succeeded in every run at about the same cost. His conclusion: the protocol is just plumbing; what matters is the design of the tool. https://mariozechner.at/posts/2025-08-15-mcp-vs-cli/ Scale AI (July 2026) ran 50 long enterprise tasks through MCP and through a CLI generated from the same tools. On the newest models both did about as well; the CLI runs took more turns, and cost went either way with the host. https://labs.scale.com/blog/mcp-vs-cli Skip the "MCP uses 4 to 32 times more tokens" numbers you'll see online: they come from vendor benchmarks.
 
 What is still wrong, to keep for tomorrow: the agent can now do everything, and it does it its own way. On this ticket it refunded before it sent the label; on the next one it skips the delivery check; and every reply has a different form. The support team has a fixed procedure for each kind of issue, and the agent doesn't know it. That is where the Skills chapter starts.
 
@@ -1013,7 +997,7 @@ clicks: 3
 # What to remember about MCP
 
 <svg class="dg" viewBox="0 0 868 300" style="margin-top: 1.8rem">
-  <g v-for="(lab, i) in [['MCP is the standard', 'to share tools', 'with agents'], ['Tools fill the window:', 'keep them few', 'and small'], ['Design tools', 'for the model,', 'not the API'], ['An MCP server when', 'shared, per-user', 'or no shell']]" :key="i">
+  <g v-for="(lab, i) in [['MCP is the standard', 'to share tools', 'with agents'], ['Tools fill the window:', 'keep them few', 'and small'], ['Design tools', 'for the model,', 'not the API'], ['Server or CLI:', 'it depends', 'on the tool']]" :key="i">
     <g :style="{ opacity: $clicks >= i ? 1 : 0, transition: 'opacity 0.5s' }">
       <rect :x="4 + i * 218" y="6" width="204" height="288" rx="14" class="dg-frame" :style="{ stroke: $clicks === i ? '#543edc' : '#b4b2c6', strokeDasharray: 'none' }"/>
       <text v-for="(l, j) in lab" :key="j" :x="106 + i * 218" :y="234 - (lab.length - 2) * 12 + j * 24" text-anchor="middle" class="dg-b" style="font-size:16px" :style="{ fill: $clicks === i ? '#543edc' : '#080635' }">{{ l }}</text>
@@ -1053,7 +1037,7 @@ clicks: 3
     <DgSlab :x="680" :y="120" :w="76" :h="38" :rx="8" label="MCP" tone="violet" />
     <DgSlab :x="764" :y="120" :w="76" :h="38" :rx="8" label="CLI" tone="soft" />
     <text x="718" y="180" text-anchor="middle" class="dg-note" style="font-size:13px">shared</text>
-    <text x="802" y="180" text-anchor="middle" class="dg-note" style="font-size:13px">one agent</text>
+    <text x="802" y="180" text-anchor="middle" class="dg-note" style="font-size:13px">with a shell</text>
   </g>
 </svg>
 
@@ -1066,7 +1050,7 @@ MCP is the standard to share tools with agents: one protocol connects any agent 
 
 [click] Design tools for the model, not the API. Think about how the model will use the tool: one tool per job the agent does, not one per endpoint, and every part (name, description, inputs, result, error) written for a reader that has only those. Then test them on real tickets and fix what the transcripts show.
 
-[click] And an MCP server only when the tool is shared, the tool must act with each user's own login, or the agent has no shell. Otherwise a CLI if a good one exists, or a plain function in the agent's code.
+[click] And server or CLI depends on the tool, not on the agent. A server wins when several agents share the tool, when an agent that needs it has no shell, or when only some actions are allowed. A CLI wins when the agents that use it all have a shell, a good CLI already exists, and context is tight. One agent and no CLI: a plain function in the agent's code. We come back to this choice at the end of the course.
 
 Bridge: that ends day 1. The support agent now knows the store's rules and reaches its systems, and does each ticket its own way. Tomorrow starts with a recap, then Skills: the support team's procedures.
 -->

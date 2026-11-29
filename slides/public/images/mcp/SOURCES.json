@@ -1,0 +1,24 @@
+[
+  {
+    "file": "mcp-mark.svg",
+    "source_url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/logo/light.svg",
+    "page_url": "https://modelcontextprotocol.io",
+    "author": "Model Context Protocol, a Series of LF Projects, LLC",
+    "title": "MCP logo, mark only",
+    "year": 2025,
+    "licence": "Not stated on the file. See the repository licence and the project's trademark policy.",
+    "changes": "wordmark path removed and view box cropped to 0 0 195 195",
+    "used_on": "MCP connects any agent to any system, once"
+  },
+  {
+    "file": "inspector-orders.png",
+    "source_url": "",
+    "page_url": "https://github.com/modelcontextprotocol/inspector",
+    "author": "Screenshot taken for this course",
+    "title": "MCP Inspector 2.17.0 with the provided orders server (exercises/2-mcp/servers/orders.py): read_order called with order 4417",
+    "year": 2026,
+    "licence": "Own screenshot of open-source software",
+    "changes": "default layout, protocol sidebar open; 1600x835 CSS pixel viewport at 2x, scaled to 2560 pixels wide",
+    "used_on": "Check the server in the Inspector"
+  }
+]

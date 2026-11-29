@@ -85,3 +85,7 @@ src: ./parts/02-skills.md
 ---
 src: ./parts/03-subagents.md
 ---
+
+---
+src: ./parts/07-wrap-up.md
+---

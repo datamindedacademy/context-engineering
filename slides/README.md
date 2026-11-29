@@ -30,6 +30,7 @@ The deck uses [Slidev imports](https://sli.dev/features/importing-slides). Each 
 | `parts/04-recap.md` | Recap of day 1 | 2 | TBD |
 | `parts/02-skills.md` | Skills | 2 | Ege |
 | `parts/03-subagents.md` | Subagents | 2 | Mario |
+| `parts/07-wrap-up.md` | Wrap-up: how the agent reaches each system | 2 | Mario |
 
 The Introduction keeps its outline and its slides in sync: after a change, run `python3 -I .claude/skills/course-rework/scripts/check_sync.py slides/introduction` from the repository root. `introduction/parked/` holds slides that left the Introduction and belong to the MCP and Subagents chapters. The `course-rework` skill in `.claude/skills/` is the method used for the rework.
 
