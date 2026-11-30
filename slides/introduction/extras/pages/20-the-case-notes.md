@@ -20,7 +20,7 @@ diagram:
   cleared: old turns cleared
   back: read back
   slab: case notes
-  moves: [Write it outside, Shrink what is there]
+  moves: [Write, Compress]
 ---
 
 # The case notes

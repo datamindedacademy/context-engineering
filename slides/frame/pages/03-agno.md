@@ -9,8 +9,8 @@ diagram:
   cols: [In this course, In Agno]
   logo: /images/frame/agno-logo.svg
   rows:
-    - { term: instructions, agno: '<code>system_message=</code>', inCode: true }
-    - { term: tool, agno: 'a function, or a <code>Toolkit</code>', inCode: true }
+    - { term: instructions, agno: '<code>system_message=</code>' }
+    - { term: tool, agno: 'a function, or a <code>Toolkit</code>' }
     - { term: search, agno: '<code>knowledge=</code>, or a tool' }
     - { term: skill, agno: '<code>skills=</code>' }
     - { term: MCP server, agno: '<code>MCPTools(...)</code>' }
@@ -21,19 +21,17 @@ diagram:
 
 <FrameAgno>
 
-```python {8,9}
+```python
+class StoreTools(Toolkit):
+    def read_orders(self, customer_id: str):
+        """Read the orders of a customer."""
+        return store.orders_of(customer_id)
+
+
 agent = Agent(
-    name="Support agent",
-    model=OpenAILike(
-        id=os.getenv("MODEL"),
-        base_url=os.getenv("MODEL_BASE_URL"),
-        api_key=os.getenv("MODEL_API_KEY"),
-    ),
+    model=OpenAILike(id=os.getenv("MODEL")),
     system_message=instructions,
     tools=[StoreTools()],
-    db=InMemoryDb(),
-    tool_call_limit=10,
-    telemetry=False,
 )
 ```
 

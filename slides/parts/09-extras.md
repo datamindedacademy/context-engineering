@@ -53,6 +53,14 @@ src: ../introduction/extras/pages/25-more-tools-worse-choices.md
 ---
 
 ---
+src: ../introduction/extras/pages/26-do-in-code-what-needs-no-model.md
+---
+
+---
+src: ../introduction/extras/pages/27-measure-the-change.md
+---
+
+---
 src: ../rag/extras/pages/25-answer-only-from-the-passages.md
 ---
 

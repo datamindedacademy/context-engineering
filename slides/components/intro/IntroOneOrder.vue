@@ -1,5 +1,5 @@
 <!-- Introduction, "One order, not the history". The orders tool before and after: the same tool, called with the item and the month, finds the order in code and returns only it.
-  State 01: the old call, the tool and its result (the whole order history), grey: a callback of the first ticket. Clicks: 1 the new call, with the item and the month, 2 the arrow into the tool, the tool and its note: code finds the order, 3 the result: the same document with one row, violet, with its facts, 4 the small four moves diagram (DgFourMoves) top right, load it just in time lit.
+  State 01: the old call, the tool and its result (the whole order history), grey: a callback of the first ticket. Clicks: 1 the new call, with the item and the month, 2 the arrow into the tool, the tool and its note: code finds the order, 3 the result: the same document with one row, violet, with its facts, 4 the small four moves diagram (DgFourMoves) top right, select lit.
   diagram: before: [cap, call], after: [cap, call], tool, history: [2 lines], find: [2 lines], order: [label, then note lines], move: the move's name under the small diagram. -->
 <script setup lang="ts">
 import { useDg } from '../../composables/useDg'

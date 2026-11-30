@@ -17,7 +17,7 @@ diagram:
   facts: "last month's order, broken"
   after: [a new window, with the summary]
   free: [free for the, next steps]
-  move: Shrink what is there
+  move: Compress
 ---
 
 # Context compaction

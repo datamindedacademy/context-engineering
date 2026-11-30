@@ -13,7 +13,7 @@ diagram:
   holds: [role, rules, tone and format]
   file: AGENTS.md
   levels: [home folder, repo, subfolder]
-  every: read at every turn
+  every: read at every step
 ---
 
 # Instructions tell the model its job

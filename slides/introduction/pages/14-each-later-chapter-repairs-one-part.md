@@ -1,10 +1,10 @@
 ---
 layout: default
-outline: 12
+outline: 14
 label: 'Context engineering'
 class: sm
 clicks: 4
-notes: introduction/notes/12-each-later-chapter-repairs-one-part.md
+notes: introduction/notes/14-each-later-chapter-repairs-one-part.md
 diagram:
   agent: support agent
   window:
@@ -15,16 +15,16 @@ diagram:
   slots: [passages, procedure, findings]
   parts:
     - chapter: RAG
-      moves: load it just in time
+      moves: Select
       to: [passages]
     - chapter: MCP
-      moves: load it just in time
+      moves: Select
       to: [tools, history]
     - chapter: Skills
-      moves: load it just in time
+      moves: Select
       to: [procedure]
     - chapter: Subagents
-      moves: isolate it
+      moves: Isolate
       to: [findings]
 ---
 

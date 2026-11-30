@@ -1,10 +1,10 @@
 ---
 layout: default
-outline: 11
-label: 'Context engineering'
+outline: 27
+label: 'Extras'
 class: sm
 clicks: 3
-notes: introduction/notes/11-measure-the-change.md
+notes: introduction/extras/notes/27-measure-the-change.md
 diagram:
   tasks: YOUR OWN TASKS
   before: BEFORE THE CHANGE

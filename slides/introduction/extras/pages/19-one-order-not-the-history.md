@@ -12,7 +12,7 @@ diagram:
   history: [about 90 orders, "about 15,000 tokens"]
   find: [finds the order in code, by item and month]
   order: [one order, last month's order]
-  move: Load it just in time
+  move: Select
 ---
 
 # One order, not the history

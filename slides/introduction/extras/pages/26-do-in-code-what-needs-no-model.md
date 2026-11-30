@@ -1,10 +1,10 @@
 ---
 layout: default
-outline: 10
-label: 'Context engineering'
+outline: 26
+label: 'Extras'
 class: sm
 clicks: 3
-notes: introduction/notes/10-do-in-code-what-needs-no-model.md
+notes: introduction/extras/notes/26-do-in-code-what-needs-no-model.md
 diagram:
   step: [ONE STEP, sort the rows by date]
   window:

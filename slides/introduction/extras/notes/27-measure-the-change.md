@@ -1,3 +1,5 @@
+Extra: the full slide; the flow shows this practice as one card of "For every method: two things to keep in mind" (since 30 November 2026).
+
 ~1.5 min. The second practice, for all four methods. You change the context for one task that went wrong: a smaller tool result, notes, a side task. The task now comes out right. But that is one task, and you built the change for it. One task is not proof. So on the left: a small set of your own tasks, the kinds the agent gets every day.
 
 [click] Run the agent on all of them before the change. For each answer, one question: right or wrong? A tick or a cross per task, and the bar counts the right ones. Here, two of the five are right. The ticks and crosses are an illustration, not a measurement.
@@ -10,4 +12,4 @@ A real set is bigger than five. The model provider's guide on evals: "20-50 simp
 
 The consultant again: you don't judge a new way of working on one case. You give the consultant the same ten cases, whose answers you already know, before and after, and compare.
 
-Bridge: that is Part 3 in general terms. One more picture: where the rest of the course uses these methods.
+Bridge: stands on its own. In the flow it fits after "For every method: two things to keep in mind", as the long form of one of its two cards.

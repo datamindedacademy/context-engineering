@@ -4,7 +4,7 @@
 
 [click] A coding agent adds files to them. AGENTS.md is an open format for such a file: "a README for agents". You can keep one in your home folder for every project, one in the repo for that project, and one in a subfolder for that part of the code. The closest file wins. https://agents.md/ One coding agent reads them all when it starts, from the home folder down to the folder you work in, and joins them into one text. https://learn.chatgpt.com/docs/agent-configuration/agents-md On the slide: one folder tree, the home folder, the repo in it, a subfolder in that, each with its AGENTS.md; the three files go into the one AGENTS.md row.
 
-[click] The whole block, system prompt and files, sits at the floor of the window, and the model reads it at every turn. So every line in them costs at every turn: keep in them what most turns need.
+[click] The whole block, system prompt and files, sits at the floor of the window, and the model reads it at every step. So every line in them costs at every step: keep in them what most steps need.
 
 The consultant again: a note stapled to the front of the folder. It says who they are and how to answer, and they read it again before every letter.
 

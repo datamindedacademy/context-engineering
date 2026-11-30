@@ -19,45 +19,41 @@ src: ./pages/05-part-2-why-more-context-makes-answers-worse.md
 ---
 
 ---
-src: ./pages/06-quality-drops-as-the-window-fills.md
+src: ./pages/06-the-support-agent.md
 ---
 
 ---
-src: ./pages/07-part-3-context-engineering.md
+src: ./pages/07-every-order-goes-in.md
 ---
 
 ---
-src: ./pages/08-the-right-context-at-the-right-time.md
+src: ./pages/08-quality-drops-as-the-window-fills.md
 ---
 
 ---
-src: ./pages/09-four-moves-shape-the-window.md
+src: ./pages/09-part-3-context-engineering.md
 ---
 
 ---
-src: ./pages/10-do-in-code-what-needs-no-model.md
+src: ./pages/10-the-right-context-at-the-right-time.md
 ---
 
 ---
-src: ./pages/11-measure-the-change.md
+src: ./pages/11-four-methods.md
 ---
 
 ---
-src: ./pages/12-each-later-chapter-repairs-one-part.md
+src: ./pages/12-methods-in-your-tools.md
 ---
 
 ---
-src: ./pages/13-what-to-remember.md
+src: ./pages/13-two-things-to-keep-in-mind.md
 ---
 
 ---
-src: ./pages/14-an-example.md
+src: ./pages/14-each-later-chapter-repairs-one-part.md
 ---
 
 ---
-src: ./pages/15-the-support-agent.md
----
-
----
-src: ./pages/16-every-order-goes-in.md
+src: ./pages/15-what-to-remember.md
 ---

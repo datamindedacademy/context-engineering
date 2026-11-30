@@ -10,10 +10,10 @@ diagram:
     cap: CONTEXT WINDOW
     base: [instructions, tool list, ticket]
   techs:
-    - { name: RAG, slab: passages, line: 'the passages, found by meaning with embeddings', moves: load it just in time }
-    - { name: MCP, slab: '', line: 'the tool list: few tools, small results', moves: load it just in time }
-    - { name: Skills, slab: procedure, line: 'the procedure, only when a ticket needs it', moves: load it just in time }
-    - { name: Subagents, slab: findings, line: 'the findings; the reading stays in its own window', moves: isolate it }
+    - { name: RAG, slab: passages, line: 'the passages, found by meaning with embeddings', moves: Select }
+    - { name: MCP, slab: '', line: 'the tool list: few tools, small results', moves: Select }
+    - { name: Skills, slab: procedure, line: 'the procedure, only when a ticket needs it', moves: Select }
+    - { name: Subagents, slab: findings, line: 'the findings; the reading stays in its own window', moves: Isolate }
 ---
 
 # Each technology controls one part of the window

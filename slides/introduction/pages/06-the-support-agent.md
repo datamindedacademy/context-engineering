@@ -1,10 +1,10 @@
 ---
 layout: default
-outline: 15
-label: 'An example'
+outline: 6
+label: 'Why more context makes answers worse'
 class: sm
 clicks: 3
-notes: introduction/notes/15-the-support-agent.md
+notes: introduction/notes/06-the-support-agent.md
 diagram:
   store: THE STORE
   storeNote: an online store

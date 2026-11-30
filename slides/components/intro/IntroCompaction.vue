@@ -1,5 +1,5 @@
 <!-- Introduction, Extras, "Context compaction". A long window before and after it is summarized.
-  State 01: the long window: instructions, tool list, ticket and three turns (tool call and tool result), filled almost to the top. Clicks: 1 the turns turn violet, a bracket and the arrow "summarize" lead to a new window that drops in with the summary (violet), 2 the old window turns grey and a bracket marks the free space of the new one, 3 the small four moves diagram (DgFourMoves) bottom right, shrink what is there lit.
+  State 01: the long window: instructions, tool list, ticket and three turns (tool call and tool result), filled almost to the top. Clicks: 1 the turns turn violet, a bracket and the arrow "summarize" lead to a new window that drops in with the summary (violet), 2 the old window turns grey and a bracket marks the free space of the new one, 3 the small four moves diagram (DgFourMoves) bottom right, compress lit.
   diagram: window { cap, base: [instructions, tool list, ticket] }, call, result, before: [2 lines], summarize, summary, facts, after: [2 lines], free: [2 lines], move: the move's name under the small diagram. -->
 <script setup lang="ts">
 import { computed } from 'vue'
