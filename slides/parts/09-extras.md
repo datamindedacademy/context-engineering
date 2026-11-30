@@ -9,15 +9,41 @@ title: "Extras"
 # Extras
 
 <!--
-Not in the flow. Slides for questions and for the time that is left: the two flowcharts first (when to use RAG, when to use a skill), then the extras of the Introduction, RAG and Skills. Each one stands alone; its notes say where it fits.
+Not in the flow. Slides for questions and for the time that is left, in three groups, each with its own divider: the extras of the Introduction, of RAG and of Skills. The RAG and Skills groups start with their flowchart (when to use RAG, when to use a skill). Each slide stands alone; its notes say where it fits.
 -->
 
 ---
-src: ../rag/extras/pages/20-three-questions-decide.md
+layout: section
+class: course-divider
+title: "Extra: Introduction"
+---
+
+<p class="section-index">Extras</p>
+
+# Extra: Introduction
+
+<!--
+The extras of the Introduction, in the order of the chapter: why a full window hurts (more tools, how much an agent reads, the middle, attention), context compaction up close, then the repair of the support agent's ticket (back to the ticket and its two close-ups).
+-->
+
+---
+src: ../introduction/extras/pages/25-more-tools-worse-choices.md
 ---
 
 ---
-src: ../skills/extras/pages/18-four-questions.md
+src: ../introduction/extras/pages/22-how-much-an-agent-reads.md
+---
+
+---
+src: ../introduction/extras/pages/24-the-middle-is-read-worst.md
+---
+
+---
+src: ../introduction/extras/pages/23-attention-is-shared.md
+---
+
+---
+src: ../introduction/extras/pages/21-context-compaction.md
 ---
 
 ---
@@ -33,31 +59,21 @@ src: ../introduction/extras/pages/20-the-case-notes.md
 ---
 
 ---
-src: ../introduction/extras/pages/21-context-compaction.md
+layout: section
+class: course-divider
+title: "Extra: RAG"
 ---
 
----
-src: ../introduction/extras/pages/22-how-much-an-agent-reads.md
----
+<p class="section-index">Extras</p>
+
+# Extra: RAG
+
+<!--
+The extras of the RAG chapter. The flowchart first: when to use RAG.
+-->
 
 ---
-src: ../introduction/extras/pages/23-attention-is-shared.md
----
-
----
-src: ../introduction/extras/pages/24-the-middle-is-read-worst.md
----
-
----
-src: ../introduction/extras/pages/25-more-tools-worse-choices.md
----
-
----
-src: ../introduction/extras/pages/26-do-in-code-what-needs-no-model.md
----
-
----
-src: ../introduction/extras/pages/27-measure-the-change.md
+src: ../rag/extras/pages/20-three-questions-decide.md
 ---
 
 ---
@@ -86,6 +102,24 @@ src: ../rag/extras/pages/30-a-long-window-against-rag.md
 
 ---
 src: ../rag/extras/pages/31-guard-who-writes.md
+---
+
+---
+layout: section
+class: course-divider
+title: "Extra: Skills"
+---
+
+<p class="section-index">Extras</p>
+
+# Extra: Skills
+
+<!--
+The extras of the Skills chapter. The flowchart first: when to use a skill.
+-->
+
+---
+src: ../skills/extras/pages/18-four-questions.md
 ---
 
 ---

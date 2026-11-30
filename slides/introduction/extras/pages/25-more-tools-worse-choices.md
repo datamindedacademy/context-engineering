@@ -1,7 +1,7 @@
 ---
 layout: default
 outline: 25
-label: 'Extras'
+label: 'Extra: Introduction'
 class: sm
 clicks: 2
 notes: introduction/extras/notes/25-more-tools-worse-choices.md

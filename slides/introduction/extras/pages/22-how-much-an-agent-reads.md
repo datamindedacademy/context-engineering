@@ -1,7 +1,7 @@
 ---
 layout: default
 outline: 22
-label: 'Extras'
+label: 'Extra: Introduction'
 class: sm
 clicks: 2
 notes: introduction/extras/notes/22-how-much-an-agent-reads.md
@@ -10,7 +10,7 @@ diagram:
   wrote: WRITES
   read: READS
   ratio: about 100 to 1
-  why: ["mostly the same window,", read again at every turn]
+  why: ["mostly the same window,", read again at every step]
 ---
 
 # How much an agent reads
