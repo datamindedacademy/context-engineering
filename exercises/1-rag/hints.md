@@ -88,3 +88,38 @@ Args:
         customer's message, or anything about this one order.
 """
 ```
+
+## Extra
+
+In `1-rag/search.py`, under `search_policies`:
+
+```python
+past_cases = Knowledge(vector_db=table("past_cases"))
+
+
+def search_past_cases(query: str) -> str:
+    """Search the store's past cases: tickets that support closed before, each with the facts, the rule that was used and the decision.
+
+    Use it to see how the store decided a ticket like this one. A past case
+    is an example, not a rule: the rule may have changed since the case was
+    closed. Check the rule with search_policies before you follow a case.
+
+    Args:
+        query: The customer's problem in a few words, for example
+            "sweater too small, return".
+    """
+    passages = past_cases.search(query, max_results=3)
+    return "\n\n".join(
+        f"[{p.meta_data['source']}, closed {p.meta_data.get('closed', 'unknown')}]\n{p.content}"
+        for p in passages)
+```
+
+In `1-rag/agent.py`, change the import and the `tools=` line:
+
+```python
+from search import search_past_cases, search_policies
+```
+
+```python
+tools=[StoreTools(), search_policies, search_past_cases],
+```

@@ -246,6 +246,44 @@ runs the agent stops after one search and misses a rule.
 
 ---
 
+## Extra (optional). A search tool for the past cases
+
+`search_policies` reads the policies only: since EX 4 the agent can no
+longer search the past cases. A past case shows how the store decided a
+ticket like this one. This time you write the whole tool.
+
+**Goal:** a second search tool, written by you from the first line to the
+last.
+
+### Steps
+
+**a.** In `1-rag/search.py`, make a second `Knowledge`, over the table
+`"past_cases"`.
+
+**b.** Write the function `search_past_cases(query)`. You choose how many
+cases come back, and what the model sees of each one. The `meta_data` of a
+case has `"source"` (the file) and `"closed"` (the date the case was
+closed).
+
+**c.** Write its docstring: what a past case is, and when to search for
+one. An old case was decided with the rule of its day.
+
+**d.** In `1-rag/agent.py`, import the function and add it to the `tools=`
+list. Then run the ticket:
+
+```bash
+uv run python 1-rag/agent.py sweater-return
+```
+
+### Look for
+
+- The first case in the tool result: the same sweater, in 2024, refused.
+  Does the reply follow the case, or the rule of today?
+- Which of the two tools did the agent call first? What in the two
+  descriptions decides that?
+
+---
+
 ## Debrief questions
 
 - What did all the documents cost per call, and what does one search cost?
