@@ -1,6 +1,6 @@
 <!-- RAG, "Exercise: give the support agent a search". The lead-up to the exercise (exercises/1-rag/README.md), in HTML, in the exercise form shared with the Skills chapter's exercise slide (SkillExercise, same layout, same parts) and the number style of "Workshop setup". Left: the ticket (cap, the customer's words in serif) and what makes it hard (a coral tag, one bold line). Right: the five steps, one row each: a violet serif number, a small drawing of the chapter, a few words (a file for the notebook; the window with its instructions full; the search; a search inside a tool box; the window with one short passage). Under both: what to watch in the viewer, a tag with the path and the command that opens it, and one grey line. Rewritten 29 November 2026: fewer words, the steps drawn; what each step does is in the notes.
   State 01: the ticket and its tag. Clicks: 1 the steps (cap violet at this click); 2 the viewer tag (violet bar at this click, navy after). Each earlier part keeps its colours: the slide builds up.
-  diagram: ticket { cap, text, tag (one line) }, steps { cap, rows: [{ icon: notebook | stuffed | search | tool | repair, text }] } (five), viewer { main, cmd, note }. -->
+  diagram: ticket { cap, text, file (optional, a path in monospace under the text), tag (one line, optional) }, steps { cap, from (the number of the first row, default 1), rows: [{ icon: notebook | stuffed | search | tool | repair | chunk | vector | index, text }] }, viewer { main, cmd, note }. Since 30 November 2026 the notebook has its own slide in the same form ("Notebook: build a search by hand": the four steps of the notebook, icons chunk, vector, index, repair), and this slide starts at step 2. -->
 <script setup lang="ts">
 import { useDg } from '../../composables/useDg'
 const { t, now } = useDg()
@@ -14,6 +14,7 @@ const N = '#080635', V = '#543edc'
     <div style="min-width: 0">
       <div class="sm-cap">{{ t.ticket.cap }}</div>
       <p style="font-family: 'El Messiri', Georgia, serif; font-weight: 700; font-size: 22px; line-height: 1.3; color: #080635; margin: 8px 0 16px">{{ t.ticket.text }}</p>
+      <code v-if="t.ticket.file" style="display: inline-block; background: #f3f3f7; border-radius: 6px; padding: 6px 10px; margin-bottom: 16px" :style="{ fontFamily: MONO, fontSize: '15px', color: N }">{{ t.ticket.file }}</code>
       <div v-if="t.ticket.tag" class="sm-tag sm-coral"><b>{{ t.ticket.tag }}</b></div>
       <template v-if="t.tests">
         <div class="sm-cap">{{ t.tests.cap }}</div>
@@ -27,7 +28,7 @@ const N = '#080635', V = '#543edc'
     <div v-click="1" style="min-width: 0">
       <div class="sm-cap" :style="{ color: now(1) ? V : undefined }">{{ t.steps.cap }}</div>
       <div v-for="(r, i) in t.steps.rows" :key="i" style="display: grid; grid-template-columns: 22px 48px 1fr; gap: 14px; align-items: center; padding: 6px 0; border-bottom: 1px solid #e4e3ec">
-        <b style="font-family: 'El Messiri', Georgia, serif; font-size: 22px; line-height: 1; color: #543edc">{{ i + 1 }}</b>
+        <b style="font-family: 'El Messiri', Georgia, serif; font-size: 22px; line-height: 1; color: #543edc">{{ i + (t.steps.from ?? 1) }}</b>
         <svg class="dg" viewBox="0 0 48 36" style="width: 48px; height: 36px">
           <!-- notebook: a file -->
           <IxGlyph v-if="r.icon === 'notebook'" kind="doc" :x="24" :y="18" :s="1.15" />
@@ -59,6 +60,17 @@ const N = '#080635', V = '#543edc'
             <rect x="14" y="2" width="20" height="32" rx="4" class="dg-window" />
             <rect x="17" y="24" width="14" height="6" rx="1.5" style="fill:#e8e8f0; stroke:#080635; stroke-width:1" />
             <rect x="17" y="16" width="14" height="6" rx="1.5" style="fill:#ece9fc; stroke:#543edc; stroke-width:1.2" />
+          </g>
+          <!-- chunking: a page cut into three chunks -->
+          <g v-else-if="r.icon === 'chunk'">
+            <rect v-for="k in 3" :key="k" x="12" :y="-6 + k * 10.5" width="24" height="8" rx="2" style="fill:#e8e8f0; stroke:#080635; stroke-width:1.2" />
+          </g>
+          <!-- embedding: a vector -->
+          <text v-else-if="r.icon === 'vector'" x="24" y="23" text-anchor="middle" class="dg-b" :style="{ fontFamily: MONO, fontSize: '11px' }">[···]</text>
+          <!-- the index: chunks as points -->
+          <g v-else-if="r.icon === 'index'">
+            <rect x="8" y="3" width="32" height="30" rx="5" style="fill:#f3f3f7; stroke:#080635; stroke-width:1.2" />
+            <circle v-for="(c, k) in [[15, 11], [20, 15], [31, 12], [28, 24], [16, 26], [33, 26]]" :key="k" :cx="c[0]" :cy="c[1]" r="2.2" :style="{ fill: k === 3 ? '#543edc' : '#080635' }" />
           </g>
           <!-- the skill folder -->
           <path v-else-if="r.icon === 'folder'" d="M7 9 H19 L22 12.5 H41 V30 H7 Z" style="fill:#fff; stroke:#080635; stroke-width:2; stroke-linejoin:round" />

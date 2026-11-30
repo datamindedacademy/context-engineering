@@ -1,0 +1,9 @@
+~1.5 min. In the introduction you saw that a model knows only its training. Here is what that means in dates. Each row is a well-known model. The filled dot is its training cutoff: the last month it has read anything about. The hollow dot is the day it was released. The newest models have a cutoff too.
+
+[click] Take one row. This model's knowledge stops at the end of September 2024, and it was released in August 2025, ten months later. People then keep using a model for a year or two after its release. Whatever happened after the cutoff, the model has never read: a new law, a new price, a new version of a library.
+
+[click] Your own documents are not in the training data of any model: your policies, your past cases, your contracts, your code. They were never public, so a newer model does not know them either. This chapter is about how the model gets to use them.
+
+(The dates are the providers' own, read on 30 November 2026. OpenAI model pages: GPT-4o cutoff 1 October 2023, released 13 May 2024; GPT-5 cutoff 30 September 2024, released 7 August 2025; GPT-5.5 cutoff 1 December 2025, released 24 April 2026; GPT-6.2 Sol cutoff 1 June 2026, released 17 November 2026. Anthropic: Claude 3.7 Sonnet cutoff October 2024, released February 2025; Claude Opus 4.5 reliable knowledge cutoff May 2025, training data to August 2025, released 24 November 2025; Claude Opus 5.5 cutoff June 2026, released 22 September 2026. Google: Gemini 2.5 Pro cutoff January 2025, first released 25 March 2025 as experimental, generally available 17 June 2025; Gemini 4 Carbon cutoff March 2026, released 10 November 2026. The chart rounds each date to its month; GPT-5 is drawn at October 2024.) [verify: read the dates again before the course, and add a newer model if there is one]
+
+Bridge: a real case of a chatbot that gave a customer an answer that was not the company's rule.
