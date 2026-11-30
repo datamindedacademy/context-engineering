@@ -1,7 +1,7 @@
 ---
 layout: default
 outline: 19
-label: 'Extras'
+label: 'Extra: Introduction'
 class: sm
 clicks: 4
 notes: introduction/extras/notes/19-one-order-not-the-history.md

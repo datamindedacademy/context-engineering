@@ -1,6 +1,6 @@
 <!-- Introduction, "One order, not the history". The orders tool before and after: the same tool, called with the item and the month, finds the order in code and returns only it.
-  State 01: the old call, the tool and its result (the whole order history), grey: a callback of the first ticket. Clicks: 1 the new call, with the item and the month, 2 the arrow into the tool, the tool and its note: code finds the order, 3 the result: the same document with one row, violet, with its facts, 4 the small four moves diagram (DgFourMoves) top right, select lit.
-  diagram: before: [cap, call], after: [cap, call], tool, history: [2 lines], find: [2 lines], order: [label, then note lines], move: the move's name under the small diagram. -->
+  State 01: the old call, the tool and its result (the whole order history), grey: a callback of the first ticket. Clicks: 1 the new call, with the item and the month, 2 the arrow into the tool, the tool and its note: code finds the order, 3 the result: the same document with one row, violet, with its facts, 4 the method's name, top right.
+  diagram: before: [cap, call], after: [cap, call], tool, history: [2 lines], find: [2 lines], order: [label, then note lines], move: the method's name. -->
 <script setup lang="ts">
 import { useDg } from '../../composables/useDg'
 const { t, now } = useDg()
@@ -49,7 +49,8 @@ const MONO = 'font-family:ui-monospace, Menlo, monospace; font-size:14px'
       <text v-for="(l, j) in t.order.slice(1)" :key="j" x="722" :y="312 + j * 20" class="dg-note">{{ l }}</text>
     </DgStep>
     <DgStep :at="4">
-      <DgFourMoves small :x="734" :y="0" :s="0.28" lit="load" :names="[t.move, '', '', '']" />
+      <text x="864" y="16" text-anchor="end" class="dg-cap">METHOD</text>
+      <text x="864" y="46" text-anchor="end" class="dg-serif dg-violet">{{ t.move }}</text>
     </DgStep>
   </svg>
 </template>

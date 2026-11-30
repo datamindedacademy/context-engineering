@@ -1,7 +1,7 @@
 ---
 layout: default
 outline: 18
-label: 'Extras'
+label: 'Extra: Introduction'
 class: sm
 clicks: 2
 notes: introduction/extras/notes/18-back-to-the-ticket.md

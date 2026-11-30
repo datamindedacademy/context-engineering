@@ -4,6 +4,4 @@ The first: do in code what needs no model. In each method, something finds, save
 
 [click] The second: evaluate after each change. You change the context for one task that went wrong, and that task now comes out right. But you built the change for it: one task is not proof. So keep a small set of your own tasks. Run the agent on all of them before the change and after it, and compare. On the slide: before, two of five are right. After, four of five, but one task that was right is now wrong: the change broke it. Trying only the task you fixed, you would never see that. Keep the change only if the set gets better. Compare two things: is the answer right, and how many tokens did the run use? The marks are an illustration, not a measurement. A real set is bigger: "20-50 simple tasks drawn from real failures is a great start." https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents How to build such a set is the subject of a later course of this bootcamp: [speaker: name of the agent evaluation course].
 
-The full slides of both practices are in the extras, at the end of the deck.
-
 Bridge: that is Part 3 in general terms. One more picture: where the rest of the course uses these methods, on a window you know.

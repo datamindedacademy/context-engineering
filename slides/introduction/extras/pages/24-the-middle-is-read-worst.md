@@ -1,7 +1,7 @@
 ---
 layout: default
 outline: 24
-label: 'Extras'
+label: 'Extra: Introduction'
 class: sm
 clicks: 3
 notes: introduction/extras/notes/24-the-middle-is-read-worst.md

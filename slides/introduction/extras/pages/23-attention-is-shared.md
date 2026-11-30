@@ -1,7 +1,7 @@
 ---
 layout: default
 outline: 23
-label: 'Extras'
+label: 'Extra: Introduction'
 class: sm
 clicks: 2
 notes: introduction/extras/notes/23-attention-is-shared.md

@@ -1,7 +1,7 @@
 ---
 layout: default
 outline: 21
-label: 'Extras'
+label: 'Extra: Introduction'
 class: sm
 clicks: 3
 notes: introduction/extras/notes/21-context-compaction.md
@@ -11,7 +11,7 @@ diagram:
     base: [instructions, tool list, ticket]
   call: tool call
   result: tool result
-  before: [many turns later, near the limit]
+  before: [many steps later, near the limit]
   summarize: summarize
   summary: summary
   facts: "last month's order, broken"

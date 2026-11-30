@@ -1,7 +1,7 @@
 ---
 layout: default
 outline: 20
-label: 'Extras'
+label: 'Extra: Introduction'
 class: sm
 clicks: 4
 notes: introduction/extras/notes/20-the-case-notes.md
@@ -17,7 +17,7 @@ diagram:
     note: a file outside the window
     rows: [last month's order, headphones, arrived broken, wants a refund]
   write: write
-  cleared: old turns cleared
+  cleared: old steps cleared
   back: read back
   slab: case notes
   moves: [Write, Compress]
