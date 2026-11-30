@@ -1,39 +1,56 @@
-<!-- RAG, "Meaning, not words". One query on the left, one passage on the right, two ways between them. State 01: the query (a tag, the customer's words) and the passage (a tag, the policy's words). Clicks: 1 the search by exact words: a dashed grey path over the top that stops short of the passage (a cross), with its cap, 2 the search by meaning: a violet arrow under it that reaches the passage, with its cap under it; the passage turns violet and its word that carries the meaning (passageHit) bold. Since the polish of 29 November 2026 the tags and arcs are larger (the query 24px serif, the passage 20px) and the drawing is centred between the title and the footer.
-  diagram: query: [lines], passage: [lines], passageHit (optional), words (cap), meaning (cap). The source of the passage and why each search finds it or not are in the notes. -->
+<!-- RAG, "A keyword search misses the answer when the words differ" (reworked 30 November 2026: the slide now opens the embedding slides by showing why a search by exact words is not enough). One question on the left, two passages of the policies on the right: a page that shares a word with the question and does not answer it, and the page that answers it with other words.
+  State 01: the question (a serif tag) and the two passages (tags, each with the name of its page above it). Clicks: 1 the search by exact words: the shared word turns bold in the question and in the first passage, a coral arrow reaches that passage (the wrong page comes back), its count of shared words under it in coral; the passage that answers gets its count, zero, in grey; 2 the search by meaning: a violet arrow reaches the passage that answers, which turns violet; the first lane turns grey (said).
+  diagram: query: [lines], hit (the shared word), wrong { src, lines, count }, right { src, lines, count }, words (cap), meaning (cap). The measured similarities of the two passages are in the notes. -->
 <script setup lang="ts">
-import { useDg } from '../../composables/useDg'
 import { computed } from 'vue'
+import { useDg } from '../../composables/useDg'
 const { t, now, past } = useDg()
+const on1 = computed(() => now(1) || past(1))
 const on2 = computed(() => now(2) || past(2))
-// a line split around the word that carries the meaning: odd parts are that word
+const C = '#c2412a', V = '#543edc', N = '#080635', G = '#8a88a3'
+// a line split around the shared word: odd parts are that word
 const split = (l: string) => {
-  const w = t.value.passageHit
-  const k = w ? l.indexOf(w) : -1
-  return k < 0 ? [l] : [l.slice(0, k), w, l.slice(k + w.length)]
+  const w = t.value.hit
+  const m = w ? new RegExp(`\\b${w}\\b`).exec(l) : null
+  return m ? [l.slice(0, m.index), w, l.slice(m.index + w.length)] : [l]
 }
 </script>
 
 <template>
-  <svg class="dg" viewBox="0 0 868 290" style="margin-top: 64px">
-    <!-- the query: the same height and line as the passage, wide enough for the quote -->
-    <DgTag :x="0" :y="90" :w="300" :h="100" :lines="t.query" serif :size="24" :bold="false" bar="navy" />
-
-    <!-- the passage: a tag drawn by hand so that the word that carries the meaning (passageHit) can turn bold at click 2 -->
-    <rect x="548" y="90" width="320" height="100" rx="5" class="ix-tag" />
-    <rect x="548" y="90" width="4" height="100" class="ix-bar" :style="on2 ? undefined : { fill: '#080635' }" />
-    <text v-for="(l, i) in t.passage" :key="i" x="566" :y="133 + i * 28" :style="{ fontSize: '20px', fill: on2 ? '#543edc' : '#080635', transition: 'fill 0.4s' }">
-      <tspan v-for="(part, j) in split(l)" :key="j" :font-weight="j % 2 === 1 && on2 ? 700 : undefined">{{ part }}</tspan>
+  <svg class="dg" viewBox="0 0 868 320" style="margin-top: 20px">
+    <!-- the question -->
+    <rect x="0" y="116" width="290" height="88" rx="5" class="ix-tag" />
+    <rect x="0" y="116" width="4" height="88" :style="{ fill: N }" />
+    <text v-for="(l, i) in t.query" :key="i" x="20" :y="152 + i * 28" class="dg-serif" style="font-size:21px; fill:#080635">
+      <tspan v-for="(part, j) in split(l)" :key="j" :style="{ fontWeight: j % 2 === 1 && now(1) ? 700 : 400, fill: j % 2 === 1 && now(1) ? C : N }">{{ part }}</tspan>
     </text>
 
+    <!-- the page that shares a word -->
+    <text x="520" y="22" class="dg-cap">{{ t.wrong.src }}</text>
+    <rect x="520" y="32" width="348" height="84" rx="5" class="ix-tag" :style="now(1) ? { fill: '#fff0ec' } : undefined" />
+    <rect x="520" y="32" width="4" height="84" :style="{ fill: now(1) ? C : on1 ? '#b4b2c6' : N }" />
+    <text v-for="(l, i) in t.wrong.lines" :key="i" x="540" :y="66 + i * 27" :style="{ fontSize: '19px', fill: past(1) ? G : N }">
+      <tspan v-for="(part, j) in split(l)" :key="j" :style="{ fontWeight: j % 2 === 1 && now(1) ? 700 : 400, fill: j % 2 === 1 && now(1) ? C : undefined }">{{ part }}</tspan>
+    </text>
+
+    <!-- the page that answers, with other words -->
+    <text x="520" y="194" class="dg-cap" :class="{ 'dg-violet': now(2) }">{{ t.right.src }}</text>
+    <rect x="520" y="204" width="348" height="84" rx="5" class="ix-tag" />
+    <rect x="520" y="204" width="4" height="84" :style="{ fill: on2 ? V : N }" />
+    <text v-for="(l, i) in t.right.lines" :key="i" x="540" :y="238 + i * 27" :style="{ fontSize: '19px', fontWeight: on2 ? 700 : 400, fill: on2 ? V : N, transition: 'fill 0.4s' }">{{ l }}</text>
+
+    <!-- 1 · by exact words: the wrong page comes back -->
     <DgStep :at="1" after="done">
-      <DgArrow d="M308 108 C 370 44, 460 36, 512 64" tone="grey" dash :head="false" />
-      <path d="M520 66 l14 14 M534 66 l-14 14" class="dg-line g" />
-      <text x="420" y="20" text-anchor="middle" class="dg-cap" :class="{ 'dg-violet': now(1) }">{{ t.words }}</text>
+      <DgArrow d="M298 140 C 380 140, 420 74, 510 74" :tone="now(1) ? 'navy' : 'grey'" />
+      <text x="300" y="60" class="dg-cap" :style="{ fill: now(1) ? C : undefined }">{{ t.words }}</text>
+      <text x="868" y="136" text-anchor="end" :style="{ fontSize: '15px', fontWeight: 700, fill: now(1) ? C : G }">{{ t.wrong.count }}</text>
+      <text x="868" y="308" text-anchor="end" :style="{ fontSize: '15px', fontWeight: 700, fill: G }">{{ t.right.count }}</text>
     </DgStep>
 
+    <!-- 2 · by meaning: the page that answers comes back -->
     <DgStep :at="2">
-      <DgArrow d="M308 172 C 370 250, 470 250, 538 180" :tone="now(2) ? 'violet' : 'navy'" />
-      <text x="424" y="280" text-anchor="middle" class="dg-cap" :class="{ 'dg-violet': now(2) }">{{ t.meaning }}</text>
+      <DgArrow d="M298 180 C 380 180, 420 246, 510 246" :tone="now(2) ? 'violet' : 'navy'" />
+      <text x="300" y="274" class="dg-cap" :class="{ 'dg-violet': now(2) }">{{ t.meaning }}</text>
     </DgStep>
   </svg>
 </template>
