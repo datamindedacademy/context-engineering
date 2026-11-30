@@ -12,4 +12,4 @@
 
 The consultant again: the assistant is the harness, and the tool list is the list of errands the assistant can run. The consultant writes a note, "fetch last year's figures". The assistant runs the errand and puts the answer in the folder. Then the consultant writes the answer.
 
-Bridge: one user message, one tool call, one reply. A real task takes many turns. What does the model read at each one?
+Bridge: one user message, one tool call, one reply. A real task takes many steps, each one a call to the model. What does the model read at each one?

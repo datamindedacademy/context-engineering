@@ -19,7 +19,7 @@ const p = withDefaults(defineProps<{
 }>(), {
   data: 'data',
   x: 0, y: 0, small: false, s: 0.3, caption: true, cap: 'CONTEXT WINDOW',
-  names: () => ['Load it just in time', 'Write it outside', 'Shrink what is there', 'Isolate it'],
+  names: () => ['Select', 'Write', 'Compress', 'Isolate'],
   lines: () => [['bring in only what', 'the step needs'], ['keep the facts outside,', 'read them back when needed'], ['cut what the window', 'already holds'], ['do it in its own window,', 'take back only the result']],
   base: () => ['instructions', 'tool list', 'ticket'],
 })
@@ -94,7 +94,7 @@ const press = (j: number) => ({ transform: arrived(2) ? `translateY(${OLD[0] - O
       <!-- write: the facts slab, there from the start -->
       <DgSlab :x="SX" :y="158" :w="SW" :h="20" :tone="arrived(1) ? SLAB[tone(1)] : 'soft'" />
 
-      <!-- 0 load it just in time: a data stack on the left; one slab comes in -->
+      <!-- 0 select: a data stack on the left; one slab comes in -->
       <DgStep :at="(at ?? 0) + 0" :appear="stepped">
         <rect x="212" y="84" width="76" height="96" rx="5" style="fill:#efeef4; stroke:none" />
         <rect v-for="r in [0, 1, 2, 4, 5, 6]" :key="r" x="224" :y="94 + r * 12" width="52" height="6" rx="3" style="fill:#d9d8e3; stroke:none" />
@@ -110,7 +110,7 @@ const press = (j: number) => ({ transform: arrived(2) ? `translateY(${OLD[0] - O
         </template>
       </DgStep>
 
-      <!-- 1 write it outside: a notepad on the right, out and read back -->
+      <!-- 1 write: a notepad on the right, out and read back -->
       <DgStep :at="(at ?? 0) + 1" :appear="stepped">
         <rect x="566" y="148" width="80" height="88" rx="8" class="ix-card" :style="tone(1) === 'v' ? { stroke: INK.v } : undefined" />
         <IxGlyph v-if="!small" kind="doc" :x="584" :y="168" :s="0.9" :tone="arrowTone(1)" />
@@ -123,7 +123,7 @@ const press = (j: number) => ({ transform: arrived(2) ? `translateY(${OLD[0] - O
         </template>
       </DgStep>
 
-      <!-- 2 shrink what is there: a bracket on the old turns -->
+      <!-- 2 compress: a bracket on the old turns -->
       <DgStep :at="(at ?? 0) + 2" :appear="stepped">
         <path d="M330 184 H322 V246 H330" class="dg-line" :style="{ stroke: INK[tone(2)], strokeWidth: sw, transition: 'stroke 0.4s' }" />
         <template v-if="!small">
@@ -134,7 +134,7 @@ const press = (j: number) => ({ transform: arrived(2) ? `translateY(${OLD[0] - O
         </template>
       </DgStep>
 
-      <!-- 3 isolate it: a side window with its own agent; one slab comes back -->
+      <!-- 3 isolate: a side window with its own agent; one slab comes back -->
       <DgStep :at="(at ?? 0) + 3" :appear="stepped">
         <IxGlyph kind="agent" :x="606" :y="24" :s="0.8" :tone="arrowTone(3)" />
         <rect x="566" y="40" width="80" height="88" rx="8" class="dg-window" :style="{ stroke: INK[tone(3) === 'g' ? 'g' : 'n'] }" />
@@ -177,7 +177,7 @@ const press = (j: number) => ({ transform: arrived(2) ? `translateY(${OLD[0] - O
       <DgSlab :x="362" :y="212" :w="144" :h="28" :tone="wNow(3) ? 'violet' : 'soft'" :label="ticket.result" :size="14" />
     </g>
 
-    <!-- 0 load it just in time: the order history on the left; one row comes in -->
+    <!-- 0 select: the order history on the left; one row comes in -->
     <DgStep :at="at4(0)">
       <text x="286" y="94" text-anchor="middle" class="dg-note" style="font-size:15px">{{ ticket.history }}</text>
       <rect x="252" y="104" width="68" height="122" rx="6" style="fill:#efeef4; stroke:none" />
@@ -189,7 +189,7 @@ const press = (j: number) => ({ transform: arrived(2) ? `translateY(${OLD[0] - O
       <text v-for="(l, k) in lineList(ticket.doing[0])" :key="'d' + k" x="236" :y="210 + k * 21" text-anchor="end" :style="wDoing(0)">{{ l }}</text>
     </DgStep>
 
-    <!-- 1 write it outside: the slab leaves to the case notes, a notepad on the right -->
+    <!-- 1 write: the slab leaves to the case notes, a notepad on the right -->
     <DgStep :at="at4(1)">
       <rect x="560" y="182" width="84" height="110" rx="8" class="ix-card" :style="{ stroke: wNow(1) ? INK.v : INK.g, transition: 'stroke 0.4s' }" />
       <IxGlyph kind="doc" :x="580" :y="202" :s="0.9" :tone="wTone(1)" />
@@ -201,7 +201,7 @@ const press = (j: number) => ({ transform: arrived(2) ? `translateY(${OLD[0] - O
       <text v-for="(l, k) in lineList(ticket.doing[1])" :key="'d' + k" x="664" :y="292 + k * 21" :style="wDoing(1)">{{ l }}</text>
     </DgStep>
 
-    <!-- 2 shrink what is there: a bracket on the turns, which press into one; the case notes read back -->
+    <!-- 2 compress: a bracket on the turns, which press into one; the case notes read back -->
     <DgStep :at="at4(2)">
       <path :d="clicks === at4(2) ? 'M346 212 H338 V272 H346' : 'M346 244 H338 V272 H346'" class="dg-line" :style="{ stroke: wInk(2), transition: 'stroke 0.4s' }" />
       <template v-if="clicks === at4(2)">
@@ -214,7 +214,7 @@ const press = (j: number) => ({ transform: arrived(2) ? `translateY(${OLD[0] - O
       <text v-for="(l, k) in lineList(ticket.doing[2])" :key="'d' + k" x="306" :y="346 + k * 21" text-anchor="end" :style="wDoing(2)">{{ l }}</text>
     </DgStep>
 
-    <!-- 3 isolate it: a side window with its own agent holds the whole history; one slab comes back -->
+    <!-- 3 isolate: a side window with its own agent holds the whole history; one slab comes back -->
     <DgStep :at="at4(3)">
       <IxGlyph kind="agent" :x="602" :y="34" :s="0.9" :tone="wTone(3)" />
       <rect x="560" y="50" width="84" height="110" rx="10" class="dg-window" :style="{ stroke: wNow(3) ? INK.n : INK.g, transition: 'stroke 0.4s' }" />

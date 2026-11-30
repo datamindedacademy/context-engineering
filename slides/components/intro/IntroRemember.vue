@@ -1,6 +1,6 @@
 <!-- Introduction, "What to remember about context engineering". Four takeaways in four columns, in the form of the Subagents and MCP chapters, each with one small drawing from the chapter.
-  State 01: column 1 (the model rereads its whole window). Clicks: 1 to 3 one column each (2 more to read, worse answers: the falling line; 3 keep only what the step needs: the small four moves diagram (DgFourMoves), all four moves lit (violet in the current column, then navy); 4 do in code what needs no model: code, and only its output in the window). The frame, the words and the violet parts of the drawing are violet only in the current column; done columns turn navy.
-  diagram: cols: [[lines], [lines], [lines], [lines]] (two or three lines each), code. -->
+  State 01: column 1 (the model rereads its whole window). Clicks: 1 to 3 one column each (2 more to read, worse answers: the falling line; 3 keep only what the step needs: the four method names as four slabs (violet in the current column, then navy); 4 do in code what needs no model: code, and only its output in the window). The frame, the words and the violet parts of the drawing are violet only in the current column; done columns turn navy.
+  diagram: cols: [[lines], [lines], [lines], [lines]] (two or three lines each), code, methods: [4 names]. -->
 <script setup lang="ts">
 import { useDg } from '../../composables/useDg'
 const { t, now } = useDg()
@@ -35,7 +35,7 @@ const line = (x0: number) => 'M' + SCORES.map((v, i) => `${x0 - 60 + i * 120 / 7
 
     <!-- 3: keep only what the step needs: the four moves (DgFourMoves, small), all four lit (no repair in this chapter) -->
     <DgStep :at="2">
-      <DgFourMoves small :x="cx(2) - 80" :y="58" :s="0.36" :lit="['load', 'write', 'shrink', 'isolate']" :quiet="!now(2)" :caption="false" />
+      <DgSlab v-for="(m, k) in t.methods" :key="k" :x="cx(2) - 90 + (k % 2) * 94" :y="70 + Math.floor(k / 2) * 46" :w="86" :h="36" :rx="6" :tone="now(2) ? 'violet' : 'navy'" :label="m" bold :size="14" />
     </DgStep>
 
     <!-- 4: do in code what needs no model -->

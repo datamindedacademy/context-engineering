@@ -1,4 +1,4 @@
-~2 min. On the left, grey, a window filled with everything available: every document, every record, every result a tool could return. It all fits, and the model reads all of it at every turn. Part 2 showed the cost: more to read, worse answers.
+~2 min. On the left, grey, a window filled with everything available: every document, every record, every result a tool could return. It all fits, and the model reads all of it at every step. Part 2 showed the cost: more to read, worse answers.
 
 [click] On the right, the window we want: the instructions, the tool list, the user message, and only the information this step needs. Not every tool result, not every document: the right information for this step. The rest of the window stays free.
 

@@ -1,17 +1,18 @@
 ---
 layout: default
-outline: 13
+outline: 15
 label: 'What to remember'
 class: sm
 clicks: 3
-notes: introduction/notes/13-what-to-remember.md
+notes: introduction/notes/15-what-to-remember.md
 diagram:
   cols:
-    - [The model rereads, its whole window, every turn]
+    - [The model rereads, its whole window, at every step]
     - ["With more to read,", answers get worse]
     - [Keep only what, the step needs, in the window]
     - [Do in code, what needs, no model]
   code: code
+  methods: [Select, Write, Compress, Isolate]
 ---
 
 # What to remember about context engineering

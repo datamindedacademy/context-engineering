@@ -1,10 +1,10 @@
 ---
 layout: default
-outline: 16
-label: 'An example'
+outline: 7
+label: 'Why more context makes answers worse'
 class: sm
 clicks: 2
-notes: introduction/notes/16-every-order-goes-in.md
+notes: introduction/notes/07-every-order-goes-in.md
 diagram:
   ticket: ["“I want a refund for", "the broken headphones", "I bought last month.”"]
   agent: support agent

@@ -9,15 +9,15 @@ Outline of the Introduction's extras: slides outside the chapter's flow, moved o
 - **Extra**: the repair of the example's ticket. Moved out of the flow in feedback round 2, follow-up (24 November 2026): the Introduction shows only the agent and its problem; the later chapters bring the solutions. In the flow it would fit after the example's problem slide.
 - **Headline**: Back to the ticket: in a small window, the reply uses the right order.
 - **Visual**: callback: the window of the wrong reply (from the 2022 order), grey; then the repaired window (ticket, case notes with last month's order, free space); the reply uses the right order, last month's order. No four methods diagram (feedback round 2, follow-up).
-- **Open**: `[speaker: the reply of your own run]` in the notes. `[added]` isolate it is not used on this ticket (the side task left the flow with feedback round 2).
+- **Open**: `[speaker: the reply of your own run]` in the notes. `[added]` isolate is not used on this ticket (the side task left the flow with feedback round 2).
 
 ## 19. One order, not the history
 - **Title**: One order, not the history
 - **Section**: Extras
 - **Beat**: solved
-- **Extra**: a close-up of load it just in time on the ticket. Moved out of the flow in feedback round 1, second pass (24 November 2026): the four methods slide now shows the method. It belongs with back to the ticket, the Extra before it.
+- **Extra**: a close-up of select on the ticket. Moved out of the flow in feedback round 1, second pass (24 November 2026): the four methods slide now shows the method. It belongs with back to the ticket, the Extra before it.
 - **Headline**: The orders tool now finds the order in code and returns only it.
-- **Visual**: contrast: the orders tool before and after (`read_orders(customer)`, then `read_orders(customer, item, month)`); the result is one order, last month's order. The small four methods diagram, load it just in time lit.
+- **Visual**: contrast: the orders tool before and after (`read_orders(customer)`, then `read_orders(customer, item, month)`); the result is one order, last month's order. The small four methods diagram, select lit.
 - **Sources**: values from the exercise fixtures (writer notes, 23 November 2026). Anthropic, Writing effective tools for agents (search_contacts instead of list_contacts): https://www.anthropic.com/engineering/writing-tools-for-agents (`research/A.md`).
 - **Open**: [verify] "about 15,000 tokens" for 91 orders (an estimate; "about 90 orders" on the slide). The new arguments `item, month` are the writer's choice: match them with the exercise's tool.
 
@@ -25,9 +25,9 @@ Outline of the Introduction's extras: slides outside the chapter's flow, moved o
 - **Title**: The case notes
 - **Section**: Extras
 - **Beat**: solved
-- **Extra**: a close-up of write it outside and shrink what is there on the ticket. Moved out of the flow in feedback round 1, second pass (24 November 2026): the four methods slide now shows both methods. It belongs with back to the ticket, the Extra before it, after "One order, not the history".
+- **Extra**: a close-up of write and compress on the ticket. Moved out of the flow in feedback round 1, second pass (24 November 2026): the four methods slide now shows both methods. It belongs with back to the ticket, the Extra before it, after "One order, not the history".
 - **Headline**: Case notes keep the facts outside the window until a step needs them.
-- **Visual**: mechanism: facts move from the window to the case notes (short facts in words: last month's order, headphones, arrived broken), old turns are cleared, and the facts come back when needed. The small four methods diagram, write it outside and shrink what is there lit.
+- **Visual**: mechanism: facts move from the window to the case notes (short facts in words: last month's order, headphones, arrived broken), old turns are cleared, and the facts come back when needed. The small four methods diagram, write and compress lit.
 - **Sources**: Anthropic, Effective context engineering for AI agents (structured note-taking; tool result clearing): https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents (quotes checked 2026-11-23).
 
 ## 21. Context compaction
@@ -35,7 +35,7 @@ Outline of the Introduction's extras: slides outside the chapter's flow, moved o
 - **Section**: Extras
 - **Beat**: under the hood
 - **Headline**: When the window nears its limit, the turns so far become a short summary, and a new window starts from it.
-- **Visual**: contrast: a long window before and after it is summarized. The small four methods diagram, shrink what is there lit.
+- **Visual**: contrast: a long window before and after it is summarized. The small four methods diagram, compress lit.
 - **Sources**: Anthropic, Effective context engineering for AI agents, 2025 (compaction definition, what to keep, the warning on aggressive compaction): https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
 
 ## 22. How much an agent reads
@@ -73,3 +73,21 @@ Outline of the Introduction's extras: slides outside the chapter's flow, moved o
 - **Visual**: evidence: a published chart, tool choice against the number of tools.
 - **Sources**: Gan and Sun, RAG-MCP, arXiv preprint 2025, Table 1 (tool selection accuracy: all tool descriptions in the prompt 13.62%, retrieved tools 43.13%; one model, qwen-max): https://arxiv.org/abs/2505.03275. Anthropic, Introducing advanced tool use, 2025 (wrong tool selection; 49% to 74% with tool search): https://www.anthropic.com/engineering/advanced-tool-use. Less is More, DATE 2025 (46 tools fail, 19 succeed): https://arxiv.org/abs/2411.15399
 - **Open**: `[verify]` no source found with a curve of tool choice against the number of tools; the slide shows two bars (all tools against a few). RAG-MCP is a preprint with one model. `[verify]` the size of the full tool list in the paper's test (Table 1): if wanted, add it to the first bar's label; no number on the slide until then.
+
+## 26. Do in code what needs no model
+- **Title**: For every method: do in code what needs no model
+- **Section**: Extras
+- **Beat**: under the hood
+- **Extra**: the full slide of the first practice. Moved out of the flow after the rehearsal (30 November 2026): the flow shows the two practices as two cards on one slide, "For every method: two things to keep in mind".
+- **Headline**: In every method, a step with one right answer runs in code, not in the model.
+- **Visual**: contrast: one step done by the model, in tokens, and by code, where only the output costs tokens.
+- **Sources**: Anthropic, Equipping agents for the real world with Agent Skills, 2025-10-16: https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills. Skill authoring best practices ("Only the script's output consumes tokens"): https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
+
+## 27. Measure the change
+- **Title**: For every method: evaluate performance after changes
+- **Section**: Extras
+- **Beat**: solved
+- **Extra**: the full slide of the second practice. Moved out of the flow after the rehearsal (30 November 2026), with the Extra before it.
+- **Headline**: One fixed task is not proof: run the same set of your own tasks before and after each change to the context, and compare.
+- **Visual**: example: a stack of five of your own tasks runs twice through the agent, before the change and after it; a row of ticks and crosses and a bar per run. The marks are an illustration, not a measurement.
+- **Sources**: Anthropic, Demystifying evals for AI agents, 9 January 2026: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents

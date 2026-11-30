@@ -1,10 +1,10 @@
 ---
 layout: default
-outline: 6
+outline: 8
 label: 'Why more context makes answers worse'
 class: sm
 clicks: 2
-notes: introduction/notes/06-quality-drops-as-the-window-fills.md
+notes: introduction/notes/08-quality-drops-as-the-window-fills.md
 diagram:
   test: ["same model, same task:", pick the right one of, 8 look-alike requests]
   y: SCORE
