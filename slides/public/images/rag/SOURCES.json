@@ -9,5 +9,16 @@
     "licence": "Not stated on the figure. See the licence on the arXiv abstract page.",
     "changes": "cropped: x 12 to 862, y 470 to 885 (ColPali panel header and offline part; the online late-interaction part is cut)",
     "used_on": "R-32a"
+  },
+  {
+    "file": "air-canada-guardian-2024.png",
+    "source_url": "https://www.theguardian.com/world/2024/feb/16/air-canada-chatbot-lawsuit",
+    "page_url": "https://www.theguardian.com/world/2024/feb/16/air-canada-chatbot-lawsuit",
+    "author": "Leyland Cecco, The Guardian",
+    "title": "Air Canada ordered to pay customer who was misled by airline's chatbot",
+    "year": 2024,
+    "licence": "Copyright The Guardian. A screenshot of the page (1400 x 1000), taken 30 November 2026; the slide shows the headline and the subheading only, with a source line.",
+    "changes": "shown cropped on the slide: x 300 to 940, y 274 to 474 (headline and subheading; no photo, no sidebar)",
+    "used_on": "RAG card 2"
   }
 ]

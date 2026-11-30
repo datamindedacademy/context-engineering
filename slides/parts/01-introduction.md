@@ -8,7 +8,7 @@ diagram:
     - day: Day 1
       items:
         - { name: Introduction, frame: true, start: true }
-        - { name: RAG }
+        - { name: Retrieval Augmented Generation (RAG) }
         - { name: MCP }
     - day: Day 2
       items:

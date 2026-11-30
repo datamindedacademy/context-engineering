@@ -1,3 +1,0 @@
-Part 1 of 3, about 8.5 min: what RAG does inside, between the question and the passages, so you know where it can fail. We step back from the ticket to generic labels. First the classic idea: retrieve, then generate. Then what changes in an agent: the retrieval sits behind a tool. Then how the search works inside: search by meaning, the embedding that turns a text into a vector, and the pipeline with its two times, indexing time and search time. It ends on a first RAG that works, but whose results are not always the right passage; the near miss itself comes in Part 2, with the embedding model.
-
-Bridge: start with RAG as it was first described.
