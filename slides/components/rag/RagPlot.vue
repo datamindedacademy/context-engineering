@@ -1,7 +1,7 @@
 <!-- RAG, the plot of the embedding slides ("An embedding turns a text into a vector", "Texts with a similar meaning have similar vectors"): a Cartesian plane, the x axis and the y axis crossing at zero like a plus, each with an arrow, tick marks and tick values, and texts as points. The two numbers of a point are the two PCA directions of the exercise notebook (step 2), so the plot is the one the room draws in the notebook. Use it inside <svg class="dg">.
-  x, y, w, h: the plot area (zero is in its middle). points: [{ label, vx, vy, side: 'r' | 'l', dy (moves the label up or down), tone: navy | violet | grey, guides (dashed lines to both axes), coords (the two numbers after the label) }]. plain: true hides the tick values (the tick marks stay). Each label has a white outline, so it stays readable over an axis. The ranges are fixed and symmetric: x from -0.5 to 0.5, y from -0.4 to 0.4. Anything between the tags is drawn over the plot; the slot gets px and py, the functions from a value to a position. -->
+  x, y, w, h: the plot area (zero is in its middle). points: [{ label, vx, vy, side: 'r' | 'l', dy (moves the label up or down), tone: navy | violet | grey, guides (dashed lines to both axes), coords (the two numbers after the label) }]. plain: true hides the tick values (the tick marks stay). bare: true draws no axes at all, only a pale panel (for a drawing of an idea, where the numbers do not matter). Each label has a white outline, so it stays readable over an axis. The ranges are fixed and symmetric: x from -0.5 to 0.5, y from -0.4 to 0.4. Anything between the tags is drawn over the plot; the slot gets px and py, the functions from a value to a position. -->
 <script setup lang="ts">
-const p = defineProps<{ x: number, y: number, w: number, h: number, points: { label: string, vx: number, vy: number, side?: 'r' | 'l', dy?: number, tone?: 'navy' | 'violet' | 'grey', guides?: boolean, coords?: boolean }[], plain?: boolean }>()
+const p = defineProps<{ x: number, y: number, w: number, h: number, points: { label: string, vx: number, vy: number, side?: 'r' | 'l', dy?: number, tone?: 'navy' | 'violet' | 'grey', guides?: boolean, coords?: boolean }[], plain?: boolean, bare?: boolean }>()
 const XR = [-0.5, 0.5], YR = [-0.4, 0.4]
 const px = (v: number) => p.x + ((v - XR[0]) / (XR[1] - XR[0])) * p.w
 const py = (v: number) => p.y + ((YR[1] - v) / (YR[1] - YR[0])) * p.h
@@ -13,7 +13,9 @@ const f1 = (v: number) => v.toFixed(1).replace('-', '−')
 
 <template>
   <g>
+    <rect v-if="bare" :x="x" :y="y" :width="w" :height="h" rx="12" style="fill:#f3f3f7" />
     <!-- the two axes, crossing at zero -->
+    <g v-if="!bare">
     <DgArrow :d="`M${x} ${py(0)} H${x + w}`" :width="1.6" />
     <DgArrow :d="`M${px(0)} ${y + h} V${y}`" :width="1.6" />
     <text :x="x + w - 2" :y="py(0) - 10" text-anchor="end" class="dg-b" style="font-size:15px">x</text>
@@ -26,6 +28,7 @@ const f1 = (v: number) => v.toFixed(1).replace('-', '−')
     <g v-for="v in YT" :key="'y' + v">
       <path :d="`M${px(0) - 4} ${py(v)} H${px(0) + 4}`" style="stroke:#080635; stroke-width:1.4" />
       <text v-if="!plain" :x="px(0) + 9" :y="py(v) + 4" style="font-size:12px; fill:#8a88a3">{{ f1(v) }}</text>
+    </g>
     </g>
 
     <slot :px="px" :py="py" />

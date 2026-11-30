@@ -250,5 +250,11 @@
     "page": "https://docs.ragas.io/en/stable/concepts/metrics/",
     "asset": "https://raw.githubusercontent.com/vibrantlabsai/ragas/main/docs/_static/imgs/component-wise-metrics.png",
     "note": "Original, unmodified (1000x563). 'ragas score': generation (faithfulness, answer relevancy) vs retrieval (context precision, context recall). Metric names ~26 px at 800 wide; captions ~11 px and contain a typo ('acurate'). Legible if captions are ignored; better to redraw. Repo Apache-2.0. Asset is in the docs repo but not linked from current metrics pages."
+  },
+  {
+    "file": "intro/loca-bench-fig1.png",
+    "author": "the authors of LOCA-bench (to verify)",
+    "page": "https://arxiv.org/abs/2602.07962",
+    "note": "Figure 1 of the paper (ICML 2026): accuracy of seven models against the environment description length, 8K to 256K tokens. Shown on the Introduction slide \"Quality drops as the window fills\", cropped to x 0 to 1224 (the right edge holds the cut-off axis label of the next panel). Licence: see the arXiv abstract page."
   }
 ]

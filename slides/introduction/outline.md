@@ -14,6 +14,8 @@ From: they give the agent a tool that returns all the data and trust the big win
 
 The Introduction is introductory. It does not follow the pattern of the technology chapters. Three parts; Parts 2 and 3 have a divider in the form of Mario's chapters ("Introduction · Part N of 3"); Part 1 has none (the chapter divider leads straight into the first slide); its slides carry the label "Part 1 of 3 · What the agent sees".
 
+Order since the feedback of 30 November 2026 (presenter, later the same day; it replaces the order of the next paragraph for Parts 1 and 2): Part 1 is a recap of agents and harnesses in five slides: an agent as an LLM in a loop with a task (the well-known picture), the model alone and its limits, the harness with the context window and the tools, one tool, the loop. Part 2, "Why is context so important?", starts with the window itself (limited, treat it like gold), then the benchmark (quality drops as the window fills), then the example (the support agent and its first ticket). Part 3 is unchanged.
+
 Order since the rehearsal of 30 November 2026 (presenter decisions, the same day): the room sees a concrete problem before the methods. Part 1 gives what the agent sees, in general terms. Part 2 opens with the example, with no divider of its own: the support agent, then its first ticket, where the full window gives a wrong reply; then the published test shows that the effect is general. Part 3 gives the definition, the four methods, the two practices, the map of the course on the support agent's window (which the room now knows), and ends on "What to remember". The next slide in the deck is the "Workshop setup" divider. This replaces the order of feedback round 2 (concepts first, example last), which made the methods arrive with no problem before them and made the map show an agent the room had not met. The extras are not in the chapter: good slides outside the flow, in `extras/` and shown at the end of the deck.
 
 The four methods take two slides (presenter decision after the first build, 30 November 2026). The first gives the principles: four columns, one per click, each with the method's name, one small drawing and one line; it cites the source of the names. The second gives one example per method from tools the room uses (a coding agent opens one file; an agent keeps its plan in a to-do file; compaction: a long chat becomes a summary; a second agent searches and returns one summary), in generic labels, no product names. No slide per method. One slide follows with the two practices as two cards, "For every method: two things to keep in mind": do in code what needs no model, and evaluate after each change; their two full slides were removed (30 November 2026). The testing approach is stated once in the chapter. "Back to the ticket" (the repair with three methods) and its two close-ups are extras (`extras/`).
@@ -22,11 +24,11 @@ The four methods take two slides (presenter decision after the first build, 30 N
 
 | Section | Part | Question | GOAL | TRADE-OFF | Slides | Minutes |
 | --- | --- | --- | --- | --- | --- | --- |
-| What the agent sees | 1 of 3: What the agent sees | What does the model have to work with at each step? | Know what is in the window at each step. | Tools let the model act, look up and compute, and everything stays in the window for every later step. `[added]` | 1 to 4 | 7 |
-| Why more context makes answers worse | 2 of 3: Why more context makes answers worse | It all fits, so why not give the model everything? | See the problem on one ticket, then as a general effect. | Each piece you add may help one step, and it is one more thing to mix up at every later step. | 5 to 8 | 7 |
-| Context engineering | 3 of 3: Context engineering | What belongs in the window, and how do you keep the rest out? Which later chapter repairs which part? What do you take away? | The right context at the right time. | Too little and the model guesses; too much and it gets lost. `[added]` What you keep out must be easy to bring back. | 9 to 15 | 13 |
+| What the agent sees | 1 of 3: What the agent sees (a recap of agents and harnesses) | What is an agent made of, and what does the model read at each step? | Know the model's limits, the harness, a tool, and the loop. | Tools let the model act, look up and compute, and everything stays in the window for every later step. | 1 to 5 | 8 |
+| Why is context so important? | 2 of 3: Why is context so important? | Why look after the window? | See that the window is limited, that a fuller window gives worse answers, and what that does to one ticket. | Each piece you add may help one step, and it takes room and attention at every later step. | 6 to 10 | 8 |
+| Context engineering | 3 of 3: Context engineering | What belongs in the window, and how do you keep the rest out? Which later chapter repairs which part? What do you take away? | The right context at the right time. | Too little and the model guesses; too much and it gets lost. What you keep out must be easy to bring back. | 11 to 17 | 13 |
 
-Dividers: 5 (Part 2), 9 (Part 3). Part 1 has no divider; the example has none since 30 November 2026 (it opens Part 2); "What to remember" has none, as in Mario's chapters.
+Dividers: 6 (Part 2), 11 (Part 3). Part 1 has no divider; the example has none since 30 November 2026 (it opens Part 2); "What to remember" has none, as in Mario's chapters.
 
 ## Voice
 
@@ -62,24 +64,33 @@ The store's customer support agent, as `slides/RUNNING-EXAMPLE.md` describes it.
 - MCP, RAG, Skills and Subagents appear on one slide only, slide 14, which names the chapter that repairs each part of the support agent's window (decided form of the action point "Introduction", 27 November 2026). No other links between chapters on the slides. The notes may say that later chapters go deeper into each method, at goal level only.
 - Source names (authors, companies) appear in the card's Sources, in the notes, and on the slide only in the citation line: `<p class="sm-src">Source: Author, <a href="URL">Title</a>, Month Year</p>` (the form of the MCP and Subagents chapters; the year alone when the month is unknown), bottom left, only for a published source behind a number, a chart, a quote or a screenshot on that slide. No citation for the presenters' own data or the course exercise.
 
-## 1. The limits of a model
+## 1. An agent is an LLM in a loop
+- **Title**: An agent is an LLM in a loop with a task
+- **Section**: What the agent sees
+- **Beat**: under the hood
+- **Headline**: An agent is an LLM in a loop: it acts on an environment, reads the feedback, and repeats until the task is done.
+- **Visual**: evidence: the original picture of the agent loop from a model provider's guide (Human, LLM Call, Action, Environment, Feedback, Stop), cropped, in the evidence card (SkillScreenshot); source cited. No clicks.
+- **Sources**: Anthropic, Building effective agents, Dec 2024: https://www.anthropic.com/engineering/building-effective-agents (`public/images/intro/agent-loop.webp`, see `public/images/SOURCES.json`).
+- **Open**: `[added]` (presenter, 30 November 2026: the first slide says what an agent is, with the well-known picture of the LLM acting on an environment; then the LLM and its limits, then the harness). `[verify]` the quote in the notes.
+
+## 2. The limits of a model
 - **Title**: A model only writes text
 - **Section**: What the agent sees
 - **Beat**: under the hood
 - **Headline**: A model can't act, knows only its training, and predicts, so an exact answer can be wrong.
-- **Visual**: mechanism: the model and the context window it reads; three limits appear one per click, each on its object: it only writes text, so it can't act; its training, up to a date and nothing of yours; it predicts the next word, so an exact answer can be wrong.
+- **Visual**: mechanism: the model alone, with no harness: text goes in, the model, text comes out; three limits, one per click, each on its object (the text it writes, the training slab, the likely next words). No context window and no tokens on this slide since 30 November 2026 (presenter: the first slides are a recap of agents and harnesses; the window comes with the harness on the next slide).
 - **Sources**: https://platform.claude.com/docs/en/build-with-claude/context-windows (context window vs training data; read 2026-11-23). Predicting, and exact steps in code: Anthropic, Equipping agents for the real world with Agent Skills, 2025-10-16 ("sorting a list via token generation is far more expensive than simply running a sorting algorithm"; "the deterministic reliability that only code can provide"): https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills
 
-## 2. Instructions
-- **Title**: Instructions tell the model its job
+## 3. The harness
+- **Title**: The harness adds a context window and tools
 - **Section**: What the agent sees
 - **Beat**: under the hood
-- **Headline**: The instructions are made of the system prompt (role, rules, tone and format) and files such as AGENTS.md, and the model reads them at every step.
-- **Visual**: mechanism, a light reminder: one instructions block at the floor of the window, with two rows inside: system prompt and AGENTS.md. Three chips (role, rules, tone and format) point at the system prompt row; the AGENTS.md files as one folder tree (the home folder, the repo in it, a subfolder in that, each with its AGENTS.md; what each covers is in the notes), a bracket over the three files and one arrow into the AGENTS.md row: they join into one text (redesign, 30 November 2026); the whole block is "read at every step". No third row (feedback round 2: AGENTS.md belongs inside the instructions).
-- **Sources**: agents.md ("a README for agents"; nested files per package; "The closest AGENTS.md to the edited file wins"; "used by over 60k open-source projects"; fetched 2026-11-24): https://agents.md/. Home-folder level and the joined chain, root down to the working folder, read once at start (one coding agent's docs, fetched 2026-11-24): https://learn.chatgpt.com/docs/agent-configuration/agents-md
-- **Open**: `[added]` the title and the three chips are the implementer's words. The home-folder file is a feature of some coding agents, not of the agents.md format: the notes say "one coding agent".
+- **Headline**: The harness is the program around the model: it fills the context window and runs the tools, and a model in a harness is an agent.
+- **Visual**: mechanism: one dashed frame, the harness, with the model in the middle; click 1 the context window on the left (instructions, user message), what the model reads; click 2 the tools on the right (look up, act, compute), what the harness runs; click 3 one line: a model in a harness is an agent.
+- **Sources**: https://platform.claude.com/docs/en/build-with-claude/context-windows (the definition of the context window, in the notes).
+- **Open**: `[added]` (presenter, 30 November 2026: the first three slides are a recap of agents and harnesses; the second introduces the harness, with the context window and the tools as things inside it). The notes define the instructions here; the slide "Instructions tell the model its job" is gone.
 
-## 3. A tool
+## 4. A tool
 - **Title**: A tool does what the model can't
 - **Section**: What the agent sees
 - **Beat**: under the hood
@@ -87,7 +98,7 @@ The store's customer support agent, as `slides/RUNNING-EXAMPLE.md` describes it.
 - **Visual**: mechanism: a tool as a box with an input and an output, no code; inside the function, what it adds (act, look up, compute); its description sits in the window, in the tool list, its result enters the window, and the model's reply to the user comes last (feedback round 2).
 - **Sources**: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview (the model picks a tool by its description; your code runs the call and sends back the result); https://platform.claude.com/docs/en/build-with-claude/context-windows (tool definitions and tool results count toward the window; read 2026-11-23)
 
-## 4. The whole window, every step
+## 5. The whole window, every step
 - **Title**: The model rereads the whole window every step
 - **Section**: What the agent sees
 - **Beat**: under the hood
@@ -95,42 +106,52 @@ The store's customer support agent, as `slides/RUNNING-EXAMPLE.md` describes it.
 - **Visual**: mechanism: three context windows side by side, step 1, step 2 and step 3 of one turn, each fuller than the last; on top of each, what the model writes at that step (a tool call, a tool call, the reply); then a violet bracket beside what each window's model reads, and one line: at every step, the model reads the whole window again (feedback round 2).
 - **Sources**: https://platform.claude.com/docs/en/build-with-claude/context-windows ("previous turns are preserved completely"; tool results count toward the window; read 2026-11-23)
 
-## 5. Part 2 divider
-- **Title**: Why more context makes answers worse
-- **Section**: Why more context makes answers worse
+## 6. Part 2 divider
+- **Title**: Why is context so important?
+- **Section**: Why is context so important?
 - **Type**: Section divider
 
-## 6. The support agent
+## 7. The window is limited
+- **Title**: The context window is limited: treat it like gold
+- **Section**: Why is context so important?
+- **Beat**: goal
+- **Headline**: The context window has a fixed size, everything the agent does goes into it, and the model reads all of it at every step.
+- **Visual**: the window after a few steps, nearly full, with a bracket for its fixed size; on the right three facts, one per click (a fixed size; everything the agent does goes into it; the model reads all of it at every step); click 3 the comparison: treat it like gold.
+- **Sources**: none on the slide. In the notes: the size of a token as a rule of thumb (OpenAI help page, to verify).
+- **Open**: `[added]` (presenter and reviewer feedback, 30 November 2026: Part 2 starts with the window itself, limited and precious like gold; context engineering is the pull between giving the agent more and protecting the window). The notes define a token here, in one sentence.
+
+## 8. Quality drops as the window fills
+- **Title**: Quality drops as the window fills
+- **Section**: Why is context so important?
+- **Beat**: under the hood
+- **Headline**: Given more to read, the same model does the same task worse.
+- **Visual**: evidence: figure 1 of a peer-reviewed benchmark on agent tasks (LOCA-bench, ICML 2026), shown as the original picture in the evidence card (SkillScreenshot): the accuracy of seven models falls as the data behind the tools grows from 8K to 256K tokens. No clicks; source cited. Replaced the redrawn scores of one provider's release page on 30 November 2026 (reviewer feedback: an anecdotal metric; use a more rigorous source).
+- **Sources**: LOCA-bench, ICML 2026: https://arxiv.org/abs/2602.07962 (figure 1; one model 72.0 at 8K down to 21.3 at 256K, `research/B.md`). Anthropic, Effective context engineering for AI agents, 2025 (the recall quote): https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents.
+- **Open**: Since 30 November 2026 this slide comes before the example (presenter: first the window, then the general effect, then the example). The notes name attention as the cause of the drop (reviewer feedback, 30 November 2026: the cause is how attention is shared over the window, not the randomness of the model; the drop is there at temperature 0 and was measured before reasoning models). `[verify]` the authors of the paper for the source line; a primary source for the drop at temperature 0. The notes say that a larger window is not the fix and that the window is a limited resource.
+
+## 9. The support agent
 - **Title**: The support agent answers the store's tickets
-- **Section**: Why more context makes answers worse
+- **Section**: Why is context so important?
 - **Beat**: example
 - **Headline**: The course's agent is a store's support agent: it reads a ticket, finds the order with its one tool, and writes the reply.
 - **Visual**: example: the store with its support agent; a customer's ticket comes in, its words on the card ("I want a refund for the broken headphones I bought last month."); what the agent does for it (read the ticket, find the order, write the reply); its one tool, the orders tool, which reads a customer's orders.
 - **Sources**: `slides/RUNNING-EXAMPLE.md` (the store, the agent, ticket, reply, order history). The tool `read_orders(customer_id)` from the exercise fixtures (writer notes, 23 November 2026); the slides draw it as `read_orders(customer)`, with no ids (feedback round 1, 24 November 2026).
 
-## 7. Every order goes in, the reply comes last
+## 10. Every order goes in, the reply comes last
 - **Title**: With every order in the window, the agent picks the wrong one
-- **Section**: Why more context makes answers worse
+- **Section**: Why is context so important?
 - **Beat**: what can go wrong
 - **Headline**: For a ticket about last month's order, the orders tool returns the whole history, and the reply, added last in the full window, closes the request with a fact from a 2022 look-alike.
 - **Visual**: example, one drawing, two clicks: the ticket's words alone ("I want a refund for the broken headphones I bought last month.") and the support agent beside its window; 1 the call and the whole order history drop in (about 90 orders); 2 the reply added last at the top of the full window, "These headphones were already refunded in December 2022." (the date coral), the entry it came from (coral, "a 2022 order: refunded"), and last month's order outlined in grey. Feedback round 2 (24 November 2026): merges "The tool returns every order" and "The reply comes last"; the refund story makes the error obvious at first sight.
 - **Sources**: ticket and values from the exercise fixtures (`exercises/data/orders.json`, `charges.json`, `tickets.json`); https://www.anthropic.com/engineering/writing-tools-for-agents; https://github.com/supabase/mcp/issues/124
 - **Open**: `[verify]` the refunded 2022 order is not in the fixtures: order 1794 (December 2022, the same over-ear wireless headphones, with two other items) has status "delivered" and one succeeded charge (`ch_1794_1`), no refund. The slide needs it as returned and refunded: ask Mario to change the fixture (status "returned" and a refund charge), or change the slide. `[verify]` the fixture ticket (`broken-headphones`) says "My headphones from order 4417 arrived broken. I'd like my money back." The slide's words have no order id, as the numbers rule asks; align them with Mario. `[verify]` "about 15,000 tokens" for 91 orders (notes only) is an estimate. Values: order 4417 (12 February 2026, "last month's order"), the look-alikes 1378, 1428 and 1794 ("the 2022 order"); today is 18 March 2026 (`exercises/agent/instructions.md`).
-## 8. Quality drops as the window fills
-- **Title**: Quality drops as the window fills
-- **Section**: Why more context makes answers worse
-- **Beat**: under the hood
-- **Headline**: Given more to read, the same model does the same task worse.
-- **Visual**: evidence: the published scores redrawn as one falling line, 97% at 4K to 8K tokens down to 37% at 512K to 1M, source cited.
-- **Sources**: OpenAI, Introducing GPT-5.4, March 2026, MRCR v2 with 8 needles: https://openai.com/index/introducing-gpt-5-4 (scores 97.3, 91.4, 97.2, 90.5, 86.0, 79.3, 57.5, 36.6 from 4K-8K to 512K-1M tokens; details in `research/B-alternatives.md`). Notes only: LOCA-bench (ICML 2026), 72.0 at 8K down to 21.3 at 256K on agent tasks (`research/B.md`).
-- **Open**: the task hides 8 identical requests in a long chat; the speaker says the look-alike point here ("easily misled by subtle differences", OpenAI); the reply slide before it shows a look-alike on the support agent's ticket, and the notes call it back. The notes add that a larger window is not the fix. Notes must say that the newest model scores 96 to 100 on this test and that the agent benchmark still shows the drop. `[verify]` the page date of the newest model's release page (GPT-6 Astra, https://openai.com/index/gpt-6-astra/; `research/B-alternatives.md` could not confirm it); the notes give no date.
 
-## 9. Part 3 divider
+## 11. Part 3 divider
 - **Title**: Context engineering
 - **Section**: Context engineering
 - **Type**: Section divider
 
-## 10. The right context at the right time
+## 12. The right context at the right time
 - **Title**: Context engineering: keep only what is needed
 - **Section**: Context engineering
 - **Beat**: goal
@@ -139,7 +160,7 @@ The store's customer support agent, as `slides/RUNNING-EXAMPLE.md` describes it.
 - **Sources**: Anthropic, Effective context engineering for AI agents, 2025-09-29 (definition, smallest set of high-signal tokens, attention budget): https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents. History: Dex Horthy, 12-factor-agents commit bc4fa56, 2025-03-31: https://github.com/humanlayer/12-factor-agents/commit/bc4fa56. Title phrase: Philipp Schmid, 2025: https://www.philschmid.de/context-engineering (`research/C.md`, C1).
 - **Open**: history line in the notes only, none on the slide. [verify] the wording of the Lütke and Karpathy posts on X before quoting them (`research/C.md`).
 
-## 11. Four methods
+## 13. Four methods
 - **Title**: Four methods control what is in the window
 - **Section**: Context engineering
 - **Beat**: under the hood
@@ -147,7 +168,7 @@ The store's customer support agent, as `slides/RUNNING-EXAMPLE.md` describes it.
 - **Visual**: the principles only (redesign after the rehearsal, 30 November 2026: the one large drawing with all four methods was too bulky). Four columns, one per click, component `IntroFourMethods`: the method's name, one small drawing of the same context window that shows only that method (a row of data comes in; a slab goes out to the notes; old slabs pressed into one; a second window sends one slab in), and its one line. The citation line names the source of the four names. The large drawing (`IntroFourMoves`, `DgFourMoves`) is no longer in the flow; the extras and What to remember use the small form of `DgFourMoves`.
 - **Sources**: the four names: Lance Martin, Context Engineering for Agents, 23 June 2025: https://rlancemartin.github.io/2025/06/23/context_engineering/ (his order is Write, Select, Compress, Isolate). "just in time" approach, structured note-taking, tool result clearing, sub-agent architectures: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents (quotes checked 2026-11-23 and 2026-11-24).
 
-## 12. The methods in your daily tools
+## 14. The methods in your daily tools
 - **Title**: You already use these methods in your daily tools
 - **Section**: Context engineering
 - **Beat**: example
@@ -155,7 +176,7 @@ The store's customer support agent, as `slides/RUNNING-EXAMPLE.md` describes it.
 - **Visual**: a table, one row per click, component `IntroMethodExamples`: the method, where you see it, what happens. Generic labels, no product names. Added after the rehearsal (30 November 2026): the presenter asked for known examples such as context compaction, on a slide of their own.
 - **Open**: `[added]` the four examples are the writer's choice; `[verify]` each against a product the presenters want to name aloud.
 
-## 13. Two things to keep in mind
+## 15. Two things to keep in mind
 - **Title**: For every method: two things to keep in mind
 - **Section**: Context engineering
 - **Beat**: under the hood
@@ -164,7 +185,7 @@ The store's customer support agent, as `slides/RUNNING-EXAMPLE.md` describes it.
 - **Sources**: Anthropic, Equipping agents for the real world with Agent Skills, 2025-10-16: https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills. Anthropic, Demystifying evals for AI agents, 9 January 2026: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
 - **Open**: `[speaker: name of the agent evaluation course]` in the notes.
 
-## 14. Each later chapter repairs one part
+## 16. Each later chapter repairs one part
 - **Title**: Each chapter fixes one part of this window
 - **Section**: Context engineering
 - **Beat**: map
@@ -173,7 +194,7 @@ The store's customer support agent, as `slides/RUNNING-EXAMPLE.md` describes it.
 - **Sources**: what each chapter repairs: `parts/06-rag.md` and `rag/outline.md` (the policies and past cases, one search tool), `parts/05-mcp.md` (tool bloat; load definitions when the task needs them; design tools around tasks; few tools, small tool results), `parts/02-skills.md` and `skills/outline.md` (procedures outside the window, loaded when a ticket matches), `parts/03-subagents.md` (raw records read in each subagent's own window, findings come back). Method names per technology: the final recap, `frame/pages/04-each-technology-controls-one-part-of-the-window.md`.
 - **Open**: compress has no chapter of its own; the notes say so, as the recap's notes do.
 
-## 15. What to remember about context engineering
+## 17. What to remember about context engineering
 - **Title**: What to remember about context engineering
 - **Section**: Context engineering
 - **Beat**: remember

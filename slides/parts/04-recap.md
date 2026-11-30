@@ -17,11 +17,11 @@ Bridge: "Yesterday in three slides."
 -->
 
 ---
-src: ../introduction/pages/13-what-to-remember.md
+src: ../introduction/pages/17-what-to-remember.md
 ---
 
 ---
-src: ../rag/pages/26-what-to-remember-about-rag.md
+src: ../rag/pages/25-what-to-remember-about-rag.md
 ---
 
 ---
