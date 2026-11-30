@@ -1,6 +1,6 @@
 <!-- RAG, "An embedding turns a text into a vector". One word becomes a vector, and the vector becomes a point on a plot with an x and a y axis. All numbers are measured with the course's embedding model (BAAI/bge-small-en-v1.5): the first numbers of the vector, and the two numbers of the plot, which are the two PCA directions of the exercise notebook (step 2).
   State 01: left, the word (a tag), the embedding model (navy box) and the vector it returns (white box, monospace, two lines), with its size (one bold line). Clicks: 1 the vector is squeezed into two numbers (a second white box, x and y) and the word is one point on the plot (RagPlot), violet, with dashed lines to both axes and its two numbers; 2 two more words on the same plot (only the first word shows its two numbers and its dashed lines): one with a similar meaning lands next to the first, one with another meaning lands far away.
-  diagram: text, model, vector: [2 lines], vectorNote, squeeze (cap), xy (the two numbers as text), points: [{ w, x, y, side, dy }] (the first is the word of the slide, the others come at click 2). -->
+  diagram: text, tokens (optional: one grey line beside the first arrow, the tokens the model reads), model, vector: [2 lines], vectorNote, squeeze (cap), xy (the two numbers as text), points: [{ w, x, y, side, dy }] (the first is the word of the slide, the others come at click 2). -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDg } from '../../composables/useDg'
@@ -18,6 +18,7 @@ const pts = computed(() => (t.value.points ?? []).filter((_: any, i: number) => 
     <!-- the word, the model, the vector -->
     <DgTag :x="0" :y="0" :w="150" :h="44" :lines="t.text" serif :size="22" :bold="false" bar="navy" />
     <DgArrow d="M75 50 V72" />
+    <text v-if="t.tokens" x="92" y="66" class="dg-note" style="font-size:14px">{{ t.tokens }}</text>
     <DgSlab :x="0" :y="78" :w="200" :h="44" :rx="8" :label="t.model" tone="navy" :size="17" />
     <DgArrow d="M75 128 V150" />
     <rect x="0" y="156" width="296" height="62" rx="5" style="fill:#fff; stroke:#080635; stroke-width:1.5" />

@@ -13,7 +13,7 @@ const MONO = 'ui-monospace, Menlo, monospace'
 
 <template>
   <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 56px">
-    <div v-for="(p, i) in t.people" :key="i" style="display: grid; grid-template-columns: 150px 1fr; gap: 26px; align-items: start; min-width: 0">
+    <div v-for="(p, i) in t.people" :key="i" style="display: grid; grid-template-columns: 150px 1fr; gap: 26px; align-items: center; min-width: 0">
       <div style="width: 150px; height: 214px; border-radius: 9999px; overflow: hidden; box-shadow: 0 18px 40px -12px rgba(8, 6, 53, 0.35)">
         <img v-if="!missing[i]" :src="p.photo" :alt="p.name" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%" @error="missing[i] = true">
         <div v-else style="box-sizing: border-box; width: 100%; height: 100%; border: 1.5px dashed #b4b2c6; border-radius: 9999px; background: #f5f5f8; display: flex; align-items: center; justify-content: center; padding: 14px; text-align: center">

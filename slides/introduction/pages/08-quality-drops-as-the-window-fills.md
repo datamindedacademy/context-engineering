@@ -1,22 +1,17 @@
 ---
 layout: default
 outline: 8
-label: 'Why more context makes answers worse'
+label: 'Why is context so important?'
 class: sm
-clicks: 2
+clicks: 0
 notes: introduction/notes/08-quality-drops-as-the-window-fills.md
 diagram:
-  test: ["same model, same task:", pick the right one of, 8 look-alike requests]
-  y: SCORE
-  x: TOKENS IN THE WINDOW
-  ticks: [8K, 16K, 32K, 64K, 128K, 256K, 512K, 1M]
-  scores: [97.3, 91.4, 97.2, 90.5, 86.0, 79.3, 57.5, 36.6]
-  first: "97%"
-  last: "37%"
+  shot:
+    alt: "LOCA-bench, figure 1: the accuracy of seven models on the same agent tasks falls as the data behind the tools grows from 8,000 to 256,000 tokens"
 ---
 
 # Quality drops as the window fills
 
-<IntroQualityDrops />
+<SkillScreenshot src="/images/intro/loca-bench-fig1.png" :size="[1240, 690]" :crop="[0, 0, 1224, 690]" width="68%" />
 
-<p class="sm-src" v-click="1">Source: OpenAI, <a href="https://openai.com/index/introducing-gpt-5-4/">Introducing GPT-5.4</a>, Mar 2026</p>
+<p class="sm-src">Source: <a href="https://arxiv.org/abs/2602.07962">LOCA-bench</a>, ICML 2026</p>
