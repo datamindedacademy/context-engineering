@@ -290,10 +290,13 @@ uv run python 3-skills/agent.py where-is-my-kettle
 
 ### Expect
 
-`sweater-return` loads the skill `return`, and not `refund`. Its reply says
-yes: a return label comes by email, and the store refunds 69 euro when the
-warehouse has the sweater. `broken-headphones` loads only `refund`, as
-before. `where-is-my-kettle` loads no skill.
+`sweater-return` loads the skill `return`. Its reply says yes: a return
+label comes by email, and the store refunds 69 euro when the warehouse has
+the sweater. `broken-headphones` loads only `refund`, as before.
+`where-is-my-kettle` loads no skill.
+
+In some runs `sweater-return` also loads `refund`, or asks for a reference
+that the skill does not have, to be sure. The reply stays the same.
 
 ### Look for
 
