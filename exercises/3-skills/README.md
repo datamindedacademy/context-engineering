@@ -9,7 +9,7 @@ The support team handles such a ticket the same way every time. That is a
 team has five, in `3-skills/procedures/`.
 
 You give the agent the refund procedure as a **skill**, and you make the
-skill better in four steps.
+skill better in three steps. A last exercise is for when you have time.
 
 | File in `3-skills/` | What it is |
 | --- | --- |
@@ -29,53 +29,15 @@ support.view`). It shows every block of the context window with its tokens.
 
 ---
 
-## EX 1. The procedures in the instructions
+## EX 1. Connect the skill
 
 The easy way to teach the agent how the team works: put every procedure in
-the instructions.
+the instructions. The five procedures are about 1,000 tokens. Every call of
+every ticket then pays for them, also a ticket that needs none. A skill
+puts one line in the instructions: its description. The agent loads the
+rest only when a ticket needs it.
 
-**Goal:** see what the easy way costs.
-
-### Steps
-
-**a.** Open `3-skills/agent.py`. Change the `system_message=` line to:
-
-```python
-system_message=instructions + procedures,
-```
-
-**b.** Run two tickets, then open the viewer:
-
-```bash
-uv run python 3-skills/agent.py broken-headphones
-uv run python 3-skills/agent.py where-is-my-kettle
-uv run python -m support.view
-```
-
-**c.** Put the `system_message=` line back as it was.
-
-### Expect
-
-The reply to `broken-headphones` has the team's form: four sentences,
-signed "The support team". The instructions block is about 1,000 tokens
-larger, at every call of both tickets.
-
-### Look for
-
-- `where-is-my-kettle` needs none of the five procedures. In how many
-  calls did the model read them?
-- The team has five procedures today. What happens with fifty?
-
----
-
-## EX 2. Connect the skill
-
-The procedures work, but every ticket pays for all of them. A skill puts
-one line in the instructions: its description. The agent loads the rest
-only when a ticket needs it.
-
-**Goal:** the agent loads the refund procedure for `broken-headphones`, and
-not for `where-is-my-kettle`.
+**Goal:** the agent loads the refund procedure for `broken-headphones`.
 
 ### Steps
 
@@ -103,8 +65,12 @@ uv run python 3-skills/agent.py where-is-my-kettle
 
 ### Expect
 
-`broken-headphones` makes one call to `get_skill_instructions`, and its
-reply has four sentences. `where-is-my-kettle` does not make that call.
+`broken-headphones` makes one call to `get_skill_instructions`. Its reply
+has the team's form: four sentences, signed "The support team".
+
+`where-is-my-kettle` needs no procedure, so it should not make that call.
+In many runs it still does: the description of the skill is bad. EX 2
+repairs that.
 
 ### Look for
 
@@ -115,7 +81,7 @@ reply has four sentences. `where-is-my-kettle` does not make that call.
 
 ---
 
-## EX 3. Repair the description
+## EX 2. Repair the description
 
 The model decides from one line if it loads the skill. The description in
 `SKILL.md` is bad on purpose.
@@ -152,8 +118,8 @@ uv run python 3-skills/agent.py where-is-my-kettle
 ### Expect
 
 In step a, with the bad description: `silent-earbud` does not load the
-skill in most runs, and `sweater-return` loads it in most runs. Both are
-wrong.
+skill in most runs. `sweater-return` loads it in some runs, as
+`where-is-my-kettle` did in EX 1. Both are wrong.
 
 In step c, with your description: `broken-headphones` and `silent-earbud`
 load the skill. `sweater-return` and `where-is-my-kettle` do not.
@@ -167,7 +133,7 @@ load the skill. `sweater-return` and `where-is-my-kettle` do not.
 
 ---
 
-## EX 4. References for the special cases
+## EX 3. References for the special cases
 
 Every ticket that loads the skill reads its whole body. One step is only
 for an item of 150 euro or more. Most tickets do not need it.
@@ -224,7 +190,7 @@ gives the voucher.
 
 ---
 
-## EX 5. A script for the exact work
+## EX 4. A script for the exact work
 
 The procedure counts days and adds amounts. A model does that wrong some
 of the time. To get the facts, the agent also reads every order of the
@@ -288,10 +254,60 @@ some runs it still reads the shipment, or opens a reference to be sure.
 
 ---
 
+## EX 5. If you have time: a second skill
+
+The team has four more procedures. `sweater-return` needs one of them: the
+customer wants to send back an item that works.
+
+**Goal:** the agent has two skills, and each ticket loads only its own.
+
+### Steps
+
+**a.** Make the file `3-skills/skills/return/SKILL.md`. Give it a `name`,
+a `description` and a body, as in the refund skill. The name is the name of
+the folder: `return`.
+
+**b.** Write the body from `3-skills/procedures/return.md`. That procedure
+is for an agent with more tools. This agent reads orders and shipments, and
+nothing else. So change two things:
+
+- It cannot search the policies. Write the rule in the skill: a return
+  within 30 days of delivery, and not for underwear, opened hygiene
+  products and gift cards.
+- It cannot create a return label. The reply says that the label comes by
+  email. A colleague sends it.
+
+**c.** Write the description. Two descriptions are now in the
+instructions, and the model chooses between them.
+
+**d.** Run three tickets:
+
+```bash
+uv run python 3-skills/agent.py sweater-return
+uv run python 3-skills/agent.py broken-headphones
+uv run python 3-skills/agent.py where-is-my-kettle
+```
+
+### Expect
+
+`sweater-return` loads the skill `return`, and not `refund`. Its reply says
+yes: a return label comes by email, and the store refunds 69 euro when the
+warehouse has the sweater. `broken-headphones` loads only `refund`, as
+before. `where-is-my-kettle` loads no skill.
+
+### Look for
+
+- The end of the instructions block. It now has two descriptions. What
+  does every call pay with fifty skills?
+- If a ticket loads both skills: which words do the two descriptions
+  share?
+
+---
+
 ## Debrief questions
 
-- What does one skill cost before a ticket arrives? What did the five
-  procedures cost? When does the skill win?
+- What does one skill cost before a ticket arrives? What do the five
+  procedures cost in the instructions? When does the skill win?
 - Who decides that a skill loads? What does that decision depend on?
 - The skill says "30 days" and "150 euro", and so do the instructions and
   the policies. What happens when the policy changes?

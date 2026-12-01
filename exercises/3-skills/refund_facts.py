@@ -21,4 +21,4 @@ refund_amount = order["total"]  # the items and the shipping fee together
 
 print(f"delivered: {delivered:%d %B %Y}")  # an example
 
-# TODO (EX 5): print the other facts that the procedure needs, one per line.
+# TODO (EX 4): print the other facts that the procedure needs, one per line.

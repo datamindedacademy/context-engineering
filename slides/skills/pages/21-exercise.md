@@ -15,7 +15,6 @@ diagram:
   steps:
     cap: THE STEPS, IN 3-SKILLS/
     rows:
-      - { icon: five, text: Five procedures in the instructions }
       - { icon: folder, text: 'Connect the skill, with Agno' }
       - { icon: desc, text: Repair the description }
       - { icon: ref, text: The 150 euro step to a reference }
