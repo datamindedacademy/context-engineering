@@ -9,21 +9,17 @@ orders and 94 payment records.
 
 Run everything from the `exercises/` folder.
 
-This chapter has its own agent, in the `4-subagents/` folder. Nothing you
-change here changes another chapter. Open `4-subagents/agent.py` and read
-what the agent starts with:
+The starting agent for this chapter is defined in `4-subagents/agent.py`. It has:
 
-1. The instructions: `4-subagents/instructions.md`. The agent can refund
-   and send a part, and it knows the store's rules, with the limit of
+1. The system prompt: `4-subagents/instructions.md`. The agent can refund
+   and send a part, and it knows the store's rules: there is a limit of
    100 euro of refunds per ticket.
-2. The tools: `BackOffice()` from `4-subagents/tools.py`. It reads the
-   store's raw records, the way their APIs return them, and it can act:
-   `refund` and `send_replacement`.
+2. The tools: `BackOffice()` from `4-subagents/tools.py`. It can read the
+   store's raw records, and it can act: `refund` and `send_replacement`.
 
 ### EX 0. Setup
 
-Set the models, in `.env`: the main agent plans and combines on a strong
-model, and the subagents (from EX 1 on) read on a small one.
+Set the models, in `.env`: the main agent will use a stronger model, the subagents a smaller one.
 
 ```
 MODEL=anthropic/claude-sonnet-5.5
@@ -37,9 +33,8 @@ uv run python 4-subagents/agent.py three-issues
 ```
 
 **Look for:** how many tokens the tool results take, and how often the model
-reads them again (tokens read over the run). What the agent did shows under
-its reply on the page, in green. Write down the fullest window, the tokens
-read over the run and the seconds: you need them in EX 5.
+reads them again (tokens read over the run). What actions did the agent take? Write down the fullest window, the tokens
+read over the run and the seconds it took: you will need them in EX 5.
 
 ---
 
@@ -47,20 +42,23 @@ read over the run and the seconds: you need them in EX 5.
 
 ### EX 1. A subagent is a tool call
 
-The slide "Under the hood, a subagent is a tool call" in Agno. Create
-`4-subagents/subagents.py` with one tool for the main agent,
-`async def investigate(brief: str) -> str`. Inside it:
+In Agno, a subagent is a tool of the main agent that runs a second `Agent`.
+`4-subagents/subagents.py` holds the skeleton of your subagent tool, with TODOs.
+Fill it in:
 
 1. Build a new `Agent`: the system message `4-subagents/agents/investigator.md`,
    and only the read tools,
    `BackOffice(include_tools=["read_orders", "read_shipment", "find_charges"])`.
-2. Call `record(subagent)` (`from support.trace import record`), so its model
-   calls show on the page.
-3. `run = await subagent.arun(brief)`, and return `run.content`.
+2. Write its docstring: it is what the main agent reads to decide when to
+   call it.
 
-Its docstring is what the main agent reads to decide when to call it. Then,
-in `agent.py` (`from subagents import investigate`), the main agent keeps only `list_orders`, `refund` and
-`send_replacement`, plus `investigate`: all the reading goes out.
+Then, in `agent.py`, import the tool you just built
+(`from subagents import investigate`). The main agent keeps only these tools:
+`list_orders`, `refund` and `send_replacement`, plus `investigate`.
+
+```python
+tools=[BackOffice(include_tools=["list_orders", "refund", "send_replacement"]), investigate],
+```
 
 <details><summary>Stuck?</summary>
 
@@ -96,10 +94,6 @@ async def investigate(brief: str) -> str:
     run = await subagent.arun(brief)
     return run.content
 ```
-
-```python
-tools=[BackOffice(include_tools=["list_orders", "refund", "send_replacement"]), investigate],
-```
 </details>
 
 Run `three-issues` and open the page.
@@ -112,7 +106,6 @@ Run `three-issues` and open the page.
   green)? Compare its fullest window with EX 0.
 - Tokens read over the run, all rows together. Did isolation save tokens, or
   only move them? Which subagent read the most, and did it need to?
-- Did the three subagents run at the same time?
 
 ### EX 2. Define each check once
 
@@ -204,15 +197,15 @@ What did it leave to a team lead?
 agent never tries the blender's 53.99, the charger goes out once, and the
 reply says that a team lead handles the blender.
 
-### EX 3.5. Optional: a small main agent
+### EX 3.5 (Optional): a weaker main agent
 
-Skip it if you are short on time: EX 4 and 5 matter more for this chapter.
-
-Set `MODEL` to Haiku too, and run `cancel-the-blender` a few times. Does the
-main agent still add it up? The store refuses a refund above the limit: what
-does the agent do after a refusal? It trips: make it decide before it acts.
-Asking it to "write a plan first" is not enough, because a small model goes
-straight to the tool calls. Give it a tool for the plan instead.
+Set `MODEL` in `.env` to Haiku too, and run `cancel-the-blender` a few
+times. Sometimes it gets the ticket right, and sometimes it also tries to
+refund the blender's 53.99 euro. The store refuses a refund above the limit:
+what does the agent do after a refusal? You can try to prevent this by
+making it decide before it acts. Asking it to "write a plan first" is not
+enough, because a small model goes straight to the tool calls. Give it a
+tool for the plan instead.
 
 <details><summary>Stuck?</summary>
 
@@ -251,7 +244,7 @@ Each finding is right on its own, but none of them sees the others. Once all of 
 
 Two small changes. Undo each one after.
 
-1. **It knows only what you send it.** Take `find_charges` away from
+1. **It knows only what is in its context.** Take `find_charges` away from
    `payment_check` (an empty tool list) and run `cancel-the-blender`. What
    does its finding say? What does the main agent do with it? Depending on
    your prompt, the subagent either says it could not check, or it writes
@@ -267,12 +260,29 @@ Two small changes. Undo each one after.
 ### EX 5. Compare with one agent
 
 As on the slide "Compare with one agent on the same tickets". Add a switch to
-`agent.py`: with `SUBAGENTS=off`, the agent of EX 0 (plus `plan`, if you
-did EX 3.5).
+`agent.py`: with `SUBAGENTS=off`, the main agent is the one agent of EX 0
+again. It gets every tool of the back office and no subagents. Keep `plan` in
+both cases if you did EX 3.5, so the only difference is the subagents.
 
 ```bash
 SUBAGENTS=off uv run python 4-subagents/agent.py three-issues
 ```
+
+<details><summary>Stuck?</summary>
+
+The switch is an environment variable, read where the tools are chosen:
+
+```python
+tools=[BackOffice()] if os.getenv("SUBAGENTS") == "off" else [
+    BackOffice(include_tools=["list_orders", "refund", "send_replacement"]),
+    payment_check,
+    parcel_check,
+    item_check,
+],
+```
+
+Add `plan` to both lists if you did EX 3.5.
+</details>
 
 Run `three-issues`, `broken-headphones` and `where-is-my-kettle`, with and
 without subagents, on the same `MODEL`, and fill in:
@@ -285,44 +295,3 @@ without subagents, on the same `MODEL`, and fill in:
 
 **Discuss:** on which ticket did the subagents pay for themselves, and on
 which did they only cost? (Lena, of `broken-headphones`, has 90 orders.)
-
----
-
-## Advanced: (still needs to be reviewed)
-
-### A. A workflow instead
-
-The issue types are known, so you can write the steps in code, as on the
-slide "Workflow or agent?". One model call splits the ticket into issues with
-their orders (structured output). Code then runs one check per issue with
-`asyncio.gather`, and one last call writes the reply from the findings.
-Compare it with EX 5 on the same three tickets. Then try a ticket the
-workflow can't split: "something is off with my last few orders".
-
-### B. Agno's Team
-
-Agno has its own multi-agent class: `agno.team.Team`, with the three checks
-as members. Build it and open the windows. What does Agno add to the
-leader's context and to each member's? Who writes the brief?
-
-### C. A reviewer
-
-A subagent that reads the draft reply against the ticket and the findings
-before it goes out, in a fresh context. What does it catch that the main
-agent missed?
-
-### D. Findings to a file
-
-Have each subagent write its full finding to a file, and return only the
-path and one line. When does the main agent open the file?
-
----
-
-## Debrief questions
-
-- What did the main agent's window hold at the end, with and without
-  subagents? What did that cost over the whole run?
-- The main agent worked out the order before it split the work. What
-  happens to a subagent that gets a brief without it?
-- In EX 4, who could see the 100 euro limit, and who enforced it?
-- When would you keep one agent for this ticket?

@@ -9,14 +9,14 @@ title: "Subagents"
 # Subagents
 
 <!--
-Owner: Mario. About 40 min of slides; the exercise follows.
+Owner: Mario. About 35 min of slides; the exercise follows.
 
 The flow, the same for every chapter:
 1. The problem (~6 min): side work fills the main context, and the reply gets written at the end of a full window. Context isolation is the fix: the reading happens in another context and only the findings come back. It buys a clean context and costs a handoff.
 2. How subagents work (~7 min): a subagent is a tool call that runs a second agent loop with an empty context. The definition, skill vs subagent.
 3. Designing a subagent (~11.5 min), in two blocks. One subagent: the brief, the return, heavy inputs, tools and model. Splitting the work: cut where each piece stands alone, fan out and combine.
-4. When to delegate (~13.5 min): delegate side tasks and keep the chain; subagents are one kind of multi-agent system; splitting a chain hurts; a workflow when code can fix the steps. Four questions decide, then back to the ticket: findings, not records. It ends on the real test: compare with one agent on your own tickets.
-5. One summary slide.
+4. When to delegate (~9 min): delegate side tasks and keep the chain; splitting a chain hurts; subagents are one kind of multi-agent system; a workflow when code can fix the steps. It ends on the real test: compare with one agent on your own tickets. The four questions and "Back to the ticket: findings, not records" are in the Extras.
+5. One summary slide, then the lead-up to the exercise (~1.5 min): a subagent in Agno, and the exercises in three groups.
 
 Slides that can go fast if time is short: "Keep heavy inputs out of the main context", "Subagents are one kind of multi-agent system", "Workflow or agent?".
 
@@ -26,7 +26,7 @@ Running example: the store's customer support agent, the agent that runs through
 The ticket: "Order 5120 came without the charger, 5133 is late, and I was charged twice." Three issues, three investigations: the missing charger (the order and its packing scans), the late parcel (the tracking events of 5133), the double charge (the customer's payments).
 - Problem: each investigation reads about 150 raw records. Three investigations fill one context window, the agent mixes up which fact belongs to which issue, and the reply gets written at the end of it.
 - Method: context isolation, subagents in general (Part 1 steps back from the example).
-- Repair: the main agent first fixes what the investigations share (which issue is about which order: the charger and the double charge are 5120, the late parcel is 5133) and writes it to the case notes. Then one subagent per investigation, each returns a finding, and the main agent combines the three findings into one resolution (Part 2). The last slide of Part 3 shows the whole agent put together.
+- Repair: the main agent first fixes what the investigations share (which issue is about which order: the charger and the double charge are 5120, the late parcel is 5133) and writes it to the case notes. Then one subagent per investigation, each returns a finding, and the main agent combines the three findings into one resolution (Part 2). "Back to the ticket: findings, not records", in the Extras, shows the whole agent put together.
 - The obvious objection ("doesn't the double charge depend on the missing charger?") is answered in the notes of "Delegate side tasks, keep the reasoning chain" (Part 3): the decisions depend on each other, the investigations don't once step 1 fixes which order each issue is about. Investigating is split, deciding stays in the main agent. The Google slide in Part 3 shows the same pattern on Google's own benchmarks: splitting a chain across agents hurts.
 - A store rule used in Part 2: the agent may refund up to 100 euro per ticket; above that, a person approves (the same limit as its payments account in the MCP chapter).
 
@@ -60,8 +60,8 @@ clicks: 5
   <g v-click="4">
     <g class="dg-slab-v" :style="{ transform: $clicks >= 4 ? 'none' : 'translateY(-24px)', transition: 'transform 0.5s ease-out' }"><rect x="342" y="40" width="186" height="14" rx="4"/></g>
     <path d="M556 58 h8 V246 h-8" class="dg-line g"/>
-    <text x="580" y="146" class="dg-b" style="font-size:17px">~450 records</text>
-    <text x="580" y="168" class="dg-note">read, about 150 per issue</text>
+    <text x="580" y="146" class="dg-b" style="font-size:17px">hundreds of records</text>
+    <text x="580" y="168" class="dg-note">read, all of them raw</text>
     <path d="M534 47 H566" class="dg-line v"/>
     <text x="580" y="44" class="dg-b dg-violet" style="font-size:17px">3 findings</text>
     <text x="580" y="66" class="dg-note">the resolution needs</text>
@@ -76,9 +76,9 @@ clicks: 5
 <!--
 ~2 min. The support agent again, with a new ticket. It has everything from the earlier chapters: the orders tool, the policy search, the store's systems and the skills. This ticket holds three issues in one message.
 
-The agent does the right thing: it investigates each one. [click] The missing charger: order 5120 and its packing scans, about 150 records. [click] The late parcel: every tracking event of order 5133, about 150 more. [click] The double charge: the customer's payment history, about 150 more. In the introduction the agent learned to keep only what the step needs. But to know what it needs, it first has to read the raw records, and that reading happens in its own context.
+The agent does the right thing: it investigates each one. [click] The missing charger: order 5120 and its packing scans. [click] The late parcel: every tracking event of order 5133. [click] The double charge: the customer's payment history. In the introduction the agent learned to keep only what the step needs. But to know what it needs, it first has to read the raw records, and that reading happens in its own context.
 
-[click] So by the time the agent writes the resolution, about 450 records sit in the context, and the resolution needs three findings of a few lines each.
+[click] So by the time the agent writes the resolution, hundreds of raw records sit in the context, and the resolution needs three findings of a few lines each.
 
 [click] And look where the reply gets written: at the very end of a nearly full context window. Link back to the introduction: quality drops as the context fills, so the most important output of the task is produced exactly where the model performs worst. Here it shows as mix-ups: two orders, two parcels and a stack of charges sit in one window, and the reply tells the customer that order 5133 was delivered on 9 March. That was the scan of order 5120.
 
@@ -147,13 +147,13 @@ Bridge: that sounds free. It isn't.
 
 ---
 layout: default
-title: Isolation buys a clean context, and costs a handoff
+title: What subagents give you, and what they cost
 label: 'Subagents'
 class: sm
 clicks: 1
 ---
 
-# Isolation buys a clean context, and costs a handoff
+# What subagents give you, and what they cost
 
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 16px">
   <div :class="{ 'ix-done': $clicks >= 1 }">
@@ -161,15 +161,15 @@ clicks: 1
     <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 12px">
       <div class="sm-tag"><b>A clean main context</b><span>Only the findings come back</span></div>
       <div class="sm-tag"><b>Parallel work</b><span>Three investigations at the same time</span></div>
-      <div class="sm-tag"><b>A fresh look</b><span>No hunches carried over from the main agent</span></div>
+      <div class="sm-tag"><b>A specialist for each job</b><span>Its own context and instructions, only for the job</span></div>
     </div>
   </div>
   <div v-click="1">
     <div class="ix-cap">WHAT YOU PAY</div>
     <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 12px">
       <div class="sm-tag"><b>More tokens</b><span>Each subagent reads its way in from zero</span></div>
-      <div class="sm-tag"><b>A lossy brief</b><span>It knows only what the brief says</span></div>
-      <div class="sm-tag"><b>A thin result</b><span>The main agent never sees the work</span></div>
+      <div class="sm-tag"><b>Information lost in the handoff</b><span>Only the brief goes in, only the finding comes back</span></div>
+      <div class="sm-tag"><b>A more complex system</b><span>More agents to write, more places to debug</span></div>
     </div>
   </div>
 </div>
@@ -177,11 +177,11 @@ clicks: 1
 <!--
 ~2 min. Before we look at how it works: isolation is a trade, and both sides follow from the picture we just saw.
 
-What you get. The main context stays clean, because only the findings come back. The three investigations run at the same time instead of one after another. And each subagent looks at its records without the main agent's hunches: the payment subagent does not know that the main agent already suspects a duplicate, so it checks the charges on their own merits.
+What you get. The main context stays clean, because only the findings come back. The three investigations run at the same time instead of one after another. And each subagent is a specialist: it has its own instructions, written for one job. The payment subagent knows how to tell a charge from an authorisation and when two charges are a double charge; the main agent does not need to carry any of that.
 
-[click] What you pay. Every subagent starts with an empty context, so it has to read its way in: more tokens in total, even though the main context is smaller. The subagent knows only what the brief tells it: if the brief says "the latest order" instead of 5120, the payment subagent checks order 5133 and finds no double charge. And the main agent gets the finding, not the 150 records behind it: if the finding is thin, it cannot check it.
+[click] What you pay. Every subagent starts with an empty context, so it has to read its way in: more tokens in total, even though the main context is smaller. Information gets lost in the handoff, both ways. Going in, the subagent knows only what the brief tells it: if the brief says "the latest order" instead of 5120, the payment subagent checks order 5133 and finds no double charge. Coming back, the main agent gets the finding, not the 150 records behind it: if the finding leaves something out, the main agent cannot notice. And the system is more complex: one agent became four, each with its own instructions, and a wrong reply can now come from the main agent, a brief, a subagent or a finding.
 
-Parts 2 and 3 come back to each cost: how to write the brief and the finding, and when the extra tokens are worth it.
+Parts 2 and 3 come back to each cost: how to write the brief and the finding, and when the extra tokens and moving parts are worth it.
 
 Bridge: isolation is worth it for some pieces of work and not for others; Part 3 answers which. First, what a subagent is under the hood.
 -->
@@ -377,48 +377,48 @@ What to remember from this part: the brief carries everything the subagent needs
 
 ---
 layout: default
-title: It knows only what you send it
+title: It knows only what is in its context
 label: 'Designing a subagent'
 class: sm
 clicks: 4
 ---
 
-# It knows only what you send it
+# It knows only what is in its context
 
 <svg class="dg" viewBox="0 0 868 330" style="margin-top: 12px">
   <text x="130" y="14" text-anchor="middle" class="dg-cap">SUBAGENT'S CONTEXT</text>
   <rect x="20" y="24" width="220" height="298" rx="12" class="dg-window"/>
   <text x="130" y="116" text-anchor="middle" class="dg-note">nothing from the</text>
   <text x="130" y="138" text-anchor="middle" class="dg-note">main conversation</text>
-  <g :class="$clicks >= 1 && $clicks <= 2 ? 'dg-slab-v' : 'dg-slab-s'"><rect x="32" y="222" width="196" height="40" rx="6"/><text x="130" y="247" text-anchor="middle">brief</text></g>
-  <g :class="$clicks >= 3 ? 'dg-slab-v' : 'dg-slab'"><rect x="32" y="270" width="196" height="40" rx="6"/><text x="130" y="295" text-anchor="middle">definition</text></g>
-  <path d="M232 242 C 266 242, 262 64, 296 64" class="dg-line" :class="$clicks >= 1 && $clicks <= 2 ? 'v' : 'g'"/>
-  <path d="M232 290 C 266 290, 262 206, 296 206" class="dg-line" :class="$clicks >= 3 ? 'v' : 'g'"/>
-  <text x="310" y="70" class="dg-cap" :class="{ 'dg-violet': $clicks >= 1 && $clicks <= 2 }">THE BRIEF</text>
+  <g :class="$clicks >= 3 ? 'dg-slab-v' : 'dg-slab-s'"><rect x="32" y="222" width="196" height="40" rx="6"/><text x="130" y="247" text-anchor="middle">brief</text></g>
+  <g :class="$clicks >= 1 && $clicks <= 2 ? 'dg-slab-v' : 'dg-slab'"><rect x="32" y="270" width="196" height="40" rx="6"/><text x="130" y="295" text-anchor="middle">definition</text></g>
+  <path d="M232 242 C 266 242, 262 64, 296 64" class="dg-line" :class="$clicks >= 3 ? 'v' : 'g'"/>
+  <path d="M232 290 C 266 290, 262 206, 296 206" class="dg-line" :class="$clicks >= 1 && $clicks <= 2 ? 'v' : 'g'"/>
+  <text x="310" y="70" class="dg-cap" :class="{ 'dg-violet': $clicks >= 3 }">THE BRIEF</text>
   <text x="420" y="70" class="dg-note" style="font-size:15px">the main agent writes it, every call</text>
-  <g v-for="(r, i) in [['TASK', 'Was order 5120 charged twice?'], ['INPUT', 'Order 5120: read the charges yourself']]" :key="r[0]" :style="{ opacity: $clicks >= i + 1 ? 1 : 0, transition: 'opacity 0.4s' }">
-    <text x="310" :y="112 + i * 40" class="dg-cap" :style="{ fill: $clicks === i + 1 ? '#543edc' : '#8a88a3' }">{{ r[0] }}</text>
-    <text x="400" :y="112 + i * 40" style="font-size:19px">{{ r[1] }}</text>
+  <g v-for="(r, i) in [['TASK', 'Was order 5120 charged twice?'], ['INPUT', 'Order 5120: read the charges yourself']]" :key="r[0]" :style="{ opacity: $clicks >= i + 3 ? 1 : 0, transition: 'opacity 0.4s' }">
+    <text x="310" :y="112 + i * 40" class="dg-cap" :style="{ fill: $clicks === i + 3 ? '#543edc' : '#8a88a3' }">{{ r[0] }}</text>
+    <text x="460" :y="112 + i * 40" style="font-size:19px">{{ r[1] }}</text>
   </g>
-  <text x="310" y="212" class="dg-cap" :class="{ 'dg-violet': $clicks >= 3 }">THE DEFINITION</text>
+  <text x="310" y="212" class="dg-cap" :class="{ 'dg-violet': $clicks >= 1 && $clicks <= 2 }">THE DEFINITION</text>
   <text x="452" y="212" class="dg-note" style="font-size:15px">you write it once</text>
-  <g v-for="(r, i) in [['LIMITS', 'Read charges, never refund'], ['RETURN', 'One finding, with the record IDs']]" :key="r[0]" :style="{ opacity: $clicks >= i + 3 ? 1 : 0, transition: 'opacity 0.4s' }">
-    <text x="310" :y="254 + i * 40" class="dg-cap" :style="{ fill: $clicks === i + 3 ? '#543edc' : '#8a88a3' }">{{ r[0] }}</text>
-    <text x="400" :y="254 + i * 40" style="font-size:19px">{{ r[1] }}</text>
+  <g v-for="(r, i) in [['TOOLS', 'Only the ones its job needs'], ['SYSTEM PROMPT', 'What it does, what it returns, its limits']]" :key="r[0]" :style="{ opacity: $clicks >= i + 1 ? 1 : 0, transition: 'opacity 0.4s' }">
+    <text x="310" :y="254 + i * 40" class="dg-cap" :style="{ fill: $clicks === i + 1 ? '#543edc' : '#8a88a3' }">{{ r[0] }}</text>
+    <text x="460" :y="254 + i * 40" style="font-size:19px">{{ r[1] }}</text>
   </g>
 </svg>
 
-<p v-click="2" class="sm-say" style="margin-top: 14px">Point it at the data, don't retell it.</p>
+<p v-click="4" class="sm-say" style="margin-top: 14px">Point it at the data, don't retell it.</p>
 
 <!--
 ~2.5 min. This is the subagent's context window when it starts. Two things are in it, and nothing else: none of the conversation with the customer, none of the other investigations, none of the main agent's hunches. The isolation that protects the main agent also means the subagent knows only these two.
 
-The brief changes with every call, and the main agent writes it. The definition stays the same, and you write it once.
+The definition stays the same, and you write it once. The brief changes with every call, and the main agent writes it.
 
-[click] Task: one bounded question, with the issue and the order it is about. The main agent tells it which order: it worked that out from the ticket before splitting. Part 3 comes back to that step.
+[click] Tools: the set of tools it can use, only the ones its job needs. The payment subagent only has find_charges, so it can read charges and cannot refund, whatever the brief or the records say. "Give each subagent its own tools and model" comes back to choosing them.
+[click] System prompt: what it does, what it returns and its limits. It checks the charges of one order; it returns one finding with the record IDs, the next slide; it checks only the order the brief names, not every order of the customer. The prompt only asks: for anything that must never happen, take the tool away.
+[click] Task, in the brief: one bounded question, with the issue and the order it is about. The main agent tells it which order: it worked that out from the ticket before splitting. Part 3 comes back to that step.
 [click] Input: point at the original data and let the subagent read it itself. The most common mistake: the main agent retells the data in the brief to "save" the subagent work. A retelling can drop the one detail that matters: "the customer was charged 64 euro, check whether that's a duplicate" leaves out the second charge, two minutes later, that the subagent would have found in the raw charges.
-[click] Limits, in the definition: what it must not do. It reads charges; it never refunds. The prompt only asks; the tool list in the definition decides what it can actually do, and this one only has find_charges.
-[click] Return, in the definition: the exact shape of the answer. That is the next slide.
 
 Design both sides like an interface. The description in the definition tells the main agent when to call the subagent and what to pass it, the same way a skill's description decides when the skill loads. If the main agent keeps sending the wrong input, fix the description.
 
@@ -657,27 +657,30 @@ clicks: 2
   <IxGlyph kind="agent" :x="50" :y="140" :s="2.2" />
   <text x="50" y="194" text-anchor="middle" class="dg-b">main agent</text>
   <DgArrow v-for="y in [44, 140, 236]" :key="'b' + y" :d="`M84 140 C 130 140, 140 ${y}, 196 ${y}`" />
-  <text x="140" y="20" text-anchor="middle" class="dg-note" style="font-size:14px">brief</text>
-  <g v-for="(s, i) in ['charger', 'parcel', 'payment']" :key="s">
+  <text x="140" y="20" text-anchor="middle" class="dg-note" style="font-size:14px">briefs, all at once</text>
+  <g v-for="(s, i) in [['charger', 'order 5120'], ['parcel', 'order 5133'], ['payment', 'order 5120']]" :key="s[0]">
     <rect x="202" :y="12 + i * 96" width="170" height="64" rx="8" class="ix-tag"/><rect x="202" :y="12 + i * 96" width="4" height="64" class="ix-bar" style="fill:#080635"/>
     <IxGlyph kind="agent" :x="232" :y="44 + i * 96" :s="1" />
-    <text x="256" :y="50 + i * 96" class="dg-b" style="font-size:17px">{{ s }}</text>
+    <text x="256" :y="40 + i * 96" class="dg-b" style="font-size:17px">{{ s[0] }}</text>
+    <text x="256" :y="60 + i * 96" class="dg-note" style="font-size:13px">{{ s[1] }}</text>
   </g>
   <DgArrow v-for="y in [44, 140, 236]" :key="'f' + y" :d="`M376 ${y} H404`" tone="violet" />
-  <g v-for="(f, i) in [['send a new charger'], ['refund 49 €, or wait', 'and refund 4.99 €'], ['refund 64 €']]" :key="i">
-    <DgTag :x="408" :y="12 + i * 96" :w="234" :h="64" :lines="f" :size="16" hi />
+  <g v-for="(f, i) in [[['send a new charger', '']], [['stuck at a depot, due Friday', 'n'], ['A: cancel, refund 49 €', 'a'], ['B: wait, refund 4.99 € shipping', 'b']], [['refund the 64 € duplicate', 'p']]]" :key="i">
+    <rect x="408" :y="f.length === 3 ? 100 : 12 + i * 96" width="262" :height="f.length === 3 ? 80 : 64" rx="5" class="ix-tag"/><rect x="408" :y="f.length === 3 ? 100 : 12 + i * 96" width="4" :height="f.length === 3 ? 80 : 64" class="ix-bar"/>
+    <text v-for="(l, k) in f" :key="k" x="424" :y="f.length === 1 ? 50 + i * 96 : 122 + k * 24" :class="l[1] === 'n' ? 'dg-note' : 'dg-b'" :style="{ fontSize: l[1] === 'n' ? '14px' : '16px', transition: 'fill 0.4s', fill: l[1] === 'n' ? undefined : (l[1] === 'p' && $clicks >= 1) || (l[1] === 'a' && $clicks === 1) || (l[1] === 'b' && $clicks >= 2) ? '#543edc' : (l[1] === 'a' && $clicks >= 2 ? '#b4b2c6' : '#080635') }">{{ l[0] }}</text>
   </g>
-  <text x="525" y="4" text-anchor="middle" class="dg-note" style="font-size:14px">finding</text>
-  <DgArrow v-for="y in [44, 140, 236]" :key="'c' + y" :d="`M646 ${y} C 700 ${y}, 712 120, 752 120`" tone="violet" />
-  <IxGlyph kind="agent" :x="790" :y="120" :s="2.2" />
-  <text x="790" y="174" text-anchor="middle" class="dg-b">main agent</text>
+  <text x="539" y="4" text-anchor="middle" class="dg-note" style="font-size:14px">findings</text>
+  <DgArrow v-for="y in [44, 140, 236]" :key="'c' + y" :d="`M674 ${y} C 710 ${y}, 716 110, 744 110`" tone="violet" />
+  <IxGlyph kind="agent" :x="782" :y="110" :s="2.2" />
+  <text x="782" y="164" text-anchor="middle" class="dg-b">main agent</text>
+  <text x="782" y="222" text-anchor="middle" class="dg-note" style="font-size:14px" :style="{ opacity: $clicks >= 1 ? 1 : 0, transition: 'opacity 0.4s' }">refund limit: 100 €</text>
   <g :style="{ opacity: $clicks === 1 ? 1 : 0, transition: 'opacity 0.4s' }">
-    <text x="790" y="214" text-anchor="middle" class="dg-b" style="font-size:16px">64 € + 49 € = 113 €</text>
-    <text x="790" y="236" text-anchor="middle" class="dg-note" style="font-size:14px">over the 100 € limit</text>
+    <text x="782" y="258" text-anchor="middle" class="dg-b" style="font-size:16px">64 € + 49 € = 113 €</text>
+    <text x="782" y="280" text-anchor="middle" class="dg-b" style="font-size:14px; fill:#fc6b51">over the limit</text>
   </g>
   <g :style="{ opacity: $clicks >= 2 ? 1 : 0, transition: 'opacity 0.4s' }">
-    <text x="790" y="214" text-anchor="middle" class="dg-b dg-violet" style="font-size:16px">64 € + 4.99 €</text>
-    <text x="790" y="236" text-anchor="middle" class="dg-note" style="font-size:14px">within the limit</text>
+    <text x="782" y="258" text-anchor="middle" class="dg-b dg-violet" style="font-size:15px">64 € + 4.99 € = 68.99 €</text>
+    <text x="782" y="280" text-anchor="middle" class="dg-b dg-violet" style="font-size:14px">within the limit</text>
   </g>
 </svg>
 
@@ -686,11 +689,11 @@ clicks: 2
 <!--
 ~2 min. Once each issue has its order, the three investigations do not depend on each other, so the main agent starts all three at once (in Claude Code: several Agent calls in one message). Each comes back with a finding that proposes what to do.
 
-The payment subagent: refund the duplicate charge, 64 euro. The parcel subagent: order 5133, a 49 euro blender, is stuck at a depot; cancel it and refund 49 euro, or wait, because the carrier says Friday, and refund the 4.99 euro shipping. The charger subagent: send a new charger.
+The charger subagent: send a new charger. The parcel subagent: order 5133, a 49 euro blender, is stuck at a depot, and it proposes two ways out: A, cancel it and refund 49 euro; B, keep the order, which the carrier says arrives on Friday, and refund the 4.99 euro shipping as an apology for the delay. The payment subagent: refund the duplicate charge, 64 euro.
 
-[click] Each finding is right on its own. But the store's rule: the agent may refund up to 100 euro per ticket; above that, a person approves. Both first proposals together make 113 euro. Neither subagent could see that, because neither saw the other's finding. Only the main agent sees all three.
+[click] Each finding is right on its own. But the store has a rule: the agent may refund up to 100 euro per ticket; above that, a person approves. The duplicate and option A together make 113 euro. Neither subagent could see that, because neither saw the other's finding. Only the main agent sees all three.
 
-[click] So the main agent combines them: it refunds the duplicate charge and takes the parcel's second proposal, 68.99 euro in total, within the limit. The charger goes out from the warehouse the stock check finds.
+[click] So the main agent combines them: it refunds the duplicate charge and takes the parcel's option B, 68.99 euro in total, within the limit. The charger goes out from the warehouse the stock check finds.
 
 That is what the combining step is for, and why a finding should propose more than one way out: the alternatives let the main agent repair what the split could not see, without investigating again.
 
@@ -710,7 +713,7 @@ title: "Subagents · When to delegate"
 # When to delegate
 
 <!--
-Part 3 of 3, about 13.5 min: which work to delegate and which to keep, where subagents sit among multi-agent systems, when splitting hurts, and when a workflow is enough. Then four questions to decide, back to the ticket, and the real test: compare with one agent on the same tickets.
+Part 3 of 3, about 9 min: which work to delegate and which to keep, when splitting hurts, where subagents sit among multi-agent systems, and when a workflow is enough. Then the real test: compare with one agent on the same tickets. The four questions and the ticket put back together are in the Extras.
 
 What to remember from this part: delegate side tasks and keep the chain of dependent steps; split independent parts, not a chain; use a workflow when code can fix the steps; and in the end, measure it: keep the subagents only where they beat one agent on your own tickets.
 -->
@@ -781,63 +784,12 @@ Expect this question from the room, and if nobody asks, ask it yourself: "Doesn'
 [click] Step 3 holds another one: "find a warehouse that has the charger in stock and can ship it tomorrow". It can only start once the main agent has decided to send the missing charger, but then it is self-contained: the brief carries the item and the customer's address. One subagent, then the main agent continues.
 Deciding and writing stay in the main agent: deciding is where the trade-offs between the findings happen (the 113 euro on the fan-out slide), and the reply is the decision the whole chain led to.
 
-The test for a side task: it needs only a brief, and the main agent needs only its result. Two slides on, a study shows what happens when you split the chain itself instead.
+The test for a side task: it needs only a brief, and the main agent needs only its result. The next slide shows what happens when you split the chain itself instead.
 
 Cognition makes the same argument in "Don't build multi-agents" and still accepts subagents that only answer a question: https://cognition.ai/blog/dont-build-multi-agents
 Anthropic describes subagents the same way in "Effective context engineering for AI agents": a subagent explores with tens of thousands of tokens and returns a condensed summary. https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
 
 The other classic side task: a second opinion. A reviewer subagent does not carry the main agent's reasoning, so it does not inherit its blind spots. It can still miss the same thing, so combine it with tests.
--->
-
----
-layout: default
-title: Subagents are one kind of multi-agent system
-label: 'When to delegate'
-class: sm
----
-
-# Subagents are one kind of multi-agent system
-
-<p class="ix-line" style="margin: 0 0 14px; font-size: 20px">A <b>multi-agent system</b>: several agents, each with its own context, working on one task.</p>
-
-<svg class="dg" viewBox="0 0 868 250">
-  <rect x="220" y="0" width="210" height="250" rx="12" style="fill:#f3f3f7"/>
-  <g class="dg-line g">
-    <path d="M53 58 L98 104 M108 58 V104 M163 58 L118 104"/>
-    <path d="M500 40 H590 M500 125 H590 M500 40 V125 M590 40 V125 M500 40 L590 125 M590 40 L500 125"/>
-    <path d="M767 58 L712 108 M767 58 V108 M767 58 L822 108"/>
-  </g>
-  <path d="M712 125 H822" class="dg-line g dash"/>
-  <path d="M325 60 L270 108 M325 60 V108 M325 60 L380 108" class="dg-line v"/>
-  <IxGlyph v-for="x in [53, 108, 163]" :key="'i' + x" kind="agent" tone="grey" :x="x" :y="40" :s="1.2" />
-  <g class="dg-slab-s"><rect x="78" y="108" width="60" height="24" rx="5"/><text x="108" y="124.5" text-anchor="middle" style="font-size:13px">merged</text></g>
-  <IxGlyph kind="agent" :x="325" :y="38" :s="1.6" />
-  <IxGlyph v-for="x in [270, 325, 380]" :key="'c' + x" kind="agent" :x="x" :y="125" :s="1.2" />
-  <IxGlyph v-for="p in [[500, 40], [590, 40], [500, 125], [590, 125]]" :key="'d' + p.join()" kind="agent" tone="grey" :x="p[0]" :y="p[1]" :s="1.2" />
-  <IxGlyph kind="agent" tone="grey" :x="767" :y="38" :s="1.6" />
-  <IxGlyph v-for="x in [712, 767, 822]" :key="'h' + x" kind="agent" tone="grey" :x="x" :y="125" :s="1.2" />
-  <g v-for="t in [{ x: 108, n: 'Independent', d: ['Parallel, no lead,', 'outputs merged'] }, { x: 325, n: 'Centralized', d: ['A lead splits', 'and combines'], on: true }, { x: 545, n: 'Decentralized', d: ['Peers talk', 'to each other'] }, { x: 767, n: 'Hybrid', d: ['A lead, plus', 'peer talk'] }]" :key="t.n">
-    <text :x="t.x" y="186" text-anchor="middle" class="dg-b" :style="{ fontSize: '19px', fill: t.on ? '#543edc' : '#080635' }">{{ t.n }}</text>
-    <text :x="t.x" y="210" text-anchor="middle" class="dg-note" style="font-size:15px">{{ t.d[0] }}</text>
-    <text :x="t.x" y="230" text-anchor="middle" class="dg-note" style="font-size:15px">{{ t.d[1] }}</text>
-  </g>
-</svg>
-
-<p class="sm-src">Taxonomy from Google Research, <a href="https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/">Towards a science of scaling agent systems</a></p>
-
-<!--
-~1.5 min. Step back and name what we built in Part 2: four agents working on one task.
-
-A multi-agent system is any setup where several agents, each with its own context, work on one task. Google Research uses four shapes, and their benchmark of these shapes is the next slide:
-
-- Independent: agents work in parallel without talking, and their outputs are merged at the end. Simple, but nobody checks anyone: in Google's study this shape amplified errors by 17x.
-- Centralized: one orchestrator delegates and combines. This is what subagents are, and what this chapter is about. The main agent is the orchestrator.
-- Decentralized: peers message each other directly to share information or reach consensus, for example debate setups or agent-to-agent handoffs.
-- Hybrid: an orchestrator, and the workers can also talk to each other, for example agent teams where a lead coordinates teammates that message each other.
-
-Why we focus on centralized: it is the easiest to reason about, debug and control, because every result passes through one place. Start there and move to the others only when you have a reason.
-
-Bridge: Google measured these shapes against a single agent. Whether splitting helps depends on the shape of the work.
 -->
 
 ---
@@ -892,7 +844,7 @@ clicks: 2
 <p class="sm-src">Benchmark results from Google Research, <a href="https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/">Towards a science of scaling agent systems</a>, January 2026</p>
 
 <!--
-~2 min. Does splitting help at all? Google Research tested it: the same tasks, run by one agent and by the multi-agent shapes from the previous slide. The answer depends on the shape of the work.
+~2 min. Does splitting help at all? Google Research tested it: the same tasks, run by one agent and by several multi-agent setups. The answer depends on the shape of the work.
 
 Top: financial analysis (the Finance-Agent benchmark). The work splits into parts that don't need each other. Google's own example: separate agents analyse revenue trends, cost structures and market comparisons at the same time, and one agent combines what they found.
 
@@ -904,6 +856,57 @@ Subagents are not bad at sequential work: splitting a chain across agents is. Th
 
 These are benchmark numbers on specific tasks, not a forecast for your use case. Paper: https://arxiv.org/abs/2512.08296
 Benchmark first shown in the subagents client workshop (Ege, Jan).
+
+Bridge: we keep saying "multi-agent". Let's name the shapes, and where subagents sit among them.
+-->
+
+---
+layout: default
+title: Subagents are one kind of multi-agent system
+label: 'When to delegate'
+class: sm
+---
+
+# Subagents are one kind of multi-agent system
+
+<p class="ix-line" style="margin: 0 0 14px; font-size: 20px">A <b>multi-agent system</b>: several agents, each with its own context, working on one task.</p>
+
+<svg class="dg" viewBox="0 0 868 250">
+  <rect x="220" y="0" width="210" height="250" rx="12" style="fill:#f3f3f7"/>
+  <g class="dg-line g">
+    <path d="M53 58 L98 104 M108 58 V104 M163 58 L118 104"/>
+    <path d="M500 40 H590 M500 125 H590 M500 40 V125 M590 40 V125 M500 40 L590 125 M590 40 L500 125"/>
+    <path d="M767 58 L712 108 M767 58 V108 M767 58 L822 108"/>
+  </g>
+  <path d="M712 125 H822" class="dg-line g dash"/>
+  <path d="M325 60 L270 108 M325 60 V108 M325 60 L380 108" class="dg-line v"/>
+  <IxGlyph v-for="x in [53, 108, 163]" :key="'i' + x" kind="agent" tone="grey" :x="x" :y="40" :s="1.2" />
+  <g class="dg-slab-s"><rect x="78" y="108" width="60" height="24" rx="5"/><text x="108" y="124.5" text-anchor="middle" style="font-size:13px">merged</text></g>
+  <IxGlyph kind="agent" :x="325" :y="38" :s="1.6" />
+  <IxGlyph v-for="x in [270, 325, 380]" :key="'c' + x" kind="agent" :x="x" :y="125" :s="1.2" />
+  <IxGlyph v-for="p in [[500, 40], [590, 40], [500, 125], [590, 125]]" :key="'d' + p.join()" kind="agent" tone="grey" :x="p[0]" :y="p[1]" :s="1.2" />
+  <IxGlyph kind="agent" tone="grey" :x="767" :y="38" :s="1.6" />
+  <IxGlyph v-for="x in [712, 767, 822]" :key="'h' + x" kind="agent" tone="grey" :x="x" :y="125" :s="1.2" />
+  <g v-for="t in [{ x: 108, n: 'Independent', d: ['Parallel, no lead,', 'outputs merged'] }, { x: 325, n: 'Centralized', d: ['A lead splits', 'and combines'], on: true }, { x: 545, n: 'Decentralized', d: ['Peers talk', 'to each other'] }, { x: 767, n: 'Hybrid', d: ['A lead, plus', 'peer talk'] }]" :key="t.n">
+    <text :x="t.x" y="186" text-anchor="middle" class="dg-b" :style="{ fontSize: '19px', fill: t.on ? '#543edc' : '#080635' }">{{ t.n }}</text>
+    <text :x="t.x" y="210" text-anchor="middle" class="dg-note" style="font-size:15px">{{ t.d[0] }}</text>
+    <text :x="t.x" y="230" text-anchor="middle" class="dg-note" style="font-size:15px">{{ t.d[1] }}</text>
+  </g>
+</svg>
+
+<p class="sm-src">Taxonomy from Google Research, <a href="https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/">Towards a science of scaling agent systems</a></p>
+
+<!--
+~1.5 min. Step back and name what we built in Part 2: four agents working on one task.
+
+A multi-agent system is any setup where several agents, each with its own context, work on one task. Google Research uses four shapes, the ones their benchmark on the previous slide compared:
+
+- Independent: agents work in parallel without talking, and their outputs are merged at the end. Simple, but nobody checks anyone: in Google's study this shape amplified errors by 17x.
+- Centralized: one orchestrator delegates and combines. This is what subagents are, and what this chapter is about. The main agent is the orchestrator.
+- Decentralized: peers message each other directly to share information or reach consensus, for example debate setups or agent-to-agent handoffs.
+- Hybrid: an orchestrator, and the workers can also talk to each other, for example agent teams where a lead coordinates teammates that message each other.
+
+Why we focus on centralized: it is the easiest to reason about, debug and control, because every result passes through one place. Start there and move to the others only when you have a reason.
 
 Bridge: before splitting anything, one more choice.
 -->
@@ -963,114 +966,7 @@ Agent: if the next step depends on what it finds, the model has to decide. That 
 
 Rule of thumb: start with the simplest shape that works. Add an agent where the model really has to decide, and subagents where the agent finds self-contained work.
 
-Bridge: four questions put this part together.
--->
-
----
-layout: default
-title: Four questions decide if work goes to a subagent
-label: 'When to delegate'
-class: sm
-clicks: 4
----
-
-# Four questions decide if work goes to a subagent
-
-<svg class="dg" viewBox="0 0 868 318" style="margin-top: 0.6rem">
-  <g class="dg-slab-s"><rect x="20" y="0" width="130" height="30" rx="15"/><text x="85" y="20" text-anchor="middle" style="font-size:14px">a piece of work</text></g>
-  <DgArrow d="M85 30 V58" tone="grey" />
-  <g v-for="(q, i) in [['Must the model', 'pick the steps?', 'fixed checks per issue'], ['Needs only', 'the result?', 'deciding the refund'], ['A brief carries', 'all it needs?', 'a step of the chain'], ['Big, heavy', 'or parallel?', 'one delivery date']]" :key="i" :style="{ opacity: $clicks >= i ? 1 : 0, transition: 'opacity 0.4s' }">
-    <template v-if="i > 0">
-      <DgArrow :d="`M${i * 180 - 20} 115 H${i * 180 + 8}`" tone="grey" />
-      <text :x="i * 180 - 6" y="106" text-anchor="middle" class="dg-note" style="font-size:13px">yes</text>
-    </template>
-    <polygon :points="`${85 + i * 180},60 ${160 + i * 180},115 ${85 + i * 180},170 ${10 + i * 180},115`" style="fill:#fff;stroke:#080635;stroke-width:1.5"/>
-    <text :x="85 + i * 180" y="112" text-anchor="middle" class="dg-b" style="font-size:14px">{{ q[0] }}</text>
-    <text :x="85 + i * 180" y="130" text-anchor="middle" class="dg-b" style="font-size:14px">{{ q[1] }}</text>
-    <DgArrow :d="`M${85 + i * 180} 170 V218`" :tone="i === 0 ? 'grey' : 'navy'" />
-    <text :x="95 + i * 180" y="198" class="dg-note" style="font-size:13px">no</text>
-    <text :x="85 + i * 180" y="300" text-anchor="middle" class="dg-note" style="font-size:13px">{{ q[2] }}</text>
-  </g>
-  <g class="dg-slab-s"><rect x="10" y="220" width="150" height="50" rx="8"/><text x="85" y="251" text-anchor="middle" style="font-size:18px">a workflow</text></g>
-  <g :style="{ opacity: $clicks >= 1 ? 1 : 0, transition: 'opacity 0.4s' }">
-    <g class="dg-slab"><rect x="190" y="220" height="50" rx="8" :style="{ width: [150, 150, 330, 510, 510][$clicks] + 'px', transition: 'width 0.4s' }"/><text :x="190 + [150, 150, 330, 510, 510][$clicks] / 2" y="251" text-anchor="middle" style="font-size:18px">{{ $clicks < 2 ? 'main agent' : 'keep it in the main agent' }}</text></g>
-  </g>
-  <g :style="{ opacity: $clicks >= 3 ? 1 : 0, transition: 'opacity 0.4s' }">
-    <DgArrow d="M700 115 H726" tone="violet" />
-    <text x="713" y="106" text-anchor="middle" class="dg-note" style="font-size:13px">yes</text>
-    <g class="dg-slab-v"><rect x="728" y="88" width="136" height="54" rx="8"/><text x="796" y="121" text-anchor="middle" class="dg-b" style="font-size:18px">a subagent</text></g>
-    <text x="796" y="166" text-anchor="middle" class="dg-note" style="font-size:13px">150 records to read</text>
-  </g>
-</svg>
-
-<p v-click="4" class="sm-say" style="margin-top: 0.8rem">When in doubt, keep it in the main agent.</p>
-
-<!--
-~2.5 min. This part in four questions, for any piece of work your agent does. Left to right: a yes moves on, a no stops.
-
-Must the model pick the steps? If you know the steps before you start, write them in code: a workflow, as on the previous slide. Fixed checks per issue type need no agent, so no subagents either; each model call already has its own context.
-
-[click] Does the main agent need only the result? Deciding the refund is not a piece of work that returns a result: it is the main agent's own job, and the reply depends on it. Keep it.
-
-[click] Can a brief carry everything it needs? A step of the chain needs everything decided so far, and that does not fit in a brief. Keep it in the main agent, or decide what the pieces share first, as with the orders in step 1 of the chain.
-
-[click] Is it big, heavy or parallel? Big: 150 records for a few lines of finding. Heavy: six photos. Parallel: three investigations at once. If it is one delivery date, writing the brief costs more than looking it up: do it inline. Yes to all four: a subagent.
-
-[click] Most work stays in the main agent. When in doubt, keep it there: a subagent you didn't need costs tokens and a handoff; a main agent that reads a little more costs some context.
-
-Ask the room: which piece of your own agent's work passes all four?
--->
-
----
-layout: default
-title: 'Back to the ticket: findings, not records'
-label: 'When to delegate'
-class: sm
-clicks: 2
----
-
-# Back to the ticket: findings, not records
-
-<svg class="dg" viewBox="0 0 868 330">
-  <g v-for="(s, i) in [['charger', '150 records → 1 finding'], ['parcel', '150 records → 1 finding'], ['payment', '150 records → 1 finding'], ['stock check', 'after the decision']]" :key="s[0]">
-    <rect x="0" :y="28 + i * 72" width="270" height="60" rx="8" class="ix-tag"/><rect x="0" :y="28 + i * 72" width="4" height="60" class="ix-bar"/>
-    <IxGlyph kind="agent" :x="32" :y="58 + i * 72" :s="1" />
-    <text x="56" :y="53 + i * 72" class="dg-b" style="font-size:16px">{{ s[0] }}</text>
-    <text x="56" :y="74 + i * 72" class="dg-note" style="font-size:13px">{{ s[1] }}</text>
-  </g>
-  <text x="0" y="14" class="dg-cap">SUBAGENTS</text>
-  <text x="435" y="14" text-anchor="middle" class="dg-cap">MAIN AGENT'S CONTEXT</text>
-  <rect x="330" y="24" width="210" height="296" rx="12" class="dg-window"/>
-  <g class="dg-slab"><rect x="342" y="284" width="186" height="26" rx="5"/><text x="435" y="302" text-anchor="middle">instructions</text><rect x="342" y="254" width="186" height="26" rx="5"/><text x="435" y="272" text-anchor="middle">tool list</text></g>
-  <g class="dg-slab-s"><rect x="342" y="228" width="186" height="22" rx="5"/><text x="435" y="244" text-anchor="middle">ticket</text><rect x="342" y="202" width="186" height="22" rx="5"/><text x="435" y="218" text-anchor="middle">case notes</text></g>
-  <g v-click="1">
-    <DgArrow v-for="(y, i) in [58, 130, 202, 274]" :key="y" :d="`M276 ${y} C 312 ${y}, 300 ${128 + i * 20}, 336 ${128 + i * 20}`" tone="violet" />
-    <g v-for="i in 4" :key="i" class="dg-slab-v"><rect x="342" :y="180 - (i - 1) * 20" width="186" height="16" rx="4"/><text x="435" :y="192 - (i - 1) * 20" text-anchor="middle" style="font-size:12.5px">finding</text></g>
-  </g>
-  <g v-click="2">
-    <path d="M534 116 H566" class="dg-line v"/>
-    <text x="580" y="112" class="dg-b dg-violet" style="font-size:17px">reply written</text>
-    <text x="580" y="134" class="dg-note">with room to spare</text>
-    <text x="580" y="190" class="dg-serif" style="font-size:18px">“We refund the double</text>
-    <text x="580" y="214" class="dg-serif" style="font-size:18px">charge (64 €) and the</text>
-    <text x="580" y="238" class="dg-serif" style="font-size:18px">shipping of 5133 (4.99 €).</text>
-    <text x="580" y="262" class="dg-serif" style="font-size:18px">A new charger ships</text>
-    <text x="580" y="286" class="dg-serif" style="font-size:18px">tomorrow.”</text>
-  </g>
-</svg>
-
-<!--
-~2 min. Back to the ticket from the first slide, with everything in place. Same context window, same picture: it fills from the floor up.
-
-The main agent split the ticket and wrote the orders to the case notes. Left: the side tasks it handed off. Three investigations run in parallel on a small model, read only; each reads about 150 records. The stock check starts after the main agent decided to send the charger.
-
-[click] What comes back is four findings of a few lines each, not the 450 records of the first slide. They land on top of the ticket and the case notes.
-
-[click] So the reply gets written with most of the window still free, instead of at the end of a nearly full one. And it is right: the duplicate 64 euro and the 4.99 euro shipping of the late order, 68.99 euro within the 100 euro limit, and the charger ships tomorrow from the warehouse the stock check found. No mix-up between 5120 and 5133.
-
-Deciding and writing stayed with the main agent; only the reading went out. The chapter in one line: delegate the work, keep the answer. Use a subagent when the main agent needs the result of a piece of work, not the work itself.
-
-Bridge: that is one ticket. Does it hold over many?
+Bridge: all of this tells you what is worth trying. Whether it pays off, only measuring tells.
 -->
 
 ---
@@ -1112,7 +1008,7 @@ clicks: 1
 <p v-click="1" class="ix-line" style="font-size: 19px; margin-top: 12px">Trace each subagent's brief, tool calls and finding, so you can see where a run went wrong.</p>
 
 <!--
-~1.5 min. One ticket came out right. Whether the subagents earn their place, you only see over many tickets. Everything in this part, the four questions and the Google numbers, tells you what is worth trying. This slide is what decides.
+~1.5 min. Whether the subagents earn their place, you only see over many tickets. Everything in this part, the side tasks, the Google numbers and the workflow question, tells you what is worth trying. This slide is what decides.
 
 Run the same set of real tickets twice: once with one agent, once with the main agent and its subagents. Then compare three things. Quality: did it pick the right resolution and write the right reply? Tokens: how many did the whole run use, not only the main context? Time: how long from ticket to reply?
 
@@ -1194,4 +1090,58 @@ Under the hood, a subagent is a tool call that runs its own agent loop in an emp
 [click] Delegate side tasks and keep the chain of dependent steps in the main agent. Then measure it on your own tickets: one agent against subagents, on quality, tokens and time.
 
 Bridge to the exercise: you will give the support agent its investigation subagents.
+-->
+
+---
+layout: default
+title: "Exercise: give the agent its subagents"
+label: 'Subagents'
+class: sm
+clicks: 3
+---
+
+# Exercise: give the agent its subagents
+
+<div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: start; margin-top: 0.4rem">
+<div style="min-width: 0">
+<div class="sm-cap" style="margin-bottom: 8px">A subagent in Agno</div>
+<div class="sm-code">
+
+```python
+async def parcel_check(brief: str) -> str:
+    """Check one parcel, return a finding.
+    Use it for every late or lost parcel."""
+    subagent = Agent(
+        model=small_model,
+        system_message=prompt,
+        tools=[BackOffice(
+            include_tools=["read_shipment"])],
+    )
+    run = await subagent.arun(brief)
+    return run.content  # the finding
+
+agent = Agent(..., tools=[..., parcel_check])
+```
+
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; min-width: 0">
+  <div v-click="1" class="sm-tag"><b>Isolate · EX 0–1</b><span>One agent reads everything, then hand the reading to a subagent</span></div>
+  <div v-click="2" class="sm-tag"><b>Specialise · EX 2–3</b><span>Three checks with their own tools and model, then connect the dots</span></div>
+  <div v-click="3" class="sm-tag"><b>Test · EX 4–5</b><span>Break the boundary, then compare with one agent</span></div>
+</div>
+</div>
+
+<p class="sm-src">Instructions: exercises/4-subagents/README.md</p>
+
+<!--
+~1.5 min. The instructions are in exercises/4-subagents/README.md. The ticket of the chapter: the charger, the late parcel and the double charge, from Sam (`three-issues`).
+
+Left: what a subagent looks like in Agno, the framework our agent is built with. There is no subagent class: it is the slide "Under the hood, a subagent is a tool call", written in Python. A plain function is a tool of the main agent, and its docstring is the description the main agent reads to decide when to delegate. Inside, a new Agent with its own model (in the exercise, SUBAGENT_MODEL, a small one), its own system prompt and only the tools it needs (include_tools picks them from the back office). arun runs its whole loop on the brief, in an empty context, and run.content, the final reply, is the only thing that goes back. The last line hands the function to the main agent like any other tool.
+
+[click] Isolate, EX 0 and 1. Run the ticket with one agent first and look at the window. Then write your first subagent, an investigator, in 4-subagents/subagents.py: the file is there with the steps as TODOs.
+
+[click] Specialise, EX 2 and 3. Define each check once: payment, parcel, item, each with its prompt, its tools and a small model. Then a second ticket from the same customer, where two findings are each right on their own, and only the main agent can see that together they break the store's limit of 100 euro.
+
+[click] Test, EX 4 and 5. Take a tool away, or give one too many, and see who decides. Then the real test from the slide "Compare with one agent on the same tickets": the same tickets with and without subagents.
 -->

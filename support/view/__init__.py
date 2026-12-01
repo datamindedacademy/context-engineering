@@ -112,7 +112,11 @@ def serve(runs_dir: Path = RUNS) -> str:
 
     The server runs in the background and outlives this process, so a later
     call finds it running and only returns the address.
+    The codespace's "Open in Browser" pop-up for the port opens its root, not
+    view.html, so an index.html at the root sends the browser on to view.html.
     """
+    runs_dir.mkdir(parents=True, exist_ok=True)
+    (runs_dir / "index.html").write_text('<!doctype html><meta http-equiv="refresh" content="0; url=view.html">\n')
     if not _listening():
         subprocess.Popen([sys.executable, "-m", "http.server", str(PORT), "--bind", "127.0.0.1",
                           "--directory", str(runs_dir)],
